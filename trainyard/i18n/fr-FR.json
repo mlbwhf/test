@@ -1986,7 +1986,7 @@
   "fr": ", modifiable",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:785"
+  "where": "apps/web/components/canvas-editor.tsx:797"
  },
  ", every iteration within its limit": {
   "fr": "",
@@ -2570,11 +2570,23 @@
   "phase": "2",
   "where": "apps/web/components/ado-bar.tsx:86"
  },
+ "· connected boards share their work": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:95"
+ },
  "· connected to": {
   "fr": "",
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/ado-bar.tsx:90"
+ },
+ "· connected to {0} other board{1}": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/canvas-editor.tsx:847"
  },
  "· development value stream canvas:": {
   "fr": "",
@@ -3180,7 +3192,7 @@
   "fr": "(en tant que vue)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1104"
+  "where": "apps/web/components/canvas-editor.tsx:1127"
  },
  "(Australia Post)": {
   "fr": "(Australia Post)",
@@ -4079,7 +4091,7 @@
   "fr": "{0} : cliquez à un endroit pour placer un point, ou faites glisser depuis le RTE pour relier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:677"
+  "where": "apps/web/components/canvas-editor.tsx:684"
  },
  "{0}: free for {1} days →": {
   "fr": "",
@@ -4661,7 +4673,7 @@
   "fr": "↗ Relier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:725"
+  "where": "apps/web/components/canvas-editor.tsx:737"
  },
  "↻ Re-import": {
   "fr": "↻ Réimporter",
@@ -4872,7 +4884,7 @@
   "fr": "+ ajouter, Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/exercise-boards.tsx:298 apps/web/components/popm-boards.tsx:907 apps/web/components/popm-boards.tsx:1171"
+  "where": "apps/web/components/board-components.tsx:21 apps/web/components/exercise-boards.tsx:298 apps/web/components/popm-boards.tsx:907"
  },
  "+ an impediment to our transformation strategy, Enter": {
   "fr": "+ un obstacle à notre stratégie de transformation, Entrée",
@@ -4908,7 +4920,7 @@
   "fr": "+ Carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:711"
+  "where": "apps/web/components/canvas-editor.tsx:718"
  },
  "+ Card adds a sticky; double-click a card to write; drag to move.": {
   "fr": "",
@@ -4920,7 +4932,13 @@
   "fr": "+ Carte dans ce cadre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1220"
+  "where": "apps/web/components/canvas-editor.tsx:1243"
+ },
+ "+ Component": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/canvas-editor.tsx:728"
  },
  "+ Connection type": {
   "fr": "+ Type de connexion",
@@ -4950,7 +4968,7 @@
   "fr": "+ Intégrer une vue",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:717"
+  "where": "apps/web/components/canvas-editor.tsx:724"
  },
  "+ Epic": {
   "fr": "+ Épopée",
@@ -5040,7 +5058,7 @@
   "fr": "+ Lier un enregistrement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:714"
+  "where": "apps/web/components/canvas-editor.tsx:721"
  },
  "+ Link a record turns a card into a live link to a feature, risk, objective or canvas.": {
   "fr": "",
@@ -5124,7 +5142,7 @@
   "fr": "+ Image",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:730"
+  "where": "apps/web/components/canvas-editor.tsx:742"
  },
  "+ Role": {
   "fr": "+ Rôle",
@@ -5184,7 +5202,7 @@
   "fr": "+ Post-it",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:688 apps/web/components/studio-views-lpm.tsx:344"
+  "where": "apps/web/components/canvas-editor.tsx:695 apps/web/components/studio-views-lpm.tsx:344"
  },
  "+ sticky, Enter": {
   "fr": "+ post-it, Entrée",
@@ -5560,7 +5578,7 @@
   "fr": "● Placer un point",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:721"
+  "where": "apps/web/components/canvas-editor.tsx:733"
  },
  "● Record": {
   "fr": "● Enregistrer",
@@ -5912,6 +5930,12 @@
   "phase": "3",
   "where": "apps/web/components/landing.tsx:534"
  },
+ "1 · Build the backlog": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:28"
+ },
  "1 · centralize": {
   "fr": "1 · centraliser",
   "status": "draft",
@@ -5994,7 +6018,7 @@
   "fr": "1 · Choisissez un type",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:672"
+  "where": "apps/web/components/canvas-editor.tsx:679"
  },
  "1 · PICK A TYPE": {
   "fr": "1 · CHOISISSEZ UN TYPE",
@@ -6013,6 +6037,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-views.tsx:310"
+ },
+ "1 · Transformation canvas": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:35"
  },
  "1 · WHICH SAFe EVENTS AND ACTIVITIES HELP ESTABLISH TRUST? 2 · CLICK THEM ON THE BIG PICTURE AND SAY WHY": {
   "fr": "1 · QUELS ÉVÉNEMENTS ET ACTIVITÉS SAFe AIDENT À ÉTABLIR LA CONFIANCE ? 2 · CLIQUEZ DESSUS DANS LE BIG PICTURE ET EXPLIQUEZ POURQUOI",
@@ -6273,7 +6303,7 @@
   "fr": "2 · Cliquez à un endroit pour placer un point, ou faites glisser d’une carte à une autre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:695"
+  "where": "apps/web/components/canvas-editor.tsx:702"
  },
  "2 · CLICK ANYTHING ON THE BIG PICTURE TO ROUTE A LINE FROM THE RTE": {
   "fr": "2 · CLIQUEZ SUR N’IMPORTE QUEL ÉLÉMENT DU BIG PICTURE POUR TRACER UN LIEN DEPUIS LE RTE",
@@ -6286,7 +6316,7 @@
   "fr": "2 · Cliquez sur un élément de l’image pour tracer une ligne depuis le RTE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:695"
+  "where": "apps/web/components/canvas-editor.tsx:702"
  },
  "2 · Converge": {
   "fr": "2 · Converger",
@@ -6318,6 +6348,12 @@
   "phase": "1",
   "where": "apps/web/components/planning-views.tsx:894"
  },
+ "2 · Prioritise with WSJF": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:29"
+ },
  "2 · SHARE OPPORTUNITIES FOR IMPROVEMENT YOU IDENTIFIED": {
   "fr": "2 · PARTAGEZ LES OPPORTUNITÉS D’AMÉLIORATION QUE VOUS AVEZ IDENTIFIÉES",
   "status": "draft",
@@ -6335,6 +6371,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/lib/help.ts:150"
+ },
+ "2 · Tell the story": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:36"
  },
  "2 · Welcome changing requirements": {
   "fr": "2 · Accueillir positivement les changements de besoins",
@@ -6420,6 +6462,12 @@
   "phase": "1",
   "where": "packages/core/src/classes.ts:533"
  },
+ "3 · Draft the roadmap": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:30"
+ },
  "3 · How can the RTE act to further increase trust in “": {
   "fr": "3 · Comment le RTE peut-il agir pour renforcer encore la confiance dans « ",
   "status": "draft",
@@ -6455,7 +6503,7 @@
   "fr": "3 · Expliquez pourquoi c’est important (",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1230",
+  "where": "apps/web/components/canvas-editor.tsx:1253",
   "note": "fragment"
  },
  "3 · SAY WHY IT MATTERS (": {
@@ -6918,7 +6966,7 @@
   "fr": "Une carte qui affiche en direct une fonctionnalité, une épopée, un risque, un jalon, un résultat ou une carte d’un autre tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:713"
+  "where": "apps/web/components/canvas-editor.tsx:720"
  },
  "A challenge I bring": {
   "fr": "Un défi que j’apporte",
@@ -7129,7 +7177,7 @@
   "fr": "Une vue en direct de l’enregistrement ; ouvrez-le pour le modifier.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1085"
+  "where": "apps/web/components/canvas-editor.tsx:1108"
  },
  "a living document, owned by the group": {
   "fr": "",
@@ -7147,7 +7195,7 @@
   "fr": "un point marqué",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1041"
+  "where": "apps/web/components/canvas-editor.tsx:1064"
  },
  "A measurable change in behaviour, with key results (PI Outcome Planning).": {
   "fr": "",
@@ -7238,7 +7286,13 @@
   "fr": "Une image sur laquelle travailler, comme un schéma de cadre de référence. Elle reste fixe ; on se connecte à des points dessus.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:729"
+  "where": "apps/web/components/canvas-editor.tsx:741"
+ },
+ "A pie of where capacity goes; change one share and the others follow.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:33"
  },
  "A plan reduces it": {
   "fr": "",
@@ -7396,6 +7450,12 @@
   "phase": "2",
   "where": "apps/web/components/vs-breakdown.tsx:160"
  },
+ "A stop fills in as the group answers it.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:21"
+ },
  "A stop fills in as the team answers it.": {
   "fr": "Un arrêt se remplit lorsque l’équipe y répond.",
   "status": "draft",
@@ -7467,6 +7527,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/lib/public.ts:138"
+ },
+ "A working board inside this one: hexagon canvas, story map, WSJF backlog, balanced metrics, a discussion board…": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/canvas-editor.tsx:727"
  },
  "A workspace viewer only ever looks, in any room.": {
   "fr": "",
@@ -8280,7 +8346,7 @@
   "fr": "Ajouter une carte ici",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:852 apps/web/components/plan-board.tsx:61"
+  "where": "apps/web/components/canvas-editor.tsx:875 apps/web/components/plan-board.tsx:61"
  },
  "Add a column at the end": {
   "fr": "Ajouter une colonne à la fin",
@@ -8516,6 +8582,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/dashboards/page.tsx:174"
  },
+ "Add a working board to this board": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:63"
+ },
  "Add activities from a file…": {
   "fr": "Ajouter des activités depuis un fichier…",
   "status": "draft",
@@ -8570,6 +8642,12 @@
   "phase": "2",
   "where": "apps/web/components/ainative.tsx:402"
  },
+ "Add an interactive component": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:61"
+ },
  "Add an outcome measure": {
   "fr": "",
   "status": "new",
@@ -8616,13 +8694,19 @@
   "fr": "Ajouter une carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:596 apps/web/components/canvas-editor.tsx:605"
+  "where": "apps/web/components/canvas-editor.tsx:601 apps/web/components/canvas-editor.tsx:610"
  },
  "Add co-instructor": {
   "fr": "Ajouter un co-formateur",
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/class-students.tsx:505"
+ },
+ "Add component": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/canvas-editor.tsx:671"
  },
  "Add each student&apos;s name and email. Everyone gets a personal link that opens this class board, with no account and no password. A link works until you replace it or remove the student.": {
   "fr": "Ajoutez le nom et l’e-mail de chaque participant. Chacun reçoit un lien personnel qui ouvre ce tableau de formation, sans compte ni mot de passe. Un lien fonctionne jusqu’à ce que vous le remplaciez ou retiriez le participant.",
@@ -8718,7 +8802,7 @@
   "fr": "Ajouter une image",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:583"
+  "where": "apps/web/components/canvas-editor.tsx:588"
  },
  "Add source": {
   "fr": "",
@@ -9553,7 +9637,7 @@
   "fr": "IA",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/board/page.tsx:463 apps/web/app/(app)/dashboards/page.tsx:189 apps/web/components/canvas-editor.tsx:21",
+  "where": "apps/web/app/(app)/board/page.tsx:463 apps/web/app/(app)/dashboards/page.tsx:189 apps/web/components/canvas-editor.tsx:22",
   "note": "AI -> IA; keep AI if it is a brand/feature label"
  },
  "AI agentic behaviors are monitored at every step in every workflow.": {
@@ -10092,6 +10176,12 @@
   "phase": "2",
   "where": "apps/web/components/transformation-canvas.tsx:10"
  },
+ "Align your transformation objective with the business objective it serves.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:35"
+ },
  "Align, Sense, and Respond cadence": {
   "fr": "Cadence Align, Sense, and Respond",
   "status": "draft",
@@ -10354,7 +10444,7 @@
   "fr": "Tous les outils",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:699"
+  "where": "apps/web/components/canvas-editor.tsx:706"
  },
  "Allocation": {
   "fr": "",
@@ -10450,7 +10540,7 @@
   "fr": "Affiché aussi sur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1100"
+  "where": "apps/web/components/canvas-editor.tsx:1123"
  },
  "Always relevant": {
   "fr": "Toujours pertinent",
@@ -10914,7 +11004,7 @@
   "fr": "Réponse",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/page.tsx:37 apps/web/app/pricing/page.tsx:25 apps/web/components/canvas-editor.tsx:614"
+  "where": "apps/web/app/page.tsx:37 apps/web/app/pricing/page.tsx:25 apps/web/components/canvas-editor.tsx:619"
  },
  "Answer both scales to place your portfolio.": {
   "fr": "Répondez aux deux échelles pour situer votre portefeuille.",
@@ -11526,7 +11616,7 @@
   "fr": "Disposez et redisposez",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/transformation-canvas.tsx:18 packages/core/src/courses/aspc.ts:1118"
+  "where": "apps/web/components/board-components.tsx:25 apps/web/components/transformation-canvas.tsx:18 packages/core/src/courses/aspc.ts:1118"
  },
  "Arrange and rearrange until the diagram says what you mean.": {
   "fr": "Disposez et redisposez jusqu’à ce que le diagramme dise ce que vous voulez dire.",
@@ -14166,6 +14256,12 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:2129"
  },
+ "Back to the board": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:99"
+ },
  "Back to the slide&apos;s curves": {
   "fr": "Revenir aux courbes de la diapositive",
   "status": "draft",
@@ -14227,11 +14323,17 @@
   "phase": "1",
   "where": "packages/core/src/canvases.ts:612 packages/core/src/canvases.ts:612 packages/core/src/canvases.ts:613"
  },
+ "Backlog, WSJF and roadmap": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:27"
+ },
  "Backspace": {
   "fr": "Retour arrière",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:775",
+  "where": "apps/web/components/canvas-editor.tsx:787",
   "note": "key name; French keyboards may label it differently, check"
  },
  "Badge": {
@@ -14275,7 +14377,7 @@
   "fr": "Ensemble équilibré de mesures",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/popm-boards.tsx:1600"
+  "where": "apps/web/components/board-components.tsx:32 apps/web/components/board-components.tsx:32 apps/web/components/popm-boards.tsx:1600"
  },
  "Balanced: the solutions answer the issue.": {
   "fr": "Équilibré : les solutions répondent au problème.",
@@ -15174,6 +15276,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:754"
  },
+ "Brainstorm the items of your backlog: features or epics.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:28"
+ },
  "Brand": {
   "fr": "",
   "status": "new",
@@ -15286,7 +15394,7 @@
   "fr": "Importer tout un tableau ou un canevas comme vue en direct",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:716"
+  "where": "apps/web/components/canvas-editor.tsx:723"
  },
  "Bring in the room from Plan": {
   "fr": "Importer la salle depuis Planifier",
@@ -16484,6 +16592,12 @@
   "phase": "2",
   "where": "packages/core/src/templates.ts:82 packages/core/src/templates.ts:160"
  },
+ "Capacity allocation": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:33 apps/web/components/board-components.tsx:33"
+ },
  "Capacity allocation for enablers this PI": {
   "fr": "Allocation de capacité aux enablers pour ce PI",
   "status": "draft",
@@ -16596,7 +16710,7 @@
   "fr": "Carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1058 apps/web/components/link-picker.tsx:13"
+  "where": "apps/web/components/canvas-editor.tsx:1081 apps/web/components/link-picker.tsx:13"
  },
  "Card colours": {
   "fr": "Couleurs des cartes",
@@ -16614,7 +16728,7 @@
   "fr": "Champ de carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:633"
+  "where": "apps/web/components/canvas-editor.tsx:638"
  },
  "Card network certification may slip past iteration 4": {
   "fr": "",
@@ -16632,13 +16746,13 @@
   "fr": "Texte de la carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1007"
+  "where": "apps/web/components/canvas-editor.tsx:1030"
  },
  "Card type": {
   "fr": "Type de carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:632 apps/web/components/canvas-editor.tsx:1112"
+  "where": "apps/web/components/canvas-editor.tsx:637 apps/web/components/canvas-editor.tsx:1135"
  },
  "Card types": {
   "fr": "",
@@ -16668,7 +16782,7 @@
   "fr": "cartes ·",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1216",
+  "where": "apps/web/components/canvas-editor.tsx:1239",
   "note": "fragment after a number"
  },
  "cards on the canvas (": {
@@ -18091,13 +18205,13 @@
   "fr": "Cliquez à un endroit de l’image, puis choisissez son type",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:720"
+  "where": "apps/web/components/canvas-editor.tsx:732"
  },
  "Click a spot, then pick its type": {
   "fr": "Cliquez à un endroit, puis choisissez son type",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:768"
+  "where": "apps/web/components/canvas-editor.tsx:780"
  },
  "Click a story, then a card.": {
   "fr": "Cliquez sur un récit, puis sur une carte.",
@@ -18556,7 +18670,7 @@
   "fr": "Couleur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/card-types/page.tsx:64 apps/web/components/activity-editor.tsx:191 apps/web/components/canvas-editor.tsx:644"
+  "where": "apps/web/app/(app)/card-types/page.tsx:64 apps/web/components/activity-editor.tsx:191 apps/web/components/canvas-editor.tsx:649"
  },
  "Column": {
   "fr": "Colonne",
@@ -19071,6 +19185,12 @@
   "phase": "2",
   "where": "packages/core/src/valuestreams.ts:275"
  },
+ "Component": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:41 apps/web/components/board-components.tsx:53"
+ },
  "comprehensive car and phone-based app": {
   "fr": "application complète pour la voiture et le téléphone",
   "status": "draft",
@@ -19378,6 +19498,18 @@
   "phase": "2",
   "where": "apps/web/app/(app)/imports/page.tsx:102"
  },
+ "connected boards": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:73"
+ },
+ "Connected boards": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:96"
+ },
  "Connected rooms": {
   "fr": "",
   "status": "new",
@@ -19424,7 +19556,7 @@
   "fr": "Types de connexion",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:757"
+  "where": "apps/web/components/canvas-editor.tsx:769"
  },
  "Connection types (for mapping exercises)": {
   "fr": "Types de connexion (pour les exercices de cartographie)",
@@ -19436,7 +19568,7 @@
   "fr": "Connexions",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/imports/page.tsx:115 apps/web/components/canvas-editor.tsx:1228"
+  "where": "apps/web/app/(app)/imports/page.tsx:115 apps/web/components/canvas-editor.tsx:1251"
  },
  "connections ·": {
   "fr": "connexions ·",
@@ -19467,7 +19599,7 @@
   "fr": "Connecteur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1039"
+  "where": "apps/web/components/canvas-editor.tsx:1062"
  },
  "connector between non-items": {
   "fr": "",
@@ -20306,6 +20438,12 @@
   "where": "apps/web/components/planning-pages.tsx:943",
   "note": "unclear what 'COUNTS' means (counted toward capacity?)"
  },
+ "Counts connections and finds the most connected idea": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:25"
+ },
  "Counts?": {
   "fr": "Compte ?",
   "status": "draft",
@@ -20586,7 +20724,7 @@
   "fr": "Créez votre diagramme en hexagones final",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/transformation-canvas.tsx:18 packages/core/src/courses/aspc.ts:1118"
+  "where": "apps/web/components/board-components.tsx:25 apps/web/components/transformation-canvas.tsx:18 packages/core/src/courses/aspc.ts:1118"
  },
  "Created": {
   "fr": "Créé",
@@ -21655,7 +21793,7 @@
   "fr": "Dette",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:23",
+  "where": "apps/web/components/canvas-editor.tsx:24",
   "note": "check: may be a value"
  },
  "Dec": {
@@ -22105,7 +22243,7 @@
   "fr": "Supprimer la carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:640 apps/web/components/canvas-editor.tsx:736"
+  "where": "apps/web/components/canvas-editor.tsx:645 apps/web/components/canvas-editor.tsx:748"
  },
  "Delete checked": {
   "fr": "Supprimer la sélection",
@@ -22117,7 +22255,7 @@
   "fr": "Supprimer le connecteur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1051"
+  "where": "apps/web/components/canvas-editor.tsx:1074"
  },
  "Delete room": {
   "fr": "",
@@ -23291,6 +23429,12 @@
   "phase": "2",
   "where": "apps/web/components/ainative.tsx:53"
  },
+ "Discuss": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:24"
+ },
  "DISCUSS": {
   "fr": "DISCUSSION",
   "status": "draft",
@@ -23352,6 +23496,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/popm.ts:411"
  },
+ "Discuss the following as a group.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:24"
+ },
  "Discuss the following:": {
   "fr": "Discutez des points suivants :",
   "status": "stale",
@@ -23374,8 +23524,14 @@
   "fr": "Discussion",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/activity-editor.tsx:11 apps/web/components/class-board.tsx:94 apps/web/components/class-board.tsx:381",
+  "where": "apps/web/components/activity-editor.tsx:11 apps/web/components/board-components.tsx:24 apps/web/components/class-board.tsx:94",
   "note": "activity kind; check: may be a value"
+ },
+ "Discussion board": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:24"
  },
  "Discussion questions:": {
   "fr": "Questions de discussion :",
@@ -23862,7 +24018,7 @@
   "fr": "Double-cliquez sur un espace vide pour y ajouter un post-it · faites glisser pour déplacer · double-cliquez sur une carte pour écrire",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:695"
+  "where": "apps/web/components/canvas-editor.tsx:702"
  },
  "Double-click to remove": {
   "fr": "Double-cliquez pour supprimer",
@@ -24163,7 +24319,7 @@
   "fr": "Faites glisser du RTE vers un point ; déposez sur un espace vide pour y placer un point",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:768"
+  "where": "apps/web/components/canvas-editor.tsx:780"
  },
  "Drag lessons between sessions; going over 180 minutes warns you.": {
   "fr": "",
@@ -24187,7 +24343,7 @@
   "fr": "Faites glisser ou touchez l’autre extrémité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:725"
+  "where": "apps/web/components/canvas-editor.tsx:737"
  },
  "Drag people onto tables, or Seat everyone at random.": {
   "fr": "",
@@ -24205,7 +24361,7 @@
   "fr": "Faites glisser pour déplacer · double-cliquez ou touchez deux fois une carte pour écrire, ou un espace vide pour y ajouter un post-it · pincez ou Ctrl+molette pour zoomer · Échap désélectionne",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:738"
+  "where": "apps/web/components/canvas-editor.tsx:750"
  },
  "Drag to reorder": {
   "fr": "Faire glisser pour réordonner",
@@ -24601,6 +24757,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/templates/page.tsx:132"
  },
+ "Each one is a live tool, not a picture: add as many as you need, then save the board as a template.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:63"
+ },
  "Each PI outcome, the other commitments, open decisions and risks, then the fist-of-five confidence vote.": {
   "fr": "",
   "status": "new",
@@ -24799,7 +24961,7 @@
   "fr": "Modifier le texte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:652 apps/web/components/canvas-editor.tsx:1184"
+  "where": "apps/web/components/canvas-editor.tsx:657 apps/web/components/canvas-editor.tsx:1207"
  },
  "Editing here changes the feature on the Writing features board too.": {
   "fr": "Une modification ici change aussi la fonctionnalité sur le tableau Rédaction des fonctionnalités.",
@@ -24817,7 +24979,7 @@
   "fr": "Modifier le texte ici renomme l’enregistrement partout.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1085"
+  "where": "apps/web/components/canvas-editor.tsx:1108"
  },
  "Education / EdTech": {
   "fr": "Éducation / EdTech",
@@ -24967,13 +25129,13 @@
   "fr": "Intégrer un tableau ou un canevas comme vue en direct",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1261"
+  "where": "apps/web/components/canvas-editor.tsx:1284"
  },
  "Embed view": {
   "fr": "Intégrer une vue",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:624"
+  "where": "apps/web/components/canvas-editor.tsx:629"
  },
  "Embedded finance (buy now, pay later)": {
   "fr": "Finance intégrée (paiement fractionné)",
@@ -24991,7 +25153,7 @@
   "fr": "Vue intégrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1058"
+  "where": "apps/web/components/canvas-editor.tsx:1081"
  },
  "Embracing AI": {
   "fr": "Adopter l’IA",
@@ -25166,7 +25328,7 @@
   "fr": "Vide. Double-cliquez pour écrire.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1059"
+  "where": "apps/web/components/canvas-editor.tsx:1082"
  },
  "EMV Lean-Agile Center of Excellence": {
   "fr": "Centre d’excellence Lean-Agile d’EMV",
@@ -25220,7 +25382,7 @@
   "fr": "Enabler",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/portfolio/vision/page.tsx:313 apps/web/components/canvas-editor.tsx:20 apps/web/components/planning-pages.tsx:26",
+  "where": "apps/web/app/(app)/portfolio/vision/page.tsx:313 apps/web/components/canvas-editor.tsx:21 apps/web/components/planning-pages.tsx:26",
   "note": "glossary keeps Enabler in English"
  },
  "ENABLER": {
@@ -26994,7 +27156,7 @@
   "fr": "Outils d’exercice",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:707"
+  "where": "apps/web/components/canvas-editor.tsx:714"
  },
  "EXERCISES": {
   "fr": "EXERCICES",
@@ -28480,7 +28642,7 @@
   "fr": "Ajuster",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:751"
+  "where": "apps/web/components/canvas-editor.tsx:763"
  },
  "fit equally well.": {
   "fr": "",
@@ -28492,7 +28654,7 @@
   "fr": "Afficher tout le tableau ou toute la leçon",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:750"
+  "where": "apps/web/components/canvas-editor.tsx:762"
  },
  "Fitness criteria and targets": {
   "fr": "",
@@ -29300,7 +29462,7 @@
   "fr": "Cadre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1206"
+  "where": "apps/web/components/canvas-editor.tsx:1229"
  },
  "Frames, cards, connectors, columns and rows; see the README for the format. Any script or tool that can write this file can bring a board in.": {
   "fr": "",
@@ -29597,7 +29759,7 @@
   "fr": "Depuis la source",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1199"
+  "where": "apps/web/components/canvas-editor.tsx:1222"
  },
  "From the three assessments, list the risks worth acting on: one line each, with the lens it came from, how severe it is and what would reduce it.": {
   "fr": "À partir des trois évaluations, dressez la liste des risques sur lesquels il vaut la peine d’agir : une ligne par risque, avec la perspective dont il provient, son degré de gravité et ce qui permettrait de le réduire.",
@@ -30631,7 +30793,7 @@
   "fr": "Agrandir le couloir",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:521",
+  "where": "apps/web/components/canvas-editor.tsx:526",
   "note": "lane = couloir"
  },
  "Grow profitable digital payments": {
@@ -31053,7 +31215,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/templates.ts:81 packages/core/src/templates.ts:158"
+  "where": "apps/web/components/board-components.tsx:25 apps/web/components/board-components.tsx:25 packages/core/src/templates.ts:81"
  },
  "Hexagonal thinking on a honeycomb: one idea, challenge or fact per hexagon. Sides that touch are connections, and the team writes why for the ones that matter. Arrange and rearrange until the diagram says what you mean, then call it final.": {
   "fr": "",
@@ -32375,7 +32537,7 @@
   "fr": "Repérez les liens",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/transformation-canvas.tsx:18 packages/core/src/courses/aspc.ts:1118"
+  "where": "apps/web/components/board-components.tsx:25 apps/web/components/transformation-canvas.tsx:18 packages/core/src/courses/aspc.ts:1118"
  },
  "Identify customer need": {
   "fr": "",
@@ -33609,7 +33771,7 @@
   "fr": "Dans :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1060"
+  "where": "apps/web/components/canvas-editor.tsx:1083"
  },
  "Inaccurate data feeds create reporting errors.": {
   "fr": "Des flux de données inexacts créent des erreurs dans les rapports.",
@@ -34245,6 +34407,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:375"
  },
+ "Instruction shown at the top": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:134"
+ },
  "Instructions": {
   "fr": "",
   "status": "new",
@@ -34473,6 +34641,24 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/ainative.ts:418"
+ },
+ "Interactive ·": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/canvas-editor.tsx:846"
+ },
+ "Interactive component": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:40"
+ },
+ "Interactive components": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:63"
  },
  "Interactive webinar": {
   "fr": "",
@@ -37487,7 +37673,7 @@
   "fr": "Lier un enregistrement à ce tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1260"
+  "where": "apps/web/components/canvas-editor.tsx:1283"
  },
  "Link and bring the work items in": {
   "fr": "",
@@ -37517,7 +37703,7 @@
   "fr": "Lier un enregistrement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:624"
+  "where": "apps/web/components/canvas-editor.tsx:629"
  },
  "Link this canvas to a value stream identification to draw its steps.": {
   "fr": "",
@@ -37929,13 +38115,13 @@
   "fr": "Verrouiller",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:659"
+  "where": "apps/web/components/canvas-editor.tsx:664"
  },
  "Locked in place (people connect to spots on it)": {
   "fr": "Verrouillée (on se connecte à des points dessus)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1192",
+  "where": "apps/web/components/canvas-editor.tsx:1215",
   "note": "agrees with « image »/« carte »; check"
  },
  "LOCOMOTIVE": {
@@ -38575,7 +38761,7 @@
   "fr": "Carte",
   "status": "draft",
   "phase": "1",
-  "where": "packages/core/src/classes.ts:565"
+  "where": "apps/web/components/board-components.tsx:25 apps/web/components/board-components.tsx:26 packages/core/src/classes.ts:565"
  },
  "Map licence cost": {
   "fr": "Coût de la licence de cartographie",
@@ -39460,13 +39646,13 @@
   "fr": "MANQUANT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:901"
+  "where": "apps/web/components/canvas-editor.tsx:924"
  },
  "MISSING RECORD": {
   "fr": "ENREGISTREMENT MANQUANT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:933"
+  "where": "apps/web/components/canvas-editor.tsx:956"
  },
  "Mission statement": {
   "fr": "Énoncé de mission",
@@ -39885,7 +40071,7 @@
   "fr": "Déplacer la carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:516 apps/web/components/canvas-editor.tsx:526"
+  "where": "apps/web/components/canvas-editor.tsx:521 apps/web/components/canvas-editor.tsx:531"
  },
  "Move down": {
   "fr": "Descendre",
@@ -39915,7 +40101,7 @@
   "fr": "Déplacer le cadre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:529"
+  "where": "apps/web/components/canvas-editor.tsx:534"
  },
  "Move from iObeya: import program boards, team boards and Kanban": {
   "fr": "",
@@ -42291,6 +42477,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc-lab.ts:94 packages/core/src/courses/aspc-lab.ts:94 packages/core/src/courses/aspc-lab.ts:94"
  },
+ "Not started yet": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/canvas-editor.tsx:847"
+ },
  "not stated": {
   "fr": "non formulé",
   "status": "draft",
@@ -42374,7 +42566,7 @@
   "fr": "Note",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/admin/page.tsx:136 apps/web/components/canvas-editor.tsx:24 apps/web/components/canvas-editor.tsx:1251"
+  "where": "apps/web/app/(app)/admin/page.tsx:136 apps/web/components/canvas-editor.tsx:25 apps/web/components/canvas-editor.tsx:1274"
  },
  "NOTE": {
   "fr": "NOTE",
@@ -43720,11 +43912,23 @@
   "phase": "1",
   "where": "packages/core/src/classes.ts:561"
  },
+ "One idea per hexagon on a honeycomb; sides that touch are connections the group explains.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:25"
+ },
  "ONE IDEA PER STICKY · DISCUSS · AFFINITY GROUP · DOT VOTE · TOP IDEAS FILL BOX 6": {
   "fr": "UNE IDÉE PAR POST-IT · DISCUTEZ · REGROUPEZ PAR AFFINITÉ · VOTE PAR POINTS · LES MEILLEURES IDÉES REMPLISSENT LA CASE 6",
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:582"
+ },
+ "One idea, challenge or fact per hexagon. Put the ones that belong together side by side, and write why for the connections that matter.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:25"
  },
  "One idea, challenge or fact per hexagon. Put them on the honeycomb so that the ones that belong together touch, and write why for the connections that matter.": {
   "fr": "",
@@ -44061,7 +44265,13 @@
   "fr": "Ouvrir ↗",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:945 apps/web/components/canvas-editor.tsx:953 apps/web/components/canvas-editor.tsx:1077"
+  "where": "apps/web/components/canvas-editor.tsx:968 apps/web/components/canvas-editor.tsx:976 apps/web/components/canvas-editor.tsx:1100"
+ },
+ "Open ▸": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/canvas-editor.tsx:850"
  },
  "Open an issue": {
   "fr": "",
@@ -47392,7 +47602,7 @@
   "fr": "Choisir un enregistrement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1264"
+  "where": "apps/web/components/canvas-editor.tsx:1287"
  },
  "Pick a role to play in the simulation": {
   "fr": "Choisissez un rôle à jouer dans la simulation",
@@ -47471,7 +47681,7 @@
   "fr": "Choisissez un type, puis cliquez sur l’image.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1257"
+  "where": "apps/web/components/canvas-editor.tsx:1280"
  },
  "Pick an approach to see its parts.": {
   "fr": "",
@@ -47534,6 +47744,12 @@
   "phase": "1",
   "where": "apps/web/components/handout-scenarios.ts:147"
  },
+ "Pick decisions level by level, then give each a domain, a metric and a complementary metric.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:32"
+ },
  "Pick encryption mechanism": {
   "fr": "Choisir le mécanisme de chiffrement",
   "status": "draft",
@@ -47569,7 +47785,7 @@
   "fr": "Choisir le type de connexion",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1022"
+  "where": "apps/web/components/canvas-editor.tsx:1045"
  },
  "Pick the decisions and questions that matter most, or type your own": {
   "fr": "",
@@ -47659,7 +47875,7 @@
   "fr": "Choisir…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1149"
+  "where": "apps/web/components/canvas-editor.tsx:1172"
  },
  "PICKED": {
   "fr": "CHOISIES",
@@ -47690,7 +47906,7 @@
   "fr": "Images de 4 Mo maximum, s’il vous plaît.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/activity-editor.tsx:73 apps/web/components/canvas-editor.tsx:574"
+  "where": "apps/web/components/activity-editor.tsx:73 apps/web/components/canvas-editor.tsx:579"
  },
  "Pilot diet-swap recommendations at checkout (limited cohort)": {
   "fr": "",
@@ -47800,6 +48016,12 @@
   "phase": "1",
   "where": "packages/core/src/classes.ts:647"
  },
+ "Place the prioritised items on the roadmap.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:30"
+ },
  "Place your portfolio on each scale, then capture what your group said.": {
   "fr": "Situez votre portefeuille sur chaque échelle, puis notez ce que votre groupe a dit.",
   "status": "draft",
@@ -47834,7 +48056,7 @@
   "fr": "Carte simple",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1114"
+  "where": "apps/web/components/canvas-editor.tsx:1137"
  },
  "Plan": {
   "fr": "",
@@ -48244,13 +48466,13 @@
   "fr": "Placer un point",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:557"
+  "where": "apps/web/components/canvas-editor.tsx:562"
  },
  "Plot a dot, then link RTE to it": {
   "fr": "Placez un point, puis reliez le RTE à celui-ci",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:768"
+  "where": "apps/web/components/canvas-editor.tsx:780"
  },
  "Plugs into what you already use.": {
   "fr": "",
@@ -49333,7 +49555,7 @@
   "fr": "Appuyez sur une carte et faites glisser",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:725"
+  "where": "apps/web/components/canvas-editor.tsx:737"
  },
  "press Start to unfold them one by one": {
   "fr": "appuyez sur Démarrer pour les déployer une par une",
@@ -49485,6 +49707,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model-aart.ts:21"
+ },
+ "Prioritise": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:27"
  },
  "Prioritise the CARS portfolio backlog with WSJF using Fibonacci values, then challenge each other's numbers: which assumptions drive the order?": {
   "fr": "Priorisez le carnet du portefeuille de CARS avec le WSJF et des valeurs de Fibonacci, puis remettez en question les chiffres des autres : quelles hypothèses déterminent l’ordre ?",
@@ -50865,6 +51093,24 @@
   "phase": "1",
   "where": "apps/web/components/studio-views.tsx:46"
  },
+ "Question 1": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:24"
+ },
+ "Question 2": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:24"
+ },
+ "Question 3": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:24"
+ },
  "QUESTION BANK ·": {
   "fr": "BANQUE DE QUESTIONS ·",
   "status": "draft",
@@ -50882,6 +51128,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/class-board.tsx:555 packages/core/src/classes.ts:287 packages/core/src/classes.ts:314"
+ },
+ "Questions · one per line, up to six": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:135"
  },
  "Questions about a charge?": {
   "fr": "",
@@ -52475,7 +52727,7 @@
   "fr": "Retirer le connecteur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:658"
+  "where": "apps/web/components/canvas-editor.tsx:663"
  },
  "Remove Developer Friction": {
   "fr": "Éliminer les irritants des développeurs",
@@ -52673,7 +52925,7 @@
   "fr": "Renommer le cadre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:656"
+  "where": "apps/web/components/canvas-editor.tsx:661"
  },
  "Renewal-at-risk customers being courted by AI-Native rivals.": {
   "fr": "",
@@ -54776,6 +55028,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/users/page.tsx:315"
  },
+ "Save settings": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:136"
+ },
  "Save shipping": {
   "fr": "Enregistrer la livraison",
   "status": "draft",
@@ -54840,7 +55098,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/capacity-panel.tsx:248"
+  "where": "apps/web/components/board-components.tsx:136 apps/web/components/capacity-panel.tsx:248"
  },
  "SAY": {
   "fr": "DIRE",
@@ -54988,6 +55246,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/lib/help.ts:163"
+ },
+ "Score each item: the WSJF is calculated for you.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:29"
  },
  "Score every column to see the sequence.": {
   "fr": "Notez chaque colonne pour voir la séquence.",
@@ -55541,19 +55805,19 @@
   "fr": "Carte sélectionnée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1057"
+  "where": "apps/web/components/canvas-editor.tsx:1080"
  },
  "Selected connector": {
   "fr": "Connecteur sélectionné",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1038"
+  "where": "apps/web/components/canvas-editor.tsx:1061"
  },
  "Selected frame": {
   "fr": "Cadre sélectionné",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1205"
+  "where": "apps/web/components/canvas-editor.tsx:1228"
  },
  "Selected portfolio:": {
   "fr": "Portefeuille sélectionné :",
@@ -56025,6 +56289,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/events.ts:51 packages/core/src/courses/leading-safe.ts:513"
  },
+ "Settings": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:98"
+ },
  "Settlement report v2": {
   "fr": "",
   "status": "new",
@@ -56394,6 +56664,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model-lpm.ts:28"
+ },
+ "Shares always add up to 100%": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:33"
  },
  "Shelf-edge diet labels, 10 stores": {
   "fr": "",
@@ -60915,9 +61191,9 @@
  },
  "Story map": {
   "fr": "Story map",
-  "status": "stale",
-  "phase": "1",
-  "where": "packages/core/src/classes.ts:676"
+  "status": "draft",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:26 apps/web/components/board-components.tsx:26"
  },
  "Story mapping": {
   "fr": "",
@@ -61085,7 +61361,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/ainative.tsx:375 apps/web/components/ainative.tsx:384 apps/web/lib/spaces.ts:82"
+  "where": "apps/web/components/ainative.tsx:375 apps/web/components/ainative.tsx:384 apps/web/components/board-components.tsx:34"
  },
  "Strategy & vision": {
   "fr": "Stratégie et vision",
@@ -63154,7 +63430,7 @@
   "fr": "Modèle · lecture seule",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:669"
+  "where": "apps/web/components/canvas-editor.tsx:676"
  },
  "Template gallery": {
   "fr": "",
@@ -64021,6 +64297,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/portfolio/page.tsx:171"
  },
+ "The essential stories line up as the team backlog": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:26"
+ },
  "The evidence, in one place": {
   "fr": "",
   "status": "new",
@@ -64733,7 +65015,7 @@
   "fr": "L’enregistrement auquel cette carte renvoyait n’existe plus.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1089"
+  "where": "apps/web/components/canvas-editor.tsx:1112"
  },
  "The response": {
   "fr": "La réponse",
@@ -65000,6 +65282,12 @@
   "where": "packages/core/src/courses/leading-safe.ts:33",
   "note": "\"Big Picture\" kept in English (SAFe term not in glossary); alternative: « vue d'ensemble SAFe ». Review."
  },
+ "The story's suggestions and draft are drawn from the canvas": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:34"
+ },
  "The string shows on every board that has both cards.": {
   "fr": "",
   "status": "new",
@@ -65157,6 +65445,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc-lab.ts:30"
+ },
+ "The user's activities across the top, the stories under each, in two priority bands.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:26"
  },
  "The value of ASPCs to CARS": {
   "fr": "La valeur des ASPC pour CARS",
@@ -65736,6 +66030,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:741"
+ },
+ "Three connected boards: brainstorm the backlog, score it, and lay it out over three PIs.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:27"
  },
  "Three days for experienced SPCs: the role, embracing AI, engaging executives, developing a transformation strategy, unlocking portfolio flow, customizing SAFe to your context, with the CARS case studies and a design-sprint learning lab.": {
   "fr": "Trois jours pour SPC expérimentés : le rôle, adopter l’IA, mobiliser les dirigeants, élaborer une stratégie de transformation, débloquer le flux du portefeuille, adapter SAFe à votre contexte, avec les études de cas CARS et un laboratoire d’apprentissage en design sprint.",
@@ -66913,6 +67213,12 @@
   "phase": "2",
   "where": "packages/core/src/templates.ts:80 packages/core/src/templates.ts:153"
  },
+ "Transformation canvas and story": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:34"
+ },
  "Transformation Objective": {
   "fr": "Objectif de transformation",
   "status": "draft",
@@ -67170,6 +67476,12 @@
   "phase": "2",
   "where": "packages/core/src/templates.ts:203"
  },
+ "Turn your strategy into a story for one audience.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:36"
+ },
  "Turnover rate": {
   "fr": "Taux de roulement",
   "status": "draft",
@@ -67199,6 +67511,12 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/insights.ts:502"
+ },
+ "Two connected boards: align transformation and business objectives, then turn them into a story.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:34"
  },
  "Two days for POs and PMs, from the trainer's own POPM board: the roles and AI's disruption of product work, preparing for PI Planning (market rhythms, just-enough pre-planning, AI-supported customer research, writing features), leading PI Planning (dependencies, AI-empowered planning, the vision, the simulation), executing iterations (continuous delivery pipeline, story map, AI-assisted iteration planning) and executing the PI (sync events, responsible AI).": {
   "fr": "Deux jours pour PO et PM, à partir du tableau POPM du formateur : les rôles et la disruption du travail produit par l’IA, la préparation du PI Planning (rythmes du marché, juste assez de pré-planification, recherche client assistée par l’IA, rédaction des fonctionnalités), la conduite du PI Planning (dépendances, planification augmentée par l’IA, la vision, la simulation), l’exécution des itérations (pipeline de livraison continue, story map, planification d’itération assistée par l’IA) et l’exécution du PI (événements de synchronisation, IA responsable).",
@@ -67344,7 +67662,7 @@
   "fr": "Type de connexion",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1023"
+  "where": "apps/web/components/canvas-editor.tsx:1046"
  },
  "Type of return": {
   "fr": "Type de retour",
@@ -67600,13 +67918,13 @@
   "fr": "Annuler",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1231"
+  "where": "apps/web/components/canvas-editor.tsx:1254"
  },
  "Undo last": {
   "fr": "Annuler le dernier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1232 apps/web/components/studio-views.tsx:82 apps/web/components/studio-views.tsx:99"
+  "where": "apps/web/components/canvas-editor.tsx:1255 apps/web/components/studio-views.tsx:82 apps/web/components/studio-views.tsx:99"
  },
  "Undo: Ctrl+Z (Cmd+Z on a Mac) undoes your most recent edit": {
   "fr": "Annuler : Ctrl+Z (Cmd+Z sur Mac) annule votre dernière modification",
@@ -67733,7 +68051,7 @@
   "fr": "Délier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/ado-bar.tsx:98 apps/web/components/canvas-editor.tsx:631 apps/web/components/canvas-editor.tsx:1081"
+  "where": "apps/web/components/ado-bar.tsx:98 apps/web/components/canvas-editor.tsx:636 apps/web/components/canvas-editor.tsx:1104"
  },
  "Unlink this board? The cards stay here and stop following Azure DevOps; nothing is deleted there.": {
   "fr": "",
@@ -69948,6 +70266,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/portfolio/page.tsx:204"
  },
+ "Weighs the set across Outcomes, Flow and Competency": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:32"
+ },
  "Weight route cost by congestion": {
   "fr": "Pondérer le coût de l’itinéraire selon la congestion",
   "status": "draft",
@@ -70363,7 +70687,7 @@
   "fr": "Qu’avez-vous connecté, et qu’est-ce qui circule entre le RTE et cet élément ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1248"
+  "where": "apps/web/components/canvas-editor.tsx:1271"
  },
  "What did you learn about leading, navigating, and sustaining a complex transformation?": {
   "fr": "Qu’avez-vous appris sur la façon de diriger, de piloter et de soutenir une transformation complexe ?",
@@ -70611,6 +70935,12 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:2876"
  },
+ "What is getting in the way?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:24"
+ },
  "What is going wrong today, and the 'How might we…' question.": {
   "fr": "Ce qui ne va pas aujourd’hui, et la question « Comment pourrions-nous… ».",
   "status": "draft",
@@ -70766,6 +71096,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:1139 packages/core/src/courses/aspc.ts:1157 packages/core/src/courses/aspc.ts:1184"
+ },
+ "What is working well?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:24"
  },
  "What is your ongoing plan for communication?": {
   "fr": "",
@@ -71190,8 +71526,8 @@
  "What stands out": {
   "fr": "Ce qui ressort",
   "status": "draft",
-  "phase": "course",
-  "where": "packages/core/src/courses/aspc.ts:77 packages/core/src/courses/aspc.ts:222 packages/core/src/courses/aspc.ts:240"
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:21 packages/core/src/courses/aspc.ts:77 packages/core/src/courses/aspc.ts:222"
  },
  "What starts the flow of value": {
   "fr": "",
@@ -71576,6 +71912,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model-lpm.ts:113"
+ },
+ "What will we try next?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:24"
  },
  "What will you do differently in the next challenge?": {
   "fr": "Que ferez-vous différemment au prochain défi ?",
@@ -72960,6 +73302,12 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:2857"
  },
+ "Work in progress": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/canvas-editor.tsx:847"
+ },
  "Work in smaller batches": {
   "fr": "Travailler en plus petits lots",
   "status": "draft",
@@ -73519,6 +73867,12 @@
   "status": "draft",
   "phase": "1",
   "where": "packages/core/src/classes.ts:509"
+ },
+ "WSJF is calculated from your scores; the roadmap is ordered by it": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:27"
  },
  "WSJF prioritization": {
   "fr": "Priorisation WSJF",
@@ -74168,6 +74522,12 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:1554"
  },
+ "Your own questions, each with a lane of notes; a track fills in as the group answers them.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-components.tsx:24"
+ },
  "Your path, stage by stage": {
   "fr": "",
   "status": "new",
@@ -74364,13 +74724,13 @@
   "fr": "Zoom avant",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:747 apps/web/components/lane-board.tsx:381"
+  "where": "apps/web/components/canvas-editor.tsx:759 apps/web/components/lane-board.tsx:381"
  },
  "Zoom out": {
   "fr": "Zoom arrière",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:743 apps/web/components/lane-board.tsx:377"
+  "where": "apps/web/components/canvas-editor.tsx:755 apps/web/components/lane-board.tsx:377"
  },
  "Zoom-in (feature) pivot": {
   "fr": "Pivot zoom avant (fonctionnalité)",
