@@ -325,7 +325,11 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
       {
        "title": "Meet Harbor Mobile",
        "kind": "Activity",
-       "items": []
+       "items": [],
+       "board": "va-harbor",
+       "config": {
+        "prompt": "Watch how Nia, Mateo and Priya maximize the value of AI Harbor Mobile already owns — one workflow, four moves."
+       }
       },
       {
        "title": "Inventory: What Do We Already Have?",
@@ -338,7 +342,16 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
         }
        ],
        "time": "12 min",
-       "intro": "See how Nia, Mateo, Priya, and Owen inventory Harbor Mobile's existing assets, then check their Essential Inventory Snapshot."
+       "intro": "See how Nia, Mateo, Priya, and Owen inventory Harbor Mobile's existing assets, then check their Essential Inventory Snapshot.",
+       "board": "va-harbor",
+       "config": {
+        "only": "inventory",
+        "prompt": "See how Nia, Mateo, Priya, and Owen inventory Harbor Mobile's existing assets, then check their Essential Inventory Snapshot.",
+        "question": {
+         "title": "Capture your First Inventory Move",
+         "text": "Where would you look, or whom would you ask, to find out what your team already has?"
+        }
+       }
       },
       {
        "title": "Activate: What Can We Switch On?",
@@ -351,7 +364,16 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
         }
        ],
        "time": "12 min",
-       "intro": "See which existing capability Harbor Mobile switches on, and how it reshapes the workflow instead of just speeding it up."
+       "intro": "See which existing capability Harbor Mobile switches on, and how it reshapes the workflow instead of just speeding it up.",
+       "board": "va-harbor",
+       "config": {
+        "only": "activate",
+        "prompt": "See which existing capability Harbor Mobile switches on, and how it reshapes the workflow instead of just speeding it up.",
+        "question": {
+         "title": "Capture your First Activate Move",
+         "text": "Which existing tool would you re-examine, and how would you test whether it changes the workflow rather than merely speeding up one step?"
+        }
+       }
       },
       {
        "title": "Optimize: What Can We Improve?",
@@ -364,7 +386,16 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
         }
        ],
        "time": "12 min",
-       "intro": "Check Harbor Mobile's Essential Optimize Snapshot — what they measured, and what got better."
+       "intro": "Check Harbor Mobile's Essential Optimize Snapshot — what they measured, and what got better.",
+       "board": "va-harbor",
+       "config": {
+        "only": "optimize",
+        "prompt": "Check Harbor Mobile's Essential Optimize Snapshot — what they measured, and what got better.",
+        "question": {
+         "title": "Capture your First Optimize Move",
+         "text": "Which existing AI-enabled workflow could you check for one efficiency or quality gain, and what measure would prove it improved?"
+        }
+       }
       },
       {
        "title": "Centralize: What Should Others Reuse?",
@@ -377,7 +408,16 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
         }
        ],
        "time": "12 min",
-       "intro": "See what Harbor Mobile captured for reuse, and who owns keeping it current."
+       "intro": "See what Harbor Mobile captured for reuse, and who owns keeping it current.",
+       "board": "va-harbor",
+       "config": {
+        "only": "centralize",
+        "prompt": "See what Harbor Mobile captured for reuse, and who owns keeping it current.",
+        "question": {
+         "title": "Capture your First Centralize Move",
+         "text": "What's worth capturing for reuse, where could it live, and who could own the first version?"
+        }
+       }
       },
       {
        "title": "Value Maximization Worksheet",

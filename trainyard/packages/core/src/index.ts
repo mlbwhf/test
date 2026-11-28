@@ -33,6 +33,7 @@ export { RTE_TTA, RTE_TUCKMAN_QUESTIONS } from "./courses/rte.js";
 export { TRANSFORMATION_CANVAS_QUESTIONS, TRANSFORMATION_CANVAS_EXAMPLE, ASPC_COURSE } from "./courses/aspc.js";
 export { POPM_COURSE } from "./courses/popm.js";
 export { VALUE_MAX_EXAMPLE } from "./courses/value-maximization.js";
+export { HARBOR_PEOPLE, HARBOR_ORIENTATION, HARBOR_PLAYS, type HarborSpeaker, type HarborPlay } from "./courses/harbor-mobile.js";
 export { ASPC_INDICATORS, ASPC_ASPECTS } from "./courses/aspc-reference.js";
 export { ASPC_LAB, type LabChallenge, type LabInput } from "./courses/aspc-lab.js";
 export * from "./teams.js";
