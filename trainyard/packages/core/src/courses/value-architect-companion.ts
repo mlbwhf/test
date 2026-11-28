@@ -923,7 +923,7 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
         "shared": "va-brightside",
         "part": "partner",
         "coach": "https://chatgpt.com/g/g-6a636df7ab388191b755fe5feee557d8-ainva-brightside-custom-gpt",
-        "pack": "https://ai-native-companion.scaledagile.com/assets/value-architect/26.8/lesson-5/L5-brightside-case-pack.pdf"
+        "pack": "/courses/aiva/brightside/brightside-case-pack.pdf"
        }
       },
       {

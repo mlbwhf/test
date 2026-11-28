@@ -28,10 +28,10 @@ export const BS_PEOPLE = [
   { id: "dee", name: "Dee", tag: "Returns desk specialist", about: "Sees why products are really returned and where written policy does not match what happens in practice.", c: "#3b4f8a" },
 ];
 const EVIDENCE = [
-  { tag: "CUSTOMER EXPERIENCE", title: "A customer waited three days", body: "A customer sent four messages over three days about one simple return. The final message said: “I just want to know if I can return this. Why is that hard?”" },
-  { tag: "REPEATED WORK", title: "Twenty questions create most of the volume", body: "More than half of the support inbox comes from the same twenty questions. Agents keep searching for and rewriting the same answers." },
-  { tag: "TRUST IN THE SOURCE", title: "Agents do not trust the help pages", body: "“I know the answer is in the help pages somewhere. It’s faster to write it from memory.” — Sam, experienced support agent" },
-  { tag: "LEADERSHIP PROMISE", title: "Arthur promised a one-hour answer", body: "“Every customer gets a real answer within the hour.” — Arthur, CEO" },
+  { tag: "CUSTOMER EXPERIENCE", title: "A customer waited three days", body: "A customer sent four messages over three days about one simple return. The final message said: “I just want to know if I can return this. Why is that hard?”", quote: "A customer, final message: “I just want to know if I can return this. Why is that hard?”" },
+  { tag: "REPEATED WORK", title: "Twenty questions create most of the volume", body: "More than half of the support inbox comes from the same twenty questions. Agents keep searching for and rewriting the same answers.", quote: "More than half of the support inbox comes from the same twenty questions." },
+  { tag: "TRUST IN THE SOURCE", title: "Agents do not trust the help pages", body: "“I know the answer is in the help pages somewhere. It’s faster to write it from memory.” — Sam, experienced support agent", quote: "Sam — “I know the answer is in the help pages somewhere. It’s faster to write it from memory.”" },
+  { tag: "LEADERSHIP PROMISE", title: "Arthur promised a one-hour answer", body: "“Every customer gets a real answer within the hour.” — Arthur, CEO", quote: "Arthur — “Every customer gets a real answer within the hour.”" },
 ];
 const SIGNALS: [string, string][] = [
   ["Past AI failures", "A past attempt still shapes what people believe is possible."],
@@ -43,6 +43,8 @@ const SIGNALS: [string, string][] = [
   ["Compliance multiplying", "Rules and reporting are growing faster than the people handling them."],
   ["Innovation windows", "New budget, technology, or organizational change makes action possible now."],
 ];
+export const LENSES: [string, string][] = [["Operations", "how work gets done today"], ["Assets", "what exists but isn’t used"], ["Competitive", "where others move faster"], ["Mandates", "what leadership or regulation demands"]];
+export const RELATIONS = ["Owns", "Informs", "Affected by", "Facilitates"];
 const BLUEPRINT: [string, string][] = [
   ["Value Proposal", "What customer and business problem is worth solving, and how will Brightside recognize improvement?"],
   ["AI Solution", "What is the smallest credible version of the Inbox Assistant, and where must people remain in control?"],
@@ -218,6 +220,7 @@ function Workshop({ st }: { st: St }) {
       <section className="bs-six">
         <span className="ex-mono">The Alignment Brief Prepares the Workshop · it answers six practical questions</span>
         <ol>{SIX.map((q, i) => (<li key={q} className={done[i] ? "done" : ""} style={{ ["--i" as string]: i }}><i>{done[i] ? "✓" : i + 1}</i>{q}</li>))}</ol>
+        <p className="bs-hint">The blank Alignment Brief is also a template: <a href="/templates?tpl=tpl-builtin-alignment-brief">Start a blank Alignment Brief ↗</a> for an initiative of your own.</p>
         <p className="po-note" style={{ margin: 0 }}>This brief connects the case to the workshop. Lesson 5 prepares the work. Lesson 6 fills the Value Blueprint together. The ticks follow your group’s work in the next cards.</p>
       </section>
     </>
@@ -234,30 +237,49 @@ function Lanes({ k, label, st, op, readOnly, hint }: { k: string; label: string;
   );
 }
 
+const SECTION_NAMES = BLUEPRINT.map(([n], i) => `Section ${i + 1} — ${n}`);
+
+/** The Alignment Brief in its three sections: Scope & decision rights · The room · Discovery. */
 function Brief({ st, op, readOnly, complete }: { st: St; op: Op; readOnly: boolean; complete?: boolean }) {
   const room = (st.room && typeof st.room === "object" ? st.room : {}) as Record<string, string>;
-  const voices = rows(st, "voices");
-  const who = (mode: string) => [...BS_PEOPLE.filter((p) => room[p.id] === mode).map((p) => p.name), ...voices.filter((v) => room[v.id] === mode).map((v) => str(v.text))];
+  const voices = rows(st, "voices"), extra = rows(st, "signals");
+  const people = [...BS_PEOPLE.map((p) => ({ id: p.id, name: `${p.name} · ${p.tag}` })), ...voices.map((v) => ({ id: v.id, name: `${str(v.text)} · hidden voice` }))].filter((p) => room[p.id]);
+  const filled = [rows(st, "in").length + rows(st, "out").length + rows(st, "nd").length > 0, people.length > 0, !!(str(st["ev:quote"]) || str(st.entry))];
+  const sig = (pre: string, n: string) => (
+    <div className="bs-sigrow" key={pre}><small>{n}</small><p>{str(st[`${pre}quote`]) || "—"}</p><p><b>Lens:</b> {str(st[`${pre}lens`]) || "—"}</p><p><b>Converts to:</b> {str(st[`${pre}change`]) || "—"}</p></div>
+  );
   return (
     <section className="bs-brief">
-      <header><span className="ex-mono">Alignment Brief{complete ? " · complete it" : " · scope & stakeholders"}</span><h3>Brightside · Inbox Assistant</h3></header>
+      <header>
+        <div><span className="ex-mono">Value Architect · Working document</span><h3>Align on intent before anything is built.</h3></div>
+        <nav className="bs-pips" aria-label="Brief sections">{["Scope", "The room", "Discovery"].map((n, i) => (<span key={n} className={filled[i] ? "on" : ""}><i />{n}</span>))}</nav>
+      </header>
+      <p className="bs-hint">The Alignment Brief is the written product of <b>Sense &amp; Discover</b>: one page that says what we’re trying to achieve, who carries it, what’s in and out, and who belongs in the room — before any solution work starts. Every head nodding is not agreement. <b>This page is.</b></p>
+      <div className="bs-band"><b>01</b><div><small>The starting agreement</small><h4>Scope &amp; decision rights</h4></div></div>
       <div className="bs-case">{BRIEF_CASE.map(([k, v]) => (<div key={k}><small>{k} <em>from the case</em></small><p>{v}</p></div>))}</div>
-      <span className="ex-mono">Boundaries · you write these</span>
+      <span className="ex-mono">Boundaries · IN / OUT / NOT DECIDED HERE · you write these</span>
+      <p className="bs-hint">IN — what this initiative may change. OUT — what stays untouched. NOT DECIDED HERE — what belongs to a later decision, or to someone else. <b>If the Champion or Decision Maker would disagree with a line, it’s not a boundary yet — it’s an assumption.</b></p>
       <div className="bs-lanes">
         <Lanes k="in" label="IN" hint="+ in scope for version 1, Enter" st={st} op={op} readOnly={readOnly} />
         <Lanes k="out" label="OUT" hint="+ out of scope, Enter" st={st} op={op} readOnly={readOnly} />
         <Lanes k="nd" label="NOT DECIDED HERE" hint="+ decided elsewhere, Enter" st={st} op={op} readOnly={readOnly} />
       </div>
       {complete ? (
-        <div className="bs-sum">
-          <div><small>LIVE</small><p>{who("live").join(", ") || "—"}</p></div>
-          <div><small>ASYNC</small><p>{who("async").join(", ") || "—"}</p></div>
-          <div><small>Strongest signal</small><p>{str(st["ev:pick"]) !== "" ? EVIDENCE[Number(st["ev:pick"])]?.title : "—"}{str(st["ev:lens"]) ? ` · ${str(st["ev:lens"])}` : ""}</p></div>
-          <div><small>Discovery questions</small><p>{[1, 2, 3].map((n) => str(st[`dq:${n}`])).filter(Boolean).map((q, i) => `${i + 1}. ${q}`).join("  ") || "—"}</p></div>
-          <div className="wide"><small>Discovery insights</small><Text k="entry:insights" st={st} op={op} readOnly={readOnly} rows={3} label="Discovery insights" hint="What discovery taught you — including what the AI noticed and what you caught" /></div>
-          <div><small>Entry point</small><p>{str(st.entry) || "—"}</p></div>
-          <div><small>Why start there</small><p>{str(st["entry:why"]) || "—"}</p></div>
-        </div>
+        <>
+          <div className="bs-band"><b>02</b><div><small>The workshop invite list</small><h4>Map people to decisions — LIVE or ASYNC</h4></div></div>
+          {people.length ? (
+            <div className="bs-tbl"><table><thead><tr><th>Stakeholder</th><th>Relationship</th><th>Decisions owned or informed</th><th>LIVE / ASYNC</th></tr></thead><tbody>
+              {people.map((p) => (<tr key={p.id}><th scope="row">{p.name}</th><td>{str(st[`rel:${p.id}`]) || "—"}</td><td>{str(st[`dec:${p.id}`]) || "—"}</td><td><b className={room[p.id]}>{room[p.id] === "live" ? "LIVE — in the room" : "ASYNC — consulted"}</b></td></tr>))}
+            </tbody></table></div>
+          ) : <p className="po-note" style={{ margin: 0 }}>Nobody placed yet: mark people LIVE or ASYNC in “Design the Room”.</p>}
+          <div className="bs-band"><b>03</b><div><small>Sense &amp; Discover</small><h4>From signals to an entry point</h4></div></div>
+          <div className="bs-sigs">{sig("ev:", "Strongest signal")}{extra.map((r, n) => sig(`sig:${r.id}:`, `Additional signal ${n + 1}`))}</div>
+          <div className="bs-sum">
+            <div className="wide"><small>Three discovery questions</small><p>{[1, 2, 3].map((n) => str(st[`dq:${n}`])).map((q, i) => `${i + 1}. ${q || "—"}`).join("   ")}</p></div>
+            <div className="wide"><small>Discovery insights — human read + AI pressure-test</small><Text k="entry:insights" st={st} op={op} readOnly={readOnly} rows={3} label="Discovery insights" hint="Human first, then AI. What did the AI catch that you missed? What did you catch that it didn't?" /></div>
+          </div>
+          <div className="bs-product"><span>The product</span><b>Choose the entry point</b><p>{str(st.entry) ? `${SECTION_NAMES[BLUEPRINT.findIndex(([n]) => n === str(st.entry))] ?? str(st.entry)}` : "— choose it above"}</p><p className="why">{str(st["entry:why"]) || ""}</p></div>
+        </>
       ) : null}
     </section>
   );
@@ -266,21 +288,35 @@ function Brief({ st, op, readOnly, complete }: { st: St; op: Op; readOnly: boole
 function Room({ st, op, readOnly }: { st: St; op: Op; readOnly: boolean }) {
   const room = (st.room && typeof st.room === "object" ? st.room : {}) as Record<string, string>;
   const voices = rows(st, "voices");
+  const [open, setOpen] = useState<string | null>(null);
   const set = (id: string, mode: string) => op({ key: "room", op: "set", value: { ...room, [id]: room[id] === mode ? "" : mode } });
   const all = [...BS_PEOPLE.map((p) => ({ id: p.id, name: p.name, tag: p.tag, c: p.c, face: true })), ...voices.map((v) => ({ id: v.id, name: str(v.text), tag: "Hidden voice", c: "#7B8785", face: false }))];
   const lane = (mode: string) => all.filter((p) => (room[p.id] ?? "") === mode);
-  const Chip = ({ p }: { p: (typeof all)[number] }) => (
-    <div className="bs-chip" style={{ ["--pc" as string]: p.c }}>
-      {p.face ? <Face id={p.id} size={40} /> : <span className="bs-ghost">?</span>}
-      <span><b>{p.name}</b><small>{p.tag}</small></span>
-      {!readOnly ? <span className="bs-move"><button aria-pressed={room[p.id] === "live"} onClick={() => set(p.id, "live")}>LIVE</button><button aria-pressed={room[p.id] === "async"} onClick={() => set(p.id, "async")}>ASYNC</button></span> : null}
-    </div>
-  );
+  const Chip = ({ p }: { p: (typeof all)[number] }) => {
+    const rel = str(st[`rel:${p.id}`]);
+    return (
+      <div className={`bs-chip${open === p.id ? " open" : ""}`} style={{ ["--pc" as string]: p.c }}>
+        <button className="bs-chiphead" onClick={() => setOpen(open === p.id ? null : p.id)} aria-expanded={open === p.id}>
+          {p.face ? <Face id={p.id} size={40} /> : <span className="bs-ghost">?</span>}
+          <span><b>{p.name}</b><small>{rel ? `${rel} · ` : ""}{p.tag}</small></span>
+        </button>
+        {!readOnly ? <span className="bs-move"><button aria-pressed={room[p.id] === "live"} onClick={() => set(p.id, "live")}>LIVE</button><button aria-pressed={room[p.id] === "async"} onClick={() => set(p.id, "async")}>ASYNC</button></span> : null}
+        {open === p.id ? (
+          <div className="bs-chipmore">
+            <div className="bs-rel" role="radiogroup" aria-label={`${p.name}'s relationship`}>{RELATIONS.map((r) => (<button key={r} role="radio" aria-checked={rel === r} disabled={readOnly} onClick={() => op({ key: `rel:${p.id}`, op: "set", value: rel === r ? null : r })}>{r}</button>))}</div>
+            <Text k={`dec:${p.id}`} st={st} op={op} readOnly={readOnly} rows={2} label={`Decisions ${p.name} owns or informs`} hint="The specific approval, evidence, constraint, or judgment involved." />
+          </div>
+        ) : null}
+      </div>
+    );
+  };
   return (
     <>
-      <div className="bs-lede"><span className="ex-mono">Design the Room</span><b>LIVE or ASYNC</b><p>Map people to decisions: mark each stakeholder LIVE (in the room) or ASYNC (consulted) — and hunt the hidden voices.</p></div>
+      <div className="bs-lede"><span className="ex-mono">The workshop invite list</span><b>Map people to decisions — LIVE or ASYNC</b><p>LIVE means their judgment, negotiation, or commitment is needed in the conversation. ASYNC means their evidence or review can be gathered before or after. The goal is not maximum attendance — it’s the right voices at the right decision moments.</p><p className="bs-hint">Click a person to set their relationship and the decisions they own or inform.</p></div>
       <div className="bs-roomgrid">
-        <div className="bs-col todo"><b>Not placed yet · {lane("").length}</b>{lane("").map((p) => (<Chip key={p.id} p={p} />))}{!readOnly ? <Add hint="+ a hidden voice the case didn’t name, Enter" label="Hidden voice" onAdd={(text) => op({ key: "voices", op: "push", value: { text } })} /> : null}</div>
+        <div className="bs-col todo"><b>Not placed yet · {lane("").length}</b>{lane("").map((p) => (<Chip key={p.id} p={p} />))}
+          {!readOnly ? <div className="bs-hidden"><small>Other or hidden voices — the roster nobody handed you. <b>Start with: who owns the data or documents that nobody claims?</b></small><Add hint="+ a hidden voice (role), Enter" label="Hidden voice" onAdd={(text) => op({ key: "voices", op: "push", value: { text } })} /></div> : null}
+        </div>
         <div className="bs-col live"><b>LIVE · in the room · {lane("live").length}</b>{lane("live").map((p) => (<Chip key={p.id} p={p} />))}</div>
         <div className="bs-col async"><b>ASYNC · consulted · {lane("async").length}</b>{lane("async").map((p) => (<Chip key={p.id} p={p} />))}</div>
       </div>
@@ -292,27 +328,62 @@ function Room({ st, op, readOnly }: { st: St; op: Op; readOnly: boolean }) {
   );
 }
 
+function SignalFields({ prefix, st, op, readOnly, quoteHint }: { prefix: string; st: St; op: Op; readOnly: boolean; quoteHint?: string }) {
+  const lens = str(st[`${prefix}lens`]);
+  return (
+    <div className="bs-signal">
+      <label className="bs-step"><span><i>1</i>Quote it</span><small>Their words, not yours. “I’m done being the punching bag” is a signal, not a process complaint.</small><Text k={`${prefix}quote`} st={st} op={op} readOnly={readOnly} rows={2} label="The strongest signal, quoted" hint={quoteHint} /></label>
+      <div className="bs-step"><span><i>2</i>Choose a lens</span><small>Four discovery lenses. Follow the energy, not the map.</small>
+        <div className="bs-lenses" role="radiogroup" aria-label="Lens">{LENSES.map(([n, d]) => (<button key={n} role="radio" aria-checked={lens === n} disabled={readOnly} onClick={() => op({ key: `${prefix}lens`, op: "set", value: lens === n ? null : n })}><b>{n}</b><small>{d}</small></button>))}</div>
+      </div>
+      <label className="bs-step"><span><i>3</i>Name what changes</span><small>Who does it pull into the room — and what does it change here? A seat (LIVE or ASYNC), a boundary, a sharper outcome, or your entry point.</small><Text k={`${prefix}change`} st={st} op={op} readOnly={readOnly} rows={2} label="What changes" /></label>
+    </div>
+  );
+}
+
 function Evidence({ st, op, readOnly }: { st: St; op: Op; readOnly: boolean }) {
-  const pick = str(st["ev:pick"]), lens = str(st["ev:lens"]);
+  const pick = str(st["ev:pick"]);
+  const extra = rows(st, "signals");
+  const [ex, setEx] = useState(false);
+  const choose = (i: number) => {
+    const on = pick === String(i);
+    op({ key: "ev:pick", op: "set", value: on ? null : String(i) });
+    // Choosing a card offers its words as the quote, if the group has not written one yet.
+    if (!on && !str(st["ev:quote"])) op({ key: "ev:quote", op: "set", value: EVIDENCE[i]!.quote });
+  };
   return (
     <>
-      <div className="bs-lede"><span className="ex-mono">Sense and discover</span><b>The evidence Brightside brought forward</b><p>Each card below is something a Value Architect saw or heard at Brightside. It is evidence—not a conclusion and not a solution. Read the four cards with your group. Then choose one signal, select the lens that helps you understand it, and say what should change because of it. Your group makes the first judgment. The AI pressure-test comes next.</p></div>
+      <div className="bs-lede"><span className="ex-mono">Sense &amp; Discover</span><b>Read the Evidence Before You Ask AI</b><p>Each card below is something a Value Architect saw or heard at Brightside. It is evidence—not a conclusion and not a solution. Read the four cards with your group. Then choose one signal, select the lens that helps you understand it, and say what should change because of it. Your group makes the first judgment. The AI pressure-test comes next.</p></div>
+      <div className="bs-chain" aria-label="What to do with a signal"><span><i>1</i>Quote it</span><b>→</b><span><i>2</i>Choose a lens</span><b>→</b><span><i>3</i>Name what changes</span><small>Quote what happened. Choose a lens. Decide what the evidence changes in the Alignment Brief.</small></div>
       <div className="bs-ev">
-        {EVIDENCE.map((e, i) => (<button key={e.tag} className={`bs-card${pick === String(i) ? " on" : ""}`} style={{ ["--i" as string]: i }} disabled={readOnly} aria-pressed={pick === String(i)} onClick={() => op({ key: "ev:pick", op: "set", value: pick === String(i) ? null : String(i) })}><small>{e.tag}</small><b>{e.title}</b><span>{e.body}</span><em>{pick === String(i) ? "★ our strongest signal" : "Choose as the strongest signal"}</em></button>))}
+        {EVIDENCE.map((e, i) => (<button key={e.tag} className={`bs-card${pick === String(i) ? " on" : ""}`} style={{ ["--i" as string]: i }} disabled={readOnly} aria-pressed={pick === String(i)} onClick={() => choose(i)}><small>{e.tag}</small><b>{e.title}</b><span>{e.body}</span><em>{pick === String(i) ? "★ our strongest signal" : "Choose this signal"}</em></button>))}
       </div>
-      <section className="bs-signals">
-        <span className="ex-mono">Eight Common Acceleration Signals · name the kind of signal you are hearing</span>
-        <div>{SIGNALS.map(([n, d], i) => (<button key={n} disabled={readOnly} aria-pressed={lens === n} onClick={() => op({ key: "ev:lens", op: "set", value: lens === n ? null : n })}><b>{i + 1}. {n}</b><small>{d}</small></button>))}</div>
+      <section className="bs-worked">
+        <button className="bs-workedhead" aria-expanded={ex} onClick={() => setEx(!ex)}><span><span className="ex-mono">Worked example</span><b>See how one quote changes the brief</b></span><i aria-hidden>{ex ? "–" : "+"}</i></button>
+        {ex ? (
+          <div className="bs-workedbody">
+            <p>Sam’s quote tells us more than “the help pages are difficult.” It changes who needs to participate and what version 1 is allowed to use.</p>
+            <div className="bs-wrow"><Face id="sam" size={48} /><div><small>The signal</small><p>Sam — “I know the answer is in the help pages somewhere. It’s faster to write it from memory.”</p></div></div>
+            <div className="bs-wrow"><b className="bs-lensbadge">Assets</b><div><small>The lens</small><p>Assets — Brightside has about forty help pages, but agents do not know which ones to trust.</p></div></div>
+            <div className="bs-wrow"><span className="bs-two"><Face id="marco" size={36} /><Face id="lena" size={36} /></span><div><small>What changes</small><p>Invite Marco and Lena LIVE. Add a boundary: version 1 may use only verified help pages, and someone must own those pages.</p></div></div>
+          </div>
+        ) : null}
       </section>
-      <div className="bs-grid2">
-        <label><b>Quote the strongest signal</b><Text k="ev:quote" st={st} op={op} readOnly={readOnly} rows={2} label="The strongest signal, quoted" /></label>
-        <label><b>What should change because of it?</b><Text k="ev:change" st={st} op={op} readOnly={readOnly} rows={2} label="What should change" /></label>
-      </div>
+      <section className="bs-signals1"><span className="ex-mono">Our strongest signal</span><SignalFields prefix="ev:" st={st} op={op} readOnly={readOnly} /></section>
+      {extra.map((r, n) => (
+        <section key={r.id} className="bs-signals1 extra"><header><span className="ex-mono">Additional signal {n + 1}</span>{!readOnly ? <button className="cc-solo" onClick={() => op({ key: "signals", op: "remove", id: r.id })}>Remove</button> : null}</header><SignalFields prefix={`sig:${r.id}:`} st={st} op={op} readOnly={readOnly} /></section>
+      ))}
+      {!readOnly ? <button className="po-btn plain bs-addsig" onClick={() => op({ key: "signals", op: "push", value: {} })}>+ Add another signal</button> : null}
       <section className="bs-dq">
-        <span className="ex-mono">Three discovery questions you’d ask before proposing anything</span>
+        <span className="ex-mono">Three discovery questions</span>
+        <p className="bs-hint">Open questions that test uncertainty — examples, frequency, consequence, ownership, exceptions. <b>At least one should be able to prove your reading wrong.</b></p>
         {[1, 2, 3].map((n) => (<label key={n}><i>{n}</i><Text k={`dq:${n}`} st={st} op={op} readOnly={readOnly} rows={2} label={`Discovery question ${n}`} hint={n === 1 ? "e.g., Walk me through the last email that took three days. Where did the time actually go?" : n === 2 ? "e.g., Of the twenty common questions, which ones have a help page you would trust today—and who would know?" : ""} /></label>))}
       </section>
-      <div className="bs-note"><b>Questions the evidence leaves open</b><p>Which sources are still true? Who owns them? Which stakeholders need to work through the answer together? What is in scope for version 1? Where should the Blueprint conversation begin?</p></div>
+      <details className="bs-signals">
+        <summary><span className="ex-mono">Quick reference</span><b>Eight Common Acceleration Signals</b></summary>
+        <p className="bs-hint">Use this list to name the kind of signal you are hearing. You do not need to memorize it. Look for the description that best matches the evidence your group chose.</p>
+        <div>{SIGNALS.map(([n, d], i) => (<div key={n} className="bs-ref"><b>{i + 1}. {n}</b><small>{d}</small></div>))}</div>
+      </details>
     </>
   );
 }
@@ -374,8 +445,8 @@ function Entry({ st, op, readOnly }: { st: St; op: Op; readOnly: boolean }) {
   return (
     <>
       <div className="bs-lede"><span className="ex-mono">Choose the Entry Point</span><b>Where should the Blueprint conversation begin?</b><p>Complete the Alignment Brief: discovery insights, your entry point — and why you start there.</p></div>
-      <div className="bs-entry">{BLUEPRINT.map(([n, q], i) => (<button key={n} disabled={readOnly} aria-pressed={entry === n} onClick={() => op({ key: "entry", op: "set", value: entry === n ? null : n })}><i>{i + 1}</i><b>{n}</b><small>{q}</small></button>))}</div>
-      <label className="bs-why"><b>Why start there?</b><Text k="entry:why" st={st} op={op} readOnly={readOnly} rows={3} label="Why start there" /></label>
+      <div className="bs-entry">{BLUEPRINT.map(([n, q], i) => (<button key={n} disabled={readOnly} aria-pressed={entry === n} onClick={() => op({ key: "entry", op: "set", value: entry === n ? null : n })}><i>{i + 1}</i><b>Section {i + 1} — {n}</b><small>{q}</small></button>))}</div>
+      <label className="bs-why"><b>Why start there?</b><Text k="entry:why" st={st} op={op} readOnly={readOnly} rows={3} label="Why start there" hint="Where is the unresolved uncertainty greatest? An entry point is where design starts — never what to skip." /></label>
       <Brief st={st} op={op} readOnly={readOnly} complete />
       <section className="bs-debrief">
         <span className="ex-mono">Debrief · 5 min</span>
@@ -407,4 +478,62 @@ export function BrightsideBoard({ config, st, op, readOnly }: { config: Record<s
       {part === "meet" ? <Meet /> : part === "people" ? <Roster {...p} /> : part === "idea" ? <Idea {...p} /> : part === "workshop" ? <Workshop st={st} /> : part === "brief" ? <Brief {...p} /> : part === "room" ? <Room {...p} /> : part === "evidence" ? <Evidence {...p} /> : part === "partner" ? <Partner config={config} {...p} /> : part === "entry" ? <Entry {...p} /> : null}
     </div>
   );
+}
+
+/** The blank Alignment Brief (template "alignment-brief"): the same three sections, for your own initiative. */
+export function AlignBriefBoard({ st, op, readOnly }: { st: St; op: Op; readOnly: boolean }) {
+  const people = rows(st, "people"), extra = rows(st, "signals");
+  const entry = str(st.entry);
+  const set = (r: Row, value: Record<string, unknown>) => op({ key: "people", op: "update", id: r.id, value });
+  return (
+    <div className="ex-board po bs">
+      <section className="bs-brief">
+        <header><div><span className="ex-mono">Value Architect · Working document</span><h3>Align on intent before anything is built.</h3></div></header>
+        <p className="bs-hint">The Alignment Brief is the written product of <b>Sense &amp; Discover</b>: one page that says what we’re trying to achieve, who carries it, what’s in and out, and who belongs in the room — before any solution work starts. Every head nodding is not agreement. <b>This page is.</b></p>
+        <div className="bs-band"><b>01</b><div><small>The starting agreement</small><h4>Scope &amp; decision rights</h4></div></div>
+        <p className="bs-hint">State the outcome without prescribing the answer. Name the three roles that carry the work. Make the boundaries visible — later discovery may refine them, but silent assumptions may not remain hidden.</p>
+        <label className="bs-why"><b>Outcome, in plain words</b><small className="bs-hint">The observable customer or business outcome. <b>“Faster, trustworthy answers” is an outcome; “build a chatbot” is a proposed solution.</b></small><Text k="objective" st={st} op={op} readOnly={readOnly} rows={3} label="Outcome" hint="What must this initiative achieve — for whom, by how much?" /></label>
+        <div className="bs-grid4">
+          <label><b>Champion — name and role</b><small className="bs-hint">The active advocate for the outcome. Not automatically the decision owner.</small><Text k="champion" st={st} op={op} readOnly={readOnly} rows={2} label="Champion" hint="Name and role — add notes if useful." /></label>
+          <label><b>Decision Maker — name and role</b><small className="bs-hint">The person who can approve, condition, pause, redirect, or stop it.</small><Text k="dm" st={st} op={op} readOnly={readOnly} rows={2} label="Decision Maker" hint="Name and role — add notes if useful." /></label>
+          <label><b>Value Architect — name and role</b><small className="bs-hint">Facilitates alignment across business, people, data, technology, operations, risk, and viability. Improves the decision; never takes it away from its owner.</small><Text k="va" st={st} op={op} readOnly={readOnly} rows={2} label="Value Architect" hint="Name and role — add notes if useful." /></label>
+        </div>
+        <span className="ex-mono">Boundaries · IN / OUT / NOT DECIDED HERE</span>
+        <p className="bs-hint">IN — what this initiative may change. OUT — what stays untouched. NOT DECIDED HERE — what belongs to a later decision, or to someone else. <b>If the Champion or Decision Maker would disagree with a line, it’s not a boundary yet — it’s an assumption.</b></p>
+        <div className="bs-lanes"><Lanes k="in" label="IN" hint="+ IN, Enter" st={st} op={op} readOnly={readOnly} /><Lanes k="out" label="OUT" hint="+ OUT, Enter" st={st} op={op} readOnly={readOnly} /><Lanes k="nd" label="NOT DECIDED HERE" hint="+ NOT DECIDED HERE, Enter" st={st} op={op} readOnly={readOnly} /></div>
+        <div className="bs-band"><b>02</b><div><small>The workshop invite list</small><h4>Map people to decisions — LIVE or ASYNC</h4></div></div>
+        <p className="bs-hint">LIVE means their judgment, negotiation, or commitment is needed in the conversation. ASYNC means their evidence or review can be gathered before or after. The goal is not maximum attendance — it’s the right voices at the right decision moments.</p>
+        <div className="bs-tbl"><table><thead><tr><th>Stakeholder</th><th>Relationship</th><th>Decisions owned or informed</th><th>LIVE / ASYNC</th><th /></tr></thead><tbody>
+          {people.map((r) => (
+            <tr key={r.id}>
+              <td><CellBox r={r} k="who" set={set} readOnly={readOnly} hint="Name and role" /></td>
+              <td><div className="bs-rel" style={{ ["--pc" as string]: "#6C4FB3" }}>{RELATIONS.map((x) => (<button key={x} role="radio" aria-checked={str(r.rel) === x} disabled={readOnly} onClick={() => set(r, { rel: str(r.rel) === x ? "" : x })}>{x}</button>))}</div></td>
+              <td><CellBox r={r} k="dec" set={set} readOnly={readOnly} hint="The specific approval, evidence, constraint, or judgment involved." /></td>
+              <td><div className="bs-move">{(["live", "async"] as const).map((m) => (<button key={m} aria-pressed={str(r.mode) === m} disabled={readOnly} onClick={() => set(r, { mode: str(r.mode) === m ? "" : m })}>{m.toUpperCase()}</button>))}</div></td>
+              <td>{!readOnly ? <button className="ex-x" aria-label="Remove" onClick={() => op({ key: "people", op: "remove", id: r.id })}>×</button> : null}</td>
+            </tr>
+          ))}
+        </tbody></table></div>
+        {!readOnly ? <button className="po-btn plain bs-addsig" onClick={() => op({ key: "people", op: "push", value: {} })}>+ Add another stakeholder</button> : null}
+        <label className="bs-why"><b>Other or hidden voices</b><small className="bs-hint">The roster nobody handed you. Name the role, what they know, and the decision they should influence. <b>Start with: who owns the data or documents that nobody claims?</b></small><Text k="hidden" st={st} op={op} readOnly={readOnly} rows={2} label="Other or hidden voices" /></label>
+        <div className="bs-band"><b>03</b><div><small>Sense &amp; Discover</small><h4>From signals to an entry point</h4></div></div>
+        <p className="bs-hint">Hear it — the signal, in their words. Read it — through one of four lenses. Point it — at who it pulls into the room. Land it — in this brief. A signal that changes nothing isn’t driving alignment yet.</p>
+        <SignalFields prefix="ev:" st={st} op={op} readOnly={readOnly} />
+        {extra.map((r, n) => (<section key={r.id} className="bs-signals1 extra"><header><span className="ex-mono">Additional signal {n + 1}</span>{!readOnly ? <button className="cc-solo" onClick={() => op({ key: "signals", op: "remove", id: r.id })}>Remove</button> : null}</header><SignalFields prefix={`sig:${r.id}:`} st={st} op={op} readOnly={readOnly} /></section>))}
+        {!readOnly ? <button className="po-btn plain bs-addsig" onClick={() => op({ key: "signals", op: "push", value: {} })}>+ Add another signal</button> : null}
+        <section className="bs-dq"><span className="ex-mono">Three discovery questions</span><p className="bs-hint">Open questions that test uncertainty — examples, frequency, consequence, ownership, exceptions. <b>At least one should be able to prove your reading wrong.</b></p>{[1, 2, 3].map((n) => (<label key={n}><i>{n}</i><Text k={`dq:${n}`} st={st} op={op} readOnly={readOnly} rows={2} label={`Discovery question ${n}`} /></label>))}</section>
+        <label className="bs-why"><b>Discovery insights — human read + AI pressure-test</b><small className="bs-hint">Human first, then AI. What did the AI catch that you missed? What did you catch that it didn’t?</small><Text k="entry:insights" st={st} op={op} readOnly={readOnly} rows={3} label="Discovery insights" /></label>
+        <div className="bs-product"><span>The product</span><b>Choose the entry point</b></div>
+        <div className="bs-entry">{BLUEPRINT.map(([n, q], i) => (<button key={n} disabled={readOnly} aria-pressed={entry === n} onClick={() => op({ key: "entry", op: "set", value: entry === n ? null : n })}><i>{i + 1}</i><b>Section {i + 1} — {n}</b><small>{q}</small></button>))}</div>
+        <label className="bs-why"><b>Why start there</b><Text k="entry:why" st={st} op={op} readOnly={readOnly} rows={3} label="Why start there" hint="Where is the unresolved uncertainty greatest? An entry point is where design starts — never what to skip." /></label>
+        <p className="po-note" style={{ margin: 0 }}>THE CHAIN — hear it (the signal, in their words) · read it (Operations · Assets · Competitive · Mandates) · point it (a LIVE/ASYNC seat) · land it (in this brief). Signals over asks; the loudest voice is data, rarely the whole signal.</p>
+      </section>
+    </div>
+  );
+}
+function CellBox({ r, k, set, readOnly, hint }: { r: Row; k: string; set: (r: Row, v: Record<string, unknown>) => void; readOnly: boolean; hint: string }) {
+  const saved = str(r[k]);
+  const [v, setV] = useState(saved);
+  useEffect(() => setV(saved), [saved]);
+  return <textarea className="vm-in" rows={2} value={v} placeholder={hint} aria-label={hint} disabled={readOnly} onChange={(e) => setV(e.target.value)} onBlur={() => v !== saved && set(r, { [k]: v.trim() })} />;
 }
