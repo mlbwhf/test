@@ -9,6 +9,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { HARBOR_ORIENTATION as O, HARBOR_PEOPLE as P, HARBOR_PLAYS, type HarborSpeaker } from "@trainyard/core";
 import { ValueMaxBoard } from "@/components/value-max";
+import { SoundButton, Spoken, useNarrateOn, useSpeech } from "@/components/narrator";
+
+/** A distinct voice and pitch for each character; the narrator reads the scenes. */
+const VOICE: Record<HarborSpeaker, [number, number]> = { you: [0, 1], nia: [1, 1.12], mateo: [2, 0.9], priya: [3, 1.05], owen: [4, 0.85] };
 
 type St = Record<string, unknown>;
 type Op = (change: { key: string; op: "set"; value: unknown }) => void;
@@ -111,22 +115,28 @@ export function HarborStory({ config, st, op, readOnly }: { config: Record<strin
   const c = play ? MOVE_C[play.id]! : "#16201F";
   const [at, setAt] = useState(0), [playing, setPlaying] = useState(false), [t, setT] = useState(0), [script, setScript] = useState(false), [form, setForm] = useState(false);
   const shot = shots[Math.min(at, shots.length - 1)]!;
+  const [sound, setSound] = useNarrateOn();
+  const text = shot.kind === "line" ? shot.text : shot.id === "problem" ? "" : shot.caption.join(" ");
+  const [vIdx, vPitch] = shot.kind === "line" ? VOICE[shot.who] : [0, 1];
+  const sp = useSpeech(text, playing && sound && !script, vIdx, vPitch);
   useEffect(() => {
     if (!playing) return;
     const start = Date.now() - t * 1000;
     const id = window.setInterval(() => {
       const el = (Date.now() - start) / 1000;
       if (el < shot.secs) return setT(el);
+      if (sound && !sp.doneRef.current) return setT(shot.secs);
       if (at < shots.length - 1) { setAt(at + 1); setT(0); } else { setPlaying(false); setT(shot.secs); }
     }, 100);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing, at, shots.length]);
+  }, [playing, at, shots.length, sound]);
   const go = (n: number) => (setAt(Math.max(0, Math.min(shots.length - 1, n))), setT(0));
   const end = at === shots.length - 1 && t >= shot.secs;
   const lines = shots.filter((x): x is Extract<Shot, { kind: "line" }> => x.kind === "line");
   const speaking = shot.kind === "line" ? shot.who : null;
-  const said = shot.kind === "line" ? shot.text.slice(0, Math.ceil(shot.text.length * Math.min(1, t / Math.max(1.2, shot.secs * 0.55)))) : "";
+  const said = shot.kind === "line" ? (sound && (playing || sp.idx > 0) ? shot.text.slice(0, Math.max(1, sp.idx)) : shot.text.slice(0, Math.ceil(shot.text.length * Math.min(1, t / Math.max(1.2, shot.secs * 0.55))))) : "";
+  const prog = (i: number, x: Shot) => (i < at ? 1 : i > at ? 0 : sound && text ? Math.min(t / x.secs, sp.idx / text.length) : Math.min(1, t / x.secs));
   const q = config.question as { title?: string; text: string } | undefined;
   const saved = str(st.answer);
   const [v, setV] = useState(saved);
@@ -159,17 +169,18 @@ export function HarborStory({ config, st, op, readOnly }: { config: Record<strin
                 </div>
               </div>
             )}
-            <figcaption className="hb-cap" key={`c:${at}`}>
-              {shot.kind === "picture" ? (shot.id === "problem" ? null : shot.caption.map((l, i) => (<p key={i} style={{ ["--i" as string]: i }}>{l}</p>))) : <p className="hb-sr">{P[shot.who].name}: {shot.text}</p>}
+            <figcaption className={`hb-cap${sound ? " nr" : ""}`} key={`c:${at}`}>
+              {shot.kind === "picture" ? (shot.id === "problem" ? null : <Spoken lines={shot.caption} idx={sp.idx} on={sound && (playing || sp.idx > 0)} />) : <p className="hb-sr">{P[shot.who].name}: {shot.text}</p>}
             </figcaption>
             <div className="hb-controls">
               <button className="hb-nav" aria-label="Back" onClick={() => go(at - 1)} disabled={at === 0}>‹</button>
               <button className="hb-play-btn" aria-label={playing ? "Pause" : end ? "Replay" : "Play"} onClick={() => (end ? (go(0), setPlaying(true)) : setPlaying(!playing))}>{playing ? "❚❚" : end ? "↺" : "▶"}</button>
               <button className="hb-nav" aria-label="Next" onClick={() => go(at + 1)} disabled={at === shots.length - 1}>›</button>
               <div className="hb-track">
-                {shots.map((x, i) => (<button key={i} className={`${x.kind}${i === at ? " on" : i < at ? " past" : ""}`} style={{ ["--pc" as string]: x.kind === "line" ? P[x.who].color : c }} onClick={() => go(i)} aria-label={x.kind === "line" ? `${P[x.who].name}: line ${x.n + 1}` : x.title}><i style={{ width: i < at ? "100%" : i === at ? `${Math.min(100, (t / x.secs) * 100)}%` : "0%" }} /></button>))}
+                {shots.map((x, i) => (<button key={i} className={`${x.kind}${i === at ? " on" : i < at ? " past" : ""}`} style={{ ["--pc" as string]: x.kind === "line" ? P[x.who].color : c }} onClick={() => go(i)} aria-label={x.kind === "line" ? `${P[x.who].name}: line ${x.n + 1}` : x.title}><i style={{ width: `${prog(i, x) * 100}%` }} /></button>))}
               </div>
               <span className="hb-count">{at + 1}/{shots.length}</span>
+              <SoundButton on={sound} set={setSound} />
             </div>
           </>
         )}

@@ -7,6 +7,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import type { StateOp } from "@trainyard/core";
+import { SoundButton, Spoken, useNarrateOn, useSpeech } from "@/components/narrator";
 
 type St = Record<string, unknown>;
 type Op = (c: StateOp) => void;
@@ -80,19 +81,26 @@ type Shot = { title: string; secs: number; view: ReactNode; caption?: string[]; 
 function Film({ shots, label, color = "#0b6b6b" }: { shots: Shot[]; label: string; color?: string }) {
   const [at, setAt] = useState(0), [playing, setPlaying] = useState(false), [t, setT] = useState(0), [asking, setAsking] = useState(false);
   const s = shots[at]!;
+  const [sound, setSound] = useNarrateOn();
+  const said = (s.caption ?? []).join(" ");
+  const sp = useSpeech(said, playing && sound, 0);
+  const asked = useSpeech(asking && s.stop ? s.stop.ask : "", asking && sound, 0);
+  void asked;
   useEffect(() => {
     if (!playing) return;
     const start = Date.now() - t * 1000;
     const id = window.setInterval(() => {
       const el = (Date.now() - start) / 1000;
       if (el < s.secs) return setT(el);
+      if (sound && !sp.doneRef.current) return setT(s.secs);
       if (s.stop) { setPlaying(false); setT(s.secs); setAsking(true); return; }
       if (at < shots.length - 1) { setAt(at + 1); setT(0); } else { setPlaying(false); setT(s.secs); }
     }, 100);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing, at]);
+  }, [playing, at, sound]);
   const go = (n: number) => (setAt(Math.max(0, Math.min(shots.length - 1, n))), setT(0), setAsking(false));
+  const prog = (i: number, x: Shot) => (i < at ? 1 : i > at ? 0 : sound && said ? Math.min(t / x.secs, said.length ? sp.idx / said.length : 1) : Math.min(1, t / x.secs));
   const next = () => (at < shots.length - 1 ? (go(at + 1), setPlaying(true)) : (setAsking(false), setPlaying(false)));
   const end = at === shots.length - 1 && t >= s.secs && !asking;
   const stops = shots.filter((x) => x.stop).length, answered = shots.filter((x) => x.stop?.done).length;
@@ -110,13 +118,14 @@ function Film({ shots, label, color = "#0b6b6b" }: { shots: Shot[]; label: strin
           </div>
         ) : null}
       </div>
-      <figcaption className="hb-cap" key={`c${at}`}>{(s.caption ?? []).map((l, i) => (<p key={i} style={{ ["--i" as string]: i }}>{l}</p>))}</figcaption>
+      <figcaption className={`hb-cap${sound ? " nr" : ""}`} key={`c${at}`}><Spoken lines={s.caption ?? []} idx={sp.idx} on={sound && (playing || sp.idx > 0)} /></figcaption>
       <div className="hb-controls">
         <button className="hb-nav" aria-label="Back" onClick={() => go(at - 1)} disabled={at === 0}>‹</button>
         <button className="hb-play-btn" aria-label={playing ? "Pause" : end ? "Replay" : "Play"} onClick={() => (end ? (go(0), setPlaying(true)) : asking ? next() : setPlaying(!playing))}>{playing ? "❚❚" : end ? "↺" : "▶"}</button>
         <button className="hb-nav" aria-label="Next" onClick={() => go(at + 1)} disabled={at === shots.length - 1}>›</button>
-        <div className="hb-track">{shots.map((x, i) => (<button key={i} className={`picture${i === at ? " on" : ""}${x.stop ? " stopmark" : ""}${x.stop?.done ? " done" : ""}`} style={{ ["--pc" as string]: "#8accce" }} onClick={() => go(i)} aria-label={x.stop ? `${x.title} (asks you something)` : x.title}><i style={{ width: i < at ? "100%" : i === at ? `${Math.min(100, (t / x.secs) * 100)}%` : "0%" }} /></button>))}</div>
+        <div className="hb-track">{shots.map((x, i) => (<button key={i} className={`picture${i === at ? " on" : ""}${x.stop ? " stopmark" : ""}${x.stop?.done ? " done" : ""}`} style={{ ["--pc" as string]: "#8accce" }} onClick={() => go(i)} aria-label={x.stop ? `${x.title} (asks you something)` : x.title}><i style={{ width: `${prog(i, x) * 100}%` }} /></button>))}</div>
         <span className="hb-count">{at + 1}/{shots.length}</span>
+        <SoundButton on={sound} set={setSound} />
       </div>
     </figure>
   );
