@@ -1,4 +1,4 @@
-// Generated from the class companion's printed course report. Wording is the course's own.
+// Generated from the class companion's printed course report and the slides. Wording is the course's own.
 import type { CompanionDoc } from "./companion.js";
 
 export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
@@ -24,7 +24,7 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
       {
        "title": "Match the Moment",
        "kind": "Class Activity",
-       "intro": "Read each scenario, then choose the single Responsibility Wheel responsibility a Value Architect should lead with and explain why. If two responsibilities fit, name the primary and the runner-up. Finish by selecting the scenario your group disagreed on most.",
+       "intro": "**1. Read the Scenarios (2 min)**\n\n**2. Match Each to a Responsibility (7 min):** Which single Wheel responsibility would a Value Architect lead with for each one, and why? If a scenario fits two, name the primary and the runner-up.\n\n**3. Pick Your Hardest Call (3 min):** As a group, choose the scenario you disagreed on most.",
        "items": [
         {
          "t": "step",
@@ -137,7 +137,8 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
           }
          ]
         }
-       ]
+       ],
+       "time": "12 min"
       },
       {
        "title": "Debrief: Match the Moment",
@@ -159,7 +160,8 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "title": "Most and least used",
          "text": "Which responsibility did your group reach for most often? Which did it reach for least often?"
         }
-       ]
+       ],
+       "time": "4 min"
       },
       {
        "title": "Insights & Actions",
@@ -210,7 +212,8 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "t": "q",
          "text": "You’ve become the person who gets the most out of AI. Now your whole team, ART, department, or organization needs that capability—and there’s only one of you. If you can’t personally run every workflow, how do you make a hundred other people more capable?"
         }
-       ]
+       ],
+       "time": "5 min"
       },
       {
        "title": "At Your Level",
@@ -232,7 +235,8 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "title": "Design One Concrete Coaching Move",
          "text": "For example: ask a powerful question instead of giving an answer; have a fluency-level conversation with someone stuck; recommend Foundations; model the behavior out loud in a team meeting; or socialize a win to a leader."
         }
-       ]
+       ],
+       "time": "10 min"
       },
       {
        "title": "What Value Does It Unlock?",
@@ -240,9 +244,14 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
        "items": [
         {
          "t": "q",
-         "text": "Share with the room: which level did you choose, which Success Factor did you select, and what coaching move did you design? What value does that move unlock—what changes because of it?"
+         "text": "Which level, which Success Factor, what move?"
+        },
+        {
+         "t": "q",
+         "text": "What value does it unlock?"
         }
-       ]
+       ],
+       "intro": "Share with the room:"
       },
       {
        "title": "Insights & Actions",
@@ -320,28 +329,80 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
       },
       {
        "title": "Inventory: What Do We Already Have?",
-       "kind": "Activity",
-       "items": []
+       "kind": "Individual Activity",
+       "items": [
+        {
+         "t": "q",
+         "text": "Where would you look, or whom would you ask, to find out what your team already has?",
+         "title": "Capture your First Inventory Move"
+        }
+       ],
+       "time": "12 min",
+       "intro": "See how Nia, Mateo, Priya, and Owen inventory Harbor Mobile's existing assets, then check their Essential Inventory Snapshot."
       },
       {
        "title": "Activate: What Can We Switch On?",
-       "kind": "Activity",
-       "items": []
+       "kind": "Individual Activity",
+       "items": [
+        {
+         "t": "q",
+         "text": "Which existing tool would you re-examine, and how would you test whether it changes the workflow rather than merely speeding up one step?",
+         "title": "Capture your First Activate Move"
+        }
+       ],
+       "time": "12 min",
+       "intro": "See which existing capability Harbor Mobile switches on, and how it reshapes the workflow instead of just speeding it up."
       },
       {
        "title": "Optimize: What Can We Improve?",
-       "kind": "Activity",
-       "items": []
+       "kind": "Individual Activity",
+       "items": [
+        {
+         "t": "q",
+         "text": "Which existing AI-enabled workflow could you check for one efficiency or quality gain, and what measure would prove it improved?",
+         "title": "Capture your First Optimize Move"
+        }
+       ],
+       "time": "12 min",
+       "intro": "Check Harbor Mobile's Essential Optimize Snapshot — what they measured, and what got better."
       },
       {
        "title": "Centralize: What Should Others Reuse?",
-       "kind": "Activity",
-       "items": []
+       "kind": "Individual Activity",
+       "items": [
+        {
+         "t": "q",
+         "text": "What's worth capturing for reuse, where could it live, and who could own the first version?",
+         "title": "Capture your First Centralize Move"
+        }
+       ],
+       "time": "12 min",
+       "intro": "See what Harbor Mobile captured for reuse, and who owns keeping it current."
       },
       {
        "title": "Your Monday Morning Plan",
-       "kind": "Activity",
-       "items": []
+       "kind": "Debrief",
+       "items": [
+        {
+         "t": "text",
+         "title": "Class Discussion",
+         "text": ""
+        },
+        {
+         "t": "q",
+         "text": "Share your one action — what's the smallest useful scope and which play did you pick?"
+        },
+        {
+         "t": "q",
+         "text": "What's your first concrete step — specific enough to put on a calendar?"
+        },
+        {
+         "t": "q",
+         "text": "Who will you involve first, and when?"
+        }
+       ],
+       "time": "5 min",
+       "intro": "Consider your own context now. Your real starting point is almost always Inventory or Activate: you can't optimize or centralize a workflow you haven't looked at and switched on yet.\n\nCompare your four First Moves, then commit to ONE Monday Morning Action: scope, play, first step, and who you'll involve."
       },
       {
        "title": "Insights & Actions",
@@ -383,7 +444,7 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
      "activities": [
       {
        "title": "Council Flow & TalentSignal Scenario",
-       "kind": "Activity",
+       "kind": "Group Activity",
        "items": [
         {
          "t": "step",
@@ -395,7 +456,9 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "title": "Copy the TalentSignal Scenario",
          "items": []
         }
-       ]
+       ],
+       "time": "45 min",
+       "intro": "**Part 1: Build & Audit (in the AI Native Agent Builder)**\n\n- **Build** the 4-agent Risk Council from the prompts in the companion app: three skeptics (Technical, Business, Ethical & Human) plus a Supervisor.\n- **Submit** the project proposal (in the app) to the council for analysis.\n- **Run** the full council for a unified Council Verdict.\n\n**Part 2: Group Discussion**"
       },
       {
        "title": "Build, Test & Capture the Three Risk Officers",
@@ -426,6 +489,19 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "t": "step",
          "title": "Synthesize the Council Verdict",
          "items": []
+        },
+        {
+         "t": "text",
+         "title": "Part 2: Group Discussion",
+         "text": ""
+        },
+        {
+         "t": "q",
+         "text": "Compare Council Verdicts across tables. What was the biggest conflict between your agents and why?"
+        },
+        {
+         "t": "q",
+         "text": "What business blind spots did the multi-agent audit reveal?"
         }
        ]
       },
@@ -455,7 +531,9 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
           }
          ]
         }
-       ]
+       ],
+       "time": "5 min",
+       "intro": "Your council is deadlocked: the Business agent sees clear ROI, and the Ethical & Human agent flags a risk of real harm. As the Value Architect, what single question do you ask the room to move from conflict to a productive path forward?\n\nA good question doesn't pick a side — it creates a third option: a safer MVP, a way to test the risk, a reframe of the problem."
       }
      ]
     }
@@ -477,12 +555,15 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "t": "q",
          "text": "Think of a project kickoff where every head nodded—and the project still fell apart. What was never actually agreed? The scope? What “success” meant? Who gets to decide?\n\nWrite down the one thing everyone assumed differently. Keep your answer nearby. The Alignment Brief exists to catch exactly this—before any work starts."
         }
-       ]
+       ],
+       "time": "5 min"
       },
       {
        "title": "Meet Brightside",
-       "kind": "Activity",
-       "items": []
+       "kind": "Group Activity",
+       "items": [],
+       "time": "30 min",
+       "intro": "**Part 1 - Enter the case:**\n\n- Meet Brightside and the people behind the decision.\n- Read the idea on the table — the Inbox Assistant — and the pressure behind it.\n\n**Part 2 - Align the right people:**\n\n- Complete the Alignment Brief: the outcome and core triad arrive from the case — you write the boundaries: IN, OUT, NOT DECIDED HERE.\n- Map people to decisions: mark each stakeholder LIVE (in the room) or ASYNC (consulted) — and hunt the hidden voices."
       },
       {
        "title": "Meet the Stakeholders",
@@ -529,6 +610,25 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
        "title": "Design the Room: LIVE or ASYNC",
        "kind": "Activity",
        "items": []
+      },
+      {
+       "title": "Debrief",
+       "kind": "Debrief",
+       "time": "5 min",
+       "items": [
+        {
+         "t": "q",
+         "text": "Who's on your map that wasn't in the scenario's obvious cast?"
+        },
+        {
+         "t": "q",
+         "text": "Which stakeholder did you mark ASYNC that another table marked LIVE? Defend it."
+        },
+        {
+         "t": "q",
+         "text": "Across tables: compare maps — who found voices the case didn't name, and why?"
+        }
+       ]
       }
      ]
     },
@@ -544,18 +644,21 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "t": "q",
          "text": "A leader walks in: “We need a chatbot—our competitor just launched one.” Six months later the chatbot ships. Nothing improves.\n\nWhen did your organization chase the loudest ask instead of the strongest signal? What signal got ignored?\n\nWhy this matters: a request tells you what someone wants built. A signal tells you where value is actually leaking. The whole of Sense & Discover exists to stop urgency, hierarchy, or a pre-picked solution from standing in for evidence. Write your example—you’ll recognize the pattern in Brightside’s evidence next."
         }
-       ]
+       ],
+       "time": "5 min"
       },
       {
        "title": "Evidence & Signals",
-       "kind": "Activity",
+       "kind": "Group Activity",
        "items": [
         {
          "t": "text",
          "title": "discoveryQuestions",
          "text": "1. Walk me through the last email that took three days. Where did the time actually go?\n\n2. Of the twenty common questions, which ones have a help page you would trust today—and who would know?\n\n3."
         }
-       ]
+       ],
+       "time": "20 min",
+       "intro": "**Part 1 — Read the evidence:**\n\n- Read the four evidence cards; quote the strongest signal and choose the lens you're reading it through.\n- Say what should change because of it, then write three discovery questions you'd ask before proposing anything.\n\n**Part 2 — Pressure-test your read:**\n\n- Run your read past the Discovery Partner — the Brightside Case Coach GPT, the Case Pack with any approved AI, or another group (no AI needed).\n- Capture what it noticed that you missed — and what you caught that it didn't.\n- Complete the Alignment Brief: discovery insights, your entry point — and why you start there."
       },
       {
        "title": "Pressure-Test with the Discovery Partner",
@@ -618,6 +721,29 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
            "text": "data"
           }
          ]
+        }
+       ]
+      },
+      {
+       "title": "Debrief",
+       "kind": "Debrief",
+       "time": "5 min",
+       "items": [
+        {
+         "t": "q",
+         "text": "What did the AI notice that your table missed?"
+        },
+        {
+         "t": "q",
+         "text": "What did you catch that it didn't? (political subtext, what's not there, the feel of the room)"
+        },
+        {
+         "t": "q",
+         "text": "Who changed their entry point after discovery — why?"
+        },
+        {
+         "t": "q",
+         "text": "Across tables: did tables choose different entry points on the same evidence? What does that tell you about where the energy lives?"
         }
        ]
       },

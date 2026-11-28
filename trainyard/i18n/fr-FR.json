@@ -94,13 +94,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:797"
+  "where": "packages/core/src/courses/value-architect-companion.ts:923"
+ },
+ "- **Build** the 4-agent Risk Council from the prompts in the companion app: three skeptics (Technical, Business, Ethical & Human) plus a Supervisor.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:461"
  },
  "- **Mitigate** — change the solution, process, or operating controls to reduce the risk's likelihood or impact. Name the safeguard, how you will verify it works, and who will implement it.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:797"
+  "where": "packages/core/src/courses/value-architect-companion.ts:923"
  },
  "- **Questions to consider:**": {
   "fr": "",
@@ -108,17 +114,29 @@
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:200"
  },
+ "- **Run** the full council for a unified Council Verdict.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:461"
+ },
  "- **Scenario:** You're building a music playlist generator for a global audience": {
   "fr": "",
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:200"
  },
+ "- **Submit** the project proposal (in the app) to the council for analysis.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:461"
+ },
  "- **Transfer** — assign a defined part of the exposure to a capable third party through a contract, insurance, or specialist service. Transfer does not remove your accountability: name what moves, what remains, and who oversees the arrangement.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:797"
+  "where": "packages/core/src/courses/value-architect-companion.ts:923"
  },
  "- A clear statement about the purpose of the event and why it’s important for the RTE role": {
   "fr": "- Un énoncé clair de l’objectif de l’événement et de son importance pour le rôle de RTE",
@@ -136,7 +154,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:872"
+  "where": "packages/core/src/courses/value-architect-companion.ts:998"
  },
  "- A list of facilitators and attendees, plus a suggested agenda for the event with timing and cadence": {
   "fr": "- Une liste des animateurs et des participants, ainsi qu’un ordre du jour suggéré pour l’événement, avec les durées et la cadence",
@@ -352,7 +370,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:882"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1008"
  },
  "- Building AI skills in the workforce": {
   "fr": "",
@@ -377,6 +395,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:771"
+ },
+ "- Capture what it noticed that you missed — and what you caught that it didn't.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:661"
  },
  "- Capturing decisions and action items in real time": {
   "fr": "- Consigner en temps réel les décisions et les actions à entreprendre",
@@ -455,6 +479,18 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/popm.ts:34"
+ },
+ "- Complete the Alignment Brief: discovery insights, your entry point — and why you start there.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:661"
+ },
+ "- Complete the Alignment Brief: the outcome and core triad arrive from the case — you write the boundaries: IN, OUT, NOT DECIDED HERE.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:566"
  },
  "- Continue with the next team until all have shared": {
   "fr": "- Poursuivez avec l’équipe suivante jusqu’à ce que toutes aient partagé",
@@ -646,7 +682,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:882"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1008"
  },
  "- End User (cares about fairness & usability)": {
   "fr": "",
@@ -1213,11 +1249,23 @@
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:617"
  },
+ "- Map people to decisions: mark each stakeholder LIVE (in the room) or ASYNC (consulted) — and hunt the hidden voices.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:566"
+ },
  "- Meal context (quick lunch, romantic dinner, family gathering)": {
   "fr": "",
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:591"
+ },
+ "- Meet Brightside and the people behind the decision.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:566"
  },
  "- Metrics to support your pitch.": {
   "fr": "- Des mesures à l’appui de votre argumentaire.",
@@ -1247,7 +1295,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:882"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1008"
  },
  "- MVP features": {
   "fr": "- Fonctionnalités du MVP",
@@ -1411,6 +1459,18 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:983"
  },
+ "- Read the four evidence cards; quote the strongest signal and choose the lens you're reading it through.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:661"
+ },
+ "- Read the idea on the table — the Inbox Assistant — and the pressure behind it.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:566"
+ },
  "- Record 1 \"RAG win\" (where grounding helped) and 1 remaining limitation.": {
   "fr": "",
   "status": "course",
@@ -1501,17 +1561,29 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:691"
  },
+ "- Run your read past the Discovery Partner — the Brightside Case Coach GPT, the Case Pack with any approved AI, or another group (no AI needed).": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:661"
+ },
  "- Run: tokens · inference · infra · per-email model costs · capped by the v1 scope (twenty questions)": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:882"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1008"
  },
  "- Sales/CS Manager → Product FAQ/Playbook": {
   "fr": "",
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:485"
+ },
+ "- Say what should change because of it, then write three discovery questions you'd ask before proposing anything.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:661"
  },
  "- Security: What are the vulnerabilities? How could it be attacked?": {
   "fr": "- Sécurité : Quelles sont les vulnérabilités ? Comment pourrait-il être attaqué ?",
@@ -1595,7 +1667,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:882"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1008"
  },
  "- The AI enhancement you're proposing": {
   "fr": "",
@@ -1607,7 +1679,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:872"
+  "where": "packages/core/src/courses/value-architect-companion.ts:998"
  },
  "- The company onboards several new vendors to expand delivery capacity": {
   "fr": "- L’entreprise intègre plusieurs nouveaux fournisseurs pour accroître sa capacité de livraison",
@@ -4870,6 +4942,24 @@
   "where": "apps/web/components/planning-pages.tsx:293",
   "note": "not UI text"
  },
+ "**1. Read the Scenarios (2 min)**": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:27"
+ },
+ "**2. Match Each to a Responsibility (7 min):** Which single Wheel responsibility would a Value Architect lead with for each one, and why? If a scenario fits two, name the primary and the runner-up.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:27"
+ },
+ "**3. Pick Your Hardest Call (3 min):** As a group, choose the scenario you disagreed on most.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:27"
+ },
  "**Be specific:**": {
   "fr": "",
   "status": "course",
@@ -4880,49 +4970,85 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:797"
+  "where": "packages/core/src/courses/value-architect-companion.ts:923"
  },
  "**Each of the six sections teaches one facilitation move.** You will not fill six identical forms. Most of Brightside's case facts arrive already written in — locked, marked *from the case* — so your table spends its twelve or fifteen minutes on the one judgement that section exists to teach.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:673"
+  "where": "packages/core/src/courses/value-architect-companion.ts:799"
  },
  "**Four cost rows arrive estimated. The fifth is waiting for the cost the room has not priced.** Building the assistant is the cheap part; the missing estimate is usually the work of keeping the inputs true — and that cost exists whether or not you ship, because the assistant only amplifies the pages.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:815"
+  "where": "packages/core/src/courses/value-architect-companion.ts:941"
  },
  "**Lesson 5 was preparation. This lesson is the workshop.**": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:673"
+  "where": "packages/core/src/courses/value-architect-companion.ts:799"
  },
  "**Most of the table is already filled** from Marco's note — where each source lives, its format, its freshness, its access and PII. **One cell is blank: the owner of the help pages.** That is not an oversight in the data; it is the finding. Forty pages, written over five years, owned by nobody — which is exactly why two contradict each other and the returns page has been wrong since spring.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:722"
+  "where": "packages/core/src/courses/value-architect-companion.ts:848"
  },
  "**Most of this section is already written.** Brightside's problem, cost of inaction, and who-wins-resists-must-change came out of the evidence you read in Lesson 5 — locked and marked *from the case*. Read them and make sure you would defend them.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:685"
+  "where": "packages/core/src/courses/value-architect-companion.ts:811"
  },
  "**Nearly half of AI pilots never reach production.** \"Works in demo, breaks at scale\" is a design failure, not an engineering surprise.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:745"
+  "where": "packages/core/src/courses/value-architect-companion.ts:871"
  },
  "**Optional — skip this if your table is on time.** Use the [Brightside Case Coach](https://chatgpt.com/g/g-6a636df7ab388191b755fe5feee557d8-ainva-brightside-custom-gpt) as a Blueprint Reviewer after you have written Section 3.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:727"
+  "where": "packages/core/src/courses/value-architect-companion.ts:853"
+ },
+ "**Part 1 - Enter the case:**": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:566"
+ },
+ "**Part 1 — Read the evidence:**": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:661"
+ },
+ "**Part 1: Build & Audit (in the AI Native Agent Builder)**": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:461"
+ },
+ "**Part 2 - Align the right people:**": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:566"
+ },
+ "**Part 2 — Pressure-test your read:**": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:661"
+ },
+ "**Part 2: Group Discussion**": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:461"
  },
  "**Question:** What's different or unique about Henry Ford's thinking here?": {
   "fr": "",
@@ -4934,13 +5060,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:967"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1093"
  },
  "**Risk is a design input, not a final approval hurdle.** The goal is the safe yes, not the slow no — and \"not applicable, it's just an internal tool\" is the most expensive sentence in AI risk.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:797"
+  "where": "packages/core/src/courses/value-architect-companion.ts:923"
  },
  "**Scenario:** Have you ever typed something into ChatGPT or another AI tool and been disappointed or impressed by what you got back?": {
   "fr": "",
@@ -4958,43 +5084,43 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:685"
+  "where": "packages/core/src/courses/value-architect-companion.ts:811"
  },
  "**Section 2 chooses the smallest credible design.** It should be simple enough to build and test quickly, but complete enough to move Brightside's three Section 1 metrics.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:699"
+  "where": "packages/core/src/courses/value-architect-companion.ts:825"
  },
  "**Take the blank artifact with you:** [Open the blank 90-Day Implementation Tracker](/assets/value-architect/26.8/lesson-7/L7-implementation-tracker.html).": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:967"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1093"
  },
  "**Test whether the complete operating design is worth funding — not whether a prototype is cheap.**": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:815"
+  "where": "packages/core/src/courses/value-architect-companion.ts:941"
  },
  "**The assistant can only be as trustworthy as the sources it is allowed to use.** Section 3 is where data strategy stops being an IT topic and becomes an ownership decision.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:722"
+  "where": "packages/core/src/courses/value-architect-companion.ts:848"
  },
  "**The board asks. It never decides.** Proceed, Pivot, Pause, Kill — that is your table's call, and it comes next. Record the two questions you could not answer well; those go straight into your rationale.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:841"
+  "where": "packages/core/src/courses/value-architect-companion.ts:967"
  },
  "**The gap and the safety nets arrive sketched from the case.** Your table writes the two things that take judgement: **who gets the 3 a.m. call, by name**, and **the fallback — as a sentence the system actually says.**": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:745"
+  "where": "packages/core/src/courses/value-architect-companion.ts:871"
  },
  "**The story:**": {
   "fr": "",
@@ -5006,37 +5132,37 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:797"
+  "where": "packages/core/src/courses/value-architect-companion.ts:923"
  },
  "**Your table has a complete Blueprint. Now let two skeptical executives read it.**": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:841"
+  "where": "packages/core/src/courses/value-architect-companion.ts:967"
  },
  "**Your table writes one thing: the metrics.** Each with a baseline you can point at today and a target a skeptic would accept, each marked leading or lagging. Row 1 is worked for you. **Row 2 is a trap** — deal with it.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:685"
+  "where": "packages/core/src/courses/value-architect-companion.ts:811"
  },
  "**Your table writes three things:** a name in that cell, the quality bet, and the v1 data boundary.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:722"
+  "where": "packages/core/src/courses/value-architect-companion.ts:848"
  },
  "*Almost every honest answer is cultural or about communication — which is the one you can actually fix this week.*": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1104"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1230"
  },
  "*Use only the fictional Brightside case and classroom work.*": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:841"
+  "where": "packages/core/src/courses/value-architect-companion.ts:967"
  },
  "&#9654; Play the story": {
   "fr": "&#9654; Lancer l’histoire",
@@ -7009,7 +7135,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:556 packages/core/src/courses/value-architect-companion.ts:571 packages/core/src/courses/value-architect-companion.ts:613"
+  "where": "packages/core/src/courses/value-architect-companion.ts:657 packages/core/src/courses/value-architect-companion.ts:674 packages/core/src/courses/value-architect-companion.ts:716"
  },
  "1. Who can use Trainyard": {
   "fr": "",
@@ -7113,7 +7239,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/foundations-companion.ts:734"
+  "where": "packages/core/src/courses/foundations-companion.ts:734 packages/core/src/courses/value-architect-companion.ts:141 packages/core/src/courses/value-architect-companion.ts:340"
  },
  "12:15 (45 min)": {
   "fr": "12:15 (45 min)",
@@ -7366,7 +7492,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:556 packages/core/src/courses/value-architect-companion.ts:571 packages/core/src/courses/value-architect-companion.ts:613"
+  "where": "packages/core/src/courses/value-architect-companion.ts:657 packages/core/src/courses/value-architect-companion.ts:674 packages/core/src/courses/value-architect-companion.ts:716"
  },
  "2. Root cause analysis": {
   "fr": "2. Analyse des causes racines",
@@ -7385,6 +7511,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/app/terms/page.tsx:28"
+ },
+ "20 min": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:660"
  },
  "20 mins": {
   "fr": "",
@@ -7550,6 +7682,12 @@
   "phase": "3",
   "where": "apps/web/app/pricing/page.tsx:58 apps/web/app/pricing/page.tsx:58 apps/web/app/pricing/page.tsx:58"
  },
+ "30 min": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:565"
+ },
  "30 min · Business Context": {
   "fr": "",
   "status": "stale",
@@ -7628,6 +7766,12 @@
   "phase": "3",
   "where": "apps/web/components/landing.tsx:297"
  },
+ "4 min": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:164"
+ },
  "4. Calculate and display the total cost": {
   "fr": "",
   "status": "course",
@@ -7663,6 +7807,12 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/valuestreams.ts:106 packages/core/src/valuestreams.ts:573"
+ },
+ "45 min": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:460"
  },
  "5 · ART design: 50 to 125 people each": {
   "fr": "",
@@ -7938,7 +8088,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:966"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1092"
  },
  "A “Discard” decision here is recorded for the event; execute it on the Pipeline, where it takes one reason.": {
   "fr": "",
@@ -8016,7 +8166,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:841"
+  "where": "packages/core/src/courses/value-architect-companion.ts:967"
  },
  "A class board arrives as its lessons and exercises.": {
   "fr": "",
@@ -8163,6 +8313,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/rte.ts:85"
  },
+ "A good question doesn't pick a side — it creates a third option: a safer MVP, a way to test the risk, a reframe of the problem.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:536"
+ },
  "A Hands-On Process with AI as Your Collaborator (63 min total)": {
   "fr": "",
   "status": "course",
@@ -8209,7 +8365,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:545"
+  "where": "packages/core/src/courses/value-architect-companion.ts:645"
  },
  "A learning item needs a hypothesis.": {
   "fr": "",
@@ -8510,7 +8666,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1022"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1148"
  },
  "a specification exists, the intent record is clean (no pending review) and the metric is set": {
   "fr": "",
@@ -8970,7 +9126,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:185"
+  "where": "packages/core/src/courses/value-architect-companion.ts:187"
  },
  "Acme Training": {
   "fr": "",
@@ -8983,6 +9139,18 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/valuestreams.ts:90 packages/core/src/valuestreams.ts:100 packages/core/src/valuestreams.ts:101"
+ },
+ "Across tables: compare maps — who found voices the case didn't name, and why?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:629"
+ },
+ "Across tables: did tables choose different entry points on the same evidence? What does that tell you about where the energy lives?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:746"
  },
  "Act": {
   "fr": "Agir",
@@ -9112,7 +9280,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:327"
+  "where": "packages/core/src/courses/value-architect-companion.ts:344"
  },
  "Active": {
   "fr": "",
@@ -10408,7 +10576,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:673"
+  "where": "packages/core/src/courses/value-architect-companion.ts:799"
  },
  "Afternoon": {
   "fr": "",
@@ -11072,7 +11240,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:694"
+  "where": "packages/core/src/courses/value-architect-companion.ts:820"
  },
  "AI takes the load ·": {
   "fr": "L’IA prend la charge ·",
@@ -11392,7 +11560,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:503"
+  "where": "packages/core/src/courses/value-architect-companion.ts:584"
  },
  "Alignment: what leads to what": {
   "fr": "",
@@ -15085,7 +15253,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:216"
+  "where": "packages/core/src/courses/value-architect-companion.ts:219"
  },
  "Atlanta": {
   "fr": "",
@@ -15763,7 +15931,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:825 packages/core/src/courses/value-architect-companion.ts:887"
+  "where": "packages/core/src/courses/value-architect-companion.ts:951 packages/core/src/courses/value-architect-companion.ts:1013"
  },
  "Based on a recent I&A, a new RTE proposes a customization to make System Demos optional. There is a high conflict situation between hardware and software teams: the teams working on physical systems feel the 2-week cadence is “pointless,” but the software teams feel the hardware teams don’t pay enough attention to the rapid rate the software is evolving.": {
   "fr": "À la suite d’un récent I&A, un nouveau RTE propose une personnalisation qui rendrait les démonstrations du système facultatives. Il y a un conflit important entre les équipes matérielles et logicielles : les équipes qui travaillent sur les systèmes physiques trouvent la cadence de 2 semaines « inutile », tandis que les équipes logicielles estiment que les équipes matérielles ne prêtent pas assez attention au rythme rapide auquel le logiciel évolue.",
@@ -16388,7 +16556,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:679"
+  "where": "packages/core/src/courses/value-architect-companion.ts:805"
  },
  "Board": {
   "fr": "Tableau",
@@ -16762,25 +16930,25 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:466"
+  "where": "packages/core/src/courses/value-architect-companion.ts:544"
  },
  "Brightside Inbox Assistant": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:972"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1098"
  },
  "Brightside's Implementation Tracker": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:961"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1087"
  },
  "Brightside's Story as a Win": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1109"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1235"
  },
  "Bring a board →": {
   "fr": "",
@@ -17117,7 +17285,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:382"
+  "where": "packages/core/src/courses/value-architect-companion.ts:443"
  },
  "Build your own ART kanban board": {
   "fr": "Construisez votre propre tableau Kanban de l’ART",
@@ -17129,7 +17297,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:401"
+  "where": "packages/core/src/courses/value-architect-companion.ts:464"
  },
  "Builder": {
   "fr": "",
@@ -17600,7 +17768,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:820 packages/core/src/courses/value-architect-companion.ts:852"
+  "where": "packages/core/src/courses/value-architect-companion.ts:946 packages/core/src/courses/value-architect-companion.ts:978"
  },
  "But to": {
   "fr": "",
@@ -18156,13 +18324,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:145"
+  "where": "packages/core/src/courses/value-architect-companion.ts:146"
  },
  "Capture the Three Risk Officer Findings": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:416"
+  "where": "packages/core/src/courses/value-architect-companion.ts:479"
  },
  "Capture what your group said…": {
   "fr": "Notez ce que votre groupe a dit…",
@@ -18181,6 +18349,30 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/lpm.ts:50"
+ },
+ "Capture your First Activate Move": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:350"
+ },
+ "Capture your First Centralize Move": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:376"
+ },
+ "Capture your First Inventory Move": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:337"
+ },
+ "Capture your First Optimize Move": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:363"
  },
  "Capture your group's vision here": {
   "fr": "Notez ici la vision de votre groupe",
@@ -18488,7 +18680,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:771"
+  "where": "packages/core/src/courses/value-architect-companion.ts:897"
  },
  "Case study 1: charting the road ahead": {
   "fr": "Étude de cas 1 : tracer la route à suivre",
@@ -18602,7 +18794,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:337"
+  "where": "packages/core/src/courses/value-architect-companion.ts:370"
  },
  "CEO": {
   "fr": "PDG",
@@ -18954,6 +19146,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model-lsa.ts:49"
  },
+ "Check Harbor Mobile's Essential Optimize Snapshot — what they measured, and what got better.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:367"
+ },
  "Check placement": {
   "fr": "Vérifier le placement",
   "status": "draft",
@@ -19157,7 +19355,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:302"
+  "where": "packages/core/src/courses/value-architect-companion.ts:311"
  },
  "Choose a type (fulfilment, manufacturing, software product, supporting): its example loads as a starting point.": {
   "fr": "",
@@ -19235,7 +19433,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:228"
+  "where": "packages/core/src/courses/value-architect-companion.ts:231"
  },
  "Choose one: traffic prediction, fraud detection, customer service, or another problem you're familiar with": {
   "fr": "",
@@ -19271,7 +19469,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:583"
+  "where": "packages/core/src/courses/value-architect-companion.ts:686"
  },
  "Choose the feature you will refine. Steps 2 to 4 below are ready when you are.": {
   "fr": "Choisissez la fonctionnalité que vous allez raffiner. Les étapes 2 à 4 ci-dessous sont prêtes quand vous l’êtes.",
@@ -19283,7 +19481,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:223"
+  "where": "packages/core/src/courses/value-architect-companion.ts:226"
  },
  "Choose the number of teams, the PI calendar and the simulation or backlog, then every team gets its own train. Create a board from it to start; each board keeps its own room.": {
   "fr": "",
@@ -19295,7 +19493,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:699"
+  "where": "packages/core/src/courses/value-architect-companion.ts:825"
  },
  "Choose the portfolio type…": {
   "fr": "Choisissez le type de portefeuille…",
@@ -19319,7 +19517,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:840"
+  "where": "packages/core/src/courses/value-architect-companion.ts:966"
  },
  "Choose…": {
   "fr": "Choisir…",
@@ -20156,7 +20354,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:199 packages/core/src/courses/value-architect-companion.ts:203"
+  "where": "packages/core/src/courses/value-architect-companion.ts:201 packages/core/src/courses/value-architect-companion.ts:205"
  },
  "Coaching ART Execution": {
   "fr": "Coacher l’exécution de l’ART",
@@ -20615,6 +20813,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:432"
  },
+ "Compare Council Verdicts across tables. What was the biggest conflict between your agents and why?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:500"
+ },
  "COMPARE INDUSTRIES (UP TO 4)": {
   "fr": "COMPARER DES SECTEURS (4 MAX.)",
   "status": "draft",
@@ -20656,6 +20860,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/ai-native-arts.ts:219"
+ },
+ "Compare your four First Moves, then commit to ONE Monday Morning Action: scope, play, first step, and who you'll involve.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:405"
  },
  "Comparison picker": {
   "fr": "",
@@ -20736,7 +20946,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:588"
+  "where": "packages/core/src/courses/value-architect-companion.ts:691"
  },
  "Complete the LPM Readiness Checklist": {
   "fr": "Remplir la liste de contrôle de préparation à la LPM",
@@ -21068,7 +21278,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:422"
+  "where": "packages/core/src/courses/value-architect-companion.ts:485"
  },
  "Connect Trello, pick a board, and its lists and cards come over ready to plan.": {
   "fr": "",
@@ -21273,7 +21483,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:825 packages/core/src/courses/value-architect-companion.ts:887"
+  "where": "packages/core/src/courses/value-architect-companion.ts:951 packages/core/src/courses/value-architect-companion.ts:1013"
  },
  "Consider": {
   "fr": "À considérer",
@@ -21297,7 +21507,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:354"
+  "where": "packages/core/src/courses/value-architect-companion.ts:415"
  },
  "Consider later": {
   "fr": "À envisager plus tard",
@@ -21364,6 +21574,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/readiness-board.tsx:397"
+ },
+ "Consider your own context now. Your real starting point is almost always Inventory or Activate: you can't optimize or centralize a workflow you haven't looked at and switched on yet.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:405"
  },
  "Consider your target audience and an example from your current context that demonstrates the case for change.": {
   "fr": "Pensez à votre public cible et à un exemple tiré de votre contexte actuel qui démontre la nécessité du changement.",
@@ -21826,13 +22042,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:846"
+  "where": "packages/core/src/courses/value-architect-companion.ts:972"
  },
  "Copy the Discovery Partner Prompt": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:566"
+  "where": "packages/core/src/courses/value-architect-companion.ts:669"
  },
  "Copy the project proposal and give it to your flow as the initial prompt: this is the system the three agents will assess.": {
   "fr": "Copiez la proposition de projet et donnez-la à votre flux comme requête initiale : c’est le système que les trois agents évalueront.",
@@ -21863,13 +22079,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:395"
+  "where": "packages/core/src/courses/value-architect-companion.ts:456"
  },
  "Copy this prompt into the AI tool your organization allows.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:177 packages/core/src/courses/value-architect-companion.ts:265 packages/core/src/courses/value-architect-companion.ts:364"
+  "where": "packages/core/src/courses/value-architect-companion.ts:179 packages/core/src/courses/value-architect-companion.ts:274 packages/core/src/courses/value-architect-companion.ts:425"
  },
  "COPY THIS TEMPLATE": {
   "fr": "COPIEZ CE MODÈLE",
@@ -22103,7 +22319,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:385"
+  "where": "packages/core/src/courses/value-architect-companion.ts:446"
  },
  "Count rows": {
   "fr": "",
@@ -22290,13 +22506,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:453"
+  "where": "packages/core/src/courses/value-architect-companion.ts:529"
  },
  "Create a Third Option": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:433"
+  "where": "packages/core/src/courses/value-architect-companion.ts:509"
  },
  "Create a transformation backlog to support your transformation canvas.": {
   "fr": "Créez un carnet de transformation à l’appui de votre canevas de transformation.",
@@ -23117,7 +23333,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:509 packages/core/src/courses/value-architect-companion.ts:593"
+  "where": "packages/core/src/courses/value-architect-companion.ts:590 packages/core/src/courses/value-architect-companion.ts:696"
  },
  "Customize the PI planning event by including two separate ARTs in a single Business Context briefing together, then they separate into two different PI planning events.": {
   "fr": "Personnaliser l’événement PI Planning en réunissant deux ART distincts dans une seule présentation du contexte d’affaires, après quoi ils se séparent en deux événements PI Planning différents.",
@@ -23327,7 +23543,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:714"
+  "where": "packages/core/src/courses/value-architect-companion.ts:840"
  },
  "DATA FOR OKRs": {
   "fr": "DONNÉES POUR LES OKR",
@@ -23419,7 +23635,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:706"
+  "where": "packages/core/src/courses/value-architect-companion.ts:832"
  },
  "Data versus context": {
   "fr": "Les données face au contexte",
@@ -23557,7 +23773,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:143"
+  "where": "packages/core/src/courses/value-architect-companion.ts:144"
  },
  "Debt": {
   "fr": "Dette",
@@ -24339,7 +24555,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:992"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1118"
  },
  "Dependency": {
   "fr": "Dépendance",
@@ -24540,7 +24756,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:232"
+  "where": "packages/core/src/courses/value-architect-companion.ts:235"
  },
  "Design solution": {
   "fr": "",
@@ -24558,7 +24774,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:529"
+  "where": "packages/core/src/courses/value-architect-companion.ts:610"
  },
  "Design Thinking": {
   "fr": "Pensée design",
@@ -25861,7 +26077,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1134"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1260"
  },
  "Download the LPM Adoption Roadmap": {
   "fr": "Télécharger la feuille de route d’adoption de la LPM",
@@ -27597,13 +27813,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:667"
+  "where": "packages/core/src/courses/value-architect-companion.ts:793"
  },
  "Enter the Case & Align": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:470"
+  "where": "packages/core/src/courses/value-architect-companion.ts:548"
  },
  "Enterprise agility enablement": {
   "fr": "Accompagnement de l’agilité d’entreprise",
@@ -28563,7 +28779,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:797"
+  "where": "packages/core/src/courses/value-architect-companion.ts:923"
  },
  "Every scaling model in Trainyard is configuration: fork SAFe, rename levels and ceremonies, and the boards follow.": {
   "fr": "Chaque modèle de mise à l’échelle de Trainyard est une configuration : dupliquez SAFe, renommez les niveaux et les cérémonies, et les tableaux suivent.",
@@ -28744,7 +28960,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:550"
+  "where": "packages/core/src/courses/value-architect-companion.ts:651"
  },
  "Evidence needed": {
   "fr": "",
@@ -28756,7 +28972,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:709"
+  "where": "packages/core/src/courses/value-architect-companion.ts:835"
  },
  "Exactly one top level is needed, found {0}.": {
   "fr": "",
@@ -29154,7 +29370,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1092 packages/core/src/courses/value-architect-companion.ts:1096"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1218 packages/core/src/courses/value-architect-companion.ts:1222"
  },
  "Expected information gain per unit of cost and time (not framework-published).": {
   "fr": "",
@@ -29343,7 +29559,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:641 packages/core/src/courses/value-architect-companion.ts:925 packages/core/src/courses/value-architect-companion.ts:1077"
+  "where": "packages/core/src/courses/value-architect-companion.ts:767 packages/core/src/courses/value-architect-companion.ts:1051 packages/core/src/courses/value-architect-companion.ts:1203"
  },
  "Explore again": {
   "fr": "",
@@ -29566,7 +29782,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:660"
+  "where": "packages/core/src/courses/value-architect-companion.ts:786"
  },
  "Facilitating ART Events, Flow and DevOps": {
   "fr": "Animer les événements de l’ART, le flux et DevOps",
@@ -30381,7 +30597,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1155"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1281"
  },
  "Find an AI tool that can listen to you speaking and take summarizing notes, and instruct it to listen.": {
   "fr": "Trouvez un outil d’IA capable de vous écouter parler et de prendre des notes de synthèse, et demandez-lui d’écouter.",
@@ -30435,7 +30651,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:911"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1037"
  },
  "Find what would guarantee failure — then avoid it.": {
   "fr": "",
@@ -30531,7 +30747,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:820 packages/core/src/courses/value-architect-companion.ts:852"
+  "where": "packages/core/src/courses/value-architect-companion.ts:946 packages/core/src/courses/value-architect-companion.ts:978"
  },
  "First step": {
   "fr": "Première étape",
@@ -31180,7 +31396,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:233"
+  "where": "packages/core/src/courses/value-architect-companion.ts:236"
  },
  "For Jira or Azure DevOps sync: the site or organisation and the project or area path.": {
   "fr": "",
@@ -31192,7 +31408,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1068"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1194"
  },
  "For owners of TTC green, self-driving vehicles who use these vehicles for daily transportation the Green Compass is a comprehensive car and phone-based app that integrates real-time charging station information, optimizing green routes and curated recommendations for restaurants and amenities unlike other map applications our solution will offer eco-minded, personalized navigation features in one convenient app.": {
   "fr": "Pour les propriétaires de véhicules verts autonomes TTC qui utilisent ces véhicules pour leurs déplacements quotidiens, Green Compass est une application complète pour la voiture et le téléphone qui intègre l’information en temps réel sur les bornes de recharge, l’optimisation des itinéraires verts et des recommandations triées sur le volet de restaurants et de services. Contrairement aux autres applications de cartographie, notre solution offrira des fonctions de navigation personnalisées et écoresponsables dans une seule application pratique.",
@@ -34486,7 +34702,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:577"
+  "where": "packages/core/src/courses/value-architect-companion.ts:680"
  },
  "Human behaviors": {
   "fr": "Comportements humains",
@@ -35108,7 +35324,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:951"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1077"
  },
  "Implemented now… to support future functionality.": {
   "fr": "Mis en œuvre maintenant… pour soutenir de futures fonctionnalités.",
@@ -36274,7 +36490,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/foundations-companion.ts:146 packages/core/src/courses/foundations-companion.ts:1120"
+  "where": "packages/core/src/courses/foundations-companion.ts:146 packages/core/src/courses/foundations-companion.ts:1120 packages/core/src/courses/value-architect-companion.ts:332"
  },
  "Individual Activity (7 min) - Explore how different AI techniques solve real-world problems": {
   "fr": "",
@@ -36413,19 +36629,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:987"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1113"
  },
  "Ingrid — Head of Customer Care. She has seen the pain up close and wants it fixed.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:514 packages/core/src/courses/value-architect-companion.ts:598"
+  "where": "packages/core/src/courses/value-architect-companion.ts:595 packages/core/src/courses/value-architect-companion.ts:701"
  },
  "Ingrid and Jim attend all three reviews. Jen joins the Phase 3 value review.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1007"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1133"
  },
  "Initial Prompt": {
   "fr": "Requête initiale",
@@ -36600,7 +36816,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:165 packages/core/src/courses/value-architect-companion.ts:166 packages/core/src/courses/value-architect-companion.ts:248"
+  "where": "packages/core/src/courses/value-architect-companion.ts:167 packages/core/src/courses/value-architect-companion.ts:168 packages/core/src/courses/value-architect-companion.ts:257"
  },
  "Insights and evidence": {
   "fr": "",
@@ -37079,7 +37295,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:322"
+  "where": "packages/core/src/courses/value-architect-companion.ts:331"
  },
  "Invest in AI Innovation Pipeline, workflows, and platforms": {
   "fr": "Investir dans le pipeline d’innovation en IA, les flux de travail et les plateformes",
@@ -37779,7 +37995,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:519 packages/core/src/courses/value-architect-companion.ts:603"
+  "where": "packages/core/src/courses/value-architect-companion.ts:600 packages/core/src/courses/value-architect-companion.ts:706"
  },
  "Jira": {
   "fr": "",
@@ -38130,7 +38346,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:997"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1123"
  },
  "Keep as is, or describe the future…": {
   "fr": "Conserver tel quel, ou décrire l’avenir…",
@@ -38190,7 +38406,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:760 packages/core/src/courses/value-architect-companion.ts:782 packages/core/src/courses/value-architect-companion.ts:867"
+  "where": "packages/core/src/courses/value-architect-companion.ts:886 packages/core/src/courses/value-architect-companion.ts:908 packages/core/src/courses/value-architect-companion.ts:993"
  },
  "Keep track.": {
   "fr": "Gardez la trace.",
@@ -39138,7 +39354,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1127"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1253"
  },
  "LEADERSHIP": {
   "fr": "LEADERSHIP",
@@ -39657,13 +39873,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1012"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1138"
  },
  "Lena's duty lead handles a customer-workflow problem. Marco's on-call engineer handles a system outage.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1027"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1153"
  },
  "LENS": {
   "fr": "ANGLE",
@@ -41638,19 +41854,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:483"
+  "where": "packages/core/src/courses/value-architect-companion.ts:562"
  },
  "Meet Harbor Mobile": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:317"
+  "where": "packages/core/src/courses/value-architect-companion.ts:326"
  },
  "Meet the Stakeholders": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:488"
+  "where": "packages/core/src/courses/value-architect-companion.ts:569"
  },
  "Meets all four. Then what keeps it that way?": {
   "fr": "Remplit les quatre critères. Qu’est-ce qui permettra de le maintenir ?",
@@ -42326,7 +42542,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:802 packages/core/src/courses/value-architect-companion.ts:877"
+  "where": "packages/core/src/courses/value-architect-companion.ts:928 packages/core/src/courses/value-architect-companion.ts:1003"
  },
  "Monthly Steering": {
   "fr": "Comité de pilotage mensuel",
@@ -42459,7 +42675,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:159"
+  "where": "packages/core/src/courses/value-architect-companion.ts:160"
  },
  "Most answers are one keystroke away: press ? on any page inside Trainyard for the help on that page. When you need a person, here is who to reach and how.": {
   "fr": "",
@@ -42844,7 +43060,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:291"
+  "where": "packages/core/src/courses/value-architect-companion.ts:300"
  },
  "Name the {0}, Enter": {
   "fr": "Nommez l’élément ({0}), Entrée",
@@ -42898,7 +43114,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:222"
+  "where": "packages/core/src/courses/value-architect-companion.ts:225"
  },
  "Name the people, the format, and what you need from them when they see it": {
   "fr": "",
@@ -44500,7 +44716,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:368"
+  "where": "packages/core/src/courses/value-architect-companion.ts:429"
  },
  "No, not needed": {
   "fr": "Non, pas nécessaire",
@@ -44843,7 +45059,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:750"
+  "where": "packages/core/src/courses/value-architect-companion.ts:876"
  },
  "not ROAMed": {
   "fr": "",
@@ -45918,7 +46134,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1145"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1271"
  },
  "of working systems": {
   "fr": "des systèmes fonctionnels",
@@ -46972,7 +47188,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:772"
+  "where": "packages/core/src/courses/value-architect-companion.ts:898"
  },
  "Open the agent in a new tab ↗": {
   "fr": "",
@@ -46996,19 +47212,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1082"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1208"
  },
  "Open the blank Alignment Brief": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:646"
+  "where": "packages/core/src/courses/value-architect-companion.ts:772"
  },
  "Open the blank Value Blueprint Form": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:930"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1056"
  },
  "Open the board as {0} sees it": {
   "fr": "Ouvrir le tableau tel que {0} le voit",
@@ -47057,7 +47273,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:650 packages/core/src/courses/value-architect-companion.ts:934"
+  "where": "packages/core/src/courses/value-architect-companion.ts:776 packages/core/src/courses/value-architect-companion.ts:1060"
  },
  "Open the PI planning board: the backlog is already there. Plan, and the changes sync back.": {
   "fr": "",
@@ -47087,7 +47303,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1159"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1285"
  },
  "Open the workshop": {
   "fr": "",
@@ -47370,7 +47586,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:825 packages/core/src/courses/value-architect-companion.ts:887"
+  "where": "packages/core/src/courses/value-architect-companion.ts:951 packages/core/src/courses/value-architect-companion.ts:1013"
  },
  "Optimize for Outcome-Driven Flow": {
   "fr": "",
@@ -47412,7 +47628,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:332"
+  "where": "packages/core/src/courses/value-architect-companion.ts:357"
  },
  "Optimizes the flow of value from idea to customer, from discovery through delivery and release.": {
   "fr": "Optimise le flux de valeur de l’idée au client, de la découverte jusqu’à la livraison et la mise en service.",
@@ -47430,7 +47646,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:944 packages/core/src/courses/value-architect-companion.ts:948"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1070 packages/core/src/courses/value-architect-companion.ts:1074"
  },
  "Option": {
   "fr": "Option",
@@ -47466,7 +47682,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:726"
+  "where": "packages/core/src/courses/value-architect-companion.ts:852"
  },
  "Optional: Turn your transformation into a story": {
   "fr": "",
@@ -48785,6 +49001,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:89"
  },
+ "Part 2: Group Discussion": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:495"
+ },
  "Part of the development value stream": {
   "fr": "",
   "status": "new",
@@ -49690,7 +49912,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1002"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1128"
  },
  "PI": {
   "fr": "",
@@ -50418,7 +50640,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:632"
+  "where": "packages/core/src/courses/value-architect-companion.ts:758"
  },
  "Pick one approach": {
   "fr": "",
@@ -50437,7 +50659,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:227"
+  "where": "packages/core/src/courses/value-architect-companion.ts:230"
  },
  "Pick one or two attributes to focus on.": {
   "fr": "Choisissez un ou deux attributs sur lesquels vous concentrer.",
@@ -50449,7 +50671,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:301"
+  "where": "packages/core/src/courses/value-architect-companion.ts:310"
  },
  "Pick the connection type": {
   "fr": "Choisir le type de connexion",
@@ -52256,7 +52478,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:561"
+  "where": "packages/core/src/courses/value-architect-companion.ts:664"
  },
  "Preview": {
   "fr": "Aperçu",
@@ -52575,7 +52797,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:982"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1108"
  },
  "Process": {
   "fr": "Processus",
@@ -52990,7 +53212,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:736"
+  "where": "packages/core/src/courses/value-architect-companion.ts:862"
  },
  "Production sign-off": {
   "fr": "",
@@ -53977,7 +54199,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:992"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1118"
  },
  "Quietest for both markets together:": {
   "fr": "Les plus calmes pour les deux marchés réunis :",
@@ -54288,7 +54510,7 @@
  },
  "Read each scenario, then choose the single Responsibility Wheel responsibility a Value Architect should lead with and explain why. If two responsibilities fit, name the primary and the runner-up. Finish by selecting the scenario your group disagreed on most.": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/value-architect-companion.ts:27"
  },
@@ -54326,7 +54548,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1045"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1171"
  },
  "Read your scenario. Brainstorm three to five strategies to respond to the challenge.": {
   "fr": "Lisez votre scénario. Faites un remue-méninges pour trouver de trois à cinq stratégies permettant de relever le défi.",
@@ -54972,31 +55194,31 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/foundations-companion.ts:1078 packages/core/src/courses/value-architect-companion.ts:171 packages/core/src/courses/value-architect-companion.ts:631"
+  "where": "packages/core/src/courses/foundations-companion.ts:1078 packages/core/src/courses/value-architect-companion.ts:173 packages/core/src/courses/value-architect-companion.ts:757"
  },
  "Reflect — Ask Instead of Tell": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:259"
+  "where": "packages/core/src/courses/value-architect-companion.ts:268"
  },
  "Reflect — Coach at Their Level": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:254"
+  "where": "packages/core/src/courses/value-architect-companion.ts:263"
  },
  "Reflect — Hidden Capability": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:353"
+  "where": "packages/core/src/courses/value-architect-companion.ts:414"
  },
  "Reflect — Missing Skeptical Perspectives": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:358"
+  "where": "packages/core/src/courses/value-architect-companion.ts:419"
  },
  "Reflect and adjust": {
   "fr": "Réfléchir et ajuster",
@@ -55008,13 +55230,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:167"
+  "where": "packages/core/src/courses/value-architect-companion.ts:169"
  },
  "Reflect on hidden capability and missing perspectives, build a reusable prompt, and explore integration guidance.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:349"
+  "where": "packages/core/src/courses/value-architect-companion.ts:410"
  },
  "Reflect on how you are using AI": {
   "fr": "Réfléchir à votre utilisation de l’IA",
@@ -55032,7 +55254,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:627"
+  "where": "packages/core/src/courses/value-architect-companion.ts:753"
  },
  "Reflect on the executive behaviors you’ve observed. What shifts in mindset or interaction would enable these leaders to use facts collaboratively?": {
   "fr": "Réfléchissez aux comportements que vous avez observés chez les dirigeants. Quels changements d’état d’esprit ou d’interaction permettraient à ces dirigeants d’utiliser les faits de façon collaborative ?",
@@ -55050,7 +55272,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:250"
+  "where": "packages/core/src/courses/value-architect-companion.ts:259"
  },
  "Reflect on working as a team": {
   "fr": "Réfléchir au travail d’équipe",
@@ -55811,7 +56033,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:820 packages/core/src/courses/value-architect-companion.ts:852"
+  "where": "packages/core/src/courses/value-architect-companion.ts:946 packages/core/src/courses/value-architect-companion.ts:978"
  },
  "Repeat sales": {
   "fr": "Ventes répétées",
@@ -56054,7 +56276,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:306"
+  "where": "packages/core/src/courses/value-architect-companion.ts:315"
  },
  "Research spam protection": {
   "fr": "Explorer la protection anti-spam",
@@ -56205,7 +56427,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:898"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1024"
  },
  "Responding · Agree on decisions and actions": {
   "fr": "",
@@ -56543,7 +56765,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1111"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1237"
  },
  "Review this board": {
   "fr": "Revoir ce tableau",
@@ -56652,7 +56874,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:792"
+  "where": "packages/core/src/courses/value-architect-companion.ts:918"
  },
  "Risk reduction": {
   "fr": "",
@@ -57167,7 +57389,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1032"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1158"
  },
  "Row": {
   "fr": "",
@@ -57280,7 +57502,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1122"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1248"
  },
  "Run it live": {
   "fr": "Lancez-le en direct",
@@ -57786,13 +58008,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:765 packages/core/src/courses/value-architect-companion.ts:862"
+  "where": "packages/core/src/courses/value-architect-companion.ts:891 packages/core/src/courses/value-architect-companion.ts:988"
  },
  "Sam co-designs the checklist from week one (the veterans' credibility is the whole ballgame) · training happens on shift, not as homework · a flagged bad draft gets a visible fix within a week · the five pilot agents demo to the rest at week four.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:830 packages/core/src/courses/value-architect-companion.ts:892"
+  "where": "packages/core/src/courses/value-architect-companion.ts:956 packages/core/src/courses/value-architect-companion.ts:1018"
  },
  "Sam Ellis": {
   "fr": "Sam Ellis",
@@ -58492,43 +58714,43 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:684"
+  "where": "packages/core/src/courses/value-architect-companion.ts:810"
  },
  "Section 2: AI Solution": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:697"
+  "where": "packages/core/src/courses/value-architect-companion.ts:823"
  },
  "Section 3: Data Strategy": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:720"
+  "where": "packages/core/src/courses/value-architect-companion.ts:846"
  },
  "Section 4: Production Operations": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:744"
+  "where": "packages/core/src/courses/value-architect-companion.ts:870"
  },
  "Section 4: Production Ops + Case Coach Tension Scan": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:739"
+  "where": "packages/core/src/courses/value-architect-companion.ts:865"
  },
  "Section 5: Risk & Compliance": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:795"
+  "where": "packages/core/src/courses/value-architect-companion.ts:921"
  },
  "Section 6: Viability": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:813"
+  "where": "packages/core/src/courses/value-architect-companion.ts:939"
  },
  "Securely accessed": {
   "fr": "Accès sécurisé",
@@ -58650,6 +58872,12 @@
   "phase": "3",
   "where": "apps/web/app/methods/page.tsx:41"
  },
+ "See how Nia, Mateo, Priya, and Owen inventory Harbor Mobile's existing assets, then check their Essential Inventory Snapshot.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:341"
+ },
  "See How the Model Shifts": {
   "fr": "",
   "status": "course",
@@ -58721,6 +58949,18 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/components/landing.tsx:195"
+ },
+ "See what Harbor Mobile captured for reuse, and who owns keeping it current.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:380"
+ },
+ "See which existing capability Harbor Mobile switches on, and how it reshapes the workflow instead of just speeding it up.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:354"
  },
  "Seek to understand": {
   "fr": "Chercher à comprendre",
@@ -59039,7 +59279,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:537"
+  "where": "packages/core/src/courses/value-architect-companion.ts:637"
  },
  "Sense & Respond": {
   "fr": "",
@@ -59237,7 +59477,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1063"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1189"
  },
  "Set a password": {
   "fr": "",
@@ -59628,9 +59868,15 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:501"
  },
- "Share with the room: which level did you choose, which Success Factor did you select, and what coaching move did you design? What value does that move unlock—what changes because of it?": {
+ "Share with the room:": {
   "fr": "",
   "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:254"
+ },
+ "Share with the room: which level did you choose, which Success Factor did you select, and what coaching move did you design? What value does that move unlock—what changes because of it?": {
+  "fr": "",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/value-architect-companion.ts:243"
  },
@@ -59639,6 +59885,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/rte.ts:503"
+ },
+ "Share your one action — what's the smallest useful scope and which play did you pick?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:393"
  },
  "Share your plan": {
   "fr": "",
@@ -64733,7 +64985,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1140"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1266"
  },
  "Strengths": {
   "fr": "Forces",
@@ -64878,7 +65130,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:411"
+  "where": "packages/core/src/courses/value-architect-companion.ts:474"
  },
  "Submitted To: AI Risk Council": {
   "fr": "Soumis à : Conseil des risques liés à l’IA",
@@ -65382,7 +65634,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:427"
+  "where": "packages/core/src/courses/value-architect-companion.ts:490"
  },
  "Synthesizing team health survey data before I&A": {
   "fr": "Synthétiser les données de l’enquête sur la santé des équipes avant l’I&A",
@@ -65711,7 +65963,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:916"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1042"
  },
  "Take out": {
   "fr": "",
@@ -67076,19 +67328,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:296"
+  "where": "packages/core/src/courses/value-architect-companion.ts:305"
  },
  "The 90-Day Tracker is yours to keep — start one the day an initiative earns a proceed. Every course take-home arrives together at the end of Lesson 8.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1078"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1204"
  },
  "The acceptance test for that field is blunt: if a customer couldn't read it, it isn't a fallback yet. \"Graceful degradation\" fails. \"Route to a human\" fails. *\"I can't see your order right now; a person will reply within the hour\"* passes.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:745"
+  "where": "packages/core/src/courses/value-architect-companion.ts:871"
  },
  "The agent appears here once its public link is pasted.": {
   "fr": "",
@@ -67112,7 +67364,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:269"
+  "where": "packages/core/src/courses/value-architect-companion.ts:278"
  },
  "The AI-generated output": {
   "fr": "Le résultat généré par l’IA",
@@ -67161,13 +67413,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:673"
+  "where": "packages/core/src/courses/value-architect-companion.ts:799"
  },
  "The Alignment Brief and entry point — see the Value Blueprint Playbook (course take-home).": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:642"
+  "where": "packages/core/src/courses/value-architect-companion.ts:768"
  },
  "The API is running open: anyone who can reach it acts as an admin. Create the first user to turn authentication on.": {
   "fr": "",
@@ -67354,7 +67606,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:926"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1052"
  },
  "The Blue Ocean Strategist": {
   "fr": "",
@@ -67583,7 +67835,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1044"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1170"
  },
  "The Constraints Lover": {
   "fr": "",
@@ -67607,13 +67859,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:438"
+  "where": "packages/core/src/courses/value-architect-companion.ts:514"
  },
  "The Council You Are Building": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:390"
+  "where": "packages/core/src/courses/value-architect-companion.ts:451"
  },
  "the courts of Ontario, Canada": {
   "fr": "",
@@ -67685,7 +67937,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:755 packages/core/src/courses/value-architect-companion.ts:777 packages/core/src/courses/value-architect-companion.ts:857"
+  "where": "packages/core/src/courses/value-architect-companion.ts:881 packages/core/src/courses/value-architect-companion.ts:903 packages/core/src/courses/value-architect-companion.ts:983"
  },
  "The development value stream is how the bank builds and changes the systems behind that journey: identify the need, design, build and integrate, release and learn. Its KPIs are flow time, throughput and release quality.": {
   "fr": "",
@@ -67896,13 +68148,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:443"
+  "where": "packages/core/src/courses/value-architect-companion.ts:519"
  },
  "The hardest scenario": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:149"
+  "where": "packages/core/src/courses/value-architect-companion.ts:150"
  },
  "The head of the US Consumer Auto business unit has a new chief of staff, who has worked in a successful SAFe enterprise. This chief of staff doesn’t understand why it’s taking so long to adjust funding to a new strategic initiative.": {
   "fr": "Le dirigeant de l’unité d’affaires Automobiles grand public – États-Unis a un nouveau chef de cabinet, qui a travaillé dans une entreprise SAFe prospère. Ce chef de cabinet ne comprend pas pourquoi il faut autant de temps pour adapter le financement à une nouvelle initiative stratégique.",
@@ -67920,7 +68172,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:493"
+  "where": "packages/core/src/courses/value-architect-companion.ts:574"
  },
  "The implementation roadmap ·": {
   "fr": "La feuille de route de mise en œuvre ·",
@@ -68047,7 +68299,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:473"
+  "where": "packages/core/src/courses/value-architect-companion.ts:551"
  },
  "The LACE leader facilitates the Quarterly Portfolio Review and has asked these two leaders to work together to create the agenda for the meeting.": {
   "fr": "Le responsable du LACE anime la revue trimestrielle du portefeuille et a demandé à ces deux leaders de préparer ensemble l’ordre du jour de la réunion.",
@@ -68119,7 +68371,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:540"
+  "where": "packages/core/src/courses/value-architect-companion.ts:640"
  },
  "The map presents a user's flow through the product or service, so the team focuses on one key moment of the journey.": {
   "fr": "La carte présente le parcours d’un utilisateur dans le produit ou le service, pour que l’équipe se concentre sur un moment clé de ce parcours.",
@@ -68180,7 +68432,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:448"
+  "where": "packages/core/src/courses/value-architect-companion.ts:524"
  },
  "The most important thing I want to learn": {
   "fr": "La chose la plus importante que je veux apprendre",
@@ -68477,7 +68729,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:847"
+  "where": "packages/core/src/courses/value-architect-companion.ts:973"
  },
  "The prompt to paste into your GenAI tool": {
   "fr": "La requête à coller dans votre outil de GenAI",
@@ -68573,7 +68825,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:835"
+  "where": "packages/core/src/courses/value-architect-companion.ts:961"
  },
  "The right people and agents reach the right data, and no more.": {
   "fr": "",
@@ -68621,7 +68873,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:181"
+  "where": "packages/core/src/courses/value-architect-companion.ts:183"
  },
  "The RTE": {
   "fr": "Le RTE",
@@ -68723,7 +68975,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1099"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1225"
  },
  "The SCAMPER Bot": {
   "fr": "",
@@ -68892,7 +69144,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1039"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1165"
  },
  "The synthesis of every team's PI objectives. BV and ABV roll up from the team sheets below.": {
   "fr": "La synthèse des objectifs de PI de chaque équipe. BV et ABV remontent des fiches d’équipe ci-dessous.",
@@ -69050,13 +69302,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1017"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1143"
  },
  "The Value Blueprint Workshop": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:672"
+  "where": "packages/core/src/courses/value-architect-companion.ts:798"
  },
  "The value of ASPCs to CARS": {
   "fr": "La valeur des ASPC pour CARS",
@@ -69098,7 +69350,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:904"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1030"
  },
  "the virtual vehicle, simulated and validated": {
   "fr": "",
@@ -69188,7 +69440,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:498"
+  "where": "packages/core/src/courses/value-architect-companion.ts:579"
  },
  "The world today": {
   "fr": "",
@@ -69242,7 +69494,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:815"
+  "where": "packages/core/src/courses/value-architect-companion.ts:941"
  },
  "Then, as a group, ask the LLM to analyze the competitive landscape for CARS.": {
   "fr": "Ensuite, en groupe, demandez au LLM d’analyser le paysage concurrentiel de CARS.",
@@ -69357,7 +69609,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:172"
+  "where": "packages/core/src/courses/value-architect-companion.ts:174"
  },
  "Think about a recent AI tool you've used (ChatGPT, Netflix recommendations, etc.). What assumptions might that AI be making about you based on limited or biased data? Write down one example where \"garbage in, garbage out\" could impact a decision that matters to you personally or professionally.": {
   "fr": "",
@@ -69459,19 +69711,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:260"
+  "where": "packages/core/src/courses/value-architect-companion.ts:269"
  },
  "Think of a project kickoff where every head nodded—and the project still fell apart. What was never actually agreed? The scope? What “success” meant? Who gets to decide?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:478"
+  "where": "packages/core/src/courses/value-architect-companion.ts:556"
  },
  "Think of one person on your team who's stuck at their current fluency level. Which Success Factor would help them most, and what's your first coaching move this week?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:255"
+  "where": "packages/core/src/courses/value-architect-companion.ts:264"
  },
  "Thinking…": {
   "fr": "",
@@ -69586,7 +69838,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:967"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1093"
  },
  "This is the platform workspace; it has no plan. Customer workspaces are under the Support console.": {
   "fr": "",
@@ -69821,7 +70073,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:406"
+  "where": "packages/core/src/courses/value-architect-companion.ts:469"
  },
  "Three looks back": {
   "fr": "Trois regards en arrière",
@@ -71885,7 +72137,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:279 packages/core/src/courses/value-architect-companion.ts:283"
+  "where": "packages/core/src/courses/value-architect-companion.ts:288 packages/core/src/courses/value-architect-companion.ts:292"
  },
  "Unplanned": {
   "fr": "",
@@ -72271,7 +72523,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:847"
+  "where": "packages/core/src/courses/value-architect-companion.ts:973"
  },
  "Use the AI prompting template from Lesson 1. Compare: which goals are clearer, which are measurable, which would the team sign up for?": {
   "fr": "Utilisez le modèle de prompt de la leçon 1. Comparez : quels objectifs sont les plus clairs, lesquels sont mesurables, lesquels l’équipe accepterait-elle ?",
@@ -72295,7 +72547,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:439"
+  "where": "packages/core/src/courses/value-architect-companion.ts:515"
  },
  "Use the loyal app base to launch grocery delivery in the three metro areas": {
   "fr": "S’appuyer sur la base fidèle d’utilisateurs de l’application pour lancer la livraison d’épicerie dans les trois métropoles",
@@ -72743,7 +72995,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:311"
+  "where": "packages/core/src/courses/value-architect-companion.ts:320"
  },
  "Value Architect": {
   "fr": "Value Architect",
@@ -72834,7 +73086,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:664"
+  "where": "packages/core/src/courses/value-architect-companion.ts:790"
  },
  "Value proposition": {
   "fr": "Proposition de valeur",
@@ -73200,7 +73452,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:810"
+  "where": "packages/core/src/courses/value-architect-companion.ts:936"
  },
  "Vice President of Data Operations": {
   "fr": "Vice-président des opérations de données",
@@ -73556,7 +73808,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1117"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1243"
  },
  "Walk the group through your personalized roadmap — the phases you've planned, your key milestones, and your first concrete action step.": {
   "fr": "",
@@ -74481,6 +74733,12 @@
   "phase": "1",
   "where": "packages/core/src/classes.ts:617"
  },
+ "What business blind spots did the multi-agent audit reveal?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:504"
+ },
  "What can the RTE do to ensure key ART stakeholders attend the I&A?": {
   "fr": "Que peut faire le RTE pour s’assurer que les principales parties prenantes de l’ART participent à l’I&A ?",
   "status": "draft",
@@ -74601,11 +74859,23 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:1358"
  },
+ "What did the AI notice that your table missed?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:734"
+ },
  "What did the room say?": {
   "fr": "Qu’a dit la salle ?",
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/planning-views.tsx:915"
+ },
+ "What did you catch that it didn't? (political subtext, what's not there, the feel of the room)": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:738"
  },
  "What did you connect, and what flows between the RTE and it?": {
   "fr": "Qu’avez-vous connecté, et qu’est-ce qui circule entre le RTE et cet élément ?",
@@ -74713,7 +74983,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:449"
+  "where": "packages/core/src/courses/value-architect-companion.ts:525"
  },
  "What exactly do you want the AI to do?": {
   "fr": "Que voulez-vous exactement que l’IA fasse ?",
@@ -75463,7 +75733,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:454"
+  "where": "packages/core/src/courses/value-architect-companion.ts:530"
  },
  "What skills and experience do each of you bring from your years as an SPC?": {
   "fr": "Quelles compétences et quelle expérience chacun de vous apporte-t-il de ses années comme SPC ?",
@@ -75703,7 +75973,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:312"
+  "where": "packages/core/src/courses/value-architect-companion.ts:321"
  },
  "what value do they get?": {
   "fr": "quelle valeur en retire-t-il ?",
@@ -75711,11 +75981,17 @@
   "phase": "1",
   "where": "apps/web/components/planning-pages.tsx:507"
  },
+ "What value does it unlock?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:251"
+ },
  "What Value Does It Unlock?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:238"
+  "where": "packages/core/src/courses/value-architect-companion.ts:242"
  },
  "What was easier than expected?": {
   "fr": "Qu’est-ce qui a été plus facile que prévu ?",
@@ -75745,7 +76021,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:956"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1082"
  },
  "What we are missing about {0}": {
   "fr": "Ce qu’il nous manque au sujet de {0}",
@@ -75913,7 +76189,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1051"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1177"
  },
  "What work might you need to do to bring them into alignment?": {
   "fr": "Quel travail pourriez-vous devoir faire pour les amener à s’aligner ?",
@@ -76021,7 +76297,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1104"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1230"
+ },
+ "What's worth capturing for reuse, where could it live, and who could own the first version?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:375"
+ },
+ "What's your first concrete step — specific enough to put on a calendar?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:397"
  },
  "What&apos;s in it for them? (WIIFM)": {
   "fr": "",
@@ -76051,7 +76339,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:545"
+  "where": "packages/core/src/courses/value-architect-companion.ts:645"
  },
  "When it’s the right solution": {
   "fr": "Quand c’est la bonne solution",
@@ -76159,13 +76447,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:444"
+  "where": "packages/core/src/courses/value-architect-companion.ts:520"
  },
  "Where did two responsibilities overlap? How did you decide which one should lead?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:155"
+  "where": "packages/core/src/courses/value-architect-companion.ts:156"
  },
  "Where do I have opportunities to go further, experiment more, and build new habits with AI?": {
   "fr": "Où ai-je des occasions d’aller plus loin, d’expérimenter davantage et de créer de nouvelles habitudes avec l’IA ?",
@@ -76237,7 +76525,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:359"
+  "where": "packages/core/src/courses/value-architect-companion.ts:420"
  },
  "Where is your board?": {
   "fr": "",
@@ -76267,7 +76555,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:154"
+  "where": "packages/core/src/courses/value-architect-companion.ts:155"
  },
  "Where should we apply automation to improve our DevOps pipeline?": {
   "fr": "",
@@ -76323,17 +76611,23 @@
   "phase": "2",
   "where": "packages/core/src/outcomes.ts:132"
  },
+ "Where would you look, or whom would you ask, to find out what your team already has?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:336"
+ },
  "Where’s the Value Hiding?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:286"
+  "where": "packages/core/src/courses/value-architect-companion.ts:295"
  },
  "Where's the Value in AI? - BCG": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:189"
+  "where": "packages/core/src/courses/value-architect-companion.ts:191"
  },
  "Which": {
   "fr": "Quel",
@@ -76413,6 +76707,18 @@
   "phase": "1",
   "where": "apps/web/components/studio-views-rte.tsx:91"
  },
+ "Which existing AI-enabled workflow could you check for one efficiency or quality gain, and what measure would prove it improved?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:362"
+ },
+ "Which existing tool would you re-examine, and how would you test whether it changes the workflow rather than merely speeding up one step?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:349"
+ },
  "Which factor can you start practicing in the next 30 days?": {
   "fr": "Quel facteur pouvez-vous commencer à mettre en pratique dans les 30 prochains jours ?",
   "status": "draft",
@@ -76448,6 +76754,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/leading-safe.ts:441 packages/core/src/courses/popm.ts:302"
+ },
+ "Which level, which Success Factor, what move?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:247"
  },
  "Which of the AI's suggestions felt the most 'disruptive' to how you currently work, and what is stopping you from doing it that way today?": {
   "fr": "",
@@ -76495,7 +76807,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:160"
+  "where": "packages/core/src/courses/value-architect-companion.ts:161"
  },
  "Which responsibility would be hardest in your organization?": {
   "fr": "Quelle responsabilité serait la plus difficile dans votre organisation ?",
@@ -76513,7 +76825,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:150"
+  "where": "packages/core/src/courses/value-architect-companion.ts:151"
  },
  "Which scenario was the hardest call?": {
   "fr": "",
@@ -76526,6 +76838,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/value-architect-companion.ts:37 packages/core/src/courses/value-architect-companion.ts:53 packages/core/src/courses/value-architect-companion.ts:69"
+ },
+ "Which stakeholder did you mark ASYNC that another table marked LIVE? Defend it.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:625"
  },
  "Which sync events the class is leaning on": {
   "fr": "Les événements de synchronisation sur lesquels les participants s’appuient",
@@ -76646,6 +76964,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/lib/help.ts:222"
+ },
+ "Who changed their entry point after discovery — why?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:742"
  },
  "Who counts": {
   "fr": "",
@@ -76815,6 +77139,12 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:2869"
  },
+ "Who will you involve first, and when?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:401"
+ },
  "Who will you send this to? When?": {
   "fr": "",
   "status": "course",
@@ -76826,6 +77156,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:1048"
+ },
+ "Who's on your map that wasn't in the scenario's obvious cast?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:621"
  },
  "Whole lesson": {
   "fr": "Toute la leçon",
@@ -77071,7 +77407,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:545"
+  "where": "packages/core/src/courses/value-architect-companion.ts:645"
  },
  "Why this outcome, for whom": {
   "fr": "Pourquoi ce résultat, pour qui",
@@ -77536,7 +77872,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:218"
+  "where": "packages/core/src/courses/value-architect-companion.ts:221"
  },
  "Work, top to bottom": {
   "fr": "",
@@ -77879,7 +78215,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:478"
+  "where": "packages/core/src/courses/value-architect-companion.ts:556"
  },
  "Write down the step-by-step process for making your favorite sandwich:": {
   "fr": "",
@@ -78159,7 +78495,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:524 packages/core/src/courses/value-architect-companion.ts:608"
+  "where": "packages/core/src/courses/value-architect-companion.ts:605 packages/core/src/courses/value-architect-companion.ts:711"
  },
  "You also have the LACE Transformation Backlog below. It includes items from the Transformation Canvas but has not yet been updated after the recent Customizing SAFe workshop.": {
   "fr": "Vous disposez aussi du carnet de transformation du LACE ci-dessous. Il comprend des éléments du canevas de transformation, mais n’a pas encore été mis à jour après le récent atelier de personnalisation de SAFe.",
@@ -78323,7 +78659,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:206"
+  "where": "packages/core/src/courses/value-architect-companion.ts:208"
  },
  "You decide which Azure DevOps state each board state writes; the board suggests a mapping to start from.": {
   "fr": "",
@@ -78371,7 +78707,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1056"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1182"
  },
  "You host your own tools, or want to be able to: one Docker Compose, Apache-2.0, every feature.": {
   "fr": "",
@@ -78491,7 +78827,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:211"
+  "where": "packages/core/src/courses/value-architect-companion.ts:213"
  },
  "You've been in this role for two months, and an SPC for five years": {
   "fr": "Vous occupez ce rôle depuis deux mois et vous êtes SPC depuis cinq ans",
@@ -78583,6 +78919,12 @@
   "phase": "1",
   "where": "apps/web/components/classroom.tsx:150"
  },
+ "Your council is deadlocked: the Business agent sees clear ROI, and the Ethical & Human agent flags a risk of real harm. As the Value Architect, what single question do you ask the room to move from conflict to a productive path forward?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/value-architect-companion.ts:536"
+ },
  "Your course decks": {
   "fr": "Vos supports de cours",
   "status": "draft",
@@ -78599,7 +78941,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1155"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1281"
  },
  "Your email is your sign-in and the address for receipts. No newsletter, no resale.": {
   "fr": "",
@@ -78635,7 +78977,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:378"
+  "where": "packages/core/src/courses/value-architect-companion.ts:439"
  },
  "Your first month was refunded on": {
   "fr": "",
@@ -78690,7 +79032,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:342"
+  "where": "packages/core/src/courses/value-architect-companion.ts:383"
  },
  "your name": {
   "fr": "",
@@ -78906,13 +79248,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1115"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1241"
  },
  "Your Value Architect Toolkit": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/value-architect-companion.ts:1132"
+  "where": "packages/core/src/courses/value-architect-companion.ts:1258"
  },
  "Your value stream": {
   "fr": "Votre flux de valeur",
