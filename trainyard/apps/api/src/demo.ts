@@ -9,7 +9,7 @@ import type { Tenants } from "./tenants.js";
 export const DEMO_KEY = "demo";
 const SYSTEM: Principal = { userId: "system", name: "Demo setup", role: "admin", anonymous: false, workspaceId: "", platformAdmin: true };
 /** Raise when the seed changes: the demo's boards are rebuilt on the next start. */
-const SEED = 4;
+const SEED = 5;
 
 const HEXES = ["Is it time to adjust Lean budgets?", "Communication is hard", "Develop a transformation roadmap", "Do we have the metrics we need?", "Green Compass is not reliable", "Executive culture clash", "Portfolio structure pros and cons"];
 const HEX_AT: [number, number][] = [[2, 1], [3, 1], [3, 2], [2, 2], [1, 2], [4, 1], [2, 3]];

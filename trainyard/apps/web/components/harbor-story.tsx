@@ -8,6 +8,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { HARBOR_ORIENTATION as O, HARBOR_PEOPLE as P, HARBOR_PLAYS, type HarborSpeaker } from "@trainyard/core";
+import { ValueMaxBoard } from "@/components/value-max";
 
 type St = Record<string, unknown>;
 type Op = (change: { key: string; op: "set"; value: unknown }) => void;
@@ -108,7 +109,7 @@ export function HarborStory({ config, st, op, readOnly }: { config: Record<strin
   const only = str(config.only), play = HARBOR_PLAYS.find((x) => x.id === only);
   const shots: Shot[] = useMemo(() => (play ? [{ kind: "picture", id: play.id, title: play.picture, caption: [play.caption], secs: 6 } as Shot, ...play.lines.map(([who, text], n): Shot => ({ kind: "line", who, text, n, secs: Math.max(3, text.length * 0.055) }))] : ORIENT), [play]);
   const c = play ? MOVE_C[play.id]! : "#16201F";
-  const [at, setAt] = useState(0), [playing, setPlaying] = useState(false), [t, setT] = useState(0), [script, setScript] = useState(false);
+  const [at, setAt] = useState(0), [playing, setPlaying] = useState(false), [t, setT] = useState(0), [script, setScript] = useState(false), [form, setForm] = useState(false);
   const shot = shots[Math.min(at, shots.length - 1)]!;
   useEffect(() => {
     if (!playing) return;
@@ -185,6 +186,15 @@ export function HarborStory({ config, st, op, readOnly }: { config: Record<strin
           <span>{q.text}</span>
           <textarea className="vm-in" rows={4} value={v} disabled={readOnly} placeholder="Your answer" aria-label={q.title ?? q.text} onChange={(e) => setV(e.target.value)} onBlur={() => v !== saved && op({ key: "answer", op: "set", value: v.trim() || null })} />
         </label>
+      ) : null}
+      {config.form ? (
+        <section className="hb-form">
+          <header>
+            <div><span className="ex-mono">See the blank form</span><b>Value Maximization Form</b><p>Preview the blank form that Harbor Mobile’s completed example fills out across Inventory, Activate, Optimize, and Centralize. Use it later with a workflow from your own organization.</p></div>
+            <button className="po-btn" aria-expanded={form} onClick={() => setForm(!form)}>{form ? "Close the form" : "Open the Value Maximization Form"}</button>
+          </header>
+          {form ? <ValueMaxBoard config={{}} st={st} op={op} readOnly={readOnly} /> : null}
+        </section>
       ) : null}
       <div className="hb-people">{TEAM.map((w) => (<div key={w} style={{ ["--pc" as string]: P[w].color }}><Face who={w} size={48} /><span><b>{P[w].full}</b><small>{P[w].role}</small><em>{P[w].about}</em></span></div>))}</div>
     </div>

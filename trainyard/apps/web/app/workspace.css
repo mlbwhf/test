@@ -1860,3 +1860,6 @@ input.cv2-voice:focus-visible { outline: 3px solid #f5b83d; border-color: transp
 @media (max-width: 700px) { .hb-stage { aspect-ratio: 3 / 4; } .hb-flowline, .hb-team, .hb-inv { grid-template-columns: 1fr 1fr; overflow: auto; } .hb-problems, .hb-reads { grid-template-columns: 1fr; overflow: auto; } .hb-seat small { display: none; } .hb-lib { grid-template-columns: 1fr; } .hb-split { grid-template-columns: 1fr; grid-template-rows: auto; } .hb-split svg { display: none; } .hb-src, .hb-path { grid-column: 1; grid-row: auto; } }
 @media (prefers-reduced-motion: reduce) { .hb-film *, .hb-film *::before { animation-duration: 0.01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
 .hb-path b, .hb-path small { position: relative; z-index: 1; } .hb-path i { top: auto; bottom: 6px; height: 6px; opacity: 0.7; }
+
+.hb-form { border: 2px solid #0d1815; border-radius: 14px; padding: 14px 16px; background: #fff; display: grid; gap: 12px; } .hb-form > header { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; } .hb-form > header > div { display: grid; gap: 3px; max-width: 70ch; } .hb-form b { font-size: 17px; } .hb-form p { margin: 0; font-size: 14.5px; line-height: 1.45; color: #4A5654; }
+.hb-form .ex-board { padding: 0; background: none; border: 0; box-shadow: none; }

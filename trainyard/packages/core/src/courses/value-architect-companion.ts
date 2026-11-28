@@ -328,7 +328,8 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
        "items": [],
        "board": "va-harbor",
        "config": {
-        "prompt": "Watch how Nia, Mateo and Priya maximize the value of AI Harbor Mobile already owns — one workflow, four moves."
+        "prompt": "Watch how Nia, Mateo and Priya maximize the value of AI Harbor Mobile already owns — one workflow, four moves.",
+        "form": true
        }
       },
       {
@@ -417,15 +418,6 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "title": "Capture your First Centralize Move",
          "text": "What's worth capturing for reuse, where could it live, and who could own the first version?"
         }
-       }
-      },
-      {
-       "title": "Value Maximization Worksheet",
-       "kind": "Working document",
-       "items": [],
-       "board": "va-vmax",
-       "config": {
-        "prompt": "Run a value maximization pass. Fill this out each time you maximize the value of AI you already own. Carry one real workflow through all four moves — Inventory → Activate → Optimize → Centralize — and you'll leave with a concrete play you can run and reuse."
        }
       },
       {
