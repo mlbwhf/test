@@ -75,9 +75,10 @@ function Add({ onAdd, hint, label }: { onAdd: (t: string) => void; hint: string;
 const Face = ({ id, size = 64 }: { id: string; size?: number }) => <img className="bs-face" src={IMG(id)} alt="" width={size} height={size} style={{ width: size, height: size }} />;
 
 // ---- a small film player: shots of picture + words ---------------------------------------------
-type Shot = { title: string; secs: number; view: ReactNode; caption?: string[] };
-function Film({ shots, label }: { shots: Shot[]; label: string }) {
-  const [at, setAt] = useState(0), [playing, setPlaying] = useState(false), [t, setT] = useState(0);
+type Shot = { title: string; secs: number; view: ReactNode; caption?: string[]; stop?: { ask: string; body: ReactNode; done?: boolean } };
+/** An interactive video: shots play in turn; a shot with a stop pauses when it ends and asks the table something. */
+function Film({ shots, label, color = "#0b6b6b" }: { shots: Shot[]; label: string; color?: string }) {
+  const [at, setAt] = useState(0), [playing, setPlaying] = useState(false), [t, setT] = useState(0), [asking, setAsking] = useState(false);
   const s = shots[at]!;
   useEffect(() => {
     if (!playing) return;
@@ -85,32 +86,50 @@ function Film({ shots, label }: { shots: Shot[]; label: string }) {
     const id = window.setInterval(() => {
       const el = (Date.now() - start) / 1000;
       if (el < s.secs) return setT(el);
+      if (s.stop) { setPlaying(false); setT(s.secs); setAsking(true); return; }
       if (at < shots.length - 1) { setAt(at + 1); setT(0); } else { setPlaying(false); setT(s.secs); }
     }, 100);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, at]);
-  const go = (n: number) => (setAt(Math.max(0, Math.min(shots.length - 1, n))), setT(0));
-  const end = at === shots.length - 1 && t >= s.secs;
+  const go = (n: number) => (setAt(Math.max(0, Math.min(shots.length - 1, n))), setT(0), setAsking(false));
+  const next = () => (at < shots.length - 1 ? (go(at + 1), setPlaying(true)) : (setAsking(false), setPlaying(false)));
+  const end = at === shots.length - 1 && t >= s.secs && !asking;
+  const stops = shots.filter((x) => x.stop).length, answered = shots.filter((x) => x.stop?.done).length;
   return (
-    <figure className="hb-film bs-film" style={{ ["--c" as string]: "#0b6b6b" }}>
-      <header className="hb-head"><span className="ex-mono">{label}</span><h3>{s.title}</h3></header>
-      <div className="hb-stage bs-stage" key={at}>{s.view}</div>
+    <figure className="hb-film bs-film" style={{ ["--c" as string]: color }}>
+      <header className="hb-head"><span className="ex-mono">{label}{stops ? ` · interactive · ${answered} of ${stops} answered` : ""}</span><h3>{s.title}</h3></header>
+      <div className="hb-stage bs-stage" key={at}>
+        {s.view}
+        {asking && s.stop ? (
+          <div className="bs-stop" role="dialog" aria-label={s.stop.ask}>
+            <span className="ex-mono">Your turn · the video waits for you</span>
+            <b>{s.stop.ask}</b>
+            <div className="bs-stopbody">{s.stop.body}</div>
+            <div className="bs-stopacts"><button className="po-btn plain" onClick={() => (setAsking(false), setT(0), setPlaying(true))}>↺ Replay this part</button><button className="po-btn" onClick={next}>{at < shots.length - 1 ? "Continue ▶" : "Done"}</button></div>
+          </div>
+        ) : null}
+      </div>
       <figcaption className="hb-cap" key={`c${at}`}>{(s.caption ?? []).map((l, i) => (<p key={i} style={{ ["--i" as string]: i }}>{l}</p>))}</figcaption>
       <div className="hb-controls">
         <button className="hb-nav" aria-label="Back" onClick={() => go(at - 1)} disabled={at === 0}>‹</button>
-        <button className="hb-play-btn" aria-label={playing ? "Pause" : end ? "Replay" : "Play"} onClick={() => (end ? (go(0), setPlaying(true)) : setPlaying(!playing))}>{playing ? "❚❚" : end ? "↺" : "▶"}</button>
+        <button className="hb-play-btn" aria-label={playing ? "Pause" : end ? "Replay" : "Play"} onClick={() => (end ? (go(0), setPlaying(true)) : asking ? next() : setPlaying(!playing))}>{playing ? "❚❚" : end ? "↺" : "▶"}</button>
         <button className="hb-nav" aria-label="Next" onClick={() => go(at + 1)} disabled={at === shots.length - 1}>›</button>
-        <div className="hb-track">{shots.map((x, i) => (<button key={i} className={`picture${i === at ? " on" : ""}`} style={{ ["--pc" as string]: "#8accce" }} onClick={() => go(i)} aria-label={x.title}><i style={{ width: i < at ? "100%" : i === at ? `${Math.min(100, (t / x.secs) * 100)}%` : "0%" }} /></button>))}</div>
+        <div className="hb-track">{shots.map((x, i) => (<button key={i} className={`picture${i === at ? " on" : ""}${x.stop ? " stopmark" : ""}${x.stop?.done ? " done" : ""}`} style={{ ["--pc" as string]: "#8accce" }} onClick={() => go(i)} aria-label={x.stop ? `${x.title} (asks you something)` : x.title}><i style={{ width: i < at ? "100%" : i === at ? `${Math.min(100, (t / x.secs) * 100)}%` : "0%" }} /></button>))}</div>
         <span className="hb-count">{at + 1}/{shots.length}</span>
       </div>
     </figure>
   );
 }
+/** One-tap choice inside a stop. */
+function Choice({ k, st, op, readOnly, options }: { k: string; st: St; op: Op; readOnly: boolean; options: string[] }) {
+  const v = str(st[k]);
+  return <div className="bs-choice" role="radiogroup">{options.map((o) => (<button key={o} role="radio" aria-checked={v === o} disabled={readOnly} onClick={() => op({ key: k, op: "set", value: v === o ? null : o })}>{o}</button>))}</div>;
+}
 const Pic = ({ src, children }: { src: string; children?: ReactNode }) => (<><img className="bs-pic" src={IMG(src)} alt="" />{children}</>);
 
 // ---- the parts ----------------------------------------------------------------------------------
-function Meet() {
+function Meet({ st, op, readOnly }: { st: St; op: Op; readOnly: boolean }) {
   return (
     <Film label="Case entry · Brightside" shots={[
       { title: "You are Brightside’s Value Architect", secs: 12, view: <Pic src="store" />, caption: ["Brightside is an online home-goods retailer. You have been asked to help the company understand a customer-support problem and prepare the right people for a decision.", "Start with the situation as it is today. Do not design the solution yet. Your first job is to understand how the work happens, where customers and employees feel the pain, and what Brightside has already tried."] },
@@ -124,14 +143,14 @@ function Meet() {
           </div>
           <div className="bs-q">Which answer can Brightside stand behind?</div>
         </div>
-      ), caption: ["An agent finds two help pages. Neither page clearly shows who owns the policy. The agent must work out which answer Brightside can stand behind."] },
+      ), caption: ["An agent finds two help pages. Neither page clearly shows who owns the policy. The agent must work out which answer Brightside can stand behind."], stop: { ask: "Which answer would your table stand behind?", done: !!str(st["meet:policy"]), body: <Choice k="meet:policy" st={st} op={op} readOnly={readOnly} options={["The older page: the customer pays", "The newer page: Brightside covers it", "Neither yet: first find who owns the policy"]} /> } },
       { title: "Example: The bot that answered nothing", secs: 13, view: (
         <div className="bs-chat">
           <p className="cust" style={{ ["--i" as string]: 0 }}><b>Customer</b>“Tracking says my package was delivered, but it is not here. What should I do?”</p>
           <p className="bot" style={{ ["--i" as string]: 1 }}><b>Previous bot</b>“Thank you for contacting Brightside. Please review our shipping policy for more information.”</p>
           <p className="cust again" style={{ ["--i" as string]: 2 }}><b>Customer</b>… contacts Brightside again.</p>
         </div>
-      ), caption: ["The customer still has no answer and must contact Brightside again. That is why the team does not trust automation simply because it responds quickly. Any new idea must help agents give better answers—not just send messages faster."] },
+      ), caption: ["The customer still has no answer and must contact Brightside again. That is why the team does not trust automation simply because it responds quickly. Any new idea must help agents give better answers—not just send messages faster."], stop: { ask: "What must any new idea do that the old bot did not?", done: !!str(st["meet:bot"]), body: <Text k="meet:bot" st={st} op={op} readOnly={readOnly} rows={2} label="What a new idea must do differently" /> } },
       { title: "Three important facts", secs: 10, view: (
         <div className="bs-facts">{["The current workflow is fragmented", "A small group of questions creates much of the volume", "The team has good reason to distrust weak automation"].map((f, i) => (<div key={f} style={{ ["--i" as string]: i }}><b>{i + 1}</b>{f}</div>))}</div>
       ), caption: ["As the Value Architect, you now have three important facts. These facts will help you shape the Alignment Brief later."] },
@@ -143,12 +162,20 @@ function Roster({ st, op, readOnly }: { st: St; op: Op; readOnly: boolean }) {
   const [sel, setSel] = useState<string | null>(null);
   const p = BS_PEOPLE.find((x) => x.id === sel);
   const noted = (id: string) => ["know", "own", "change"].filter((k) => str(st[`who:${id}:${k}`])).length;
+  const key = (st["people:key"] && typeof st["people:key"] === "object" ? st["people:key"] : {}) as Record<string, boolean>;
+  const shots: Shot[] = [
+    ...BS_PEOPLE.map((x): Shot => ({ title: `${x.name} · ${x.tag}`, secs: 6.5, view: (<div className="bs-meet" style={{ ["--pc" as string]: x.c }}><Face id={x.id} size={170} /><div><span className="ex-mono">{x.tag}</span><b>{x.name}</b><p>{x.about}</p></div></div>) })),
+    { title: "Who do you most need to understand?", secs: 3, view: (<div className="bs-crowd">{BS_PEOPLE.map((x, i) => (<span key={x.id} style={{ ["--i" as string]: i }}><Face id={x.id} size={74} /><small>{x.name}</small></span>))}</div>), stop: { ask: "Before the workshop, which three people does your table most need to understand?", done: Object.values(key).filter(Boolean).length >= 3, body: (
+      <div className="bs-pickfaces">{BS_PEOPLE.map((x) => (<button key={x.id} aria-pressed={!!key[x.id]} disabled={readOnly || (!key[x.id] && Object.values(key).filter(Boolean).length >= 3)} onClick={() => op({ key: "people:key", op: "set", value: { ...key, [x.id]: !key[x.id] } })}><Face id={x.id} size={46} /><small>{x.name}</small></button>))}</div>
+    ) } },
+  ];
   return (
     <>
+      <Film label="Case roster · Meet the People Behind the Decision" shots={shots} color="#6b2a6b" />
       <div className="bs-lede"><span className="ex-mono">Case roster</span><b>Meet the People Behind the Decision</b><p>Before you decide who belongs in the workshop, understand the people involved. Some know how the work happens. Some own a decision. Others will live with the result. As you read each profile, ask three simple questions: What do they know? What do they own? What would change for them?</p></div>
       <div className="bs-roster">
         {BS_PEOPLE.map((x, i) => (
-          <button key={x.id} className={`bs-person${sel === x.id ? " on" : ""}`} style={{ ["--pc" as string]: x.c, ["--i" as string]: i }} onClick={() => setSel(sel === x.id ? null : x.id)} aria-pressed={sel === x.id}>
+          <button key={x.id} className={`bs-person${sel === x.id ? " on" : ""}${key[x.id] ? " key" : ""}`} style={{ ["--pc" as string]: x.c, ["--i" as string]: i }} onClick={() => setSel(sel === x.id ? null : x.id)} aria-pressed={sel === x.id}>
             <Face id={x.id} size={84} />
             <b>{x.name}</b><small>{x.tag}</small>
             <span className="bs-dots" aria-label={`${noted(x.id)} of 3 noted`}>{[0, 1, 2].map((k) => (<i key={k} className={k < noted(x.id) ? "on" : ""} />))}</span>
@@ -185,16 +212,16 @@ function Idea({ st, op, readOnly }: { st: St; op: Op; readOnly: boolean }) {
             <div className="can"><b>Could</b>{["draft a reply", "show its source", "wait for human approval"].map((x, i) => (<span key={x} style={{ ["--i" as string]: i }}>✓ {x}</span>))}</div>
             <div className="cannot"><b>Could not</b>{["issue a refund", "change an order", "guess when information is missing", "send a reply on its own"].map((x, i) => (<span key={x} style={{ ["--i" as string]: i + 3 }}>✕ {x}</span>))}</div>
           </div>
-        ), caption: ["The idea is to help agents spend less time searching and more time checking the facts, policy, promise, and tone."] },
+        ), caption: ["The idea is to help agents spend less time searching and more time checking the facts, policy, promise, and tone."], stop: { ask: "Which limit still needs to be agreed before anyone builds this?", done: !!str(st["idea:limits"]), body: <Text k="idea:limits" st={st} op={op} readOnly={readOnly} rows={2} label="The limits that still need to be agreed" /> } },
         { title: "What Ingrid saw on Friday", secs: 15, view: (
           <Pic src="friday"><div className="bs-overlay bs-clock"><b>12:00</b><small>minutes for a clear two-line answer</small><div>{["Email", "Order record", "Help page 1", "Help page 2", "Help page 3", "Previous reply"].map((w, i) => (<span key={w} style={{ ["--i" as string]: i }}>{w}</span>))}</div></div></Pic>
         ), caption: ["On Friday, Ingrid sat beside Sam. To answer one simple return question, he opened the email, the order record, three help pages, and a previous reply. Twelve minutes later, he had written a clear two-line answer.", "Ingrid did not see a slow employee. She saw a capable employee working around scattered information. She also saw the risk: one outdated help page could become a company promise."] },
         { title: "“Customers don’t leave because the answer was no.”", secs: 9, view: (
           <div className="bs-quote"><Face id="ingrid" size={110} /><blockquote>“Customers don’t leave because the answer was no. They leave because it took two days and sounded like a machine.”<cite>Ingrid, Head of Customer Care</cite></blockquote></div>
-        ), caption: ["That is why Ingrid is championing the idea. She wants to put trustworthy information in front of the person making the decision—not remove that person’s judgment."] },
+        ), caption: ["That is why Ingrid is championing the idea. She wants to put trustworthy information in front of the person making the decision—not remove that person’s judgment."], stop: { ask: "In one line: what outcome do people actually want?", done: !!str(st["idea:outcome"]), body: <Text k="idea:outcome" st={st} op={op} readOnly={readOnly} rows={2} label="The outcome people want" /> } },
         { title: "Arthur made a promise; Jim owns the gate", secs: 15, view: (
           <Pic src="pressure"><div className="bs-overlay bs-gate"><blockquote>“Every customer gets a real answer within the hour.”<cite>Arthur, CEO, to the board</cite></blockquote><div className="bs-checks"><b>Jim needs evidence that the assistant…</b>{["uses current information", "fails safely", "keeps a person in control", "produces results the team can monitor"].map((x, i) => (<span key={x} style={{ ["--i" as string]: i }}>☐ {x}</span>))}</div></div></Pic>
-        ), caption: ["Arthur told the board that every customer should receive a real answer within one hour. He wants visible progress before Brightside’s busy season. Jim, the COO, makes the final production decision.", "As the Value Architect, your job is to make the pressure visible without letting it replace evidence."] },
+        ), caption: ["Arthur told the board that every customer should receive a real answer within one hour. He wants visible progress before Brightside’s busy season. Jim, the COO, makes the final production decision.", "As the Value Architect, your job is to make the pressure visible without letting it replace evidence."], stop: { ask: "Name the pressure shaping the decision — and the evidence Jim will still need.", done: !!str(st["idea:pressure"]), body: <><Text k="idea:pressure" st={st} op={op} readOnly={readOnly} rows={2} label="The pressure shaping the decision" hint="The pressure" /><Text k="idea:evidence" st={st} op={op} readOnly={readOnly} rows={2} label="The evidence behind the idea" hint="The evidence" /></> } },
       ]} />
       <section className="bs-listen">
         <span className="ex-mono">As the Value Architect, you are listening for</span>
@@ -210,6 +237,11 @@ function Workshop({ st }: { st: St }) {
   const done = [true, true, !!(rows(st, "in").length || rows(st, "out").length || rows(st, "nd").length), !!Object.keys((st.room as object) ?? {}).length, !!(str(st["ev:pick"]) || str(st["ev:change"])), !!str(st.entry)];
   return (
     <>
+      <Film label="From case to working session" color="#b78a12" shots={[
+        { title: "Prepare the Room Before the Blueprint Workshop", secs: 11, view: <Pic src="workshop" />, caption: ["You now understand the current situation, the people involved, the proposed idea, and the pressure behind it. Your next step is to turn what you know into an Alignment Brief. The brief prepares the workshop. It does not decide the solution."] },
+        { title: "Lesson 6 · The Value Blueprint Is Filled Together", secs: 12, view: (<div className="bs-crowd four">{([["ingrid", "brings the customer problem"], ["marco", "knows the systems and data"], ["rosa", "knows the rules"], ["sam", "knows how the work really happens"]] as const).map(([id, w], i) => (<span key={id} style={{ ["--i" as string]: i * 2 }}><Face id={id} size={110} /><small><b>{BS_PEOPLE.find((y) => y.id === id)!.name}</b> {w}</small></span>))}</div>), caption: ["In Lesson 6, you will facilitate a Blueprint workshop. The people who hold different parts of the answer will work through the Value Blueprint together.", "You are not expected to know every answer. Your job as the Value Architect is to ask clear questions, make disagreements visible, and capture the group’s decisions in one shared document."] },
+        { title: "Lesson 5 · The Alignment Brief Prepares the Workshop", secs: 13, view: (<ol className="bs-sixfilm">{SIX.map((q, i) => (<li key={q} style={{ ["--i" as string]: i }}><i>{i + 1}</i>{q}</li>))}</ol>), caption: ["Before the workshop, you will create one page: the Alignment Brief. It answers six practical questions. This brief connects the case to the workshop."] },
+      ]} />
       <div className="bs-hero"><img src={IMG("workshop")} alt="" /><div><span className="ex-mono">Prepare the working session</span><h3>Prepare the Room Before the Blueprint Workshop</h3><p>You now understand the current situation, the people involved, the proposed idea, and the pressure behind it. Your next step is to turn what you know into an Alignment Brief. The brief prepares the workshop. It does not decide the solution.</p></div></div>
       <section className="bs-filled">
         <span className="ex-mono">The Value Blueprint Is Filled Together</span>
@@ -355,6 +387,11 @@ function Evidence({ st, op, readOnly }: { st: St; op: Op; readOnly: boolean }) {
     <>
       <div className="bs-lede"><span className="ex-mono">Sense &amp; Discover</span><b>Read the Evidence Before You Ask AI</b><p>Each card below is something a Value Architect saw or heard at Brightside. It is evidence—not a conclusion and not a solution. Read the four cards with your group. Then choose one signal, select the lens that helps you understand it, and say what should change because of it. Your group makes the first judgment. The AI pressure-test comes next.</p></div>
       <div className="bs-chain" aria-label="What to do with a signal"><span><i>1</i>Quote it</span><b>→</b><span><i>2</i>Choose a lens</span><b>→</b><span><i>3</i>Name what changes</span><small>Quote what happened. Choose a lens. Decide what the evidence changes in the Alignment Brief.</small></div>
+      <Film label="Sense & Discover · the evidence" color="#0b7f9b" shots={[
+        ...EVIDENCE.map((e, i): Shot => ({ title: e.title, secs: 7, view: (<div className="bs-evshot"><small>{e.tag}</small><b>{e.title}</b><p>{e.body}</p>{i === 0 ? <div className="bs-msgs">{[1, 2, 3, 4].map((n) => (<span key={n} style={{ ["--i" as string]: n }}>Message {n}</span>))}</div> : i === 1 ? <div className="bs-bar20"><i /><span>20 questions → more than half the inbox</span></div> : i === 2 ? <Face id="sam" size={90} /> : <Face id="arthur" size={90} />}</div>) })),
+        { title: "Your group makes the first judgment", secs: 3, view: (<div className="bs-crowd">{EVIDENCE.map((e, i) => (<span key={e.tag} style={{ ["--i" as string]: i }}><small><b>{e.tag}</b><br />{e.title}</small></span>))}</div>), stop: { ask: "Which card is your strongest signal?", done: pick !== "", body: <div className="bs-choice">{EVIDENCE.map((e, i) => (<button key={e.tag} role="radio" aria-checked={pick === String(i)} disabled={readOnly} onClick={() => choose(i)}>{e.title}</button>))}</div> } },
+        { title: "Worked example · See how one quote changes the brief", secs: 13, view: (<div className="bs-chainfilm"><div style={{ ["--i" as string]: 0 }}><Face id="sam" size={70} /><small>The signal</small><p>“I know the answer is in the help pages somewhere. It’s faster to write it from memory.”</p></div><b>→</b><div style={{ ["--i" as string]: 1 }}><span className="bs-lensbadge">Assets</span><small>The lens</small><p>Brightside has about forty help pages, but agents do not know which ones to trust.</p></div><b>→</b><div style={{ ["--i" as string]: 2 }}><span className="bs-two"><Face id="marco" size={50} /><Face id="lena" size={50} /></span><small>What changes</small><p>Invite Marco and Lena LIVE. Add a boundary: version 1 may use only verified help pages, and someone must own those pages.</p></div></div>), caption: ["Sam’s quote tells us more than “the help pages are difficult.” It changes who needs to participate and what version 1 is allowed to use."] },
+      ]} />
       <div className="bs-ev">
         {EVIDENCE.map((e, i) => (<button key={e.tag} className={`bs-card${pick === String(i) ? " on" : ""}`} style={{ ["--i" as string]: i }} disabled={readOnly} aria-pressed={pick === String(i)} onClick={() => choose(i)}><small>{e.tag}</small><b>{e.title}</b><span>{e.body}</span><em>{pick === String(i) ? "★ our strongest signal" : "Choose this signal"}</em></button>))}
       </div>
@@ -475,7 +512,7 @@ export function BrightsideBoard({ config, st, op, readOnly }: { config: Record<s
   return (
     <div className="ex-board po bs">
       {str(config.intro) ? <Intro text={str(config.intro)} /> : null}
-      {part === "meet" ? <Meet /> : part === "people" ? <Roster {...p} /> : part === "idea" ? <Idea {...p} /> : part === "workshop" ? <Workshop st={st} /> : part === "brief" ? <Brief {...p} /> : part === "room" ? <Room {...p} /> : part === "evidence" ? <Evidence {...p} /> : part === "partner" ? <Partner config={config} {...p} /> : part === "entry" ? <Entry {...p} /> : null}
+      {part === "meet" ? <Meet {...p} /> : part === "people" ? <Roster {...p} /> : part === "idea" ? <Idea {...p} /> : part === "workshop" ? <Workshop st={st} /> : part === "brief" ? <Brief {...p} /> : part === "room" ? <Room {...p} /> : part === "evidence" ? <Evidence {...p} /> : part === "partner" ? <Partner config={config} {...p} /> : part === "entry" ? <Entry {...p} /> : null}
     </div>
   );
 }
