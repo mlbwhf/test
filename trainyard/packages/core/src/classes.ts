@@ -28,7 +28,7 @@ const AI_NATIVE_VALUE_ARCHITECT_COURSE = companionCourse(VALUE_ARCHITECT_COMPANI
   sub === "4.1" && !/third option/i.test(title) ? { title: "AI Risk Council", shared: "va-council", hint: "Build the council in Flowise, then choose Share Chatbot, make it public and paste the link here: the whole table can then run the TalentSignal proposal through it from this page." } : undefined,
 );
 const AI_NATIVE_FOUNDATIONS_COURSE = companionCourse(FOUNDATIONS_COMPANION, (sub, title) =>
-  sub === "2.6" && /meal/i.test(title) ? { title: "Meal Recommendation Agent", hint: "Step 4 makes the agent public: paste its link here and everyone at the table can try it, cost breakdown included, without leaving the class." } : undefined,
+  sub === "2.6" && /meal/i.test(title) ? { title: "Meal Recommendation Agent", hint: "The class's own agent is ready below. Step 4 makes yours public: paste its link here and everyone at the table can try it, cost breakdown included, without leaving the class.", url: "https://flowise.trainyard.app/chatbot/2bedf694-94e6-43d4-a7f4-7403d3461908" } : undefined,
 );
 import { LPM_COURSE, LPM_WORKSHOP_COURSE } from "./courses/lpm.js";
 import type { TemplateInfo } from "./templates.js";

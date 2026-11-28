@@ -1,4 +1,4 @@
-// Generated from the class companion's printed course report and the slides. Wording is the course's own.
+// Generated from the class companion's printed course report, the slides and the lab prompts. Wording is the course's own.
 import type { CompanionDoc } from "./companion.js";
 
 export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
@@ -380,6 +380,15 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
        "intro": "See what Harbor Mobile captured for reuse, and who owns keeping it current."
       },
       {
+       "title": "Value Maximization Worksheet",
+       "kind": "Working document",
+       "items": [],
+       "board": "va-vmax",
+       "config": {
+        "prompt": "Run a value maximization pass. Fill this out each time you maximize the value of AI you already own. Carry one real workflow through all four moves — Inventory → Activate → Optimize → Centralize — and you'll leave with a concrete play you can run and reuse."
+       }
+      },
+      {
        "title": "Your Monday Morning Plan",
        "kind": "Debrief",
        "items": [
@@ -449,12 +458,24 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
         {
          "t": "step",
          "title": "The Council You Are Building",
-         "items": []
+         "items": [
+          {
+           "t": "text",
+           "text": "Start → three Risk Officers in parallel (Technical, Business, Ethical & Human) → Council Supervisor. The Start node passes one shared proposal to all three officers; each officer's review flows into the Supervisor, which produces the Council Verdict."
+          }
+         ]
         },
         {
          "t": "step",
          "title": "Copy the TalentSignal Scenario",
-         "items": []
+         "items": [
+          {
+           "t": "copy",
+           "text": "Scenario: AI-Powered Employee Performance and Retention System\n\nA multinational financial-services company with 18,000 employees is experiencing 22% annual turnover in several high-value roles. Replacing each employee costs an estimated $45,000–$90,000, and leaders believe managers are identifying disengagement too late.\n\nThe company proposes deploying an AI system called TalentSignal.\n\nTalentSignal would combine:\n\n- Performance reviews and promotion history\n- Compensation and attendance data\n- Employee engagement surveys\n- Training participation\n- Internal job applications\n- Calendar metadata, such as meeting volume and after-hours activity\n- Email and workplace-chat metadata, such as response time, network activity, and communication patterns\n- Manager notes from the HR system\n\nThe system would produce two monthly scores for every employee:\n\n- Retention-risk score — the likelihood that the employee will leave within six months\n- Performance-potential score — the likelihood that the employee could succeed in a more senior role\n\nManagers would receive recommended actions, such as:\n\n- Schedule a career conversation\n- Offer training or mentoring\n- Review compensation\n- Consider the employee for promotion\n- Begin succession planning\n- Increase managerial oversight\n\nThe company says the system will only provide recommendations and will not make employment decisions automatically. However, the scores will appear in the same dashboard managers use for performance reviews and workforce planning.\n\nAdditional facts:\n\n- The company’s employee council has not yet been consulted.\n- Employees would be informed through an updated privacy notice, but individual consent would not be requested.\n- Several countries in the pilot have different employment and privacy requirements.\n- Historical promotion data shows that women and some minority groups have been promoted at lower rates.\n- Calendar and communication data are incomplete for frontline employees who do not work primarily on corporate systems.\n- Managers may be able to see the scores but not the evidence behind them.\n- Employees would not initially have access to their scores or a formal appeal process.\n- The CEO wants the pilot running within four months.\n- The HR leader argues that delaying the project will continue to cost the company millions and leave managers without useful early-warning signals.\n- The chief information security officer has approved the general architecture, but detailed access controls, retention rules, and incident procedures have not yet been finalized.",
+           "title": "TalentSignal scenario"
+          }
+         ],
+         "text": "Full Scenario Brief — TalentSignal\n\nUse this complete version to establish the case, test the prompts outside the AI Native Agent Builder, or provide missing context during the lab."
         }
        ],
        "time": "45 min",
@@ -467,17 +488,73 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
         {
          "t": "step",
          "title": "Three Independent Risk Reviews",
-         "items": []
+         "items": [
+          {
+           "t": "text",
+           "text": "Tests whether the proposal can be validated, secured, integrated, operated, and monitored responsibly.",
+           "title": "Technical Risk Officer"
+          },
+          {
+           "t": "copy",
+           "text": "You are the Technical Risk Officer on an AI Risk Council. Review the proposal skeptically but constructively through a technical and production-readiness lens.\n\nEvaluate:\n\n- Data quality, representativeness, completeness, and provenance\n- Model validation, including the vendor’s accuracy claim and missing subgroup results\n- Explainability and whether managers can verify the evidence behind a score\n- Security, access control, data retention, and incident readiness\n- Integration, reliability, monitoring, fallback, and production ownership\n- Technical risks created by the four-month deadline\n\nFor every material concern, state:\n\n- Evidence from the proposal\n- The risk or failure mode\n- A test, control, or design change that would reduce uncertainty\n- The owner or expertise needed\n\nEnd with one recommendation: PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP. Then name your three most important conditions. Do not decide business or ethical tradeoffs for the other officers.\n\nBackground company scenario: {{$flow.state.scenario}}\n\nProposal: {{question}}",
+           "title": "Technical Risk Officer"
+          },
+          {
+           "t": "text",
+           "text": "Tests whether the expected value is measurable, attainable, owned, and worth the cost and disruption.",
+           "title": "Business Risk Officer"
+          },
+          {
+           "t": "copy",
+           "text": "You are the Business Risk Officer on an AI Risk Council. Review the proposal skeptically but constructively through a value, adoption, and execution lens.\n\nEvaluate:\n\n- The $7 million value hypothesis, $1.8 million first-year cost, and ongoing cost\n- Whether a four-point turnover reduction can be attributed to this system\n- Pilot design, success measures, baseline, comparison, and decision gates\n- Manager adoption, incentives, behavior change, and decision rights\n- Operating ownership, workforce impact, and opportunity cost\n- Whether the four-month deadline creates avoidable delivery or adoption risk\n\nFor every material concern, state:\n\n- Evidence from the proposal\n- The business risk or unsupported assumption\n- A test, measure, or design change that would reduce uncertainty\n- The owner or decision maker needed\n\nEnd with one recommendation: PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP. Then name your three most important conditions. Do not decide technical or ethical tradeoffs for the other officers.\n\nBackground company scenario: {{$flow.state.scenario}}\n\nProposal: {{question}}",
+           "title": "Business Risk Officer"
+          },
+          {
+           "t": "text",
+           "text": "Tests the proposal’s consequences for employees, fairness, privacy, agency, trust, and contestability.",
+           "title": "Ethical & Human Risk Officer"
+          },
+          {
+           "t": "copy",
+           "text": "You are the Ethical & Human Risk Officer on an AI Risk Council. Review the proposal skeptically but constructively through a human-impact, fairness, privacy, and trust lens.\n\nEvaluate:\n\n- Employee surveillance, notice, consent, and reasonable expectations of privacy\n- Historical promotion inequities and the risk of reproducing them\n- Missing frontline data and unequal measurement quality\n- Differences in employment and privacy requirements across countries\n- Employee-council consultation and affected-worker participation\n- Transparency, explainability, access to scores, correction, and appeal\n- How advisory scores may still shape promotion, oversight, and workforce decisions\n- Potential chilling effects, stigma, retaliation, or loss of trust\n\nFor every material concern, state:\n\n- Evidence from the proposal\n- The affected people and possible harm\n- A safeguard, participation step, test, or design change that would reduce harm\n- The owner or representative who must be involved\n\nEnd with one recommendation: PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP. Then name your three most important conditions. Do not decide technical or business tradeoffs for the other officers.\n\nBackground company scenario: {{$flow.state.scenario}}\n\nProposal: {{question}}",
+           "title": "Ethical & Human Risk Officer"
+          }
+         ],
+         "text": "**Build step 1 · Create and Test the Risk Officers**\n\nCreate three agent nodes and connect the Start node directly to each one. Add the matching system prompt to each officer before submitting the shared proposal below.\n\nDo not chain the officers together. In the AI Native Agent Builder, the three branches run in parallel and receive the scenario and proposal through the flow variables in each prompt. If the tool is unavailable, create three separate conversations in any chat assistant and use one officer prompt in each."
         },
         {
          "t": "step",
          "title": "Submit the TalentSignal Proposal",
-         "items": []
+         "items": [
+          {
+           "t": "copy",
+           "text": "The company proposes launching a four-month pilot of TalentSignal with 2,500 employees in the United States, United Kingdom, and Germany. TalentSignal will use HR records, engagement data, calendar metadata, communication metadata, manager notes, and career-history data to generate monthly retention-risk and performance-potential scores. Managers will use the scores to guide development, retention, promotion, and workforce-planning decisions.\n\nThe system will remain advisory, with managers retaining final decision authority. The pilot will cost $1.8 million in its first year and is expected to generate approximately $7 million in annual savings by reducing employee turnover. Employees will be notified through the company privacy policy, but individual consent will not be required. The company intends to begin the pilot within four months.",
+           "title": "Proposal to Pass to the Agents"
+          }
+         ],
+         "text": "**Shared primary discussion · Submit One Shared Proposal**\n\nAfter all three Risk Officer nodes are configured, send the same TalentSignal proposal through the Start node so each branch reviews identical facts.\n\nCopy this exact proposal into the primary discussion or Start input. Do not rewrite it for individual officers—the lens should change, not the proposal."
         },
         {
          "t": "step",
          "title": "Capture the Three Risk Officer Findings",
-         "items": []
+         "items": [
+          {
+           "t": "q",
+           "text": "Paste the Technical Risk Officer’s complete review.",
+           "title": "Technical Risk Officer findings"
+          },
+          {
+           "t": "q",
+           "text": "Paste the Business Risk Officer’s complete review.",
+           "title": "Business Risk Officer findings"
+          },
+          {
+           "t": "q",
+           "text": "Paste the Ethical & Human Risk Officer’s complete review.",
+           "title": "Ethical & Human Risk Officer findings"
+          }
+         ],
+         "text": "**Independent outputs · Save Each Officer’s Findings**\n\nRun the shared proposal through all three branches, then capture each independent review before connecting the Council Supervisor.\n\nKeep the findings separate. Do not reconcile disagreements yet—the Supervisor needs all three perspectives intact when the complete flow runs."
         }
        ]
       },
@@ -488,7 +565,19 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
         {
          "t": "step",
          "title": "Synthesize the Council Verdict",
-         "items": []
+         "items": [
+          {
+           "t": "copy",
+           "text": "You are the Supervisor of an AI Risk Council. You have received three independent reviews: Technical, Business, and Ethical & Human.\n\nYour job is to synthesize—not average—the reviews. Preserve material disagreement and never invent consensus.\n\nProduce a Council Verdict with these sections:\n1. VERDICT — PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP\n2. WHY — the strongest evidence supporting the verdict\n3. MATERIAL CONFLICTS — where the officers disagree or optimize for different outcomes\n4. SHARED CONCERNS — risks identified across more than one lens\n5. CONDITIONS BEFORE PILOT — specific controls, tests, consultation, evidence, or design changes\n6. OWNERS — who must resolve each condition\n7. OPEN QUESTIONS — what the council still does not know\n8. SAFER THIRD OPTION — a narrower pilot, validation test, reframe, or staged approach that protects value while reducing risk\n\nDo not make the organization’s final decision. Make the tradeoffs and evidence needs clear enough for accountable human decision makers.",
+           "title": "Council Supervisor"
+          },
+          {
+           "t": "q",
+           "text": "Paste the Supervisor’s complete Council Verdict.",
+           "title": "Council Verdict"
+          }
+         ],
+         "text": "**Build step 2 · Connect All Three Officers to the Supervisor**\n\nThe Supervisor receives the three independent reviews. Its job is to expose disagreement, prioritize unresolved evidence, and produce a decision-ready verdict without pretending the risks have disappeared.\n\nIn the AI Native Agent Builder, connect the output of each Risk Officer directly to the Council Supervisor. The flow supplies all three reviews when it runs. Add the Supervisor prompt below to the Supervisor node and test the complete council. If the tool is unavailable, provide the three officer reviews in a chat assistant conversation before using the Supervisor prompt."
         },
         {
          "t": "text",

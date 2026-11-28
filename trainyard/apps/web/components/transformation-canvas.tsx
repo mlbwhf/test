@@ -6,6 +6,7 @@
 import { ASPC_INDICATORS, TRANSFORMATION_CANVAS_EXAMPLE, TRANSFORMATION_CANVAS_QUESTIONS, type Board } from "@trainyard/core";
 import { useFrameState } from "@/components/exercise-boards";
 import { AsCanvasBoard, AsHexBoard } from "@/components/popm-boards";
+import { ValueMaxBoard } from "@/components/value-max";
 
 const CONFIG = { focus: "all", reference: ASPC_INDICATORS, questions: TRANSFORMATION_CANVAS_QUESTIONS, example: TRANSFORMATION_CANVAS_EXAMPLE, prompt: "Align your transformation objective with the business objective it serves: fill in the context, both objectives and their key results, then connect each leading indicator to the business results it leads to." };
 
@@ -22,4 +23,11 @@ export function HexagonCanvasBoard({ board, readOnly, onChanged, onError }: { bo
   const frame = board.frames[0]!;
   const [st, op] = useFrameState(board, frame, onChanged, onError);
   return <AsHexBoard board={board} frame={frame} config={HEX_CONFIG} st={st} op={op} readOnly={readOnly} trainer={false} />;
+}
+
+/** The Value Maximization Worksheet as a board of its own (template "value-maximization"). */
+export function ValueMaxCanvasBoard({ board, readOnly, onChanged, onError }: { board: Board; readOnly: boolean; onChanged: () => void; onError: (m: string) => void }) {
+  const frame = board.frames[0]!;
+  const [st, op] = useFrameState(board, frame, onChanged, onError);
+  return <ValueMaxBoard config={{}} st={st} op={op} readOnly={readOnly} />;
 }

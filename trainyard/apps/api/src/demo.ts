@@ -2,14 +2,14 @@
 // filled in, opened with the well-known key "demo". Its visitor is a viewer, and the server refuses
 // every change it asks for (auth.ts), so anyone can look around and nothing can be altered.
 
-import { builtinTemplates, classTemplates, instantiate, templateRevision, TRANSFORMATION_CANVAS_EXAMPLE, type Board } from "@trainyard/core";
+import { builtinTemplates, classTemplates, instantiate, templateRevision, TRANSFORMATION_CANVAS_EXAMPLE, VALUE_MAX_EXAMPLE, type Board } from "@trainyard/core";
 import type { Principal } from "./auth.js";
 import type { Tenants } from "./tenants.js";
 
 export const DEMO_KEY = "demo";
 const SYSTEM: Principal = { userId: "system", name: "Demo setup", role: "admin", anonymous: false, workspaceId: "", platformAdmin: true };
 /** Raise when the seed changes: the demo's boards are rebuilt on the next start. */
-const SEED = 1;
+const SEED = 2;
 
 const HEXES = ["Is it time to adjust Lean budgets?", "Communication is hard", "Develop a transformation roadmap", "Do we have the metrics we need?", "Green Compass is not reliable", "Executive culture clash", "Portfolio structure pros and cons"];
 const HEX_AT: [number, number][] = [[2, 1], [3, 1], [3, 2], [2, 2], [1, 2], [4, 1], [2, 3]];
@@ -37,6 +37,7 @@ function seedBoards(now: string, teams: string[]): Board[] {
     "why:h0|h1": "Leaders tell different stories about funding, so the budget debate never lands.",
     "why:h2|h3": "We cannot sequence the roadmap without metrics that show where we stand.",
   });
+  pick("value-maximization", "Value Maximization Worksheet · Harbor Mobile", { ...VALUE_MAX_EXAMPLE });
   pick("program-board", "PI planning board");
   pick("retrospective", "Iteration retrospective");
   return out;

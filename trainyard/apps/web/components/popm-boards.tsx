@@ -4,6 +4,7 @@
 // they want to learn, the Lean-Agile mindset scenario, AI's disruption of product work, and the
 // prompt builder for the SAFe message. Each keeps what people add in the frame's state.
 
+import { ValueMaxBoard } from "@/components/value-max";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LabChallenge } from "@trainyard/core";
 import type { BoardProps } from "@/components/exercise-boards";
@@ -3009,8 +3010,9 @@ export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
   const ns = str(config.ns) ? `${str(config.ns)}/` : "";
   const qs = wbQs(items, ns), answered = qs.filter((k) => str(st[k])).length;
   const stepDone = (it: WbItem, i: number) => { const k = wbQs(it.items ?? [], `${ns}${i}.`); return k.length > 0 && k.every((x) => str(st[x])); };
-  const flow = config.flowise as { title?: string; hint?: string } | undefined;
-  const url = str(st["flow:url"]), ok = /^https:\/\/[^\s]+$/.test(url);
+  const flow = config.flowise as { title?: string; hint?: string; url?: string } | undefined;
+  // The group's own agent once pasted; until then, the class's ready-made one.
+  const url = str(st["flow:url"]) || str(flow?.url), ok = /^https:\/\/[^\s]+$/.test(url);
   const body = (
     <div className="wb-main">
       {intro ? <WbText text={intro} className="wb-intro" /> : null}
@@ -3064,8 +3066,8 @@ export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
   );
 }
 
-export const POPM_KINDS = new Set(["po-intro", "po-mind", "po-ai", "po-msg", "po-rhythm", "po-feat", "po-refine", "po-cap", "po-vision", "po-deps", "po-map", "po-iter", "po-check", "as-ppf", "as-balance", "as-cars", "as-hard", "as-roadmap", "as-canvas", "as-backlog", "as-themes", "as-epic", "as-roleplay", "as-mix", "as-guard", "as-gq", "as-blueprint", "as-lab", "as-hex", "as-story", "wb"]);
-const BOARDS: Record<string, (p: BoardProps) => ReactNode> = { "po-intro": PoIntroBoard, "po-mind": PoMindsetBoard, "po-ai": PoAiBoard, "po-msg": PoMessageBoard, "po-rhythm": PoRhythmBoard, "po-feat": PoFeatureBoard, "po-refine": PoRefineBoard, "po-cap": PoCapacityBoard, "po-vision": PoVisionBoard, "po-deps": PoDepsBoard, "po-map": PoStoryMapBoard, "po-iter": PoIterationBoard, "po-check": PoChecklistBoard, "as-ppf": AsTimelineBoard, "as-balance": AsBalanceBoard, "as-cars": AsCarsBoard, "as-hard": AsHardBoard, "as-roadmap": AsRoadmapBoard, "as-canvas": AsCanvasBoard, "as-backlog": AsBacklogBoard, "as-themes": AsThemesBoard, "as-epic": AsEpicBoard, "as-roleplay": AsRoleplayBoard, "as-mix": AsMixBoard, "as-guard": AsGuardrailBoard, "as-gq": AsGuardQuestionsBoard, "as-blueprint": AsBlueprintBoard, "as-lab": AsLabBoard, "as-hex": AsHexBoard, "as-story": AsStoryBoard, wb: WorkbookBoard };
+export const POPM_KINDS = new Set(["po-intro", "po-mind", "po-ai", "po-msg", "po-rhythm", "po-feat", "po-refine", "po-cap", "po-vision", "po-deps", "po-map", "po-iter", "po-check", "as-ppf", "as-balance", "as-cars", "as-hard", "as-roadmap", "as-canvas", "as-backlog", "as-themes", "as-epic", "as-roleplay", "as-mix", "as-guard", "as-gq", "as-blueprint", "as-lab", "as-hex", "as-story", "wb", "va-vmax"]);
+const BOARDS: Record<string, (p: BoardProps) => ReactNode> = { "po-intro": PoIntroBoard, "po-mind": PoMindsetBoard, "po-ai": PoAiBoard, "po-msg": PoMessageBoard, "po-rhythm": PoRhythmBoard, "po-feat": PoFeatureBoard, "po-refine": PoRefineBoard, "po-cap": PoCapacityBoard, "po-vision": PoVisionBoard, "po-deps": PoDepsBoard, "po-map": PoStoryMapBoard, "po-iter": PoIterationBoard, "po-check": PoChecklistBoard, "as-ppf": AsTimelineBoard, "as-balance": AsBalanceBoard, "as-cars": AsCarsBoard, "as-hard": AsHardBoard, "as-roadmap": AsRoadmapBoard, "as-canvas": AsCanvasBoard, "as-backlog": AsBacklogBoard, "as-themes": AsThemesBoard, "as-epic": AsEpicBoard, "as-roleplay": AsRoleplayBoard, "as-mix": AsMixBoard, "as-guard": AsGuardrailBoard, "as-gq": AsGuardQuestionsBoard, "as-blueprint": AsBlueprintBoard, "as-lab": AsLabBoard, "as-hex": AsHexBoard, "as-story": AsStoryBoard, wb: WorkbookBoard, "va-vmax": (p: BoardProps) => <ValueMaxBoard config={p.config} st={p.st} op={p.op} readOnly={p.readOnly} /> };
 export function PopmBoard(props: BoardProps & { kind: string }) {
   const B = BOARDS[props.kind] ?? PoMessageBoard;
   return <B {...props} />;

@@ -5,10 +5,10 @@ import type { ActivitySpec } from "../activities.js";
 
 export type CompanionItem = { t: "q" | "step" | "text" | "copy" | "link"; title?: string; text?: string; items?: CompanionItem[] };
 export interface CompanionDoc {
-  lessons: { n: number; title: string; subs: { n: string; title: string; activities: { title: string; kind: string; time?: string; intro?: string; items: CompanionItem[] }[] }[] }[];
+  lessons: { n: number; title: string; subs: { n: string; title: string; activities: { title: string; kind: string; time?: string; intro?: string; items: CompanionItem[]; board?: string; config?: Record<string, unknown> }[] }[] }[];
 }
 /** An activity built in Flowise shows the agent beside its steps; activities with the same `shared` use one agent. */
-export type FlowiseMark = { title: string; hint?: string; shared?: string };
+export type FlowiseMark = { title: string; hint?: string; shared?: string; /** A ready-made public agent shown until someone pastes their own. */ url?: string };
 
 const minutes = (time?: string) => { const m = /(\d+)\s*min/.exec(time ?? ""); return m ? Number(m[1]) : undefined; };
 
@@ -23,8 +23,9 @@ export function companionCourse(doc: CompanionDoc, flowise: (sub: string, title:
           kind: a.kind,
           ...(prepare ? { prepare } : {}),
           steps: `${s.n} ${s.title}`,
-          board: "wb",
-          config: { ...(a.intro ? { intro: a.intro } : {}), items: a.items, ...(mark ? { flowise: { title: mark.title, ...(mark.hint ? { hint: mark.hint } : {}) }, ...(mark.shared ? { shared: mark.shared, ns: `${s.n}-${i}` } : {}) } : {}) },
+          // A purpose-built board (a.board) keeps its own setup; every other activity is a workbook page.
+          board: a.board ?? "wb",
+          config: a.board ? { ...(a.config ?? {}) } : { ...(a.intro ? { intro: a.intro } : {}), items: a.items, ...(mark ? { flowise: { title: mark.title, ...(mark.hint ? { hint: mark.hint } : {}), ...(mark.url ? { url: mark.url } : {}) }, ...(mark.shared ? { shared: mark.shared, ns: `${s.n}-${i}` } : {}) } : {}) },
           width: 1200,
           height: 600,
         };
