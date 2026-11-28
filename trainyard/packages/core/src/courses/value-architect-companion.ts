@@ -556,7 +556,49 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          ],
          "text": "**Independent outputs · Save Each Officer’s Findings**\n\nRun the shared proposal through all three branches, then capture each independent review before connecting the Council Supervisor.\n\nKeep the findings separate. Do not reconcile disagreements yet—the Supervisor needs all three perspectives intact when the complete flow runs."
         }
-       ]
+       ],
+       "board": "va-council",
+       "config": {
+        "shared": "va-council",
+        "seats": [
+         {
+          "id": "tech",
+          "name": "Technical Risk Officer",
+          "lens": "Tests whether the proposal can be validated, secured, integrated, operated, and monitored responsibly.",
+          "color": "#0b7f9b",
+          "prompt": "You are the Technical Risk Officer on an AI Risk Council. Review the proposal skeptically but constructively through a technical and production-readiness lens.\n\nEvaluate:\n\n- Data quality, representativeness, completeness, and provenance\n- Model validation, including the vendor’s accuracy claim and missing subgroup results\n- Explainability and whether managers can verify the evidence behind a score\n- Security, access control, data retention, and incident readiness\n- Integration, reliability, monitoring, fallback, and production ownership\n- Technical risks created by the four-month deadline\n\nFor every material concern, state:\n\n- Evidence from the proposal\n- The risk or failure mode\n- A test, control, or design change that would reduce uncertainty\n- The owner or expertise needed\n\nEnd with one recommendation: PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP. Then name your three most important conditions. Do not decide business or ethical tradeoffs for the other officers.\n\nBackground company scenario: {{$flow.state.scenario}}\n\nProposal: {{question}}",
+          "capture": "Technical Risk Officer findings"
+         },
+         {
+          "id": "bus",
+          "name": "Business Risk Officer",
+          "lens": "Tests whether the expected value is measurable, attainable, owned, and worth the cost and disruption.",
+          "color": "#B77231",
+          "prompt": "You are the Business Risk Officer on an AI Risk Council. Review the proposal skeptically but constructively through a value, adoption, and execution lens.\n\nEvaluate:\n\n- The $7 million value hypothesis, $1.8 million first-year cost, and ongoing cost\n- Whether a four-point turnover reduction can be attributed to this system\n- Pilot design, success measures, baseline, comparison, and decision gates\n- Manager adoption, incentives, behavior change, and decision rights\n- Operating ownership, workforce impact, and opportunity cost\n- Whether the four-month deadline creates avoidable delivery or adoption risk\n\nFor every material concern, state:\n\n- Evidence from the proposal\n- The business risk or unsupported assumption\n- A test, measure, or design change that would reduce uncertainty\n- The owner or decision maker needed\n\nEnd with one recommendation: PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP. Then name your three most important conditions. Do not decide technical or ethical tradeoffs for the other officers.\n\nBackground company scenario: {{$flow.state.scenario}}\n\nProposal: {{question}}",
+          "capture": "Business Risk Officer findings"
+         },
+         {
+          "id": "eth",
+          "name": "Ethical & Human Risk Officer",
+          "lens": "Tests the proposal’s consequences for employees, fairness, privacy, agency, trust, and contestability.",
+          "color": "#a52412",
+          "prompt": "You are the Ethical & Human Risk Officer on an AI Risk Council. Review the proposal skeptically but constructively through a human-impact, fairness, privacy, and trust lens.\n\nEvaluate:\n\n- Employee surveillance, notice, consent, and reasonable expectations of privacy\n- Historical promotion inequities and the risk of reproducing them\n- Missing frontline data and unequal measurement quality\n- Differences in employment and privacy requirements across countries\n- Employee-council consultation and affected-worker participation\n- Transparency, explainability, access to scores, correction, and appeal\n- How advisory scores may still shape promotion, oversight, and workforce decisions\n- Potential chilling effects, stigma, retaliation, or loss of trust\n\nFor every material concern, state:\n\n- Evidence from the proposal\n- The affected people and possible harm\n- A safeguard, participation step, test, or design change that would reduce harm\n- The owner or representative who must be involved\n\nEnd with one recommendation: PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP. Then name your three most important conditions. Do not decide technical or business tradeoffs for the other officers.\n\nBackground company scenario: {{$flow.state.scenario}}\n\nProposal: {{question}}",
+          "capture": "Ethical & Human Risk Officer findings"
+         },
+         {
+          "id": "sup",
+          "name": "Council Supervisor",
+          "lens": "Synthesizes—not averages—the three reviews into a decision-ready Council Verdict.",
+          "color": "#7B41FF",
+          "prompt": "You are the Supervisor of an AI Risk Council. You have received three independent reviews: Technical, Business, and Ethical & Human.\n\nYour job is to synthesize—not average—the reviews. Preserve material disagreement and never invent consensus.\n\nProduce a Council Verdict with these sections:\n1. VERDICT — PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP\n2. WHY — the strongest evidence supporting the verdict\n3. MATERIAL CONFLICTS — where the officers disagree or optimize for different outcomes\n4. SHARED CONCERNS — risks identified across more than one lens\n5. CONDITIONS BEFORE PILOT — specific controls, tests, consultation, evidence, or design changes\n6. OWNERS — who must resolve each condition\n7. OPEN QUESTIONS — what the council still does not know\n8. SAFER THIRD OPTION — a narrower pilot, validation test, reframe, or staged approach that protects value while reducing risk\n\nDo not make the organization’s final decision. Make the tradeoffs and evidence needs clear enough for accountable human decision makers.",
+          "capture": "Council Verdict"
+         }
+        ],
+        "scenario": "Scenario: AI-Powered Employee Performance and Retention System\n\nA multinational financial-services company with 18,000 employees is experiencing 22% annual turnover in several high-value roles. Replacing each employee costs an estimated $45,000–$90,000, and leaders believe managers are identifying disengagement too late.\n\nThe company proposes deploying an AI system called TalentSignal.\n\nTalentSignal would combine:\n\n- Performance reviews and promotion history\n- Compensation and attendance data\n- Employee engagement surveys\n- Training participation\n- Internal job applications\n- Calendar metadata, such as meeting volume and after-hours activity\n- Email and workplace-chat metadata, such as response time, network activity, and communication patterns\n- Manager notes from the HR system\n\nThe system would produce two monthly scores for every employee:\n\n- Retention-risk score — the likelihood that the employee will leave within six months\n- Performance-potential score — the likelihood that the employee could succeed in a more senior role\n\nManagers would receive recommended actions, such as:\n\n- Schedule a career conversation\n- Offer training or mentoring\n- Review compensation\n- Consider the employee for promotion\n- Begin succession planning\n- Increase managerial oversight\n\nThe company says the system will only provide recommendations and will not make employment decisions automatically. However, the scores will appear in the same dashboard managers use for performance reviews and workforce planning.\n\nAdditional facts:\n\n- The company’s employee council has not yet been consulted.\n- Employees would be informed through an updated privacy notice, but individual consent would not be requested.\n- Several countries in the pilot have different employment and privacy requirements.\n- Historical promotion data shows that women and some minority groups have been promoted at lower rates.\n- Calendar and communication data are incomplete for frontline employees who do not work primarily on corporate systems.\n- Managers may be able to see the scores but not the evidence behind them.\n- Employees would not initially have access to their scores or a formal appeal process.\n- The CEO wants the pilot running within four months.\n- The HR leader argues that delaying the project will continue to cost the company millions and leave managers without useful early-warning signals.\n- The chief information security officer has approved the general architecture, but detailed access controls, retention rules, and incident procedures have not yet been finalized.",
+        "proposal": "The company proposes launching a four-month pilot of TalentSignal with 2,500 employees in the United States, United Kingdom, and Germany. TalentSignal will use HR records, engagement data, calendar metadata, communication metadata, manager notes, and career-history data to generate monthly retention-risk and performance-potential scores. Managers will use the scores to guide development, retention, promotion, and workforce-planning decisions.\n\nThe system will remain advisory, with managers retaining final decision authority. The pilot will cost $1.8 million in its first year and is expected to generate approximately $7 million in annual savings by reducing employee turnover. Employees will be notified through the company privacy policy, but individual consent will not be required. The company intends to begin the pilot within four months.",
+        "open": "tech",
+        "prompt": "Build step 1 · Create and test the Risk Officers. Connect the Start node directly to each of the three officers (do not chain them), add each officer's prompt, send the one shared proposal, and capture each officer's findings before connecting the Supervisor."
+       }
       },
       {
        "title": "Connect the Council Supervisor",
@@ -584,6 +626,62 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "title": "Part 2: Group Discussion",
          "text": ""
         },
+        {
+         "t": "q",
+         "text": "Compare Council Verdicts across tables. What was the biggest conflict between your agents and why?"
+        },
+        {
+         "t": "q",
+         "text": "What business blind spots did the multi-agent audit reveal?"
+        }
+       ],
+       "board": "va-council",
+       "config": {
+        "shared": "va-council",
+        "seats": [
+         {
+          "id": "tech",
+          "name": "Technical Risk Officer",
+          "lens": "Tests whether the proposal can be validated, secured, integrated, operated, and monitored responsibly.",
+          "color": "#0b7f9b",
+          "prompt": "You are the Technical Risk Officer on an AI Risk Council. Review the proposal skeptically but constructively through a technical and production-readiness lens.\n\nEvaluate:\n\n- Data quality, representativeness, completeness, and provenance\n- Model validation, including the vendor’s accuracy claim and missing subgroup results\n- Explainability and whether managers can verify the evidence behind a score\n- Security, access control, data retention, and incident readiness\n- Integration, reliability, monitoring, fallback, and production ownership\n- Technical risks created by the four-month deadline\n\nFor every material concern, state:\n\n- Evidence from the proposal\n- The risk or failure mode\n- A test, control, or design change that would reduce uncertainty\n- The owner or expertise needed\n\nEnd with one recommendation: PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP. Then name your three most important conditions. Do not decide business or ethical tradeoffs for the other officers.\n\nBackground company scenario: {{$flow.state.scenario}}\n\nProposal: {{question}}",
+          "capture": "Technical Risk Officer findings"
+         },
+         {
+          "id": "bus",
+          "name": "Business Risk Officer",
+          "lens": "Tests whether the expected value is measurable, attainable, owned, and worth the cost and disruption.",
+          "color": "#B77231",
+          "prompt": "You are the Business Risk Officer on an AI Risk Council. Review the proposal skeptically but constructively through a value, adoption, and execution lens.\n\nEvaluate:\n\n- The $7 million value hypothesis, $1.8 million first-year cost, and ongoing cost\n- Whether a four-point turnover reduction can be attributed to this system\n- Pilot design, success measures, baseline, comparison, and decision gates\n- Manager adoption, incentives, behavior change, and decision rights\n- Operating ownership, workforce impact, and opportunity cost\n- Whether the four-month deadline creates avoidable delivery or adoption risk\n\nFor every material concern, state:\n\n- Evidence from the proposal\n- The business risk or unsupported assumption\n- A test, measure, or design change that would reduce uncertainty\n- The owner or decision maker needed\n\nEnd with one recommendation: PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP. Then name your three most important conditions. Do not decide technical or ethical tradeoffs for the other officers.\n\nBackground company scenario: {{$flow.state.scenario}}\n\nProposal: {{question}}",
+          "capture": "Business Risk Officer findings"
+         },
+         {
+          "id": "eth",
+          "name": "Ethical & Human Risk Officer",
+          "lens": "Tests the proposal’s consequences for employees, fairness, privacy, agency, trust, and contestability.",
+          "color": "#a52412",
+          "prompt": "You are the Ethical & Human Risk Officer on an AI Risk Council. Review the proposal skeptically but constructively through a human-impact, fairness, privacy, and trust lens.\n\nEvaluate:\n\n- Employee surveillance, notice, consent, and reasonable expectations of privacy\n- Historical promotion inequities and the risk of reproducing them\n- Missing frontline data and unequal measurement quality\n- Differences in employment and privacy requirements across countries\n- Employee-council consultation and affected-worker participation\n- Transparency, explainability, access to scores, correction, and appeal\n- How advisory scores may still shape promotion, oversight, and workforce decisions\n- Potential chilling effects, stigma, retaliation, or loss of trust\n\nFor every material concern, state:\n\n- Evidence from the proposal\n- The affected people and possible harm\n- A safeguard, participation step, test, or design change that would reduce harm\n- The owner or representative who must be involved\n\nEnd with one recommendation: PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP. Then name your three most important conditions. Do not decide technical or business tradeoffs for the other officers.\n\nBackground company scenario: {{$flow.state.scenario}}\n\nProposal: {{question}}",
+          "capture": "Ethical & Human Risk Officer findings"
+         },
+         {
+          "id": "sup",
+          "name": "Council Supervisor",
+          "lens": "Synthesizes—not averages—the three reviews into a decision-ready Council Verdict.",
+          "color": "#7B41FF",
+          "prompt": "You are the Supervisor of an AI Risk Council. You have received three independent reviews: Technical, Business, and Ethical & Human.\n\nYour job is to synthesize—not average—the reviews. Preserve material disagreement and never invent consensus.\n\nProduce a Council Verdict with these sections:\n1. VERDICT — PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP\n2. WHY — the strongest evidence supporting the verdict\n3. MATERIAL CONFLICTS — where the officers disagree or optimize for different outcomes\n4. SHARED CONCERNS — risks identified across more than one lens\n5. CONDITIONS BEFORE PILOT — specific controls, tests, consultation, evidence, or design changes\n6. OWNERS — who must resolve each condition\n7. OPEN QUESTIONS — what the council still does not know\n8. SAFER THIRD OPTION — a narrower pilot, validation test, reframe, or staged approach that protects value while reducing risk\n\nDo not make the organization’s final decision. Make the tradeoffs and evidence needs clear enough for accountable human decision makers.",
+          "capture": "Council Verdict"
+         }
+        ],
+        "scenario": "Scenario: AI-Powered Employee Performance and Retention System\n\nA multinational financial-services company with 18,000 employees is experiencing 22% annual turnover in several high-value roles. Replacing each employee costs an estimated $45,000–$90,000, and leaders believe managers are identifying disengagement too late.\n\nThe company proposes deploying an AI system called TalentSignal.\n\nTalentSignal would combine:\n\n- Performance reviews and promotion history\n- Compensation and attendance data\n- Employee engagement surveys\n- Training participation\n- Internal job applications\n- Calendar metadata, such as meeting volume and after-hours activity\n- Email and workplace-chat metadata, such as response time, network activity, and communication patterns\n- Manager notes from the HR system\n\nThe system would produce two monthly scores for every employee:\n\n- Retention-risk score — the likelihood that the employee will leave within six months\n- Performance-potential score — the likelihood that the employee could succeed in a more senior role\n\nManagers would receive recommended actions, such as:\n\n- Schedule a career conversation\n- Offer training or mentoring\n- Review compensation\n- Consider the employee for promotion\n- Begin succession planning\n- Increase managerial oversight\n\nThe company says the system will only provide recommendations and will not make employment decisions automatically. However, the scores will appear in the same dashboard managers use for performance reviews and workforce planning.\n\nAdditional facts:\n\n- The company’s employee council has not yet been consulted.\n- Employees would be informed through an updated privacy notice, but individual consent would not be requested.\n- Several countries in the pilot have different employment and privacy requirements.\n- Historical promotion data shows that women and some minority groups have been promoted at lower rates.\n- Calendar and communication data are incomplete for frontline employees who do not work primarily on corporate systems.\n- Managers may be able to see the scores but not the evidence behind them.\n- Employees would not initially have access to their scores or a formal appeal process.\n- The CEO wants the pilot running within four months.\n- The HR leader argues that delaying the project will continue to cost the company millions and leave managers without useful early-warning signals.\n- The chief information security officer has approved the general architecture, but detailed access controls, retention rules, and incident procedures have not yet been finalized.",
+        "proposal": "The company proposes launching a four-month pilot of TalentSignal with 2,500 employees in the United States, United Kingdom, and Germany. TalentSignal will use HR records, engagement data, calendar metadata, communication metadata, manager notes, and career-history data to generate monthly retention-risk and performance-potential scores. Managers will use the scores to guide development, retention, promotion, and workforce-planning decisions.\n\nThe system will remain advisory, with managers retaining final decision authority. The pilot will cost $1.8 million in its first year and is expected to generate approximately $7 million in annual savings by reducing employee turnover. Employees will be notified through the company privacy policy, but individual consent will not be required. The company intends to begin the pilot within four months.",
+        "open": "sup",
+        "prompt": "Build step 2 · Connect all three officers to the Supervisor. It exposes disagreement, prioritizes unresolved evidence and produces a decision-ready verdict without pretending the risks have disappeared. Run the whole council and capture the Council Verdict."
+       }
+      },
+      {
+       "title": "Part 2: Group Discussion",
+       "kind": "Group Discussion",
+       "items": [
         {
          "t": "q",
          "text": "Compare Council Verdicts across tables. What was the biggest conflict between your agents and why?"

@@ -24,9 +24,8 @@ import { FOUNDATIONS_COMPANION } from "./courses/foundations-companion.js";
 
 // Exercises built in Flowise show the learner's agent beside the steps. The AI Risk Council is one
 // agent across lesson 4's three build activities; the meal recommender is lesson 2.6's.
-const AI_NATIVE_VALUE_ARCHITECT_COURSE = companionCourse(VALUE_ARCHITECT_COMPANION, (sub, title) =>
-  sub === "4.1" && !/third option/i.test(title) ? { title: "AI Risk Council", shared: "va-council", hint: "Build the council in Flowise, then choose Share Chatbot, make it public and paste the link here: the whole table can then run the TalentSignal proposal through it from this page." } : undefined,
-);
+// Lesson 4's AI Risk Council runs in the Council Chamber board (apps/web council.tsx), with Flowise inside it.
+const AI_NATIVE_VALUE_ARCHITECT_COURSE = companionCourse(VALUE_ARCHITECT_COMPANION);
 const AI_NATIVE_FOUNDATIONS_COURSE = companionCourse(FOUNDATIONS_COMPANION, (sub, title) =>
   sub === "2.6" && /meal/i.test(title) ? { title: "Meal Recommendation Agent", hint: "The class's own agent is ready below. Step 4 makes yours public: paste its link here and everyone at the table can try it, cost breakdown included, without leaving the class.", url: "https://flowise.trainyard.app/chatbot/2bedf694-94e6-43d4-a7f4-7403d3461908" } : undefined,
 );
