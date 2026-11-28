@@ -2396,7 +2396,7 @@ function aa_reg_price_list() {
 		'ase'                     => array( 1799, 2300 ),
 		'arch'                    => array( 1799, 2300 ),
 		'asm'                     => array( 1699, 2000 ),   /* SASM */
-		'ai-native-change-agent'  => array( 2399, 2500 ),   /* Value Architect */
+		'ai-native-change-agent'  => array( 2500, 2500 ),   /* Value Architect: 2,399 a month ahead, see aa_reg_early_bird_off() */
 		/* "All two-day classes are 999, crossed to 870." */
 		'sa'                      => array( 870, 999 ),
 		'scrum-master'            => array( 870, 999 ),
@@ -2434,19 +2434,33 @@ function aa_reg_early_bird_open( $start, $now = '' ) {
 	$days  = (int) $today->diff( new DateTime( $start, $tz ) )->format( '%r%a' );
 	return $days >= aa_reg_early_bird_days();
 }
+function aa_reg_early_bird_off() {
+	/* WHICH CLASSES HAVE AN EARLY BIRD, AND HOW MUCH (owner, 28 Nov 2026).
+	   "Keep early bird only on SPC, ASPC." Every other class is already
+	   discounted and charges its selling price on every date. Value Architect
+	   keeps the one it was given on 26 Nov (2,500, or 2,399 a month ahead).
+	   The figure is dollars off the SELLING price, 30 or more days ahead. */
+	return apply_filters( 'aa_reg_early_bird_off', array(
+		'spc'                    => 100,
+		'aspc'                   => 100,
+		'ai-native-change-agent' => 101,
+	) );
+}
 function aa_reg_at_cohort( $course, $start ) {
-	if ( ! is_array( $course ) ) { return $course; }
-	if ( empty( $course['price_early'] ) ) {
-		if ( empty( $course['price_was'] ) || empty( $course['price'] ) ) { return $course; }
-		$course['price_early'] = (int) $course['price'];
-		$course['price_full']  = (int) $course['price_was'];
+	if ( ! is_array( $course ) || empty( $course['price'] ) ) { return $course; }
+	if ( empty( $course['price_full'] ) ) {
+		$off = ! empty( $course['early_off'] ) ? (int) $course['early_off'] : 0;
+		if ( $off < 1 ) { return $course; }
+		$course['price_full']  = (int) $course['price'];
+		$course['price_list']  = ! empty( $course['price_was'] ) ? (int) $course['price_was'] : 0;
+		$course['price_early'] = max( ! empty( $course['floor'] ) ? (int) $course['floor'] : 1, (int) $course['price'] - $off );
 	}
 	if ( aa_reg_early_bird_open( $start ) ) {
 		$course['price']     = (int) $course['price_early'];
-		$course['price_was'] = (int) $course['price_full'];
+		$course['price_was'] = max( (int) $course['price_list'], (int) $course['price_full'] );
 	} else {
 		$course['price'] = (int) $course['price_full'];
-		unset( $course['price_was'] );
+		if ( (int) $course['price_list'] > (int) $course['price_full'] ) { $course['price_was'] = (int) $course['price_list']; } else { unset( $course['price_was'] ); }
 	}
 	return $course;
 }
@@ -2467,9 +2481,7 @@ function aa_reg_at_cohort( $course, $start ) {
  * price_full. To change a price, change the list. Nothing else.
  */
 function aa_reg_price_now( $slug, $course ) {
-	if ( ! is_array( $course ) || empty( $course['price_was'] ) || empty( $course['price'] ) ) { return $course; }
-	$course['price_early'] = (int) $course['price'];
-	$course['price_full']  = (int) $course['price_was'];
+	if ( ! is_array( $course ) || empty( $course['price'] ) || empty( $course['early_off'] ) ) { return $course; }
 	static $next = array();
 	static $busy = array();
 	$k = (string) $slug . '|' . aa_reg_lang();
@@ -2480,7 +2492,8 @@ function aa_reg_price_now( $slug, $course ) {
 		unset( $busy[ $k ] );
 		$next[ $k ] = $up ? (string) $up[0]['start'] : '';
 	}
-	return $next[ $k ] !== '' ? aa_reg_at_cohort( $course, $next[ $k ] ) : $course;
+	/* No class on sale: show the selling price, never the early-bird one. */
+	return aa_reg_at_cohort( $course, $next[ $k ] !== '' ? $next[ $k ] : '1970-01-01' );
 }
 
 /**
@@ -2495,7 +2508,7 @@ function aa_reg_page_prices( $content ) {
 	$all  = aa_reg_courses();
 	if ( $slug === '' || ! isset( $all[ $slug ] ) ) { return $content; }
 	$c = aa_reg_course( $slug );
-	if ( ! is_array( $c ) || empty( $c['price_full'] ) || empty( $c['price'] ) ) { return $content; }
+	if ( ! is_array( $c ) || empty( $c['price'] ) || ( empty( $c['price_was'] ) && empty( $c['price_full'] ) ) ) { return $content; }
 	$now  = '$' . number_format( (int) $c['price'] );
 	$html = ( ! empty( $c['price_was'] ) ? '<s>$' . number_format( (int) $c['price_was'] ) . '</s> ' : '' ) . $now;
 	$out  = preg_replace_callback( '~(?:<s>[^<]*</s>\s*)?\$[0-9][0-9,]*(?=\s*(?:<span class="mono"|</a>))~', function () use ( $html ) { return $html; }, $content );
@@ -2513,6 +2526,7 @@ function aa_reg_price( $slug, $course ) {
 	if ( isset( $over[ (string) $slug ] ) ) { $course['price'] = (int) $over[ (string) $slug ]; }
 
 	$list = aa_reg_price_list();
+	$eboff = aa_reg_early_bird_off(); if ( isset( $eboff[ (string) $slug ] ) ) { $course['early_off'] = (int) $eboff[ (string) $slug ]; }
 	if ( isset( $list[ (string) $slug ] ) ) {
 		$course['price']     = (int) $list[ (string) $slug ][0];
 		$course['price_was'] = (int) $list[ (string) $slug ][1];
@@ -3668,7 +3682,7 @@ function aa_reg_track_calendar( $atts ) {
 			'proof' => isset( $course['proof'] ) && is_array( $course['proof'] ) ? $course['proof'] : array(),
 			'incl'  => aa_reg_incl( $course ),
 			'price' => ! empty( $course['price_early'] ) ? $course['price_early'] : $course['price'],
-			'was'   => ! empty( $course['price_full'] ) ? (int) $course['price_full'] : ( ! empty( $course['price_was'] ) ? (int) $course['price_was'] : 0 ),
+			'was'   => ! empty( $course['price_early'] ) ? (int) $course['price_full'] : 0,
 			'cur'   => $course['currency'],
 			'days'  => $days,
 			'short' => $days . 'd',
