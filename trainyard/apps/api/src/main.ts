@@ -84,6 +84,8 @@ async function main() {
 
   const app = await buildApp({
     store,
+    // The public read-only demo at /demo; TRAINYARD_DEMO=off leaves it out.
+    demo: process.env.TRAINYARD_DEMO !== "off",
     ...(adminKey ? { bootstrapAdminKey: adminKey } : {}),
     ...(platformAdminEmails.length ? { platformAdminEmails } : {}),
     ...(secret ? { secret } : {}),

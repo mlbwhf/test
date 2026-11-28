@@ -1,0 +1,1168 @@
+// Generated from the class companion's printed course report. Wording is the course's own.
+import type { CompanionDoc } from "./companion.js";
+
+export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
+ "lessons": [
+  {
+   "n": 1,
+   "title": "The AI-Native Value Architect",
+   "subs": [
+    {
+     "n": "1.1",
+     "title": "The AI-Native Value Architect",
+     "activities": [
+      {
+       "title": "Failed Initiatives",
+       "kind": "Group Discussion",
+       "items": [
+        {
+         "t": "q",
+         "text": "Share an example of a ‘cool’ initiative in your organization that everyone was excited about but that never quite delivered what was promised. What got in the way?"
+        }
+       ]
+      },
+      {
+       "title": "Match the Moment",
+       "kind": "Class Activity",
+       "intro": "Read each scenario, then choose the single Responsibility Wheel responsibility a Value Architect should lead with and explain why. If two responsibilities fit, name the primary and the runner-up. Finish by selecting the scenario your group disagreed on most.",
+       "items": [
+        {
+         "t": "step",
+         "title": "Scenario 1",
+         "text": "500 Copilot licenses. Adoption sits at 12%, and no one’s tracked why.",
+         "items": [
+          {
+           "t": "q",
+           "title": "Primary responsibility",
+           "text": "Which single Responsibility Wheel responsibility should the Value Architect lead with?"
+          },
+          {
+           "t": "q",
+           "text": "Why should it lead? If two fit, name the runner-up."
+          }
+         ]
+        },
+        {
+         "t": "step",
+         "title": "Scenario 2",
+         "text": "Three AI tools, already paid for, are doing overlapping jobs no one has audited.",
+         "items": [
+          {
+           "t": "q",
+           "title": "Primary responsibility",
+           "text": "Which single Responsibility Wheel responsibility should the Value Architect lead with?"
+          },
+          {
+           "t": "q",
+           "text": "Why should it lead? If two fit, name the runner-up."
+          }
+         ]
+        },
+        {
+         "t": "step",
+         "title": "Scenario 3",
+         "text": "Leadership wants an AI roadmap by Friday. Business and IT haven’t talked.",
+         "items": [
+          {
+           "t": "q",
+           "title": "Primary responsibility",
+           "text": "Which single Responsibility Wheel responsibility should the Value Architect lead with?"
+          },
+          {
+           "t": "q",
+           "text": "Why should it lead? If two fit, name the runner-up."
+          }
+         ]
+        },
+        {
+         "t": "step",
+         "title": "Scenario 4",
+         "text": "A prototype wowed the demo six months ago. It still hasn’t shipped to production.",
+         "items": [
+          {
+           "t": "q",
+           "title": "Primary responsibility",
+           "text": "Which single Responsibility Wheel responsibility should the Value Architect lead with?"
+          },
+          {
+           "t": "q",
+           "text": "Why should it lead? If two fit, name the runner-up."
+          }
+         ]
+        },
+        {
+         "t": "step",
+         "title": "Scenario 5",
+         "text": "The CFO wants to know if last year’s AI spend paid off. No one can answer.",
+         "items": [
+          {
+           "t": "q",
+           "title": "Primary responsibility",
+           "text": "Which single Responsibility Wheel responsibility should the Value Architect lead with?"
+          },
+          {
+           "t": "q",
+           "text": "Why should it lead? If two fit, name the runner-up."
+          }
+         ]
+        },
+        {
+         "t": "step",
+         "title": "Scenario 6",
+         "text": "A team quietly stopped using a new AI tool. No one noticed for months.",
+         "items": [
+          {
+           "t": "q",
+           "title": "Primary responsibility",
+           "text": "Which single Responsibility Wheel responsibility should the Value Architect lead with?"
+          },
+          {
+           "t": "q",
+           "text": "Why should it lead? If two fit, name the runner-up."
+          }
+         ]
+        },
+        {
+         "t": "step",
+         "title": "Pick Your Hardest Call",
+         "text": "As a group, choose the scenario you disagreed on most.",
+         "items": [
+          {
+           "t": "q",
+           "text": "Which scenario was the hardest call?"
+          },
+          {
+           "t": "q",
+           "text": "What made the call difficult, and how did you decide?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Debrief: Match the Moment",
+       "kind": "Debrief",
+       "intro": "Capture the patterns your class surfaced while matching the six scenarios to the Responsibility Wheel.",
+       "items": [
+        {
+         "t": "q",
+         "title": "The hardest scenario",
+         "text": "Which scenario was hardest to place on the wheel, and why?"
+        },
+        {
+         "t": "q",
+         "title": "Where responsibilities overlapped",
+         "text": "Where did two responsibilities overlap? How did you decide which one should lead?"
+        },
+        {
+         "t": "q",
+         "title": "Most and least used",
+         "text": "Which responsibility did your group reach for most often? Which did it reach for least often?"
+        }
+       ]
+      },
+      {
+       "title": "Insights & Actions",
+       "kind": "Insights & Actions",
+       "intro": "Reflect on a real initiative, apply the lesson with AI, and explore the supporting research.",
+       "items": [
+        {
+         "t": "q",
+         "title": "Reflect",
+         "text": "Think about a recent \"cool technology\" initiative in your organization. Write about which of the three blind spots most likely caused its struggles. How might the Value Architect approach have prevented or addressed these issues?"
+        },
+        {
+         "t": "text",
+         "title": "Apply",
+         "text": "Copy this prompt into the AI tool your organization allows."
+        },
+        {
+         "t": "link",
+         "text": "The Root Causes of Failure for Artificial Intelligence Projects - RAND Corporation"
+        },
+        {
+         "t": "link",
+         "text": "Achieving Return on AI Projects - MIT Sloan Review"
+        },
+        {
+         "t": "link",
+         "text": "Where's the Value in AI? - BCG"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Coaching AI Adoption",
+   "subs": [
+    {
+     "n": "2.1",
+     "title": "Coaching AI Adoption",
+     "activities": [
+      {
+       "title": "You Can’t Scale Yourself",
+       "kind": "Group Discussion",
+       "items": [
+        {
+         "t": "q",
+         "text": "You’ve become the person who gets the most out of AI. Now your whole team, ART, department, or organization needs that capability—and there’s only one of you. If you can’t personally run every workflow, how do you make a hundred other people more capable?"
+        }
+       ]
+      },
+      {
+       "title": "At Your Level",
+       "kind": "Exercise",
+       "intro": "Work with a partner or your table. On your real organization, choose the level you most influence, pick one Success Factor to advance there, and design one concrete coaching move. Be ready to share.",
+       "items": [
+        {
+         "t": "q",
+         "title": "Name the Level You Most Influence",
+         "text": "Choose the level where you have real influence today."
+        },
+        {
+         "t": "q",
+         "title": "Pick One of the Seven Success Factors",
+         "text": "Choose one Success Factor to advance at that level."
+        },
+        {
+         "t": "q",
+         "title": "Design One Concrete Coaching Move",
+         "text": "For example: ask a powerful question instead of giving an answer; have a fluency-level conversation with someone stuck; recommend Foundations; model the behavior out loud in a team meeting; or socialize a win to a leader."
+        }
+       ]
+      },
+      {
+       "title": "What Value Does It Unlock?",
+       "kind": "Debrief",
+       "items": [
+        {
+         "t": "q",
+         "text": "Share with the room: which level did you choose, which Success Factor did you select, and what coaching move did you design? What value does that move unlock—what changes because of it?"
+        }
+       ]
+      },
+      {
+       "title": "Insights & Actions",
+       "kind": "Insights & Actions",
+       "intro": "Reflect on two coaching moments, plan a conversation with AI, and explore additional guidance.",
+       "items": [
+        {
+         "t": "q",
+         "title": "Reflect — Coach at Their Level",
+         "text": "Think of one person on your team who's stuck at their current fluency level. Which Success Factor would help them most, and what's your first coaching move this week?"
+        },
+        {
+         "t": "q",
+         "title": "Reflect — Ask Instead of Tell",
+         "text": "Think of a moment recently when you gave someone the answer instead of asking a question. What would you ask instead, next time?"
+        },
+        {
+         "t": "text",
+         "title": "Apply",
+         "text": "Copy this prompt into the AI tool your organization allows."
+        },
+        {
+         "t": "link",
+         "text": "The AI Training Gap: Why Adoption Fails Without Proper Support - CoachHub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Unlocking Value from AI Workflows and Tools",
+   "subs": [
+    {
+     "n": "3.1",
+     "title": "Unlocking Value from AI Workflows and Tools",
+     "activities": [
+      {
+       "title": "Where’s the Value Hiding?",
+       "kind": "Group Discussion",
+       "items": [
+        {
+         "t": "q",
+         "text": "Name one tool your team already pays for but uses at less than half its capability. What stopped you from using the rest?"
+        }
+       ]
+      },
+      {
+       "title": "The 5-Minute Feature Hunt",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "q",
+         "title": "Pick One Tool",
+         "text": "Choose a tool your organization already has."
+        },
+        {
+         "t": "q",
+         "title": "Research One Advanced Feature",
+         "text": ""
+        },
+        {
+         "t": "q",
+         "title": "Value and Workflow Redesign",
+         "text": "What value could it unlock, and could it redesign the workflow rather than merely speed it up?"
+        }
+       ]
+      },
+      {
+       "title": "Meet Harbor Mobile",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "Inventory: What Do We Already Have?",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "Activate: What Can We Switch On?",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "Optimize: What Can We Improve?",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "Centralize: What Should Others Reuse?",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "Your Monday Morning Plan",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "Insights & Actions",
+       "kind": "Insights & Actions",
+       "intro": "Reflect on hidden capability and missing perspectives, build a reusable prompt, and explore integration guidance.",
+       "items": [
+        {
+         "t": "q",
+         "title": "Reflect — Hidden Capability",
+         "text": "Consider an AI tool your organization already has. Based on the \"AI Capability Usage Iceberg\" concept, what is one advanced feature (part of the hidden 80%) that your team isn't using? Reflect on what immediate, tangible value could be unlocked by simply activating that feature."
+        },
+        {
+         "t": "q",
+         "title": "Reflect — Missing Skeptical Perspectives",
+         "text": "Where in your organization would a council of skeptical perspectives — technical, business, ethical — have saved an AI initiative? Name the one that needed it most."
+        },
+        {
+         "t": "text",
+         "title": "Apply",
+         "text": "Copy this prompt into the AI tool your organization allows."
+        },
+        {
+         "t": "link",
+         "text": "No-more-AI-silos-The-CIO-integration-playbook - Techtarget"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Your First AI Solution: The AI Risk Council",
+   "subs": [
+    {
+     "n": "4.1",
+     "title": "Build Your AI Risk Council",
+     "activities": [
+      {
+       "title": "Council Flow & TalentSignal Scenario",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "step",
+         "title": "The Council You Are Building",
+         "items": []
+        },
+        {
+         "t": "step",
+         "title": "Copy the TalentSignal Scenario",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Build, Test & Capture the Three Risk Officers",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "step",
+         "title": "Three Independent Risk Reviews",
+         "items": []
+        },
+        {
+         "t": "step",
+         "title": "Submit the TalentSignal Proposal",
+         "items": []
+        },
+        {
+         "t": "step",
+         "title": "Capture the Three Risk Officer Findings",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Connect the Council Supervisor",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "step",
+         "title": "Synthesize the Council Verdict",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Create a Third Option",
+       "kind": "Debrief",
+       "items": [
+        {
+         "t": "step",
+         "title": "The Council Is Deadlocked",
+         "text": "Use the disagreement as design input. A Value Architect does not simply pick the loudest officer; they ask what safer option, validation step, or reframe could protect value and reduce harm.",
+         "items": [
+          {
+           "t": "q",
+           "title": "The hardest conflict",
+           "text": "Where did the Business, Technical, and Ethical & Human lenses pull in different directions?"
+          },
+          {
+           "t": "q",
+           "title": "The most important blind spot",
+           "text": "What evidence, affected voice, owner, or operating condition was missing from the proposal or the council’s review?"
+          },
+          {
+           "t": "q",
+           "title": "Create a safer third option",
+           "text": "What single question would you ask to create a safer MVP, a validation test, or a reframe rather than choosing one side?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Bridging Business and Technology",
+   "subs": [
+    {
+     "n": "5.1",
+     "title": "Enter the Case & Align",
+     "activities": [
+      {
+       "title": "The Kickoff That Wasn’t",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "q",
+         "text": "Think of a project kickoff where every head nodded—and the project still fell apart. What was never actually agreed? The scope? What “success” meant? Who gets to decide?\n\nWrite down the one thing everyone assumed differently. Keep your answer nearby. The Alignment Brief exists to catch exactly this—before any work starts."
+        }
+       ]
+      },
+      {
+       "title": "Meet Brightside",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "Meet the Stakeholders",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "The Idea on the Table",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "The Workshop You’re Preparing",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "Alignment Brief: Scope & Stakeholders",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "text",
+         "title": "objective",
+         "text": "Customers with common questions get a correct, human-sounding answer in under one hour—instead of up to two days—without hiring temporary staff every busy season."
+        },
+        {
+         "t": "text",
+         "title": "champion",
+         "text": "Ingrid — Head of Customer Care. She has seen the pain up close and wants it fixed."
+        },
+        {
+         "t": "text",
+         "title": "decisionMaker",
+         "text": "Jim — COO. Nothing reaches a customer on AI’s word alone until he trusts the numbers."
+        },
+        {
+         "t": "text",
+         "title": "valueArchitect",
+         "text": "You — this table."
+        }
+       ]
+      },
+      {
+       "title": "Design the Room: LIVE or ASYNC",
+       "kind": "Activity",
+       "items": []
+      }
+     ]
+    },
+    {
+     "n": "5.2",
+     "title": "Sense & Discover",
+     "activities": [
+      {
+       "title": "The Loudest Voice",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "q",
+         "text": "A leader walks in: “We need a chatbot—our competitor just launched one.” Six months later the chatbot ships. Nothing improves.\n\nWhen did your organization chase the loudest ask instead of the strongest signal? What signal got ignored?\n\nWhy this matters: a request tells you what someone wants built. A signal tells you where value is actually leaking. The whole of Sense & Discover exists to stop urgency, hierarchy, or a pre-picked solution from standing in for evidence. Write your example—you’ll recognize the pattern in Brightside’s evidence next."
+        }
+       ]
+      },
+      {
+       "title": "Evidence & Signals",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "text",
+         "title": "discoveryQuestions",
+         "text": "1. Walk me through the last email that took three days. Where did the time actually go?\n\n2. Of the twenty common questions, which ones have a help page you would trust today—and who would know?\n\n3."
+        }
+       ]
+      },
+      {
+       "title": "Pressure-Test with the Discovery Partner",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "step",
+         "title": "Copy the Discovery Partner Prompt",
+         "items": [
+          {
+           "t": "text",
+           "title": "discoveryQuestions",
+           "text": "1. Walk me through the last email that took three days. Where did the time actually go?\n\n2. Of the twenty common questions, which ones have a help page you would trust today—and who would know?\n\n3."
+          }
+         ]
+        },
+        {
+         "t": "step",
+         "title": "Human + AI Comparison",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Choose the Entry Point",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "step",
+         "title": "Complete the Alignment Brief",
+         "items": [
+          {
+           "t": "text",
+           "title": "objective",
+           "text": "Customers with common questions get a correct, human-sounding answer in under one hour—instead of up to two days—without hiring temporary staff every busy season."
+          },
+          {
+           "t": "text",
+           "title": "champion",
+           "text": "Ingrid — Head of Customer Care. She has seen the pain up close and wants it fixed."
+          },
+          {
+           "t": "text",
+           "title": "decisionMaker",
+           "text": "Jim — COO. Nothing reaches a customer on AI’s word alone until he trusts the numbers."
+          },
+          {
+           "t": "text",
+           "title": "valueArchitect",
+           "text": "You — this table."
+          },
+          {
+           "t": "text",
+           "title": "discoveryQuestions",
+           "text": "1. Walk me through the last email that took three days. Where did the time actually go?\n\n2. Of the twenty common questions, which ones have a help page you would trust today—and who would know?\n\n3."
+          },
+          {
+           "t": "text",
+           "title": "entryPoint",
+           "text": "data"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Insights & Actions",
+       "kind": "Insights & Actions",
+       "intro": "Reflect on the decision roles around a real idea, use AI to prepare discovery questions, and take the course references with you.",
+       "items": [
+        {
+         "t": "q",
+         "title": "Reflect",
+         "text": "Pick one AI idea circulating in your organization right now. Who are its Champion and Decision Maker — by name? If you can't name them, that's your first discovery question."
+        },
+        {
+         "t": "text",
+         "title": "Apply",
+         "text": "Copy this prompt into the AI tool your organization allows."
+        },
+        {
+         "t": "text",
+         "title": "Explore",
+         "text": "The Alignment Brief and entry point — see the Value Blueprint Playbook (course take-home)."
+        },
+        {
+         "t": "link",
+         "text": "Open the blank Alignment Brief"
+        },
+        {
+         "t": "link",
+         "text": "Open the Lifecycle Blueprint Playbook"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Facilitating AI Solution Development",
+   "subs": [
+    {
+     "n": "6.1",
+     "title": "Value Proposal",
+     "activities": [
+      {
+       "title": "Enter the Blueprint Workshop",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "step",
+         "title": "The Value Blueprint Workshop",
+         "text": "**Lesson 5 was preparation. This lesson is the workshop.**\n\nThe Alignment Brief agreed *what* the room is for. The **Value Blueprint** is what the room produces: one document, six sections, and a decision at the end. In a real initiative it is filled together — Ingrid brings the customer pain, Marco knows which data is true, Rosa knows the rules, Sam knows where the work really happens. Your job is not to know the answers. It is to get them out of the room and onto one page.\n\n**Each of the six sections teaches one facilitation move.** You will not fill six identical forms. Most of Brightside's case facts arrive already written in — locked, marked *from the case* — so your table spends its twelve or fifteen minutes on the one judgement that section exists to teach.\n\nAfter you have written yours, each section has a collapsed reveal: **what Brightside's table actually decided.** Open it *after*, not before — comparing is the exercise; copying is not.",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Blueprint Section 1: Value Proposal",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "step",
+         "title": "Section 1: Value Proposal",
+         "text": "**Section 1 is the \"why\".** Everything after it inherits its numbers: Section 6 prices these metrics, and Lesson 7's 90-Day Tracker validates them at the end of each phase. Get them wrong here and the whole Blueprint is quietly wrong.\n\n**Most of this section is already written.** Brightside's problem, cost of inaction, and who-wins-resists-must-change came out of the evidence you read in Lesson 5 — locked and marked *from the case*. Read them and make sure you would defend them.\n\n**Your table writes one thing: the metrics.** Each with a baseline you can point at today and a target a skeptic would accept, each marked leading or lagging. Row 1 is worked for you. **Row 2 is a trap** — deal with it.",
+         "items": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "6.2",
+     "title": "AI Solution",
+     "activities": [
+      {
+       "title": "Section 2: AI Solution",
+       "kind": "Activity",
+       "intro": "**Section 2 chooses the smallest credible design.** It should be simple enough to build and test quickly, but complete enough to move Brightside's three Section 1 metrics.\n\nChoose the patterns version 1 truly needs, explain why more complexity is not yet justified, write the Must and Won't lists, and make every human decision point clear.",
+       "items": []
+      }
+     ]
+    },
+    {
+     "n": "6.3",
+     "title": "Data Strategy",
+     "activities": [
+      {
+       "title": "Evidence Wave: Data",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "step",
+         "title": "Data Evidence",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "Section 3: Data Strategy",
+       "kind": "Activity",
+       "intro": "**The assistant can only be as trustworthy as the sources it is allowed to use.** Section 3 is where data strategy stops being an IT topic and becomes an ownership decision.\n\n**Most of the table is already filled** from Marco's note — where each source lives, its format, its freshness, its access and PII. **One cell is blank: the owner of the help pages.** That is not an oversight in the data; it is the finding. Forty pages, written over five years, owned by nobody — which is exactly why two contradict each other and the returns page has been wrong since spring.\n\n**Your table writes three things:** a name in that cell, the quality bet, and the v1 data boundary.",
+       "items": [
+        {
+         "t": "step",
+         "title": "Optional: Pressure-Test the Data Boundary",
+         "text": "**Optional — skip this if your table is on time.** Use the [Brightside Case Coach](https://chatgpt.com/g/g-6a636df7ab388191b755fe5feee557d8-ainva-brightside-custom-gpt) as a Blueprint Reviewer after you have written Section 3.",
+         "items": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "6.4",
+     "title": "Production Operations",
+     "activities": [
+      {
+       "title": "Section 4: Production Ops + Case Coach Tension Scan",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "step",
+         "title": "Section 4: Production Operations",
+         "text": "**Nearly half of AI pilots never reach production.** \"Works in demo, breaks at scale\" is a design failure, not an engineering surprise.\n\n**The gap and the safety nets arrive sketched from the case.** Your table writes the two things that take judgement: **who gets the 3 a.m. call, by name**, and **the fallback — as a sentence the system actually says.**\n\nThe acceptance test for that field is blunt: if a customer couldn't read it, it isn't a fallback yet. \"Graceful degradation\" fails. \"Route to a human\" fails. *\"I can't see your order right now; a person will reply within the hour\"* passes.",
+         "items": [
+          {
+           "t": "text",
+           "title": "__dataBoundary",
+           "text": "Not recorded — your table did not complete Section 3. Brightside's v1 uses only verified help pages, the current returns policy, and the customer's order; unverified pages stay invisible."
+          },
+          {
+           "t": "text",
+           "title": "productionGap",
+           "text": "The demo answers polite, well-formed questions on a quiet Tuesday; the busy season triples the inbox with angry, messy, three-things-at-once emails. And pages keep going stale AFTER launch — the gap isn't just building it, it's keeping the sources true."
+          },
+          {
+           "t": "text",
+           "title": "safetyNets",
+           "text": "Keep the previous version ready to switch back · a weekly read of real sent replies (tone + truth) · keep a record of every draft, every approval, and every source it cited · start with five agents before all of support."
+          },
+          {
+           "t": "text",
+           "title": "onCallOwner",
+           "text": "Sam"
+          }
+         ]
+        },
+        {
+         "t": "step",
+         "title": "Case Coach: Run the Tension Scan",
+         "text": "Open the [Brightside Case Coach](https://chatgpt.com/g/g-6a636df7ab388191b755fe5feee557d8-ainva-brightside-custom-gpt), copy the prompt, and let it pressure-test Sections 1–4. Record its two findings in the Tension Scan fields above. The coach identifies tensions; your table still decides what to change.",
+         "items": [
+          {
+           "t": "text",
+           "title": "gap",
+           "text": "The demo answers polite, well-formed questions on a quiet Tuesday; the busy season triples the inbox with angry, messy, three-things-at-once emails. And pages keep going stale AFTER launch — the gap isn't just building it, it's keeping the sources true."
+          },
+          {
+           "t": "text",
+           "title": "safetyNets",
+           "text": "Keep the previous version ready to switch back · a weekly read of real sent replies (tone + truth) · keep a record of every draft, every approval, and every source it cited · start with five agents before all of support."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "6.5",
+     "title": "Risk & Compliance",
+     "activities": [
+      {
+       "title": "Section 5: Risk & Compliance",
+       "kind": "Activity",
+       "intro": "**Risk is a design input, not a final approval hurdle.** The goal is the safe yes, not the slow no — and \"not applicable, it's just an internal tool\" is the most expensive sentence in AI risk.\n\n**Choose a treatment for every risk:**\n\n- **Accept** — knowingly keep the risk because the remaining exposure is within the organization's tolerance. State why it is acceptable, any conditions or monitoring required, and who owns that decision.\n- **Mitigate** — change the solution, process, or operating controls to reduce the risk's likelihood or impact. Name the safeguard, how you will verify it works, and who will implement it.\n- **Transfer** — assign a defined part of the exposure to a capable third party through a contract, insurance, or specialist service. Transfer does not remove your accountability: name what moves, what remains, and who oversees the arrangement.\n\n**Two rows arrive complete. Three arrive empty.** The case implies all three and names none of them. They are in the evidence if anyone read it — go and find them.\n\nEvery row needs a type, a treatment (Accept · Mitigate · Transfer) and **an owner with a name.** The risks nobody names are the risks nobody owns.",
+       "items": [
+        {
+         "t": "text",
+         "title": "biasIpRegulation",
+         "text": "Monthly check that small orders get the same speed and tone as big ones. Vendor contract bars training on our data. The draft-and-approval record shows who approved what, whenever Rosa is asked to prove it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "6.6",
+     "title": "Viability and Verdict",
+     "activities": [
+      {
+       "title": "Section 6: Viability",
+       "kind": "Activity",
+       "intro": "**Test whether the complete operating design is worth funding — not whether a prototype is cheap.**\n\n**Four cost rows arrive estimated. The fifth is waiting for the cost the room has not priced.** Building the assistant is the cheap part; the missing estimate is usually the work of keeping the inputs true — and that cost exists whether or not you ship, because the assistant only amplifies the pages.\n\nThen model value honestly (conservative, base, optimistic) and write the assumption most capable of changing the decision together with the date you will test it.",
+       "items": [
+        {
+         "t": "text",
+         "title": "__metrics",
+         "text": "First reply time on the twenty common questions · up to two days → under one hour · Leading\nRepeat contacts (\"asked twice\") per week · today's count → down 50% · Lagging\nBusy season handled without temporary hires · never yet → this year · Lagging"
+        },
+        {
+         "t": "text",
+         "title": "valueRamp",
+         "text": "Conservative: the twenty common questions answered within the hour.\n\nBase: repeat contacts halved and the busy season handled without temporary hires.\n\nOptimistic: review scores mention \"fast, human replies\" instead of the old bot."
+        },
+        {
+         "t": "text",
+         "title": "adoptionPlan",
+         "text": "Sam co-designs the checklist from week one (the veterans' credibility is the whole ballgame) · training happens on shift, not as homework · a flagged bad draft gets a visible fix within a week · the five pilot agents demo to the rest at week four."
+        }
+       ]
+      },
+      {
+       "title": "The Review Board",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "step",
+         "title": "Choose Your Review Board Path",
+         "text": "**Your table has a complete Blueprint. Now let two skeptical executives read it.**\n\nA Chief Revenue Officer tests whether this will improve the customer outcome, earn frontline adoption, and create defensible value. A Chief Financial Officer tests total cost, the value assumptions, the evidence, and the conditions that would stop further investment.\n\n**The board asks. It never decides.** Proceed, Pivot, Pause, Kill — that is your table's call, and it comes next. Record the two questions you could not answer well; those go straight into your rationale.\n\n*Use only the fictional Brightside case and classroom work.*",
+         "items": []
+        },
+        {
+         "t": "step",
+         "title": "Copy the Complete Blueprint to the Review Board",
+         "text": "The prompt below carries **all six sections of your Blueprint** into the AI. If you see a token in square brackets — `[metrics]`, `[risks]` — that Blueprint field is still empty. Go back and fill it; the board can only challenge what you actually wrote.\n\nUse the [Brightside Case Coach](https://chatgpt.com/g/g-6a636df7ab388191b755fe5feee557d8-ainva-brightside-custom-gpt) or any organization-approved AI with the Case Pack attached.",
+         "items": [
+          {
+           "t": "text",
+           "title": "metrics",
+           "text": "First reply time on the twenty common questions · up to two days → under one hour · Leading\nRepeat contacts (\"asked twice\") per week · today's count → down 50% · Lagging\nBusy season handled without temporary hires · never yet → this year · Lagging"
+          },
+          {
+           "t": "text",
+           "title": "gap",
+           "text": "The demo answers polite, well-formed questions on a quiet Tuesday; the busy season triples the inbox with angry, messy, three-things-at-once emails. And pages keep going stale AFTER launch — the gap isn't just building it, it's keeping the sources true."
+          },
+          {
+           "t": "text",
+           "title": "onCall",
+           "text": "Sam"
+          },
+          {
+           "t": "text",
+           "title": "safetyNets",
+           "text": "Keep the previous version ready to switch back · a weekly read of real sent replies (tone + truth) · keep a record of every draft, every approval, and every source it cited · start with five agents before all of support."
+          },
+          {
+           "t": "text",
+           "title": "risks",
+           "text": "- A drafted reply promises a refund the policy doesn't allow · Business · Mitigate · Rosa · money-promising drafts must cite the current policy; checklist item; audit trail of who approved\n- The assistant cites an outdated help page · Technical · Mitigate · Lena (new page owner) · verified-sources-only boundary + same-day pull for flagged pages"
+          },
+          {
+           "t": "text",
+           "title": "biasIp",
+           "text": "Monthly check that small orders get the same speed and tone as big ones. Vendor contract bars training on our data. The draft-and-approval record shows who approved what, whenever Rosa is asked to prove it."
+          },
+          {
+           "t": "text",
+           "title": "costs",
+           "text": "- Build / integrate · modest — weeks, not months · RAG + drafting over existing systems\n- Run: tokens · inference · infra · per-email model costs · capped by the v1 scope (twenty questions)\n- Enablement & change mgmt · on-shift training, not homework · Sam co-designs the checklist from week one\n- Monitoring · maintenance · approval time · the weekly reply read · forever, not just launch month\n- Talent / ownership"
+          },
+          {
+           "t": "text",
+           "title": "ramp",
+           "text": "Conservative: the twenty common questions answered within the hour.\n\nBase: repeat contacts halved and the busy season handled without temporary hires.\n\nOptimistic: review scores mention \"fast, human replies\" instead of the old bot."
+          },
+          {
+           "t": "text",
+           "title": "adoption",
+           "text": "Sam co-designs the checklist from week one (the veterans' credibility is the whole ballgame) · training happens on shift, not as homework · a flagged bad draft gets a visible fix within a week · the five pilot agents demo to the rest at week four."
+          }
+         ]
+        },
+        {
+         "t": "step",
+         "title": "Respond to the Review Board",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "The Verdict",
+       "kind": "Activity",
+       "items": []
+      },
+      {
+       "title": "Insights & Actions",
+       "kind": "Insights & Actions",
+       "intro": "Find the unaddressed part of a real initiative, pressure-test its business case, and keep the Blueprint references close.",
+       "items": [
+        {
+         "t": "q",
+         "title": "Reflect",
+         "text": "Take one real AI initiative from your world. Which of the six moves has nobody made yet — and which field is it hiding in?"
+        },
+        {
+         "t": "text",
+         "title": "Apply",
+         "text": "Copy this prompt into the AI tool your organization allows."
+        },
+        {
+         "t": "text",
+         "title": "Explore",
+         "text": "The blank Value Blueprint Form and the Value Blueprint Playbook — course take-homes. Start a blueprint the next time someone says “we should use AI for this.”"
+        },
+        {
+         "t": "link",
+         "text": "Open the blank Value Blueprint Form"
+        },
+        {
+         "t": "link",
+         "text": "Open the Lifecycle Blueprint Playbook"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Optimizing Outcomes",
+   "subs": [
+    {
+     "n": "7.1",
+     "title": "Optimizing Outcomes",
+     "activities": [
+      {
+       "title": "Implementation Surprises",
+       "kind": "Group Discussion",
+       "items": [
+        {
+         "t": "q",
+         "text": "What was the main blocker — stakeholder conflict, missing skills, low adoption, unclear ownership — and what did it cost?"
+        }
+       ]
+      },
+      {
+       "title": "Brightside's Implementation Tracker",
+       "kind": "Review",
+       "items": [
+        {
+         "t": "step",
+         "title": "90-Day Implementation Tracker",
+         "text": "**Review Brightside's completed tracker.**\n\nThis is the plan Brightside will use to guide the first 90 days. Read it as one connected document: the phases show what must become true, the checkpoints show how the team will measure progress, the decision log records what changed, and the final-mile gates show who must be ready for launch.\n\n**Take the blank artifact with you:** [Open the blank 90-Day Implementation Tracker](/assets/value-architect/26.8/lesson-7/L7-implementation-tracker.html).",
+         "items": [
+          {
+           "t": "text",
+           "title": "initiativeName",
+           "text": "Brightside Inbox Assistant"
+          },
+          {
+           "t": "text",
+           "title": "dayOneDate",
+           "text": "2026-03-09"
+          },
+          {
+           "t": "text",
+           "title": "verdictExecuted",
+           "text": "Proceed with conditions: pilot with five agents, cover the twenty common questions, and require human approval before every send."
+          },
+          {
+           "t": "text",
+           "title": "planOwner",
+           "text": "Ingrid"
+          },
+          {
+           "t": "text",
+           "title": "dependencies",
+           "text": "Dependencies: Rosa approves the refund rule, Marco's team provides order-system access, and the vendor agrees not to train on Brightside data.\n\nQuick wins: publish the verified-source list and fix the returns page in week one."
+          },
+          {
+           "t": "text",
+           "title": "discoveryCapacity",
+           "text": "Keep about one day each week free to recheck changed help pages, review real replies with Lena, and learn whether customers accept a fast, human-approved draft as a real answer."
+          },
+          {
+           "t": "text",
+           "title": "calendarTest",
+           "text": "Phase 1: 9 Apr · Phase 2: 7 May · Phase 3: 18 Jun"
+          },
+          {
+           "t": "text",
+           "title": "checkpointAttendees",
+           "text": "Ingrid and Jim attend all three reviews. Jen joins the Phase 3 value review."
+          },
+          {
+           "t": "text",
+           "title": "blockers",
+           "text": "Lena must resolve two conflicting help pages. Marco must approve order-system access. Rosa and Legal must approve the vendor data clause. Jim must approve any expansion beyond five agents."
+          },
+          {
+           "t": "text",
+           "title": "contextKeeper",
+           "text": "The Value Architect keeps the decision history, including why v1 requires human approval and does not send replies automatically."
+          },
+          {
+           "t": "text",
+           "title": "lessonsLearned",
+           "text": "A source check cannot be treated as finished. The verified list must change when a help page changes, and the pilot must stop using any page that has not been rechecked."
+          },
+          {
+           "t": "text",
+           "title": "twoAmOwner",
+           "text": "Lena's duty lead handles a customer-workflow problem. Marco's on-call engineer handles a system outage."
+          },
+          {
+           "t": "text",
+           "title": "fmFallback",
+           "text": "Route the conversation to a person. If a source is wrong, stop drafts that use it until the page is corrected and verified."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "The Surprise and the Response",
+       "kind": "Review",
+       "items": [
+        {
+         "t": "step",
+         "title": "The Confident Wrong Source",
+         "text": "Read what happened, how Brightside responded, and what changed in the tracker.",
+         "items": []
+        }
+       ]
+      },
+      {
+       "title": "What Will You Take into Your Next Initiative?",
+       "kind": "Debrief",
+       "items": [
+        {
+         "t": "q",
+         "text": "You have read Brightside's 90-day plan, then watched it meet reality on day nineteen. A tripwire fired, and the Value Architect logged a decision instead of a scramble. What is the one thing you would take from how the team handled it into your own next initiative?"
+        }
+       ]
+      },
+      {
+       "title": "Insights & Actions",
+       "kind": "Insights & Actions",
+       "intro": "Set a checkpoint and pivot trigger, pressure-test a rollout plan, and keep the tracker ready for your next initiative.",
+       "items": [
+        {
+         "t": "q",
+         "title": "Reflect",
+         "text": "For one real initiative: what is your first phase checkpoint — and the pivot trigger that would make you change course?"
+        },
+        {
+         "t": "text",
+         "title": "Apply",
+         "text": "Copy this prompt into the AI tool your organization allows."
+        },
+        {
+         "t": "text",
+         "title": "Explore",
+         "text": "The 90-Day Tracker is yours to keep — start one the day an initiative earns a proceed. Every course take-home arrives together at the end of Lesson 8."
+        },
+        {
+         "t": "link",
+         "text": "Open the blank 90-Day Implementation Tracker"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Expand Your Impact",
+   "subs": [
+    {
+     "n": "8.1",
+     "title": "Expand Your Impact",
+     "activities": [
+      {
+       "title": "The Scaling Success Gap",
+       "kind": "Activity",
+       "items": [
+        {
+         "t": "q",
+         "text": "What's the single biggest reason successes like it stay trapped in one team instead of spreading?\n\n*Almost every honest answer is cultural or about communication — which is the one you can actually fix this week.*"
+        }
+       ]
+      },
+      {
+       "title": "Brightside's Story as a Win",
+       "kind": "Activity",
+       "intro": "Review the six ingredients in Brightside's story. The instructor will walk through what each beat contributes — and what the story would become without it.",
+       "items": []
+      },
+      {
+       "title": "Your Value Architect Roadmap",
+       "kind": "Activity",
+       "intro": "Walk the five Value Architect responsibilities, name one next move for each, then choose the single move small enough to start this week.",
+       "items": [
+        {
+         "t": "text",
+         "title": "fmWhat",
+         "text": "Run a blueprint workshop for the whole department and get everyone aligned on our AI priorities."
+        },
+        {
+         "t": "text",
+         "title": "fmWho",
+         "text": "Leadership"
+        }
+       ]
+      },
+      {
+       "title": "Your Value Architect Toolkit",
+       "kind": "Activity",
+       "intro": "Download the eight reusable forms, playbooks, case materials, and planning tools before you leave.",
+       "items": []
+      },
+      {
+       "title": "Insights & Actions",
+       "kind": "Insights & Actions",
+       "intro": "Strengthen your story, make your first move accountable, and leave with the complete toolkit.",
+       "items": [
+        {
+         "t": "q",
+         "title": "Reflect",
+         "text": "Of the six ingredients, which one is weakest in your own strongest win — and what would you have to go and measure to fix it?"
+        },
+        {
+         "t": "text",
+         "title": "Apply",
+         "text": "Copy this prompt into the AI tool your organization allows."
+        },
+        {
+         "t": "text",
+         "title": "Explore",
+         "text": "Your eight take-homes. Put the first move in your calendar before you leave — then give it a format: a five-slide share-out, or a sixty-second video.\n\nFind all eight downloads in the preceding Your Value Architect Toolkit activity."
+        },
+        {
+         "t": "link",
+         "text": "Open the Value Architect Roadmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};

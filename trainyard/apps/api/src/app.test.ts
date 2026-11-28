@@ -482,7 +482,7 @@ describe("built-in templates and board editing", () => {
   it("lists built-in templates sized to the workspace and creates editable boards from them", async () => {
     const { call, store } = await setup();
     const list = await call("GET", "/v1/templates/boards");
-    expect(list.body.builtin.length).toBe(63);
+    expect(list.body.builtin.length).toBe(64);
     const pi = list.body.builtin.find((b: { id: string }) => b.id === "tpl-builtin-pi-planning");
     expect(pi.info.event).toBe("PI Planning");
     expect(pi.info.method).toBe("safe");
@@ -795,11 +795,11 @@ describe("website sign-ups", () => {
 });
 
 describe("class boards", () => {
-  it("lists the nine classes and keeps them for signed-up trainers", async () => {
+  it("lists the ten classes and keeps them for signed-up trainers", async () => {
     const { call, app } = await setup();
     const list = await call("GET", "/v1/templates/boards");
     const classes = list.body.builtin.filter((b: { info: { tags: string[] } }) => b.info.tags.includes("class"));
-    expect(classes.map((b: { id: string }) => b.id)).toEqual(["tpl-builtin-class-leading-safe", "tpl-builtin-class-spc", "tpl-builtin-class-aspc", "tpl-builtin-class-popm", "tpl-builtin-class-aart", "tpl-builtin-class-aiva", "tpl-builtin-class-lpm", "tpl-builtin-class-lpm-ws", "tpl-builtin-class-rte"]);
+    expect(classes.map((b: { id: string }) => b.id)).toEqual(["tpl-builtin-class-leading-safe", "tpl-builtin-class-spc", "tpl-builtin-class-aspc", "tpl-builtin-class-popm", "tpl-builtin-class-aart", "tpl-builtin-class-ainf", "tpl-builtin-class-aiva", "tpl-builtin-class-lpm", "tpl-builtin-class-lpm-ws", "tpl-builtin-class-rte"]);
     // Open mode is anonymous: classes and Miro imports refuse, planning boards do not.
     const denied = await call("POST", "/v1/templates/boards/tpl-builtin-class-spc/create", { name: "SPC cohort" });
     expect(denied.status).toBe(403);
@@ -2727,5 +2727,27 @@ describe("the free plan for a company", () => {
     const solo = (await call("POST", "/v1/signups", { name: "Sol", email: "sol@solo.io", plan: "practice" })).body.apiKey as string;
     for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9]) expect((await call("POST", "/v1/instructors", { name: `P${n}`, email: `p${n}@solo.io` }, solo)).status).toBe(201);
     expect((await call("POST", "/v1/instructors", { name: "P10", email: "p10@solo.io" }, solo)).status).toBe(402);
+  });
+});
+
+describe("public demo", () => {
+  it("opens a seeded workspace with the demo key and refuses every change", async () => {
+    const { call, app } = await setup({ demo: true, bootstrapAdminKey: "admin-key-for-tests-0123456789" });
+    const boards = await call("GET", "/v1/boards", undefined, "demo");
+    expect(boards.status).toBe(200);
+    const list = boards.body.boards as { id: string; templateId?: string }[];
+    expect(list.some((b) => b.templateId === "tpl-builtin-class-ainf")).toBe(true);
+    expect(list.some((b) => b.templateId === "tpl-builtin-hexagon-canvas")).toBe(true);
+    const me = await call("GET", "/v1/me", undefined, "demo");
+    expect(me.body.principal.demo).toBe(true);
+    const made = await call("POST", "/v1/templates/boards/tpl-builtin-kanban/create", { name: "Mine" }, "demo");
+    expect(made.status).toBe(403);
+    expect(made.body.error.code).toBe("DEMO_READ_ONLY");
+    const hex = list.find((b) => b.templateId === "tpl-builtin-hexagon-canvas")!;
+    const full = await call("GET", `/v1/boards/${encodeURIComponent(hex.id)}`, undefined, "demo");
+    const frame = (full.body.board ?? full.body).frames[0];
+    const write = await call("PUT", `/v1/boards/${encodeURIComponent(hex.id)}/frames/${encodeURIComponent(frame.id)}/state`, { key: "x", op: "set", value: 1 }, "demo");
+    expect(write.status).toBe(403);
+    await app.close();
   });
 });

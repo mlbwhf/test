@@ -625,3 +625,4 @@
 @keyframes ct-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (max-width: 900px) { .ct-cols { grid-template-columns: minmax(0, 1fr); } .ct-step { grid-template-columns: minmax(0, 1fr); } .ct-n { width: 40px; height: 40px; font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { .ct-verdict, .ct-col { animation: none; } }
+.ly-nav .links a.site-demo { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }

@@ -119,6 +119,7 @@ services:
       # Hosts allowed to frame /embed/* (the Jira app, the Azure DevOps extension). Empty: the
       # default Atlassian and Azure DevOps hosts; narrow it to your own sites.
       TRAINYARD_FRAME_ANCESTORS: ${TRAINYARD_FRAME_ANCESTORS:-}
+      TRAINYARD_FRAME_SRC: ${TRAINYARD_FRAME_SRC:-}
       NODE_ENV: production
     networks: [internal]
     labels:

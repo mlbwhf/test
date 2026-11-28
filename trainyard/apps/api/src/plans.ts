@@ -20,6 +20,8 @@ export interface WorkspaceRecord {
   status: WorkspaceStatus;
   ownerUserId: string;
   createdAt: string;
+  /** The public read-only demo (demo.ts): anyone may look, no one may change it. */
+  demo?: boolean;
   /** Why it is frozen (subscription cancelled, unpaid, by support), and when. */
   frozenAt?: string;
   frozenReason?: string;

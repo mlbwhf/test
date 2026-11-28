@@ -93,6 +93,9 @@ export function SiteNav() {
         <Link href="/pricing">Pricing</Link>
         <Link href="/compare">Compare</Link>
         <Link href="/support">Support</Link>
+        <Link href="/demo" className="site-demo" title="A read-only workspace with every class and template">
+          Try the demo
+        </Link>
         <Link href="/login" className="pill">
           Sign in
         </Link>

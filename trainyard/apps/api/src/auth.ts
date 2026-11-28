@@ -3,6 +3,7 @@
 // every request acts as an admin: that is the demo and local-development mode, and the
 // response header `x-trainyard-auth: open` says so.
 
+import { DEMO_KEY } from "./demo.js";
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
@@ -59,6 +60,8 @@ export interface Principal {
   support?: boolean;
   /** A student who joined by link: the one class board they may work on (students.ts). */
   guestBoardId?: string;
+  /** A visitor of the public demo (demo.ts): looks, never changes. */
+  demo?: boolean;
   /** A co-instructor (a viewer, using no trainer seat) running this class: planner on its routes only. */
   coInstructorOf?: string;
 }
@@ -188,6 +191,12 @@ export function registerAuth(app: App, tenants: Tenants, opts: AuthOptions = {})
   const visitor = (): Principal => ({ userId: "anonymous", name: "Visitor", role: "viewer", anonymous: true, workspaceId: tenants.platformId, platformAdmin: false });
 
   const resolve = async (req: FastifyRequest, reply: FastifyReply): Promise<Principal> => {
+    // The public demo key opens the read-only demo in every mode, open mode included.
+    if ((req.headers.authorization ?? "").trim() === `Bearer ${DEMO_KEY}`) {
+      const demo = tenants.records().find((r) => r.demo);
+      if (!demo) throw new ApiError(401, "UNAUTHORIZED", "The demo is not available right now.");
+      return { userId: "demo", name: "Demo visitor", role: "viewer", anonymous: false, workspaceId: demo.id, platformAdmin: false, demo: true };
+    }
     if (open()) {
       reply.header("x-trainyard-auth", "open");
       return { userId: "anonymous", name: "Anonymous (open mode)", role: "admin", anonymous: true, workspaceId: tenants.platformId, platformAdmin: true };
@@ -249,6 +258,8 @@ export function registerAuth(app: App, tenants: Tenants, opts: AuthOptions = {})
     resolve(req, reply)
       .then(async (principal) => {
         if (principal.guestBoardId && !guestMayUse(req.method, req.url, principal.guestBoardId)) throw new ApiError(403, "GUEST_SCOPE", "A class link opens its class board only.");
+        // The demo is read-only, whatever the route.
+        if (principal.demo && !["GET", "HEAD", "OPTIONS"].includes(req.method)) throw new ApiError(403, "DEMO_READ_ONLY", "This is the read-only demo: look around as much as you like. Sign up free to make your own boards and classes.");
         // A platform admin may step into any workspace as support; everyone else stays home.
         const asked = req.headers["x-trainyard-workspace"];
         let target = principal.workspaceId;

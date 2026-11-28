@@ -57,6 +57,8 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
   const readiness = !!board.fields?.readiness && !!board.frames[0];
   const tcanvas = !!board.fields?.transformationCanvas && !!board.frames[0];
   const guest = !!me.data?.principal.guestBoardId;
+  // The public demo is read-only: every board shows, nothing invites a change (the server refuses it too).
+  const demo = !!(me.data?.principal as { demo?: boolean } | undefined)?.demo;
   if (guest) {
     return (
       <>
@@ -275,18 +277,18 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
               <PlanningRoomPage docKey={`planning-room:${board.id}`} mode="template" />
             )
           ) : tcanvas ? (
-            <TransformationCanvasBoard board={board} readOnly={board.isTemplate} onChanged={() => void view.reload()} onError={setErr} />
+            <TransformationCanvasBoard board={board} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} />
           ) : board.fields?.hexCanvas && board.frames[0] ? (
-            <HexagonCanvasBoard board={board} readOnly={board.isTemplate} onChanged={() => void view.reload()} onError={setErr} />
+            <HexagonCanvasBoard board={board} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} />
           ) : readiness ? (
-            <ReadinessBoard board={board} readOnly={board.isTemplate} onChanged={() => void view.reload()} onError={setErr} />
+            <ReadinessBoard board={board} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} />
           ) : teamBoard ? (
-            <TeamBoard board={board} readOnly={board.isTemplate} onChanged={() => void view.reload()} onError={setErr} />
+            <TeamBoard board={board} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} />
           ) : kanban ? (
-            <KanbanBoard board={board} level={kanban} readOnly={board.isTemplate} onChanged={() => void view.reload()} onError={setErr} />
+            <KanbanBoard board={board} level={kanban} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} />
           ) : isClass ? (
-            <ClassBoard board={board} refs={view.data.refs} cardTypes={view.data.cardTypes} readOnly={board.isTemplate} onChanged={() => void view.reload()} onError={setErr} />
-          ) : shape === "canvas" || shape === "mixed" || (shape === "empty" && !board.isTemplate) ? <CanvasEditor board={board} refs={view.data.refs} cardTypes={view.data.cardTypes} readOnly={board.isTemplate} onChanged={() => void view.reload()} onError={setErr} /> : null}
+            <ClassBoard board={board} refs={view.data.refs} cardTypes={view.data.cardTypes} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} />
+          ) : shape === "canvas" || shape === "mixed" || (shape === "empty" && !board.isTemplate) ? <CanvasEditor board={board} refs={view.data.refs} cardTypes={view.data.cardTypes} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} /> : null}
           {!kanban && (shape === "table" || shape === "mixed") ? <Table board={board} /> : null}
           {shape === "empty" && board.isTemplate && !isRoom ? <div className="panel panel-body faint">This board is empty.</div> : null}
         </>

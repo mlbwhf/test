@@ -1,3 +1,4 @@
+import { ensureDemo } from "./demo.js";
 import Fastify, { type FastifyInstance } from "fastify";
 import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
@@ -80,6 +81,8 @@ import { SyncRunner } from "./sync.js";
 export { ApiError } from "./errors.js";
 
 export interface AppOptions extends AuthOptions {
+  /** Create and keep the public read-only demo workspace (demo.ts). */
+  demo?: boolean;
   store?: Store;
   corsOrigin?: string | string[] | boolean;
   logger?: boolean;
@@ -231,6 +234,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance &
   });
 
   registerAuth(app, tenants, opts);
+  if (opts.demo) await ensureDemo(tenants);
   const sync = new SyncRunner(store, (m) => app.log.info(m));
   app.addHook("onClose", async () => {
     sync.stopSchedule();

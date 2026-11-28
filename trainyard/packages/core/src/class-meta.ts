@@ -8,6 +8,7 @@ export const CLASS_META: { id: string; name: string; short: string }[] = [
   { id: "aspc", name: "Advanced SPC", short: "ASPC" },
   { id: "popm", name: "AI-Empowered SAFe® Product Owner/Product Manager", short: "POPM" },
   { id: "aart", name: "Launching AI-Native ARTs", short: "ART Leader" },
+  { id: "ainf", name: "AI-Native Foundations", short: "AI-Native Foundations" },
   { id: "aiva", name: "The AI-Native Value Architect", short: "Value Architect" },
   { id: "lpm", name: "Lean Portfolio Management (LPM)", short: "LPM" },
   { id: "lpm-ws", name: "Getting Started with LPM workshop", short: "LPM workshop" },

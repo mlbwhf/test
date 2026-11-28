@@ -2951,8 +2951,121 @@ export function AsStoryBoard({ config, st, op, readOnly }: BoardProps) {
   );
 }
 
-export const POPM_KINDS = new Set(["po-intro", "po-mind", "po-ai", "po-msg", "po-rhythm", "po-feat", "po-refine", "po-cap", "po-vision", "po-deps", "po-map", "po-iter", "po-check", "as-ppf", "as-balance", "as-cars", "as-hard", "as-roadmap", "as-canvas", "as-backlog", "as-themes", "as-epic", "as-roleplay", "as-mix", "as-guard", "as-gq", "as-blueprint", "as-lab", "as-hex", "as-story"]);
-const BOARDS: Record<string, (p: BoardProps) => ReactNode> = { "po-intro": PoIntroBoard, "po-mind": PoMindsetBoard, "po-ai": PoAiBoard, "po-msg": PoMessageBoard, "po-rhythm": PoRhythmBoard, "po-feat": PoFeatureBoard, "po-refine": PoRefineBoard, "po-cap": PoCapacityBoard, "po-vision": PoVisionBoard, "po-deps": PoDepsBoard, "po-map": PoStoryMapBoard, "po-iter": PoIterationBoard, "po-check": PoChecklistBoard, "as-ppf": AsTimelineBoard, "as-balance": AsBalanceBoard, "as-cars": AsCarsBoard, "as-hard": AsHardBoard, "as-roadmap": AsRoadmapBoard, "as-canvas": AsCanvasBoard, "as-backlog": AsBacklogBoard, "as-themes": AsThemesBoard, "as-epic": AsEpicBoard, "as-roleplay": AsRoleplayBoard, "as-mix": AsMixBoard, "as-guard": AsGuardrailBoard, "as-gq": AsGuardQuestionsBoard, "as-blueprint": AsBlueprintBoard, "as-lab": AsLabBoard, "as-hex": AsHexBoard, "as-story": AsStoryBoard };
+// ---- Workbook: a class companion activity ------------------------------------------------------
+// The activity as the course's companion gives it: an introduction, then steps, questions to answer,
+// content to read, prompts to copy and references. Several steps become a walk, one step at a time.
+// An activity built in Flowise also shows the agent itself: paste its public link and use it here.
+type WbItem = { t: "q" | "step" | "text" | "copy" | "link"; title?: string; text?: string; items?: WbItem[] };
+const wbQs = (items: WbItem[], path: string): string[] => items.flatMap((it, i) => (it.t === "q" ? [`a:${path}${i}`] : it.t === "step" ? wbQs(it.items ?? [], `${path}${i}.`) : []));
+/** Bold, italics and bullet lines, as the companion writes them. */
+function WbText({ text, className }: { text: string; className?: string }) {
+  const inline = (t: string) => t.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((x, i) => (x.startsWith("**") ? <b key={i}>{x.slice(2, -2)}</b> : x.startsWith("*") && x.length > 2 ? <em key={i}>{x.slice(1, -1)}</em> : x));
+  return (
+    <div className={`wb-text${className ? ` ${className}` : ""}`}>
+      {text.split(/\n{2,}/).map((para, pi) => {
+        const lines = para.split("\n"), bullets = lines.filter((l) => /^\s*[-•]\s+/.test(l));
+        return bullets.length && bullets.length === lines.length ? <ul key={pi}>{lines.map((l, i) => (<li key={i}>{inline(l.replace(/^\s*[-•]\s+/, ""))}</li>))}</ul> : <p key={pi}>{lines.map((l, i) => (<span key={i}>{i ? <br /> : null}{inline(l)}</span>))}</p>;
+      })}
+    </div>
+  );
+}
+function WbCopy({ text, title }: { text: string; title?: string }) {
+  const [done, setDone] = useState(false);
+  const copy = () => navigator.clipboard.writeText(text).then(() => (setDone(true), window.setTimeout(() => setDone(false), 1800))).catch(() => undefined);
+  return (
+    <div className="wb-copy">
+      <header><span className="ex-mono">{title || "Prompt"}</span><button onClick={copy}>{done ? "Copied ✓" : "Copy"}</button></header>
+      <pre>{text}</pre>
+    </div>
+  );
+}
+function WbItems({ items, path, st, op, readOnly, from = 0 }: { items: WbItem[]; path: string; from?: number } & Pick<BoardProps, "st" | "op" | "readOnly">) {
+  return (
+    <>
+      {items.map((it, n) => [it, n + from] as const).map(([it, i]) => it.t === "q" ? (
+        <label key={i} className={`wb-q${str(st[`a:${path}${i}`]) ? " has" : ""}`}>
+          {it.title ? <b>{it.title}</b> : null}
+          {it.text ? <WbText text={it.text} /> : null}
+          <Field k={`a:${path}${i}`} st={st} op={op} readOnly={readOnly} rows={3} placeholder="Your answer" label={it.title || it.text || "Answer"} />
+        </label>
+      ) : it.t === "copy" ? <WbCopy key={i} text={it.text ?? ""} {...(it.title ? { title: it.title } : {})} />
+        : it.t === "link" ? <p key={i} className="wb-link"><i aria-hidden>↗</i>{it.text}</p>
+        : it.t === "text" ? <div key={i} className="wb-info">{it.title ? <span className="ex-mono">{it.title}</span> : null}{it.text ? <WbText text={it.text} /> : null}</div>
+        : (
+          <section key={i} className="wb-sub">
+            <b>{it.title}</b>
+            {it.text ? <WbText text={it.text} /> : null}
+            <WbItems items={it.items ?? []} path={`${path}${i}.`} st={st} op={op} readOnly={readOnly} />
+          </section>
+        ))}
+    </>
+  );
+}
+export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
+  const items = (config.items as WbItem[] | undefined) ?? [], intro = str(config.intro);
+  const steps = items.map((it, i) => [it, i] as const).filter(([it]) => it.t === "step");
+  const walk = steps.length >= 2, [at, setAt] = useState(0);
+  // Activities that share one agent (config.shared) keep their answers apart under their own name.
+  const ns = str(config.ns) ? `${str(config.ns)}/` : "";
+  const qs = wbQs(items, ns), answered = qs.filter((k) => str(st[k])).length;
+  const stepDone = (it: WbItem, i: number) => { const k = wbQs(it.items ?? [], `${ns}${i}.`); return k.length > 0 && k.every((x) => str(st[x])); };
+  const flow = config.flowise as { title?: string; hint?: string } | undefined;
+  const url = str(st["flow:url"]), ok = /^https:\/\/[^\s]+$/.test(url);
+  const body = (
+    <div className="wb-main">
+      {intro ? <WbText text={intro} className="wb-intro" /> : null}
+      {walk ? (
+        <>
+          <WbItems items={items.slice(0, steps[0]![1])} path={ns} st={st} op={op} readOnly={readOnly} />
+          <ol className="wb-rail" aria-label="Steps">
+            {steps.map(([it, i], n) => (<li key={i}><button className={`${n === at ? "on" : ""}${stepDone(it, i) ? " done" : ""}`} aria-current={n === at ? "step" : undefined} onClick={() => setAt(n)}><i>{stepDone(it, i) ? "✓" : n + 1}</i><span>{it.title}</span></button></li>))}
+          </ol>
+          {steps[at] ? (
+            <section className="po-panel wb-step" key={at}>
+              <header><i>{at + 1}</i><b>{steps[at][0].title}</b></header>
+              {steps[at][0].text ? <WbText text={steps[at][0].text!} /> : null}
+              <WbItems items={steps[at][0].items ?? []} path={`${ns}${steps[at][1]}.`} st={st} op={op} readOnly={readOnly} />
+              <div className="po-acts-row">
+                <button className="po-btn plain" disabled={at === 0} onClick={() => setAt(at - 1)}>← Back</button>
+                {at < steps.length - 1 ? <button className="po-btn" onClick={() => setAt(at + 1)}>{steps[at + 1]![0].title} →</button> : <span className="po-note">Last step.</span>}
+              </div>
+            </section>
+          ) : null}
+          {/* What follows the last step (a closing question) stays in view. */}
+          {items.slice(steps[steps.length - 1]![1] + 1).length ? <WbItems items={items.slice(steps[steps.length - 1]![1] + 1)} path={ns} from={steps[steps.length - 1]![1] + 1} st={st} op={op} readOnly={readOnly} /> : null}
+        </>
+      ) : <WbItems items={items} path={ns} st={st} op={op} readOnly={readOnly} />}
+      {!qs.length ? (
+        <label className="wb-q"><b>{items.length || intro ? "Notes" : "This part is led from the room. Capture what matters here."}</b><Field k={`${ns}notes`} st={st} op={op} readOnly={readOnly} rows={4} placeholder="Notes" label="Notes" /></label>
+      ) : null}
+    </div>
+  );
+  return (
+    <div className="ex-board po wb">
+      {qs.length ? <div className="wb-progress" role="img" aria-label={`${answered} of ${qs.length} answered`}><i style={{ width: `${(answered / qs.length) * 100}%` }} /><span>{answered} of {qs.length} answered</span></div> : null}
+      {flow ? (
+        <div className="wb-split">
+          {body}
+          <aside className="po-panel wb-flow">
+            <header><span className="ex-mono">Flowise · live agent</span><b>{flow.title || "Your agent"}</b></header>
+            <p className="po-note" style={{ margin: 0 }}>{flow.hint || "In Flowise, open the chatflow, choose Share Chatbot, make it public and copy the link. Paste it here to use the agent without leaving the class."}</p>
+            <Field k="flow:url" st={st} op={op} readOnly={readOnly} rows={1} placeholder="https://…/chatbot/…" label="Public link of the agent" />
+            {ok ? (
+              <>
+                <iframe className="wb-frame" src={url} title={flow.title || "Flowise agent"} sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerPolicy="no-referrer" allow="clipboard-write" />
+                <a className="po-btn plain" href={url} target="_blank" rel="noreferrer noopener">Open the agent in a new tab ↗</a>
+                <p className="po-note" style={{ margin: 0 }}>If the box above stays empty, this site is not yet allowed to show that address: use the button.</p>
+              </>
+            ) : url ? <p className="po-note" style={{ margin: 0, color: "#c2412d" }}>The link must start with https://</p> : <div className="wb-noflow">The agent appears here once its public link is pasted.</div>}
+          </aside>
+        </div>
+      ) : body}
+    </div>
+  );
+}
+
+export const POPM_KINDS = new Set(["po-intro", "po-mind", "po-ai", "po-msg", "po-rhythm", "po-feat", "po-refine", "po-cap", "po-vision", "po-deps", "po-map", "po-iter", "po-check", "as-ppf", "as-balance", "as-cars", "as-hard", "as-roadmap", "as-canvas", "as-backlog", "as-themes", "as-epic", "as-roleplay", "as-mix", "as-guard", "as-gq", "as-blueprint", "as-lab", "as-hex", "as-story", "wb"]);
+const BOARDS: Record<string, (p: BoardProps) => ReactNode> = { "po-intro": PoIntroBoard, "po-mind": PoMindsetBoard, "po-ai": PoAiBoard, "po-msg": PoMessageBoard, "po-rhythm": PoRhythmBoard, "po-feat": PoFeatureBoard, "po-refine": PoRefineBoard, "po-cap": PoCapacityBoard, "po-vision": PoVisionBoard, "po-deps": PoDepsBoard, "po-map": PoStoryMapBoard, "po-iter": PoIterationBoard, "po-check": PoChecklistBoard, "as-ppf": AsTimelineBoard, "as-balance": AsBalanceBoard, "as-cars": AsCarsBoard, "as-hard": AsHardBoard, "as-roadmap": AsRoadmapBoard, "as-canvas": AsCanvasBoard, "as-backlog": AsBacklogBoard, "as-themes": AsThemesBoard, "as-epic": AsEpicBoard, "as-roleplay": AsRoleplayBoard, "as-mix": AsMixBoard, "as-guard": AsGuardrailBoard, "as-gq": AsGuardQuestionsBoard, "as-blueprint": AsBlueprintBoard, "as-lab": AsLabBoard, "as-hex": AsHexBoard, "as-story": AsStoryBoard, wb: WorkbookBoard };
 export function PopmBoard(props: BoardProps & { kind: string }) {
   const B = BOARDS[props.kind] ?? PoMessageBoard;
   return <B {...props} />;

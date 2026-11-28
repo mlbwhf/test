@@ -1668,3 +1668,29 @@ input.cv2-voice:focus-visible { outline: 3px solid #f5b83d; border-color: transp
 .cmp-body { flex: 1; overflow: auto; padding: 16px; min-height: 0; }
 .cmp-settings { display: grid; gap: 10px; padding: 14px 16px; background: #fff6e0; border-bottom: 2px solid #0d1815; } .cmp-settings label { display: grid; gap: 4px; } .cmp-settings .input { width: 100%; }
 .cmp-tile text { pointer-events: none; }
+
+/* Workbook (class companion) activities */
+.wb-main { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.wb-text { display: grid; gap: 8px; font-size: 15.5px; line-height: 1.5; } .wb-text p, .wb-text ul { margin: 0; } .wb-text ul { padding-left: 22px; display: grid; gap: 4px; }
+.wb-intro { background: #fff; border: 2px solid #0d1815; border-radius: 14px; padding: 14px 16px; box-shadow: 3px 3px 0 #0d1815; font-size: 16.5px; }
+.wb-progress { position: relative; height: 26px; border: 2px solid #0d1815; border-radius: 99px; background: #fff; overflow: hidden; } .wb-progress i { position: absolute; inset: 0 auto 0 0; background: #8accce; transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); } .wb-progress span { position: relative; display: grid; place-items: center; height: 100%; font: 700 11.5px "JetBrains Mono", var(--font-mono); text-transform: uppercase; }
+.wb-rail { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wb-rail button { font: inherit; font-size: 13.5px; font-weight: 700; color: #0d1815; display: flex; align-items: center; gap: 7px; padding: 5px 12px 5px 5px; border: 2px solid #0d181840; border-radius: 99px; background: #fff; cursor: pointer; max-width: 260px; transition: background 0.2s, border-color 0.2s, transform 0.15s; }
+.wb-rail button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wb-rail button i { font-style: normal; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #0d181816; display: grid; place-items: center; font-size: 12px; }
+.wb-rail button:hover { transform: translateY(-1px); border-color: #0d1815; } .wb-rail button.on { background: #ffd37a; border-color: #0d1815; box-shadow: 2px 2px 0 #0d1815; } .wb-rail button.on i { background: #0d1815; color: #fff; }
+.wb-rail button.done i { background: #2e8b57; color: #fff; }
+.wb-step { gap: 12px; animation: po-rise 0.3s both; } .wb-step > header { display: flex; align-items: center; gap: 12px; } .wb-step > header b { font-size: 19px; line-height: 1.25; }
+.wb-step > header i { font-style: normal; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #06384a; color: #fff; font-weight: 800; font-size: 17px; display: grid; place-items: center; }
+.wb-q { display: grid; gap: 6px; border-left: 5px solid #0d181826; padding-left: 12px; transition: border-color 0.3s; } .wb-q.has { border-left-color: #2e8b57; } .wb-q > b { font-size: 15.5px; }
+.wb-info { display: grid; gap: 5px; background: #eef6f7; border: 1.5px solid #0b7f9b55; border-radius: 12px; padding: 10px 14px; }
+.wb-sub { display: grid; gap: 8px; padding: 10px 12px; border: 1.5px dashed #0d181840; border-radius: 12px; } .wb-sub > b { font-size: 15.5px; }
+.wb-copy { border: 2px solid #0d1815; border-radius: 12px; overflow: hidden; background: #0d1815; } .wb-copy header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; color: #8accce; }
+.wb-copy button { font: inherit; font-size: 12.5px; font-weight: 800; padding: 4px 12px; border-radius: 99px; border: 0; background: #ffd37a; color: #0d1815; cursor: pointer; }
+.wb-copy pre { margin: 0; padding: 10px 14px 14px; color: #f3f7f6; font: 13.5px/1.5 "JetBrains Mono", var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 280px; overflow: auto; }
+.wb-link { margin: 0; font-size: 14.5px; display: flex; gap: 8px; } .wb-link i { font-style: normal; color: #0b7f9b; font-weight: 800; }
+.wb-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr); gap: 16px; align-items: start; }
+.wb-flow { gap: 10px; position: sticky; top: 8px; } .wb-flow > header { display: grid; gap: 2px; } .wb-flow > header b { font-size: 18px; }
+.wb-frame { width: 100%; height: min(70vh, 640px); border: 2px solid #0d1815; border-radius: 12px; background: #fff; }
+.wb-noflow { display: grid; place-items: center; min-height: 220px; border: 2px dashed #0d181840; border-radius: 12px; color: #4d5a52; font-size: 14.5px; text-align: center; padding: 16px; }
+@media (max-width: 900px) { .wb-split { grid-template-columns: minmax(0, 1fr); } .wb-flow { position: static; } }
+.demo-bar { background: #fff6e0; border: 2px solid #d98a1c; }

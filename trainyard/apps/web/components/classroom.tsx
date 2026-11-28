@@ -71,9 +71,9 @@ export function ClassBoards() {
   return (
     <>
       {err ? <ErrorList title="Could not start the class" items={[{ message: err }]} /> : null}
-      {me.data?.principal.anonymous ? <div className="notice warn">Sign up free to start a class board: classes are kept for signed-up trainers.</div> : null}
+      {me.data?.principal.anonymous && !(me.data?.principal as { demo?: boolean }).demo ? <div className="notice warn">Sign up free to start a class board: classes are kept for signed-up trainers.</div> : null}
       <PlanMeter key={boards.data?.boards.length ?? 0} only={["boards"]} />
-      <ClassLibrary running={running} busy={busy} anonymous={!!me.data?.principal.anonymous} onStart={(c) => void start(c)} reload={() => void boards.reload()} />
+      <ClassLibrary running={running} busy={busy} anonymous={(!!me.data?.principal.anonymous || !!(me.data?.principal as { demo?: boolean } | undefined)?.demo)} onStart={(c) => void start(c)} reload={() => void boards.reload()} />
       {saved.length ? (
         <section className="panel panel-body stack" aria-labelledby="cls-saved-head">
           <h2 id="cls-saved-head">Your class templates</h2>
@@ -83,7 +83,7 @@ export function ClassBoards() {
                 <span>
                   {t.name} <span className="faint mono">{t.origin.importedAt.slice(0, 10)}</span>
                 </span>
-                <button className="btn small" disabled={busy !== null || !!me.data?.principal.anonymous} onClick={() => void startFrom(t.id, t.id, `${t.name} ${new Date().toISOString().slice(0, 10)}`)} aria-label={`Start a class from ${t.name}`}>
+                <button className="btn small" disabled={busy !== null || (!!me.data?.principal.anonymous || !!(me.data?.principal as { demo?: boolean } | undefined)?.demo)} onClick={() => void startFrom(t.id, t.id, `${t.name} ${new Date().toISOString().slice(0, 10)}`)} aria-label={`Start a class from ${t.name}`}>
                   {busy === t.id ? "Starting…" : "Start a class"}
                 </button>
               </li>
@@ -91,7 +91,7 @@ export function ClassBoards() {
           </ul>
         </section>
       ) : null}
-      <CourseDecks anonymous={!!me.data?.principal.anonymous} onStarted={(id) => router.push(`/boards/${encodeURIComponent(id)}`)} />
+      <CourseDecks anonymous={(!!me.data?.principal.anonymous || !!(me.data?.principal as { demo?: boolean } | undefined)?.demo)} onStarted={(id) => router.push(`/boards/${encodeURIComponent(id)}`)} />
     </>
   );
 }

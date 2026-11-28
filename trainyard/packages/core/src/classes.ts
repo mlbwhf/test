@@ -18,7 +18,18 @@ import { LEADING_SAFE_COURSE } from "./courses/leading-safe.js";
 import { POPM_COURSE } from "./courses/popm.js";
 import { ASPC_COURSE } from "./courses/aspc.js";
 import { AI_NATIVE_ARTS_COURSE } from "./courses/ai-native-arts.js";
-import { AI_NATIVE_VALUE_ARCHITECT_COURSE } from "./courses/ai-native-value-architect.js";
+import { companionCourse } from "./courses/companion.js";
+import { VALUE_ARCHITECT_COMPANION } from "./courses/value-architect-companion.js";
+import { FOUNDATIONS_COMPANION } from "./courses/foundations-companion.js";
+
+// Exercises built in Flowise show the learner's agent beside the steps. The AI Risk Council is one
+// agent across lesson 4's three build activities; the meal recommender is lesson 2.6's.
+const AI_NATIVE_VALUE_ARCHITECT_COURSE = companionCourse(VALUE_ARCHITECT_COMPANION, (sub, title) =>
+  sub === "4.1" && !/third option/i.test(title) ? { title: "AI Risk Council", shared: "va-council", hint: "Build the council in Flowise, then choose Share Chatbot, make it public and paste the link here: the whole table can then run the TalentSignal proposal through it from this page." } : undefined,
+);
+const AI_NATIVE_FOUNDATIONS_COURSE = companionCourse(FOUNDATIONS_COMPANION, (sub, title) =>
+  sub === "2.6" && /meal/i.test(title) ? { title: "Meal Recommendation Agent", hint: "Step 4 makes the agent public: paste its link here and everyone at the table can try it, cost breakdown included, without leaving the class." } : undefined,
+);
 import { LPM_COURSE, LPM_WORKSHOP_COURSE } from "./courses/lpm.js";
 import type { TemplateInfo } from "./templates.js";
 import { CANVAS_TYPES, PI_PLANNING_READINESS } from "./canvases.js";
@@ -661,10 +672,20 @@ const RAW_CLASSES: ClassSpec[] = [
     course: AI_NATIVE_ARTS_COURSE,
   },
   {
+    id: "ainf",
+    name: "AI-Native Foundations",
+    short: "AI-Native Foundations",
+    blurb: "Seven lessons from the EDGE world and AI technical literacy (data, LLMs, prompting, RAG, agents) to the AI-Native success factors, workflow redesign, AI as a thought partner, a personal roadmap and your AI-Native story. Lesson 2.6 builds a meal recommendation agent in Flowise and uses it right in the class.",
+    days: 1,
+    welcome: ["Quick agenda", "Icebreaker"],
+    lessons: AI_NATIVE_FOUNDATIONS_COURSE.map((l) => ({ title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),
+    course: AI_NATIVE_FOUNDATIONS_COURSE,
+  },
+  {
     id: "aiva",
     name: "The AI-Native Value Architect",
     short: "Value Architect",
-    blurb: "Shape AI-native solutions that deliver value and hold up to scrutiny. Lesson 3's Mini Lab builds a multi-agent flow in Flowise with Groq that puts the HR Navigator chatbot proposal in front of three skeptics: a technologist, a P&L owner and an ethicist.",
+    blurb: "Eight lessons that turn AI ambition into value: the Value Architect role, coaching AI adoption, unlocking the tools you already pay for, an AI Risk Council built in Flowise (lesson 4, used live in class), the Brightside case from Alignment Brief to Value Blueprint and verdict, optimizing outcomes and expanding your impact.",
     days: 2,
     welcome: ["Quick agenda", "Icebreaker"],
     lessons: AI_NATIVE_VALUE_ARCHITECT_COURSE.map((l) => ({ title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),
