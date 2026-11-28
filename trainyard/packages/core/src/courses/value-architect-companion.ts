@@ -1,4 +1,4 @@
-// Generated from the class companion's printed course report, the slides and the lab prompts. Wording is the course's own.
+// Generated from the class companion's printed course report, the slides, the lab prompts and the Brightside Scenario Guide. Wording is the course's own.
 import type { CompanionDoc } from "./companion.js";
 
 export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
@@ -782,22 +782,43 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
        "kind": "Group Activity",
        "items": [],
        "time": "30 min",
-       "intro": "**Part 1 - Enter the case:**\n\n- Meet Brightside and the people behind the decision.\n- Read the idea on the table — the Inbox Assistant — and the pressure behind it.\n\n**Part 2 - Align the right people:**\n\n- Complete the Alignment Brief: the outcome and core triad arrive from the case — you write the boundaries: IN, OUT, NOT DECIDED HERE.\n- Map people to decisions: mark each stakeholder LIVE (in the room) or ASYNC (consulted) — and hunt the hidden voices."
+       "intro": "**Part 1 - Enter the case:**\n\n- Meet Brightside and the people behind the decision.\n- Read the idea on the table — the Inbox Assistant — and the pressure behind it.\n\n**Part 2 - Align the right people:**\n\n- Complete the Alignment Brief: the outcome and core triad arrive from the case — you write the boundaries: IN, OUT, NOT DECIDED HERE.\n- Map people to decisions: mark each stakeholder LIVE (in the room) or ASYNC (consulted) — and hunt the hidden voices.",
+       "board": "va-bright",
+       "config": {
+        "shared": "va-brightside",
+        "part": "meet",
+        "intro": "**Part 1 - Enter the case:**\n\n- Meet Brightside and the people behind the decision.\n- Read the idea on the table — the Inbox Assistant — and the pressure behind it.\n\n**Part 2 - Align the right people:**\n\n- Complete the Alignment Brief: the outcome and core triad arrive from the case — you write the boundaries: IN, OUT, NOT DECIDED HERE.\n- Map people to decisions: mark each stakeholder LIVE (in the room) or ASYNC (consulted) — and hunt the hidden voices."
+       }
       },
       {
        "title": "Meet the Stakeholders",
        "kind": "Activity",
-       "items": []
+       "items": [],
+       "board": "va-bright",
+       "config": {
+        "shared": "va-brightside",
+        "part": "people"
+       }
       },
       {
        "title": "The Idea on the Table",
        "kind": "Activity",
-       "items": []
+       "items": [],
+       "board": "va-bright",
+       "config": {
+        "shared": "va-brightside",
+        "part": "idea"
+       }
       },
       {
        "title": "The Workshop You’re Preparing",
        "kind": "Activity",
-       "items": []
+       "items": [],
+       "board": "va-bright",
+       "config": {
+        "shared": "va-brightside",
+        "part": "workshop"
+       }
       },
       {
        "title": "Alignment Brief: Scope & Stakeholders",
@@ -823,31 +844,22 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "title": "valueArchitect",
          "text": "You — this table."
         }
-       ]
+       ],
+       "board": "va-bright",
+       "config": {
+        "shared": "va-brightside",
+        "part": "brief"
+       }
       },
       {
        "title": "Design the Room: LIVE or ASYNC",
        "kind": "Activity",
-       "items": []
-      },
-      {
-       "title": "Debrief",
-       "kind": "Debrief",
-       "time": "5 min",
-       "items": [
-        {
-         "t": "q",
-         "text": "Who's on your map that wasn't in the scenario's obvious cast?"
-        },
-        {
-         "t": "q",
-         "text": "Which stakeholder did you mark ASYNC that another table marked LIVE? Defend it."
-        },
-        {
-         "t": "q",
-         "text": "Across tables: compare maps — who found voices the case didn't name, and why?"
-        }
-       ]
+       "items": [],
+       "board": "va-bright",
+       "config": {
+        "shared": "va-brightside",
+        "part": "room"
+       }
       }
      ]
     },
@@ -877,7 +889,13 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
         }
        ],
        "time": "20 min",
-       "intro": "**Part 1 — Read the evidence:**\n\n- Read the four evidence cards; quote the strongest signal and choose the lens you're reading it through.\n- Say what should change because of it, then write three discovery questions you'd ask before proposing anything.\n\n**Part 2 — Pressure-test your read:**\n\n- Run your read past the Discovery Partner — the Brightside Case Coach GPT, the Case Pack with any approved AI, or another group (no AI needed).\n- Capture what it noticed that you missed — and what you caught that it didn't.\n- Complete the Alignment Brief: discovery insights, your entry point — and why you start there."
+       "intro": "**Part 1 — Read the evidence:**\n\n- Read the four evidence cards; quote the strongest signal and choose the lens you're reading it through.\n- Say what should change because of it, then write three discovery questions you'd ask before proposing anything.\n\n**Part 2 — Pressure-test your read:**\n\n- Run your read past the Discovery Partner — the Brightside Case Coach GPT, the Case Pack with any approved AI, or another group (no AI needed).\n- Capture what it noticed that you missed — and what you caught that it didn't.\n- Complete the Alignment Brief: discovery insights, your entry point — and why you start there.",
+       "board": "va-bright",
+       "config": {
+        "shared": "va-brightside",
+        "part": "evidence",
+        "intro": "**Part 1 — Read the evidence:**\n\n- Read the four evidence cards; quote the strongest signal and choose the lens you're reading it through.\n- Say what should change because of it, then write three discovery questions you'd ask before proposing anything.\n\n**Part 2 — Pressure-test your read:**\n\n- Run your read past the Discovery Partner — the Brightside Case Coach GPT, the Case Pack with any approved AI, or another group (no AI needed).\n- Capture what it noticed that you missed — and what you caught that it didn't.\n- Complete the Alignment Brief: discovery insights, your entry point — and why you start there."
+       }
       },
       {
        "title": "Pressure-Test with the Discovery Partner",
@@ -899,7 +917,14 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
          "title": "Human + AI Comparison",
          "items": []
         }
-       ]
+       ],
+       "board": "va-bright",
+       "config": {
+        "shared": "va-brightside",
+        "part": "partner",
+        "coach": "https://chatgpt.com/g/g-6a636df7ab388191b755fe5feee557d8-ainva-brightside-custom-gpt",
+        "pack": "https://ai-native-companion.scaledagile.com/assets/value-architect/26.8/lesson-5/L5-brightside-case-pack.pdf"
+       }
       },
       {
        "title": "Choose the Entry Point",
@@ -941,30 +966,12 @@ export const VALUE_ARCHITECT_COMPANION: CompanionDoc = {
           }
          ]
         }
-       ]
-      },
-      {
-       "title": "Debrief",
-       "kind": "Debrief",
-       "time": "5 min",
-       "items": [
-        {
-         "t": "q",
-         "text": "What did the AI notice that your table missed?"
-        },
-        {
-         "t": "q",
-         "text": "What did you catch that it didn't? (political subtext, what's not there, the feel of the room)"
-        },
-        {
-         "t": "q",
-         "text": "Who changed their entry point after discovery — why?"
-        },
-        {
-         "t": "q",
-         "text": "Across tables: did tables choose different entry points on the same evidence? What does that tell you about where the energy lives?"
-        }
-       ]
+       ],
+       "board": "va-bright",
+       "config": {
+        "shared": "va-brightside",
+        "part": "entry"
+       }
       },
       {
        "title": "Insights & Actions",
