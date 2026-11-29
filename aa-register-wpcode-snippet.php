@@ -715,9 +715,9 @@ function aa_reg_courses() {
 		/* INNOVATION FRAMEWORK CERTIFICATIONS, 28 Nov 2026. Agile Agilist's own,
 		   not Scaled Agile's: there is no exam, the badge is earned in class.
 		   Owner: "apply the same booking ... for now twice a month for each
-		   course", priced "the same method as SAFe pricing, based on duration"
-		   -- two days 999 crossed to 870, three days 2,300 crossed to 1,799,
-		   one day 850. 'no_exam' drops the exam wording from the registration,
+		   course". Prices given by the owner on 29 Nov 2026: Creator (two days)
+		   1,500, Facilitator (three days) 2,300, Leader (one day) 899, nothing
+		   crossed out. 'no_exam' drops the exam wording from the registration,
 		   'off_hub' keeps them out of the all-certifications hub (its count and
 		   labels say SAFe and AI-Native), 'no_december' keeps the plain cadence
 		   over the holidays. The codes are ours and are only labels. */
@@ -730,8 +730,7 @@ function aa_reg_courses() {
 			'url'      => '/training/innovation-framework/innovation-creator/',
 			'crumb'    => 'Innovation Framework',
 			'currency' => 'usd',
-			'price'    => 870,
-			'price_was' => 999,
+			'price'    => 1500,
 			'days'     => 2,
 			'weeks'    => 52,
 			'incl'     => 'badge included',
@@ -753,8 +752,7 @@ function aa_reg_courses() {
 			'url'      => '/training/innovation-framework/innovation-facilitator/',
 			'crumb'    => 'Innovation Framework',
 			'currency' => 'usd',
-			'price'    => 1799,
-			'price_was' => 2300,
+			'price'    => 2300,
 			'days'     => 3,
 			'weeks'    => 52,
 			'incl'     => 'badge included',
@@ -776,7 +774,7 @@ function aa_reg_courses() {
 			'url'      => '/training/innovation-framework/innovation-leader/',
 			'crumb'    => 'Innovation Framework',
 			'currency' => 'usd',
-			'price'    => 850,
+			'price'    => 899,
 			'days'     => 1,
 			'weeks'    => 52,
 			'incl'     => 'badge included',
