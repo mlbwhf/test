@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import MANIFEST from "@/components/narration-manifest.json";
+import VIDEOS from "@/components/narration-video.json";
 
 /** FNV-1a over UTF-16 code units; tools/narration/generate.py computes the same key. */
 export function narrationKey(who: string, text: string): string {
@@ -13,6 +14,8 @@ export function narrationKey(who: string, text: string): string {
   return `${who}-${h.toString(16).padStart(8, "0")}`;
 }
 const RECORDED = MANIFEST as Record<string, number>;
+/** Lines recorded as presenter video (VEED); these play as a talking head instead of audio only. */
+const FILMED = VIDEOS as Record<string, number>;
 /** Every line a film can say, collected so the narration can be recorded ahead of time. */
 export function registerNarration(items: [string, string][]) {
   if (typeof window === "undefined") return;
@@ -22,20 +25,28 @@ export function registerNarration(items: [string, string][]) {
 }
 
 /** Plays a recorded narration file; words light up in step with the audio. */
-function useRecorded(file: string, len: number, active: boolean) {
+function useRecorded(file: string, len: number, active: boolean, video: boolean) {
   const [idx, setIdx] = useState(0), [done, setDone] = useState(!file), [problem, setProblem] = useState("");
-  const doneRef = useRef(!file), audio = useRef<HTMLAudioElement | null>(null);
+  const [media, setMedia] = useState<HTMLMediaElement | null>(null);
+  const doneRef = useRef(!file), audio = useRef<HTMLMediaElement | null>(null);
   useEffect(() => {
     doneRef.current = !file; setDone(!file); setIdx(0);
-    if (!file) { audio.current = null; return; }
-    const a = new Audio(`/narration/${file}.mp3`);
+    if (!file) { audio.current = null; setMedia(null); return; }
+    let a: HTMLMediaElement;
+    if (video) {
+      const v = document.createElement("video");
+      v.playsInline = true; v.src = `/narration/${file}.mp4`; v.className = "nr-video";
+      v.setAttribute("aria-hidden", "true");
+      a = v;
+    } else a = new Audio(`/narration/${file}.mp3`);
     a.preload = "auto";
+    setMedia(video ? a : null);
     a.ontimeupdate = () => { if (a.duration) setIdx(Math.round((len * a.currentTime) / a.duration)); };
     a.onended = () => { doneRef.current = true; setDone(true); setIdx(len); };
     a.onerror = () => { doneRef.current = true; setDone(true); setIdx(len); setProblem("The narration file could not load."); };
     audio.current = a;
-    return () => { a.pause(); a.src = ""; };
-  }, [file, len]);
+    return () => { a.pause(); a.removeAttribute("src"); a.load(); };
+  }, [file, len, video]);
   useEffect(() => {
     const a = audio.current;
     if (!a || !file) return;
@@ -43,7 +54,19 @@ function useRecorded(file: string, len: number, active: boolean) {
       a.play().then(() => setProblem("")).catch(() => setProblem("The browser blocked the sound. Tap ▶ again."));
     } else a.pause();
   }, [active, file]);
-  return { idx, done, doneRef, problem };
+  return { idx, done, doneRef, problem, media };
+}
+
+/** Where a presenter video shows: the hook owns the element, this places it on the page. */
+export function Presenter({ media, className }: { media: HTMLMediaElement | null; className?: string }) {
+  const box = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const b = box.current;
+    if (!b || !media) return;
+    b.appendChild(media);
+    return () => { if (media.parentNode === b) b.removeChild(media); };
+  }, [media]);
+  return media ? <div ref={box} className={`nr-presenter ${className ?? ""}`} /> : null;
 }
 
 /**
@@ -51,10 +74,12 @@ function useRecorded(file: string, len: number, active: boolean) {
  * `who` picks the recorded voice ("n" narrator, or a character id).
  */
 export function useSpeech(text: string, active: boolean, who = "n", voice = 0, pitch = 1) {
-  const file = text && RECORDED[narrationKey(who, text)] !== undefined ? narrationKey(who, text) : "";
-  const rec = useRecorded(file, text.length, active && !!file);
+  const k = text ? narrationKey(who, text) : "";
+  const video = !!k && FILMED[k] !== undefined;
+  const file = k && (video || RECORDED[k] !== undefined) ? k : "";
+  const rec = useRecorded(file, text.length, active && !!file, video);
   const live = useBrowserSpeech(file ? "" : text, active && !file, voice, pitch);
-  return file ? rec : live;
+  return file ? rec : { ...live, media: null as HTMLMediaElement | null };
 }
 
 

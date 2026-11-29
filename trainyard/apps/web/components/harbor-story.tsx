@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { HARBOR_ORIENTATION as O, HARBOR_PEOPLE as P, HARBOR_PLAYS, type HarborSpeaker } from "@trainyard/core";
 import { ValueMaxBoard } from "@/components/value-max";
-import { registerNarration, primeSpeech, SoundButton, Spoken, useNarrateOn, useSpeech } from "@/components/narrator";
+import { Presenter, registerNarration, primeSpeech, SoundButton, Spoken, useNarrateOn, useSpeech } from "@/components/narrator";
 
 /** A distinct voice and pitch for each character; the narrator reads the scenes. */
 const VOICE: Record<HarborSpeaker, [number, number]> = { you: [0, 1], nia: [1, 1.12], mateo: [2, 0.9], priya: [3, 1.05], owen: [4, 0.85] };
@@ -160,10 +160,10 @@ export function HarborStory({ config, st, op, readOnly }: { config: Record<strin
         ) : (
           <>
             {shot.kind === "picture" ? (
-              <div className={`hb-stage hb-sc-${shot.id}`} key={`p:${at}`}><Picture id={shot.id} /></div>
+              <div className={`hb-stage hb-sc-${shot.id}`} key={`p:${at}`}><Picture id={shot.id} /><Presenter media={sp.media} className="pip" /></div>
             ) : (
               <div className="hb-stage hb-sc-talk" key="talk">
-                <div className="hb-seats">{(["you", ...TEAM] as HarborSpeaker[]).map((w) => (<div key={w} className={`hb-seat${speaking === w ? " on" : ""}`} style={{ ["--pc" as string]: P[w].color }}><Face who={w} size={speaking === w ? 92 : 62} lit={speaking === w} /><b>{P[w].name}</b><small>{P[w].role}</small></div>))}</div>
+                <div className="hb-seats">{(["you", ...TEAM] as HarborSpeaker[]).map((w) => (<div key={w} className={`hb-seat${speaking === w ? " on" : ""}`} style={{ ["--pc" as string]: P[w].color }}>{speaking === w && sp.media ? <Presenter media={sp.media} className="seat" /> : <Face who={w} size={speaking === w ? 92 : 62} lit={speaking === w} />}<b>{P[w].name}</b><small>{P[w].role}</small></div>))}</div>
                 <div className={`hb-bubble${speaking === "you" ? " you" : ""}`} key={`b:${at}`} style={{ ["--pc" as string]: P[shot.who].color }}>
                   <span className="ex-mono">{P[shot.who].name} · {P[shot.who].role}</span>
                   <p>{said}<i className="hb-caret" aria-hidden /></p>
