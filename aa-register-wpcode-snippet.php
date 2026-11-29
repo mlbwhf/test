@@ -712,6 +712,84 @@ function aa_reg_courses() {
 			'proof'    => array( 'Live online', 'Exam fee included', '15 PDUs' ),
 		),
 
+		/* INNOVATION FRAMEWORK CERTIFICATIONS, 28 Nov 2026. Agile Agilist's own,
+		   not Scaled Agile's: there is no exam, the badge is earned in class.
+		   Owner: "apply the same booking ... for now twice a month for each
+		   course", priced "the same method as SAFe pricing, based on duration"
+		   -- two days 999 crossed to 870, three days 2,300 crossed to 1,799,
+		   one day 850. 'no_exam' drops the exam wording from the registration,
+		   'off_hub' keeps them out of the all-certifications hub (its count and
+		   labels say SAFe and AI-Native), 'no_december' keeps the plain cadence
+		   over the holidays. The codes are ours and are only labels. */
+		'innovation-creator' => array(
+			'code'     => 'INC',
+			'name'     => 'Innovation Creator Certification',
+			'eyebrow'  => 'Live, instructor-led · Innovation Framework',
+			'h1'       => 'Innovation Creator.',
+			'lede'     => 'Run the Innovation Framework with your own team. Read the assessment, facilitate the flagship Innovation Matrix, and leave with three artifacts the team keeps.',
+			'url'      => '/training/innovation-framework/innovation-creator/',
+			'crumb'    => 'Innovation Framework',
+			'currency' => 'usd',
+			'price'    => 870,
+			'price_was' => 999,
+			'days'     => 2,
+			'weeks'    => 52,
+			'incl'     => 'badge included',
+			'no_exam'  => true,
+			'off_hub'  => true,
+			'no_december' => true,
+			'cadence'  => array(
+				array( 'dow' => 'Tue', 'slot' => 'morning', 'week' => 1 ),
+				array( 'dow' => 'Tue', 'slot' => 'morning', 'week' => 3 ),
+			),
+			'proof'    => array( 'Live, instructor-led', 'Digital badge included' ),
+		),
+		'innovation-facilitator' => array(
+			'code'     => 'INFA',
+			'name'     => 'Innovation Facilitator Certification',
+			'eyebrow'  => 'Live, instructor-led · Innovation Framework',
+			'h1'       => 'Innovation Facilitator.',
+			'lede'     => 'Facilitate all seven Crossing-one workshops of the Two Chasms Framework inside your own organization, administer the assessment end to end, and turn the results into a 30-60-90 day plan.',
+			'url'      => '/training/innovation-framework/innovation-facilitator/',
+			'crumb'    => 'Innovation Framework',
+			'currency' => 'usd',
+			'price'    => 1799,
+			'price_was' => 2300,
+			'days'     => 3,
+			'weeks'    => 52,
+			'incl'     => 'badge included',
+			'no_exam'  => true,
+			'off_hub'  => true,
+			'no_december' => true,
+			'cadence'  => array(
+				array( 'dow' => 'Tue', 'slot' => 'morning', 'week' => 2 ),
+				array( 'dow' => 'Tue', 'slot' => 'morning', 'week' => 4 ),
+			),
+			'proof'    => array( 'Live, instructor-led', 'Digital badge included' ),
+		),
+		'innovation-leader' => array(
+			'code'     => 'INL',
+			'name'     => 'Innovation Leader Certification',
+			'eyebrow'  => 'Live, instructor-led · Innovation Framework',
+			'h1'       => 'Innovation Leader.',
+			'lede'     => 'For the executives who sponsor innovation. Protect the explore budget with governance instead of goodwill, make the two-out-of-sixteen choice, and test a transformation that has declared itself complete.',
+			'url'      => '/training/innovation-framework/innovation-leader/',
+			'crumb'    => 'Innovation Framework',
+			'currency' => 'usd',
+			'price'    => 850,
+			'days'     => 1,
+			'weeks'    => 52,
+			'incl'     => 'badge included',
+			'no_exam'  => true,
+			'off_hub'  => true,
+			'no_december' => true,
+			'cadence'  => array(
+				array( 'dow' => 'Fri', 'slot' => 'morning', 'week' => 2 ),
+				array( 'dow' => 'Fri', 'slot' => 'morning', 'week' => 4 ),
+			),
+			'proof'    => array( 'Live, instructor-led', 'Digital badge included' ),
+		),
+
 		/* AI-NATIVE SAFE FUNDAMENTALS, 3 Nov 2026. It took over the page that
 		   was "AI-Native Ready Certification", so the slug stays
 		   ai-native-ready-certification (no redirect, no lost links). Not to be
@@ -1120,7 +1198,7 @@ function aa_reg_december_starts( $days ) {
 
 function aa_reg_december_two_day( $slug, $course, $out ) {
 	$days   = (int) $course['days'];
-	if ( ! aa_reg_december_starts( $days ) ) { return $out; }
+	if ( ! aa_reg_december_starts( $days ) || ! empty( $course['no_december'] ) ) { return $out; }
 
 	$year   = (int) ( new DateTime( 'now', new DateTimeZone( 'America/New_York' ) ) )->format( 'Y' );
 	$starts = aa_reg_december_starts( $days );
@@ -1484,7 +1562,7 @@ function aa_reg_generate( $slug, $course ) {
 		   leave, so that start stays. Alongside it goes the next working day,
 		   for everyone who wants the holiday off. Two offers where the
 		   calendar would otherwise force a choice. */
-		if ( aa_reg_is_holiday( $p['start'] ) ) {
+		if ( aa_reg_is_holiday( $p['start'] ) && empty( $course['no_december'] ) ) {
 			$twin = aa_reg_next_working_day( $p['start'] );
 			if ( $twin && ! isset( $taken[ $twin ] ) && aa_reg_span_ok( $twin, $days )
 				&& new DateTime( $twin, $tz ) <= $limit ) {
@@ -1498,6 +1576,7 @@ function aa_reg_generate( $slug, $course ) {
 		   replacement: aa_reg_december_two_day() puts a class on every day
 		   from the 26th to the 30th. Without this, a Thursday 31 Dec start
 		   reappeared as odd Sunday and Tuesday classes in January. */
+		if ( ! empty( $course['no_december'] ) ) { continue; }   /* plain cadence: a blocked class is dropped, not moved to a weekend */
 		if ( aa_reg_december_starts( $days ) && substr( $p['start'], 5, 2 ) === '12' && (int) substr( $p['start'], 8, 2 ) >= 21 ) { continue; }
 		$added = 0;
 		$probe = new DateTime( $p['start'], $tz );
@@ -2824,7 +2903,7 @@ function aa_reg_inline( $course, $cohort, $cur, $prefix = 'aareg', $fixed = fals
 	     . esc_html( $live ? aa_reg_t( 'pay', 'Pay securely with Stripe' ) : aa_reg_t( 'pay_off', 'Registration temporarily unavailable' ) ) . '</button>'
 	     . '<p class="aareg-inline-note" data-inline-note>'
 	     . esc_html( $live
-	         ? aa_reg_t( 'pay_note', 'Exam fee included. You will be taken to Stripe to pay.' )
+	         ? ( ! empty( $course['no_exam'] ) ? 'You will be taken to Stripe to pay.' : aa_reg_t( 'pay_note', 'Exam fee included. You will be taken to Stripe to pay.' ) )
 	         : aa_reg_t( 'pay_note_off', 'Online payment is switched off right now — please contact us.' ) )
 	     . '</p></form>';
 }
@@ -4288,7 +4367,7 @@ function aa_reg_panel( $atts ) {
 	    . '<div><dt>' . esc_html( aa_reg_t( 'dates', 'Dates' ) ) . '</dt><dd data-rev-dates></dd></div>'
 	    . '<div><dt>' . esc_html( aa_reg_t( 'email', 'Email' ) ) . '</dt><dd data-rev-email>&mdash;</dd></div>'
 	    . '<div><dt>' . esc_html( aa_reg_t( 'seats', 'Seats' ) ) . '</dt><dd data-rev-seats>1</dd></div>'
-	    . '<div class="aacal-review-total"><dt>' . esc_html( aa_reg_t( 'total_exam', 'Total · exam fee included' ) ) . '</dt>'
+	    . '<div class="aacal-review-total"><dt>' . esc_html( ! empty( $course['no_exam'] ) ? aa_reg_t( 'total', 'Total' ) : aa_reg_t( 'total_exam', 'Total · exam fee included' ) ) . '</dt>'
 	    . '<dd data-rev-total>' . esc_html( aa_reg_money( $course['price'], $cur ) ) . '</dd></div></dl>'
 	    . '<label class="aacal-consent"><input type="checkbox" name="consent" required>'
 	    . '<span>I agree to the <a href="/terms/">booking terms</a> and to processing my details for this registration.</span></label>'
@@ -4310,7 +4389,7 @@ function aa_reg_panel( $atts ) {
 	/* No fixed reschedule window. Rescheduling carries no fee, but "up to 10
 	   days before the batch starts" is a deadline nobody agreed to and one a
 	   buyer could hold us to. State the fee and not the window. */
-	$h .= '<p class="aacal-fine">' . esc_html( aa_reg_t( 'fine', 'Need to move dates? Rescheduling carries no fee. The exam fee is included in the price.' ) ) . '</p>';
+	$h .= '<p class="aacal-fine">' . esc_html( ! empty( $course['no_exam'] ) ? 'Need to move dates? Rescheduling carries no fee.' : aa_reg_t( 'fine', 'Need to move dates? Rescheduling carries no fee. The exam fee is included in the price.' ) ) . '</p>';
 	$h .= '</div></div>';
 
 	/* Offers describe what is actually purchasable: price, currency, and
@@ -8069,7 +8148,7 @@ function aa_reg_all_course_slugs() {
 	}
 	/* The hand lists last, so a course that sits outside every track is still
 	   in the hub. */
-	foreach ( array_keys( aa_reg_courses() ) as $slug ) { $seen[ $slug ] = true; }
+	foreach ( aa_reg_courses() as $slug => $row ) { if ( empty( $row['off_hub'] ) ) { $seen[ $slug ] = true; } }
 
 	$cache = array_keys( $seen );
 	return $cache;
