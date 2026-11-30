@@ -720,9 +720,10 @@ function aa_reg_courses() {
 		   crossed out. 'no_exam' drops the exam wording from the registration,
 		   'off_hub' keeps them out of the all-certifications hub (its count and
 		   labels say SAFe and AI-Native), 'no_december' keeps the plain cadence
-		   over the holidays. The codes are ours and are only labels. */
+		   over the holidays. The 'code' is the short name, because it is printed
+		   as a label ("Everything about ...") and these have no abbreviation. */
 		'innovation-creator' => array(
-			'code'     => 'INC',
+			'code'     => 'Innovation Creator',
 			'name'     => 'Innovation Creator Certification',
 			'eyebrow'  => 'Live, instructor-led · Innovation Framework',
 			'h1'       => 'Innovation Creator.',
@@ -744,7 +745,7 @@ function aa_reg_courses() {
 			'proof'    => array( 'Live, instructor-led', 'Digital badge included' ),
 		),
 		'innovation-facilitator' => array(
-			'code'     => 'INFA',
+			'code'     => 'Innovation Facilitator',
 			'name'     => 'Innovation Facilitator Certification',
 			'eyebrow'  => 'Live, instructor-led · Innovation Framework',
 			'h1'       => 'Innovation Facilitator.',
@@ -766,7 +767,7 @@ function aa_reg_courses() {
 			'proof'    => array( 'Live, instructor-led', 'Digital badge included' ),
 		),
 		'innovation-leader' => array(
-			'code'     => 'INL',
+			'code'     => 'Innovation Leader',
 			'name'     => 'Innovation Leader Certification',
 			'eyebrow'  => 'Live, instructor-led · Innovation Framework',
 			'h1'       => 'Innovation Leader.',
@@ -4212,7 +4213,7 @@ function aa_reg_panel( $atts ) {
 
 	$first_month = key( $months );
 	$h .= '<div class="aacal-lefthead"><div>'
-	    . '<p class="aacal-eyebrow">' . esc_html( $course['code'] . ' · ' . $course['days'] . ' days' ) . '</p>'
+	    . '<p class="aacal-eyebrow">' . esc_html( $course['code'] . ' · ' . ( (int) $course['days'] === 1 ? '1 day' : $course['days'] . ' days' ) ) . '</p>'
 	    . '<h2 class="aacal-h2" id="aacal-title" data-month-label>' . esc_html( $months[ $first_month ]['long'] ) . '</h2></div>'
 	    . '<p class="aacal-count" data-count aria-live="polite">'
 	    . esc_html( aa_reg_batches_label( count( $months[ $first_month ]['items'] ) ) ) . '</p></div>';

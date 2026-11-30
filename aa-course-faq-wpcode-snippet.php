@@ -456,6 +456,8 @@ function aa_faq_schema( $items ) {
  */
 function aa_faq_band_facts( $course ) {
 	$days = (int) $course['days'];
+	/* A course with no exam (the Innovation Framework certifications) says what it does include. */
+	if ( ! empty( $course['no_exam'] ) ) { return array( sprintf( '%d %s, live and instructor-led', $days, $days === 1 ? 'day' : 'days' ), 'Digital badge included', 'Reschedule at no fee' ); }
 	return array(
 		sprintf( '%d %s live online', $days, $days === 1 ? 'day' : 'days' ),
 		'Exam fee included',
