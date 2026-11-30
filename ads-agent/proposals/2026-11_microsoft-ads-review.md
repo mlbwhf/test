@@ -66,3 +66,19 @@ Daily budgets, based on each campaign's share of Search spend over the last 30 d
 | AgileAgilist Defense - English | **CA$2** | Brand; max CPC CA$2 or less |
 | AI-Native - Face-to-Face | **CA$2** | Hold low until the delivery format is confirmed |
 | **Total** | **CA$60** | Audience Network OFF in all four |
+
+## Ad-group report, 1-30 Nov (uploaded 30 Nov): settings + conversions only, no spend columns
+- **Conversions all month:** 1, from the **Audience network** (Certifications - English / RTE Training).
+  **Search: 0 in every campaign.**
+- **AI-Native - Virtual is out of budget.** Every ad group shows "Campaign out of budget"
+  (CampaignBudgetPaused): the CA$20/day budget runs out during the day. With zero Search conversions
+  that alone isn't a reason to raise it. December plan stays at CA$12; revisit 8 Dec with website data.
+- **Quality Score:** SAFe ad groups 6-8, Large Solution 6. **Brand (Agile Agilist Brand) only 6**,
+  low for a brand term: check that the brand ad says "Agile Agilist" and lands on the home page.
+- **"SAFe Roles" is a Dynamic Search Ads ad group** (automatic targeting, close to broad match).
+  It has had 0 impressions. Recommend **pausing** it under the no-broad-match rule.
+- **AI-Native - Face-to-Face:** Geo-Specific AI Training + AI-Native Foundations. Still waiting on the
+  delivery-format answer (in person vs online).
+- Microsoft already has its own ad groups for RTE, SPC, ASPC, POPM, Leading SAFe, Large Solution,
+  AI-Native SAFe Fundamentals, Value Architect and Launching ARTs. The staged keyword imports are
+  Google-only.
