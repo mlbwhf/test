@@ -3,6 +3,7 @@
  * Narration for the class films: the browser's own speech voices read each scene aloud
  * (no audio files, nothing leaves the browser). Words light up as they are spoken.
  */
+import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import MANIFEST from "@/components/narration-manifest.json";
 import VIDEOS from "@/components/narration-video.json";
@@ -58,7 +59,7 @@ function useRecorded(file: string, len: number, active: boolean, video: boolean)
 }
 
 /** Where a presenter video shows: the hook owns the element, this places it on the page. */
-export function Presenter({ media, className }: { media: HTMLMediaElement | null; className?: string }) {
+export function Presenter({ media, className, style }: { media: HTMLMediaElement | null; className?: string; style?: React.CSSProperties }) {
   const box = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const b = box.current;
@@ -66,7 +67,7 @@ export function Presenter({ media, className }: { media: HTMLMediaElement | null
     b.appendChild(media);
     return () => { if (media.parentNode === b) b.removeChild(media); };
   }, [media]);
-  return media ? <div ref={box} className={`nr-presenter ${className ?? ""}`} /> : null;
+  return media ? <div ref={box} className={`nr-presenter ${className ?? ""}`} style={style}><i className="nr-spot" aria-hidden /></div> : null;
 }
 
 /**

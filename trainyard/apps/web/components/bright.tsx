@@ -110,7 +110,7 @@ function Film({ shots, label, color = "#0b6b6b" }: { shots: Shot[]; label: strin
       <header className="hb-head"><span className="ex-mono">{label}{stops ? ` · interactive · ${answered} of ${stops} answered` : ""}</span><h3>{s.title}</h3></header>
       <div className="hb-stage bs-stage" key={at}>
         {s.view}
-        <Presenter media={asking ? asked.media : sp.media} className="pip" />
+        <Presenter media={asking ? asked.media : sp.media} className="actor pip" />
         {asking && s.stop ? (
           <div className="bs-stop" role="dialog" aria-label={s.stop.ask}>
             <span className="ex-mono">Your turn · the video waits for you</span>

@@ -160,10 +160,11 @@ export function HarborStory({ config, st, op, readOnly }: { config: Record<strin
         ) : (
           <>
             {shot.kind === "picture" ? (
-              <div className={`hb-stage hb-sc-${shot.id}`} key={`p:${at}`}><Picture id={shot.id} /><Presenter media={sp.media} className="pip" /></div>
+              <div className={`hb-stage hb-sc-${shot.id}`} key={`p:${at}`}><Picture id={shot.id} /><Presenter media={sp.media} className="actor pip" /></div>
             ) : (
-              <div className="hb-stage hb-sc-talk" key="talk">
-                <div className="hb-seats">{(["you", ...TEAM] as HarborSpeaker[]).map((w) => (<div key={w} className={`hb-seat${speaking === w ? " on" : ""}`} style={{ ["--pc" as string]: P[w].color }}>{speaking === w && sp.media ? <Presenter media={sp.media} className="seat" /> : <Face who={w} size={speaking === w ? 92 : 62} lit={speaking === w} />}<b>{P[w].name}</b><small>{P[w].role}</small></div>))}</div>
+              <div className={`hb-stage hb-sc-talk${sp.media ? " filmed" : ""}`} key="talk">
+                {sp.media ? <Presenter key={`a:${shot.who}`} media={sp.media} className="actor" style={{ ["--pc" as string]: P[shot.who].color }} /> : null}
+                <div className="hb-seats">{(["you", ...TEAM] as HarborSpeaker[]).map((w) => (<div key={w} className={`hb-seat${speaking === w ? " on" : ""}`} style={{ ["--pc" as string]: P[w].color }}><Face who={w} size={speaking === w ? (sp.media ? 54 : 92) : sp.media ? 40 : 62} lit={speaking === w} /><b>{P[w].name}</b><small>{P[w].role}</small></div>))}</div>
                 <div className={`hb-bubble${speaking === "you" ? " you" : ""}`} key={`b:${at}`} style={{ ["--pc" as string]: P[shot.who].color }}>
                   <span className="ex-mono">{P[shot.who].name} · {P[shot.who].role}</span>
                   <p>{said}<i className="hb-caret" aria-hidden /></p>
