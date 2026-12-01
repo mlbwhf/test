@@ -5236,6 +5236,41 @@ function aa_reg_agreed_price( $email, $slug ) {
 	return $p;
 }
 
+/**
+ * WHICH AD BROUGHT THE BUYER.
+ *
+ * An ad click lands with ?gclid= (Google) or ?msclkid= (Microsoft) and usually
+ * utm_ tags. The buyer then reads two or three pages before paying, so the
+ * values are kept in one small first-party cookie, aa_src, for 90 days: the
+ * latest tagged visit wins. The pages are cached, so the cookie is written by
+ * a few lines of script rather than by PHP. The checkout request is same-site
+ * and carries the cookie, so nothing in the registration script changes and
+ * nothing the page posts can choose these values' destination or the price.
+ * Everything read back is cut to a short, plain string before it reaches Stripe.
+ */
+function aa_reg_click_keys() {
+	return array( 'gclid', 'msclkid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign' );
+}
+function aa_reg_click_capture() {
+	if ( is_admin() ) { return; }
+	echo '<script id="aa-click-src">(function(){try{var q=new URLSearchParams(location.search),o={},n=0;'
+	   . wp_json_encode( aa_reg_click_keys() ) . '.forEach(function(k){var v=q.get(k);if(v){o[k]=String(v).slice(0,200);n++}});'
+	   . 'if(!n)return;document.cookie="aa_src="+encodeURIComponent(JSON.stringify(o))+";path=/;max-age=7776000;SameSite=Lax"+(location.protocol==="https:"?";Secure":"")}catch(e){}})();</script>';
+}
+add_action( 'wp_footer', 'aa_reg_click_capture', 99 );
+function aa_reg_click_source() {
+	if ( empty( $_COOKIE['aa_src'] ) ) { return array(); }
+	$d = json_decode( wp_unslash( (string) $_COOKIE['aa_src'] ), true );
+	if ( ! is_array( $d ) ) { return array(); }
+	$out = array();
+	foreach ( aa_reg_click_keys() as $k ) {
+		if ( ! isset( $d[ $k ] ) || ! is_scalar( $d[ $k ] ) ) { continue; }
+		$v = substr( preg_replace( '/[^A-Za-z0-9_.~:+ -]/', '', (string) $d[ $k ] ), 0, 200 );
+		if ( $v !== '' ) { $out[ $k ] = $v; }
+	}
+	return $out;
+}
+
 function aa_reg_checkout( WP_REST_Request $req ) {
 	if ( ! aa_reg_is_live() ) {
 		return new WP_Error( 'aa_off', 'Online payment is switched off right now.', array( 'status' => 503 ) );
@@ -5390,6 +5425,16 @@ function aa_reg_checkout( WP_REST_Request $req ) {
 		   platforms and the ads agent's daily reconciliation. */
 		'metadata[origin]'  => 'agile-agilist.com',
 	);
+
+	/* WHICH AD BROUGHT THEM, ON THE PAYMENT ITSELF (ads brief, 1 Dec 2026).
+	   The click id and the UTM source go on the session AND on the payment,
+	   so Stripe shows them on the payment's own page and a sale can be traced
+	   to its ad even when the buyer's browser blocks every tag. Read from the
+	   first-party cookie aa_reg_click_capture() sets; see aa_reg_click_source(). */
+	foreach ( aa_reg_click_source() as $ck => $cv ) { $body[ 'metadata[' . $ck . ']' ] = $cv; }
+	foreach ( array_merge( array( 'origin', 'course', 'cohort' ), aa_reg_click_keys() ) as $ck ) {
+		if ( isset( $body[ 'metadata[' . $ck . ']' ] ) ) { $body[ 'payment_intent_data[metadata][' . $ck . ']' ] = $body[ 'metadata[' . $ck . ']' ]; }
+	}
 
 	$res = wp_remote_post( 'https://api.stripe.com/v1/checkout/sessions', array(
 		'timeout' => 20,
@@ -6667,6 +6712,11 @@ function aa_reg_record_sale( $s, $eid ) {
 			                                              : wp_generate_password( 32, false, false ),
 			'lang'           => aa_reg_lang_of( $meta ),
 			'origin'         => ! empty( $meta['origin'] ) ? sanitize_text_field( $meta['origin'] ) : '',
+			/* The ad click, kept on the registration too (empty when there was none). */
+			'gclid'          => ! empty( $meta['gclid'] ) ? sanitize_text_field( $meta['gclid'] ) : '',
+			'msclkid'        => ! empty( $meta['msclkid'] ) ? sanitize_text_field( $meta['msclkid'] ) : '',
+			'utm_source'     => ! empty( $meta['utm_source'] ) ? sanitize_text_field( $meta['utm_source'] ) : '',
+			'utm_campaign'   => ! empty( $meta['utm_campaign'] ) ? sanitize_text_field( $meta['utm_campaign'] ) : '',
 		),
 	) );
 
