@@ -68,6 +68,13 @@ them on the server.**
 `python tests/test_offline.py` runs the whole daily + weekly flow on generated data, with no
 network: **ALL PASS**. The installer runs it on the VPS before the timers can be enabled.
 
+## Applied in Google Ads (1 Dec, via Claude in Chrome)
+- **Stage 2:** the "Advanced Scrum Master" ad group was created (Certifications - English) and all 5 ads applied.
+  The ASPC ad went into the existing "ASPC Certification" ad group.
+- **Stage 2 keywords:** 4 rows ([spc certification], "advanced safe practice consultant" final URL,
+  [aspc certification], "safe asm certification"). The other 4 were dropped in the 20 Nov review as
+  duplicates of keywords already in those ad groups.
+
 ## Waiting on you
 | # | Item | File |
 |---|---|---|
