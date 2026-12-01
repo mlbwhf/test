@@ -212,33 +212,33 @@ ADS = {
         ["Innovation Creator Cert", "Innovation Certification", "Run Innovation With Your Team",
          "Learn the Innovation Matrix", "Leave With 3 Team Artifacts", "Built on Two Chasms Framework",
          "2 Days, No Prerequisite", "For Scrum Masters & POs", "Live, Instructor-Led",
-         "Innovation on Cadence", "Join the Launch List"],
+         "Innovation on Cadence", "See Dates & Register Online"],
         ["Run the Innovation Framework with your own team and facilitate the Innovation Matrix.",
          "Leave with three artifacts your team keeps: a charter, a Candor Contract and a matrix.",
          "Two days, live and instructor-led, no prerequisite. Works alongside SAFe.",
-         "Certifications are launching soon. Join the launch list for first dates and prices."]),
+         "New Innovation Framework certification. See upcoming dates and register online."]),
     "Innovation Facilitator": ("Innovation", "Facilitator",
         "Level 2, 3 days, Creator recommended; capstone simulation; licence to facilitate the workshops "
         "in your organization; 30-60-90 day plan; for agile coaches, RTEs, SPCs, innovation leads.",
         ["Innovation Facilitator Cert", "Innovation Facilitator Course", "Licensed to Run the Workshops",
          "Facilitate Innovation In-House", "Capstone-Based Certification", "Build a 30-60-90 Day Plan",
          "For Agile Coaches, RTEs, SPCs", "3 Days, Live & Instructor-Led", "Innovation on Cadence",
-         "Built on Two Chasms Framework", "Join the Launch List"],
+         "Built on Two Chasms Framework", "See Dates & Register Online"],
         ["Get licensed to facilitate the Innovation Framework workshops inside your organization.",
          "Pass a capstone simulation and turn the results into a 30-60-90 day plan.",
          "For agile coaches, RTEs, SPCs and innovation leads. Innovation Creator recommended.",
-         "Certifications are launching soon. Join the launch list for first dates and prices."]),
+         "New Innovation Framework certification. See upcoming dates and register online."]),
     "Innovation Leader": ("Innovation", "Leader",
         "Executive level, 1 day, no prerequisite; protect the explore budget with governance, the "
         "two-out-of-sixteen choice, the Rebrand Test.",
         ["Innovation Leader Cert", "Innovation for Executives", "Innovation Leadership Day",
          "Protect the Explore Budget", "Governance, Not Goodwill", "Run the Rebrand Test",
          "1-Day Executive Session", "No Prerequisite", "Innovation on Cadence",
-         "Built on Two Chasms Framework", "Join the Launch List"],
+         "Built on Two Chasms Framework", "See Dates & Register Online"],
         ["Protect the explore budget with governance instead of goodwill. One executive day.",
          "Make the two-out-of-sixteen choice and run the Rebrand Test on your transformation.",
          "No prerequisite. Live and instructor-led, built on the Two Chasms Framework.",
-         "Certifications are launching soon. Join the launch list for first dates and prices."]),
+         "New Innovation Framework certification. See upcoming dates and register online."]),
 }
 
 
@@ -279,6 +279,7 @@ def main() -> int:
                 per_stage[stage].append([camp, ag, "Responsive search ad",
                                          *(heads + [""] * (15 - len(heads))), *descs, p1, p2, url, "Enabled"])
             badge = ("held: not bookable yet" if stage == "hold" else
+                     "stage 5, new campaign 'Innovation - English' (released 1 Dec)" if stage == "stage5" else
                      "stage 4 (approved 25 Nov)" if ag in PROPOSED else f"stage {stage[-1]}")
             sections.append(
                 f"### {ag} · {badge}\n"
@@ -312,7 +313,7 @@ def main() -> int:
 {n_ads} ads, one per new ad group: {n_strings} strings in total. **Nothing is uploaded.** Phase 1:
 you import them. Stages 1-4 are approved (stage 4, APM, Business Owner and Architects, on 25 Nov;
 import it with stage 2 on 1 Dec). The 3 **Innovation** ads are drafted but held until those courses
-can be booked and paid for on agile-agilist.com, so they have no import file yet.
+could be booked. **Released 1 Dec:** stage 5 is the new "Innovation - English" campaign.
 
 **Validated:** every string passes `src/asset_generator.py` for **US and Canada** audiences, both
 during Black Friday and after it ends (15 Dec). That covers character limits, "SAFe Platinum

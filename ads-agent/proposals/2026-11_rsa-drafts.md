@@ -3,7 +3,7 @@
 18 ads, one per new ad group: 337 strings in total. **Nothing is uploaded.** Phase 1:
 you import them. Stages 1-4 are approved (stage 4, APM, Business Owner and Architects, on 25 Nov;
 import it with stage 2 on 1 Dec). The 3 **Innovation** ads are drafted but held until those courses
-can be booked and paid for on agile-agilist.com, so they have no import file yet.
+could be booked. **Released 1 Dec:** stage 5 is the new "Innovation - English" campaign.
 
 **Validated:** every string passes `src/asset_generator.py` for **US and Canada** audiences, both
 during Black Friday and after it ends (15 Dec). That covers character limits, "SAFe Platinum
@@ -31,6 +31,7 @@ serve. If an ad group already has an ad you like, delete its row from the CSV be
 | 2 | 1 Dec (February ramp) | 5 | `proposals/2026-11_rsa_stage2_google-ads-editor.csv` |
 | 3 | Not before 4 Dec, after stage 1 has run 14 days | 3 | `proposals/2026-11_rsa_stage3_google-ads-editor.csv` |
 | 4 | 1 Dec, with stage 2 (approved 25 Nov) | 3 | `proposals/2026-11_rsa_stage4_google-ads-editor.csv` |
+| 5 | New campaign 'Innovation - English': create it first (released 1 Dec) | 3 | `proposals/2026-11_rsa_stage5_google-ads-editor.csv` |
 
 **No pinning.** Google needs freedom to mix headlines for good Ad Strength; the course name already
 appears in several headlines. **Google only:** add any Microsoft versions by hand, because an
@@ -448,11 +449,9 @@ Campaign **Certifications - English** · Final URL https://agile-agilist.com/tra
 | 3 | Three days, no prerequisites. Exam included, with exam prep and support. | 72 |
 | 4 | For system, solution and enterprise architects. Taught at a SAFe Platinum Partner. | 82 |
 
-### Innovation Creator · held: not bookable yet
+### Innovation Creator · stage 5, new campaign 'Innovation - English' (released 1 Dec)
 Campaign **Innovation - English** · Final URL https://agile-agilist.com/training/innovation-framework/innovation-creator/ · Display path `/Innovation/Creator`  
 *Facts used:* Level 1, 2 days, no prerequisite, live and instructor-led; run the Innovation Framework with your team, facilitate the Innovation Matrix, leave with 3 artifacts. Works alongside SAFe.
-
-⏸️ **Held:** Not bookable yet: no dates or prices, and the button goes to a launch list on twochasms.com, so no website Stripe payment is possible. Release when dates and checkout are live on agile-agilist.com.
 
 | # | Headline | Chars |
 |---|---|---|
@@ -466,20 +465,18 @@ Campaign **Innovation - English** · Final URL https://agile-agilist.com/trainin
 | 8 | For Scrum Masters & POs | 23 |
 | 9 | Live, Instructor-Led | 20 |
 | 10 | Innovation on Cadence | 21 |
-| 11 | Join the Launch List | 20 |
+| 11 | See Dates & Register Online | 27 |
 
 | # | Description | Chars |
 |---|---|---|
 | 1 | Run the Innovation Framework with your own team and facilitate the Innovation Matrix. | 85 |
 | 2 | Leave with three artifacts your team keeps: a charter, a Candor Contract and a matrix. | 86 |
 | 3 | Two days, live and instructor-led, no prerequisite. Works alongside SAFe. | 73 |
-| 4 | Certifications are launching soon. Join the launch list for first dates and prices. | 83 |
+| 4 | New Innovation Framework certification. See upcoming dates and register online. | 79 |
 
-### Innovation Facilitator · held: not bookable yet
+### Innovation Facilitator · stage 5, new campaign 'Innovation - English' (released 1 Dec)
 Campaign **Innovation - English** · Final URL https://agile-agilist.com/training/innovation-framework/innovation-facilitator/ · Display path `/Innovation/Facilitator`  
 *Facts used:* Level 2, 3 days, Creator recommended; capstone simulation; licence to facilitate the workshops in your organization; 30-60-90 day plan; for agile coaches, RTEs, SPCs, innovation leads.
-
-⏸️ **Held:** Not bookable yet: no dates or prices, and the button goes to a launch list on twochasms.com, so no website Stripe payment is possible. Release when dates and checkout are live on agile-agilist.com.
 
 | # | Headline | Chars |
 |---|---|---|
@@ -493,20 +490,18 @@ Campaign **Innovation - English** · Final URL https://agile-agilist.com/trainin
 | 8 | 3 Days, Live & Instructor-Led | 29 |
 | 9 | Innovation on Cadence | 21 |
 | 10 | Built on Two Chasms Framework | 29 |
-| 11 | Join the Launch List | 20 |
+| 11 | See Dates & Register Online | 27 |
 
 | # | Description | Chars |
 |---|---|---|
 | 1 | Get licensed to facilitate the Innovation Framework workshops inside your organization. | 87 |
 | 2 | Pass a capstone simulation and turn the results into a 30-60-90 day plan. | 73 |
 | 3 | For agile coaches, RTEs, SPCs and innovation leads. Innovation Creator recommended. | 83 |
-| 4 | Certifications are launching soon. Join the launch list for first dates and prices. | 83 |
+| 4 | New Innovation Framework certification. See upcoming dates and register online. | 79 |
 
-### Innovation Leader · held: not bookable yet
+### Innovation Leader · stage 5, new campaign 'Innovation - English' (released 1 Dec)
 Campaign **Innovation - English** · Final URL https://agile-agilist.com/training/innovation-framework/innovation-leader/ · Display path `/Innovation/Leader`  
 *Facts used:* Executive level, 1 day, no prerequisite; protect the explore budget with governance, the two-out-of-sixteen choice, the Rebrand Test.
-
-⏸️ **Held:** Not bookable yet: no dates or prices, and the button goes to a launch list on twochasms.com, so no website Stripe payment is possible. Release when dates and checkout are live on agile-agilist.com.
 
 | # | Headline | Chars |
 |---|---|---|
@@ -520,11 +515,11 @@ Campaign **Innovation - English** · Final URL https://agile-agilist.com/trainin
 | 8 | No Prerequisite | 15 |
 | 9 | Innovation on Cadence | 21 |
 | 10 | Built on Two Chasms Framework | 29 |
-| 11 | Join the Launch List | 20 |
+| 11 | See Dates & Register Online | 27 |
 
 | # | Description | Chars |
 |---|---|---|
 | 1 | Protect the explore budget with governance instead of goodwill. One executive day. | 82 |
 | 2 | Make the two-out-of-sixteen choice and run the Rebrand Test on your transformation. | 83 |
 | 3 | No prerequisite. Live and instructor-led, built on the Two Chasms Framework. | 76 |
-| 4 | Certifications are launching soon. Join the launch list for first dates and prices. | 83 |
+| 4 | New Innovation Framework certification. See upcoming dates and register online. | 79 |

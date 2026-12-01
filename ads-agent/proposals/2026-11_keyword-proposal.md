@@ -1,7 +1,7 @@
 # Keyword plan, November 2026: APPROVED
 
-**Approved by Mark Saymen on 2026-11-20.** 36 keywords approved and ready to import;
-7 on hold (see each one's reason). Stage 4 (APM, Business Owner, Architects) was approved on
+**Approved by Mark Saymen on 2026-11-20.** 42 keywords approved and ready to import;
+1 on hold (see each one's reason). Stage 4 (APM, Business Owner, Architects) was approved on
 25 Nov. Phase 1: **you** import them. I
 haven't touched the ad accounts.
 
@@ -22,6 +22,7 @@ Stripe numbers, not on the "Conversions" column.
 | 2 | 1 Dec (February ramp) | 8 | `proposals/2026-11_keywords_stage2_google-ads-editor.csv` |
 | 3 | Not before 4 Dec, after stage 1 has run 14 days | 13 | `proposals/2026-11_keywords_stage3_google-ads-editor.csv` |
 | 4 | 1 Dec, with stage 2 (approved 25 Nov) | 9 | `proposals/2026-11_keywords_stage4_google-ads-editor.csv` |
+| 5 | New campaign 'Innovation - English': create it first (released 1 Dec) | 6 | `proposals/2026-11_keywords_stage5_google-ads-editor.csv` |
 
 Stage 1 also adds the 12 negative keywords to each campaign. **Approved 25 Nov:** competitor
 negatives (coursera, grow google, google ai essentials, uoft, university of toronto) in
@@ -184,31 +185,28 @@ Final URL: https://agile-agilist.com/training/safe/arch/
 ## Innovation - English (new campaign)
 
 ### Innovation Creator
-Final URL: https://agile-agilist.com/training/innovation-framework/innovation-creator/  
-⏸️ **On hold:** Not bookable yet: no dates or prices, and the button goes to a launch list on twochasms.com, so no website Stripe payment is possible. Release when dates and checkout are live on agile-agilist.com.
+Final URL: https://agile-agilist.com/training/innovation-framework/innovation-creator/
 
 | ✓ | Keyword | Match | Evidence | Priority | Stage |
 |---|---|---|---|---|---|
-| ⏸️ | `"innovation certification"` | phrase | Generic; watch search terms closely | P3 | hold |
-| ⏸️ | `"innovation training for teams"` | phrase | Audience: team members, Scrum Masters, POs | P3 | hold |
+| ☑ | `"innovation certification"` | phrase | Generic; watch search terms closely | P3 | stage5 |
+| ☑ | `"innovation training for teams"` | phrase | Audience: team members, Scrum Masters, POs | P3 | stage5 |
 
 ### Innovation Facilitator
-Final URL: https://agile-agilist.com/training/innovation-framework/innovation-facilitator/  
-⏸️ **On hold:** Not bookable yet: no dates or prices, and the button goes to a launch list on twochasms.com, so no website Stripe payment is possible. Release when dates and checkout are live on agile-agilist.com.
+Final URL: https://agile-agilist.com/training/innovation-framework/innovation-facilitator/
 
 | ✓ | Keyword | Match | Evidence | Priority | Stage |
 |---|---|---|---|---|---|
-| ⏸️ | `"innovation facilitator certification"` | phrase | Course name | P3 | hold |
-| ⏸️ | `"innovation workshop facilitator training"` | phrase | Licence to run the workshops | P3 | hold |
+| ☑ | `"innovation facilitator certification"` | phrase | Course name | P3 | stage5 |
+| ☑ | `"innovation workshop facilitator training"` | phrase | Licence to run the workshops | P3 | stage5 |
 
 ### Innovation Leader
-Final URL: https://agile-agilist.com/training/innovation-framework/innovation-leader/  
-⏸️ **On hold:** Not bookable yet: no dates or prices, and the button goes to a launch list on twochasms.com, so no website Stripe payment is possible. Release when dates and checkout are live on agile-agilist.com.
+Final URL: https://agile-agilist.com/training/innovation-framework/innovation-leader/
 
 | ✓ | Keyword | Match | Evidence | Priority | Stage |
 |---|---|---|---|---|---|
-| ⏸️ | `"innovation leadership training"` | phrase | Executive day | P3 | hold |
-| ⏸️ | `"innovation leadership program for executives"` | phrase | Executive day | P3 | hold |
+| ☑ | `"innovation leadership training"` | phrase | Executive day | P3 | stage5 |
+| ☑ | `"innovation leadership program for executives"` | phrase | Executive day | P3 | stage5 |
 
 ## Negative keywords (phrase, every campaign)
 "free", "pdf", "jobs", "job", "salary", "practice test", "dumps", "exam answers", "login", "reddit", "course hero", "youtube"
@@ -223,4 +221,4 @@ These are free, instant-result lead magnets, so link them under the matching ads
 - SAFe ads → **Agile Career Selector**: https://agile-agilist.com/assessments/cert-recommender/
 - All campaigns → **Career Compass**: https://agile-agilist.com/career-compass/
 
-Total: 43 keywords across 18 ad groups (36 approved, 0 proposed, 7 on hold).
+Total: 43 keywords across 18 ad groups (42 approved, 0 proposed, 1 on hold).

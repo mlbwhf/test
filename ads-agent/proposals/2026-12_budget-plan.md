@@ -10,7 +10,8 @@ audit data hasn't arrived, so it rests on what is known on 27 Nov:
 | Account | Campaign | CA$/day | Why |
 |---|---|---|---|
 | **Google** | Certifications - English | **35** | Highest-intent SAFe searches; new stage 2 + 4 ad groups land here |
-| | AI-Native - Virtual | **18** | AI-Native content no competitor teaches live |
+| | AI-Native - Virtual | **13** | AI-Native content no competitor teaches live (was 18; 5 moved to Innovation on 1 Dec) |
+| | **Innovation - English (new, 1 Dec)** | **5** | Creator / Facilitator / Leader, now bookable; a new campaign, so start small |
 | | AI-Native - Face-to-Face | **3** | Hold low until the delivery format is confirmed |
 | | Any other (brand / Spanish) | **4** | Keep at today's level |
 | | **Google total** | **60** | |

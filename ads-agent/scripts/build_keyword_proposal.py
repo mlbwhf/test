@@ -125,7 +125,9 @@ ON_HOLD: dict = {}  # ad group -> reason (ASM released 2026-11-20: owner sent /t
 PROPOSED = {"Agile Product Management", "Business Owner", "SAFe for Architects"}
 STAGE4_APPROVED_ON = "2026-11-25"
 # Not bookable yet (no dates/prices; CTA is a launch list), so no website Stripe payment is possible.
-LAUNCH_HOLD = {"Innovation Creator", "Innovation Facilitator", "Innovation Leader"}
+# Released 2026-12-01: all three pages now have dates, prices and website checkout.
+INNOVATION = {"Innovation Creator", "Innovation Facilitator", "Innovation Leader"}
+LAUNCH_HOLD: set = set()
 LAUNCH_HOLD_REASON = ("Not bookable yet: no dates or prices, and the button goes to a launch list on "
                       "twochasms.com, so no website Stripe payment is possible. Release when dates and "
                       "checkout are live on agile-agilist.com.")
@@ -141,12 +143,15 @@ STAGES = [
     ("stage2", "1 Dec (February ramp)", lambda camp, pri: not camp.startswith("AI-Native") and pri == "P1"),
     ("stage3", "Not before 4 Dec, after stage 1 has run 14 days", lambda camp, pri: pri in ("P2", "P3")),
     ("stage4", "1 Dec, with stage 2 (approved 25 Nov)", lambda camp, pri: False),
+    ("stage5", "New campaign 'Innovation - English': create it first (released 1 Dec)", lambda camp, pri: False),
 ]
 
 
 def stage_of(campaign: str, pri: str, ad_group: str = "") -> str:
     if ad_group in LAUNCH_HOLD:
         return "hold"
+    if ad_group in INNOVATION:
+        return "stage5"
     if ad_group in PROPOSED:
         return "stage4"
     return next(key for key, _, test in STAGES if test(campaign, pri))
@@ -182,7 +187,10 @@ def main() -> int:
                 if match not in ("exact", "phrase"):
                     bad.append(f"{kw}: match type {match} not allowed")
                 shown = f"[{kw}]" if match == "exact" else f'"{kw}"'
-                if ag in PROPOSED:
+                if ag in INNOVATION and ag not in LAUNCH_HOLD:
+                    mark, stage = "☑", "stage5"
+                    csv_rows["stage5"].append([camp_name, ag, kw, match.capitalize(), url, "Enabled"])
+                elif ag in PROPOSED:
                     mark, stage = "☑", "stage4"
                     csv_rows["stage4"].append([camp_name, ag, kw, match.capitalize(), url, "Enabled"])
                 elif ag in ON_HOLD or ag in LAUNCH_HOLD or kw in HOLD_KW:
@@ -205,6 +213,8 @@ def main() -> int:
         for w in NEGATIVES:
             csv_rows["stage1"].append([camp_name, "", w, "Campaign negative phrase", "", "Enabled"])
 
+    for w in NEGATIVES + COMPETITOR_NEGATIVES:
+        csv_rows["stage5"].append(["Innovation - English", "", w, "Campaign negative phrase", "", "Enabled"])
     out_dir = ROOT / "proposals"
     out_dir.mkdir(exist_ok=True)
     # Stand-alone file so it can be imported now, whether or not stage 1 is already in.
