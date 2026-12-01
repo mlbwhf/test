@@ -75,6 +75,13 @@ network: **ALL PASS**. The installer runs it on the VPS before the timers can be
   [aspc certification], "safe asm certification"). The other 4 were dropped in the 20 Nov review as
   duplicates of keywords already in those ad groups.
 
+- **Stage 2 keywords applied** (4/4). **Stage 5 live:** "Innovation - English", CA$5/day, Search only,
+  CA + US, Max Clicks, AI Max off, 3 ad groups / 3 ads / 6 phrase keywords, 17 negatives + Competitors list.
+  The language setting couldn't be confirmed (no Languages row shown).
+- **Google December budgets applied** (CA$60/day): Certifications 35, AI-Native - Virtual 13, Face-to-Face 3,
+  Defense 4, Innovation 5. Certificaciones - Spanish stays paused.
+- **Pending:** Stage 4 (APM, BO, ARCH); Microsoft December budgets (24/12/2/2) and pausing "SAFe Roles".
+
 ## Waiting on you
 | # | Item | File |
 |---|---|---|
