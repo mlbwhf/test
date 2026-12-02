@@ -1,6 +1,8 @@
-# French campaign "Certifications - Français" (DRAFT for your approval)
+# French campaign "Certifications - Français": APPROVED 2 Dec (replaces Spanish)
 
-**Owner decisions (2 Dec):** French, not Spanish ("Certificaciones - Spanish" stays paused). Classes
+**Owner decisions (2 Dec):** French **replaces** Spanish. "Certificaciones - Spanish" was already paused
+in Google and isn't live in Microsoft; it stays paused (not removed, to keep its history). Budget
+CA$5/day (the suggested start). Classes
 are **taught in French**. Show in **Canada, France, Belgium and Switzerland**.
 
 **What's in it:** 6 ad groups, 6 ads (91 strings), 15 keywords (phrase/exact

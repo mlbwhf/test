@@ -138,9 +138,11 @@ def main() -> int:
         w.writerows(kws)
     n_kw = sum(len(g[5]) for g in GROUPS.values())
 
-    md = f"""# French campaign "{CAMPAIGN}" (DRAFT for your approval)
+    md = f"""# French campaign "{CAMPAIGN}": APPROVED 2 Dec (replaces Spanish)
 
-**Owner decisions (2 Dec):** French, not Spanish ("Certificaciones - Spanish" stays paused). Classes
+**Owner decisions (2 Dec):** French **replaces** Spanish. "Certificaciones - Spanish" was already paused
+in Google and isn't live in Microsoft; it stays paused (not removed, to keep its history). Budget
+CA$5/day (the suggested start). Classes
 are **taught in French**. Show in **Canada, France, Belgium and Switzerland**.
 
 **What's in it:** {len(GROUPS)} ad groups, {len(GROUPS)} ads ({n} strings), {n_kw} keywords (phrase/exact
