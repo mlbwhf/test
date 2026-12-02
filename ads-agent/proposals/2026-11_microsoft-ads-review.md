@@ -87,7 +87,7 @@ Daily budgets, based on each campaign's share of Search spend over the last 30 d
 - **Budgets:** Certifications 24, AI-Native - Virtual 12, Defense 2, Face-to-Face 2. "SAFe Roles" (DSA) paused.
 - **Found: a daily Google → Microsoft scheduled import is running.** It brought over Innovation - English
   ($3.49/day) and the new ad groups (ASM, APM, Architects, Innovation x3).
-  - **Owner decision:** leave Innovation running at about CA$3.5 (account about CA$43.5/day; total both
+  - **Recommendation (awaiting the owner):** leave Innovation running at about CA$3.5 (account about CA$43.5/day; total both
     accounts about CA$103.5, within the band's tolerance).
   - **Risk to the owner's rules:** the import can overwrite **tracking templates / Final URL suffixes**
     (must stay as they are), budgets and bids. Its settings must be checked (read-only) and screenshotted.
