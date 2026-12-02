@@ -112,3 +112,12 @@ Daily budgets, based on each campaign's share of Search spend over the last 30 d
 - **Microsoft auto-tagging (msclkid) is OFF.** Real Microsoft clicks can't be tied to website sales
   until it's on. Recommendation: turn it on, after checking that the Final URL suffix doesn't already
   add msclkid. It doesn't change the tracking suffixes.
+
+## 2 Dec, later: auto-tagging and budgets
+- **Microsoft Click ID auto-tagging is ON** ("Add MSCLKID to URLs" ticked at account level). The earlier
+  "Off" was most likely UTM auto-tagging, which stays off. No Final URL suffix contains msclkid at
+  account or campaign level, or in the 23 ad groups checked (14 of 37 not yet checked), so no duplicate.
+- **Budgets drifted:** Certifications was found at US$17 and Virtual at US$8.50 (lowered by another
+  session). The owner's final decision is US$24 / 12 / 2 / 2 (+ Innovation 3.49), so restore it.
+- **Innovation - English language = "All"** → set it to English, like the other campaigns.
+- **Process: only one Claude in Chrome session at a time** may change the ad accounts.
