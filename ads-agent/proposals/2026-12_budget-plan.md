@@ -19,7 +19,8 @@ audit data hasn't arrived, so it rests on what is known on 27 Nov:
 | | AI-Native - Virtual | **12** | |
 | | AgileAgilist Defense - English | **2** | Brand |
 | | AI-Native - Face-to-Face | **2** | |
-| | **Microsoft total** | **40** | Down from 60: zero Search conversions so far |
+| | Innovation - English (from the daily Google import) | **~3.5** | Owner, 2 Dec: leave it running |
+| | **Microsoft total** | **~43.5** | Down from 60: zero Search conversions so far |
 | **Both** | | **100** | |
 
 ## How it adjusts (no guessing)
