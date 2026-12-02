@@ -121,3 +121,7 @@ Daily budgets, based on each campaign's share of Search spend over the last 30 d
   session). The owner's final decision is US$24 / 12 / 2 / 2 (+ Innovation 3.49), so restore it.
 - **Innovation - English language = "All"** → set it to English, like the other campaigns.
 - **Process: only one Claude in Chrome session at a time** may change the ad accounts.
+- **Done (2 Dec, confirmed by screenshot):** budgets restored to US$24 / 2 / 12 / 2 / 3.49 (total
+  US$43.49); Innovation language set to English; all 37 ad groups checked with no msclkid in suffixes.
+  Certifications, AI-Native - Virtual and Face-to-Face show **"Out of budget"** (they spend it all each
+  day). Don't raise anything until website purchases are tracked; judge at the 8 Dec review.
