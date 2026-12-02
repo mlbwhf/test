@@ -121,11 +121,20 @@ owner_directives:
     - money-back
     - money back
     - pass support
+    # French equivalents (French campaign, owner 2026-12-02)
+    - garantie de réussite
+    - réussite garantie
+    - satisfait ou remboursé
+    - remboursé
+    - remboursement
     approved_support_phrase: exam prep and support
+    approved_support_phrase_fr: préparation à l'examen et accompagnement
     no_cad_pricing_for_us: true       # no CAD / CA$ in copy served to US audiences
     superseded_claims:                # stale wording -> current claim (owner 2026-11-19)
       gold partner: SAFe Platinum Partner
       gold spct: SPCT-Led
+      partenaire gold: Partenaire SAFe Platinum
+      spct gold: SPCT
   # Ad-platform conversion tracking (owner 2026-11-19): Google/Microsoft Ads count ONLY
   # Stripe payments made through the website's own checkout. Eventbrite, Corsizio and
   # any other Stripe payment (invoices, payment links, platforms) are internal data only.
@@ -171,6 +180,14 @@ owner_directives:
       creator: https://agile-agilist.com/training/innovation-framework/innovation-creator/
       facilitator: https://agile-agilist.com/training/innovation-framework/innovation-facilitator/
       leader: https://agile-agilist.com/training/innovation-framework/innovation-leader/
+    french:                           # French campaign only (owner 2026-12-02: taught in French)
+      hub: https://agile-agilist.com/fr/training/
+      leading_safe: https://agile-agilist.com/fr/leading-safe-sa/
+      scrum_master: https://agile-agilist.com/fr/scrum-master/
+      popm: https://agile-agilist.com/fr/popm/
+      rte: https://agile-agilist.com/fr/rte/
+      spc: https://agile-agilist.com/fr/spc/
+      ai_native_foundations: https://agile-agilist.com/fr/ai-native-foundations/
     safe_prefixes:                    # stable course pages live under these
     - https://agile-agilist.com/training/safe/
     - https://agile-agilist.com/training/adv-safe/
