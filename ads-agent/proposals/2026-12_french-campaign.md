@@ -1,11 +1,17 @@
 # French campaign "Certifications - Français": APPROVED 2 Dec (replaces Spanish)
 
+**Correction (2 Dec, from the website):** classes are **taught in English**; French sessions are
+available **on request** ("En direct en ligne, en anglais. Également dispensé en espagnol, français et
+arabe"). Every ad now says so, and none promises a French-taught class. The keyword
+"formation safe en français" was removed.
+
 **Owner decisions (2 Dec):** French **replaces** Spanish. "Certificaciones - Spanish" was already paused
 in Google and isn't live in Microsoft; it stays paused (not removed, to keep its history). Budget
 CA$5/day (the suggested start). Classes
-are **taught in French**. Show in **Canada, France, Belgium and Switzerland**.
+are taught in English with French sessions on request (see the correction above). Show in **Canada,
+France, Belgium and Switzerland**.
 
-**What's in it:** 6 ad groups, 6 ads (91 strings), 15 keywords (phrase/exact
+**What's in it:** 6 ad groups, 6 ads (91 strings), 14 keywords (phrase/exact
 only), 10 negatives. **Nothing is applied yet.**
 
 **Validated:** every final URL is an approved `/fr/` page. Every string passes the copy rules:
@@ -33,12 +39,12 @@ yes, remove it). "gratuit", "emploi" and "salaire" stop job and free-course sear
 | Budget | **Your decision.** Suggestion: CA$5/day to start. The Microsoft copy arrives converted to US$. |
 
 ## Before it runs (web team)
-1. **The /fr/ pages must say the class is taught in French** ("Formation donnée en français"), and the
-   dates on them must be French-taught sessions. The ads promise "Formation en français".
+1. **Say the language near the top of each /fr/ page** ("Cours en anglais · session en français sur
+   demande"). Today it's only in the registration section. Offered by the web agent; recommended.
 2. **AI-Native Foundations, French page** says "En présentiel" (in person); the English page says live
    online. Same open question as before.
-3. **Time zones:** your sessions are scheduled for North America. Show times in ET, and check that
-   European buyers see times they can attend.
+3. **Time zones:** regular classes run 9:00-17:00 Eastern, which is 15:00-23:00 in Paris. Show Paris
+   time next to ET (offered by the web agent; recommended).
 4. Purchase tracking and ad click IDs: confirm the `/fr/` registration uses the same checkout and
    confirmation page, so French sales count too.
 5. The French hub `/fr/training/` is still partly in English ("22 certifications, for the people who
@@ -47,29 +53,29 @@ yes, remove it). "gratuit", "emploi" and "salaire" stop job and free-course sear
 ## The ads
 ### Leading SAFe (SA)
 Final URL https://agile-agilist.com/fr/leading-safe-sa/ · Display path `/Formation/Leading-SAFe`  
-Keywords: `"formation leading safe"`, `"certification safe agilist"`, `"formation safe agilist"`, `[certification leading safe]`, `"formation safe en français"`
+Keywords: `"formation leading safe"`, `"certification safe agilist"`, `"formation safe agilist"`, `[certification leading safe]`
 
 | # | Titre | Car. |
 |---|---|---|
 | 1 | Certification Leading SAFe | 26 |
 | 2 | Formation Leading SAFe | 22 |
 | 3 | Certification SAFe Agilist | 26 |
-| 4 | Formation SAFe en français | 26 |
-| 5 | 2 jours en direct en ligne | 26 |
-| 6 | Diriger la transformation | 25 |
-| 7 | Vivre le PI Planning | 20 |
-| 8 | Coaching de carrière inclus | 27 |
-| 9 | Accès SAFe Studio inclus | 24 |
-| 10 | Examen inclus | 13 |
-| 11 | Partenaire SAFe Platinum | 24 |
-| 12 | Formation en français | 21 |
+| 4 | 2 jours en direct en ligne | 26 |
+| 5 | Diriger la transformation | 25 |
+| 6 | Vivre le PI Planning | 20 |
+| 7 | Coaching de carrière inclus | 27 |
+| 8 | Accès SAFe Studio inclus | 24 |
+| 9 | Examen inclus | 13 |
+| 10 | Partenaire SAFe Platinum | 24 |
+| 11 | En direct en ligne, en anglais | 30 |
+| 12 | Session française sur demande | 29 |
 
 | # | Description | Car. |
 |---|---|---|
-| 1 | Leading SAFe en français : certification SAFe Agilist, 2 jours en direct en ligne. | 82 |
+| 1 | Certification SAFe Agilist : 2 jours en direct en ligne, cours en anglais. | 74 |
 | 2 | Examen inclus, avec préparation à l'examen et accompagnement. | 61 |
 | 3 | Comprenez les principes SAFe, vivez le PI Planning et dirigez la transformation. | 80 |
-| 4 | Partenaire SAFe Platinum. Consultez les prochaines dates et inscrivez-vous. | 75 |
+| 4 | Session en français sur demande. Consultez les dates et inscrivez-vous. | 71 |
 
 ### SAFe Scrum Master
 Final URL https://agile-agilist.com/fr/scrum-master/ · Display path `/Formation/Scrum-Master`  
@@ -79,19 +85,19 @@ Keywords: `"certification scrum master safe"`, `"formation scrum master safe"`
 |---|---|---|
 | 1 | Certification Scrum Master | 26 |
 | 2 | Formation SAFe Scrum Master | 27 |
-| 3 | SAFe Scrum Master en français | 29 |
-| 4 | 2 jours en direct en ligne | 26 |
-| 5 | Animez des équipes Agile | 24 |
-| 6 | Examen inclus | 13 |
-| 7 | Partenaire SAFe Platinum | 24 |
-| 8 | Formation en français | 21 |
+| 3 | 2 jours en direct en ligne | 26 |
+| 4 | Animez des équipes Agile | 24 |
+| 5 | Examen inclus | 13 |
+| 6 | Partenaire SAFe Platinum | 24 |
+| 7 | En direct en ligne, en anglais | 30 |
+| 8 | Session française sur demande | 29 |
 
 | # | Description | Car. |
 |---|---|---|
-| 1 | Certification SAFe Scrum Master en français : 2 jours en direct en ligne. | 73 |
+| 1 | Certification SAFe Scrum Master : 2 jours en direct en ligne, en anglais. | 73 |
 | 2 | Examen inclus, avec préparation à l'examen et accompagnement. | 61 |
 | 3 | Dirigez des équipes Agile performantes dans une entreprise SAFe. | 64 |
-| 4 | Partenaire SAFe Platinum. Consultez les prochaines dates et inscrivez-vous. | 75 |
+| 4 | Session en français sur demande. Consultez les dates et inscrivez-vous. | 71 |
 
 ### POPM
 Final URL https://agile-agilist.com/fr/popm/ · Display path `/Formation/POPM`  
@@ -102,18 +108,18 @@ Keywords: `"certification popm"`, `"formation product owner safe"`
 | 1 | Certification POPM | 18 |
 | 2 | Formation SAFe POPM | 19 |
 | 3 | Product Owner / Manager SAFe | 28 |
-| 4 | POPM en français | 16 |
-| 5 | 2 jours en direct en ligne | 26 |
-| 6 | Examen inclus | 13 |
-| 7 | Partenaire SAFe Platinum | 24 |
-| 8 | Formation en français | 21 |
+| 4 | 2 jours en direct en ligne | 26 |
+| 5 | Examen inclus | 13 |
+| 6 | Partenaire SAFe Platinum | 24 |
+| 7 | En direct en ligne, en anglais | 30 |
+| 8 | Session française sur demande | 29 |
 
 | # | Description | Car. |
 |---|---|---|
-| 1 | Certification SAFe Product Owner / Product Manager en français, 2 jours en ligne. | 81 |
+| 1 | Certification SAFe Product Owner / Product Manager, 2 jours en ligne, en anglais. | 81 |
 | 2 | Examen inclus, avec préparation à l'examen et accompagnement. | 61 |
 | 3 | Gérez le backlog, menez le PI Planning et appliquez le Lean UX. | 63 |
-| 4 | Partenaire SAFe Platinum. Consultez les prochaines dates et inscrivez-vous. | 75 |
+| 4 | Session en français sur demande. Consultez les dates et inscrivez-vous. | 71 |
 
 ### RTE
 Final URL https://agile-agilist.com/fr/rte/ · Display path `/Formation/RTE`  
@@ -123,20 +129,20 @@ Keywords: `"formation release train engineer"`, `"certification rte safe"`
 |---|---|---|
 | 1 | Certification SAFe RTE | 22 |
 | 2 | Release Train Engineer SAFe | 27 |
-| 3 | Formation RTE en français | 25 |
-| 4 | 3 jours en direct en ligne | 26 |
-| 5 | Facilitez le PI Planning | 24 |
-| 6 | Coach de l'Agile Release Train | 30 |
-| 7 | Examen inclus | 13 |
-| 8 | Partenaire SAFe Platinum | 24 |
-| 9 | Formation en français | 21 |
+| 3 | 3 jours en direct en ligne | 26 |
+| 4 | Facilitez le PI Planning | 24 |
+| 5 | Coach de l'Agile Release Train | 30 |
+| 6 | Examen inclus | 13 |
+| 7 | Partenaire SAFe Platinum | 24 |
+| 8 | En direct en ligne, en anglais | 30 |
+| 9 | Session française sur demande | 29 |
 
 | # | Description | Car. |
 |---|---|---|
 | 1 | Devenez le leader-serviteur et le coach de l'ART : facilitez le PI Planning. | 76 |
-| 2 | Trois jours en direct en ligne avec un instructeur SAFe autorisé. Examen inclus. | 80 |
+| 2 | Trois jours en direct en ligne, en anglais, avec un instructeur SAFe autorisé. | 78 |
 | 3 | Préparation à l'examen et accompagnement inclus. Partenaire SAFe Platinum. | 74 |
-| 4 | Consultez les prochaines dates en français et inscrivez-vous en ligne. | 70 |
+| 4 | Session en français sur demande. Consultez les dates et inscrivez-vous. | 71 |
 
 ### SPC
 Final URL https://agile-agilist.com/fr/spc/ · Display path `/Formation/SPC`  
@@ -146,20 +152,20 @@ Keywords: `"certification spc safe"`, `"formation implementing safe"`
 |---|---|---|
 | 1 | Certification SPC | 17 |
 | 2 | Implementing SAFe (SPC) | 23 |
-| 3 | Formation SPC en français | 25 |
-| 4 | SAFe Practice Consultant | 24 |
-| 5 | 4 jours en direct en ligne | 26 |
-| 6 | Dirigez une transformation | 26 |
-| 7 | Examen inclus | 13 |
-| 8 | Partenaire SAFe Platinum | 24 |
-| 9 | Formation en français | 21 |
+| 3 | SAFe Practice Consultant | 24 |
+| 4 | 4 jours en direct en ligne | 26 |
+| 5 | Dirigez une transformation | 26 |
+| 6 | Examen inclus | 13 |
+| 7 | Partenaire SAFe Platinum | 24 |
+| 8 | En direct en ligne, en anglais | 30 |
+| 9 | Session française sur demande | 29 |
 
 | # | Description | Car. |
 |---|---|---|
-| 1 | Implementing SAFe avec certification SPC, en français : 4 jours en direct en ligne. | 83 |
+| 1 | Implementing SAFe avec certification SPC : 4 jours en direct en ligne, en anglais. | 82 |
 | 2 | Dirigez une transformation Lean-Agile et formez vos équipes à SAFe. | 67 |
 | 3 | Examen inclus, avec préparation à l'examen et accompagnement. | 61 |
-| 4 | Partenaire SAFe Platinum. Consultez les prochaines dates et inscrivez-vous. | 75 |
+| 4 | Session en français sur demande. Consultez les dates et inscrivez-vous. | 71 |
 
 ### AI-Native Foundations
 Final URL https://agile-agilist.com/fr/ai-native-foundations/ · Display path `/Formation/AI-Native`  
@@ -169,20 +175,20 @@ Keywords: `"formation ai native"`, `"certification ai native"`
 |---|---|---|
 | 1 | Certification AI-Native | 23 |
 | 2 | AI-Native Foundations | 21 |
-| 3 | Formation IA en français | 24 |
-| 4 | Maîtrisez l'IA au travail | 25 |
-| 5 | Devenez productif avec l'IA | 27 |
-| 6 | Premier titre AI-Native | 23 |
+| 3 | Maîtrisez l'IA au travail | 25 |
+| 4 | Devenez productif avec l'IA | 27 |
+| 5 | Premier titre AI-Native | 23 |
+| 6 | Cours donné en anglais | 22 |
 | 7 | Examen inclus | 13 |
 | 8 | Partenaire SAFe Platinum | 24 |
-| 9 | Formation en français | 21 |
+| 9 | Session française sur demande | 29 |
 
 | # | Description | Car. |
 |---|---|---|
 | 1 | Devenez réellement productif avec les outils d'IA dans votre propre travail. | 76 |
 | 2 | Le premier titre du parcours AI-Native, prérequis de Value Architect. | 69 |
 | 3 | Examen inclus, avec préparation à l'examen et accompagnement. | 61 |
-| 4 | Formation en français. Consultez les prochaines dates et inscrivez-vous. | 72 |
+| 4 | Session en français sur demande. Consultez les dates et inscrivez-vous. | 71 |
 
 ## Negatives (phrase, campaign level)
 "gratuit", "gratuite", "pdf", "emploi", "offre d'emploi", "salaire", "cpf", "mooc", "youtube", "coursera", plus the existing "Competitors (approved 25 Nov)" list.
