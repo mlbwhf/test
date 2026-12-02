@@ -45,6 +45,11 @@ def build_fixtures(d: Path) -> None:
     ]))
     hdr = ("date,campaign,cost,clicks,impressions,ctr,avgCpc,currency,loggedAt,status,biddingStrategy,"
            "primaryConversions,websitePurchases,nonWebsitePrimaryConversions\n")
+    # Overspend relative to the month's seasonal target, so the test holds in any month
+    from rules_engine import _target
+    tgt = _target(config.load_rules(), y)
+    cert = round(tgt * 1.5)
+    total = cert + 18 + 9
     rows = [
         # day before: one campaign paused, Certifications on Maximize Clicks
         f"{yy},Certifications - English,20,10,300,3.33,2.00,CAD,{yy} 05:30,ENABLED,TARGET_SPEND,0,0,0",
@@ -52,10 +57,10 @@ def build_fixtures(d: Path) -> None:
         f"{yy},AgileAgilist Defense - English,3,4,40,10,0.75,CAD,{yy} 05:30,ENABLED,TARGET_SPEND,0,0,0",
         # yesterday: re-enabled, bid strategy switched, brand CPC leak, overspend, Eventbrite
         # clicks still primary (2), and Google claims 3 website purchases vs 1 real one
-        f"{y},Certifications - English,45,15,400,3.75,3.00,CAD,{y} 05:30,ENABLED,MAXIMIZE_CONVERSIONS,4,2,2",
+        f"{y},Certifications - English,{cert},15,400,3.75,3.00,CAD,{y} 05:30,ENABLED,MAXIMIZE_CONVERSIONS,4,2,2",
         f"{y},Performance Max-2,18,6,900,0.67,3.00,CAD,{y} 05:30,ENABLED,MAXIMIZE_CONVERSIONS,1,1,0",
         f"{y},AgileAgilist Defense - English,9,3,30,10,3.00,CAD,{y} 05:30,ENABLED,TARGET_SPEND,0,0,0",
-        f"{y},__ACCOUNT_TOTAL__,72,24,1330,1.8,3.00,CAD,{y} 05:30,,,5,3,2",
+        f"{y},__ACCOUNT_TOTAL__,{total},24,1330,1.8,3.00,CAD,{y} 05:30,,,5,3,2",
     ]
     (d / "spend.csv").write_text(hdr + "\n".join(rows) + "\n")
 
