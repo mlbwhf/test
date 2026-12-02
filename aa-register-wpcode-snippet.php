@@ -5253,7 +5253,8 @@ function aa_reg_click_keys() {
 }
 function aa_reg_click_capture() {
 	if ( is_admin() ) { return; }
-	echo '<script id="aa-click-src">(function(){try{var q=new URLSearchParams(location.search),o={},n=0;'
+	/* The cookies policy promises to honour Global Privacy Control and Do Not Track for non-essential cookies; this is one. */
+	echo '<script id="aa-click-src">(function(){try{if(navigator.globalPrivacyControl||navigator.doNotTrack==="1")return;var q=new URLSearchParams(location.search),o={},n=0;'
 	   . wp_json_encode( aa_reg_click_keys() ) . '.forEach(function(k){var v=q.get(k);if(v){o[k]=String(v).slice(0,200);n++}});'
 	   . 'if(!n)return;document.cookie="aa_src="+encodeURIComponent(JSON.stringify(o))+";path=/;max-age=7776000;SameSite=Lax"+(location.protocol==="https:"?";Secure":"")}catch(e){}})();</script>';
 }
