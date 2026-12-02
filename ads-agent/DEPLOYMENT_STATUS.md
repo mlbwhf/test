@@ -80,7 +80,11 @@ network: **ALL PASS**. The installer runs it on the VPS before the timers can be
   The language setting couldn't be confirmed (no Languages row shown).
 - **Google December budgets applied** (CA$60/day): Certifications 35, AI-Native - Virtual 13, Face-to-Face 3,
   Defense 4, Innovation 5. Certificaciones - Spanish stays paused.
-- **Pending:** Stage 4 (APM, BO, ARCH); Microsoft December budgets (24/12/2/2) and pausing "SAFe Roles".
+- **Stage 4 live (1 Dec):** new ad groups Agile Product Management, Business Owner and SAFe for Architects
+  (3 ads, 9 phrase keywords). Innovation - English has no Languages setting, so it was left as is.
+- **Stage 3 NOT applied (on purpose):** it's a go/no-go after stage 1 has run 14 days, judged on website
+  purchases. Postponed until purchase tracking (Task 7) is live.
+- **Pending:** Microsoft December budgets (24/12/2/2) and pausing "SAFe Roles".
 
 ## Waiting on you
 | # | Item | File |
