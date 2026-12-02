@@ -1,5 +1,9 @@
 # Microsoft Ads review: 25 Oct - 23 Nov 2026 (30 days)
 
+> **CORRECTION (2 Dec): the Microsoft account is billed in US$, not CA$** (Chrome check: billing in USD,
+> business address in Wyoming). Every Microsoft amount in this file is **US$**. The 30-day spend was
+> about US$2,429 (about CA$3,350), and the "CA$60/day" and "CA$40/day" budgets were actually US$.
+
 Source: the owner's Microsoft Ads "Campaign" report (campaign x ad distribution x device x day x
 hour), uploaded 25 Nov. Amounts are in the account currency. Phase 1: these are recommendations,
 and Mark applies them.
@@ -95,3 +99,16 @@ Daily budgets, based on each campaign's share of Search spend over the last 30 d
     before it was fixed) and has the standard + competitor negatives.
 - **Microsoft's budget editor pre-selects "Recommended"** ($69 / $80). Always check the selected option
   before saving.
+
+## 2 Dec: import settings checked (screenshots from Chrome). SAFE TO KEEP
+- One active daily import ("Auto Import - G145NXDL - 2026-05-12", 3:31 PM PT). It imports **new items
+  only**.
+- **Updates to existing items: OFF**, which covers settings, targeting, tracking templates / URL suffixes,
+  status and negative lists. Update bids / bid strategies / existing budgets: OFF. Account-level URL
+  options: OFF. Delete removed items: OFF.
+- So it cannot overwrite the tracking suffixes or the December budgets. New Google campaigns and ad
+  groups will keep appearing in Microsoft automatically. **Check each new one's budget** (the importer
+  converts it to US$).
+- **Microsoft auto-tagging (msclkid) is OFF.** Real Microsoft clicks can't be tied to website sales
+  until it's on. Recommendation: turn it on, after checking that the Final URL suffix doesn't already
+  add msclkid. It doesn't change the tracking suffixes.

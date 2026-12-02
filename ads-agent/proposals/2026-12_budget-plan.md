@@ -15,12 +15,12 @@ audit data hasn't arrived, so it rests on what is known on 27 Nov:
 | | AI-Native - Face-to-Face | **3** | Hold low until the delivery format is confirmed |
 | | Any other (brand / Spanish) | **4** | Keep at today's level |
 | | **Google total** | **60** | |
-| **Microsoft** | Certifications - English | **24** | |
-| | AI-Native - Virtual | **12** | |
-| | AgileAgilist Defense - English | **2** | Brand |
-| | AI-Native - Face-to-Face | **2** | |
-| | Innovation - English (from the daily Google import) | **~3.5** | Owner, 2 Dec: leave it running |
-| | **Microsoft total** | **~43.5** | Down from 60: zero Search conversions so far |
+| **Microsoft (billed in US$!)** | Certifications - English | **24** (US$) | Recommended: US$17 (= CA$24) |
+| | AI-Native - Virtual | **12** (US$) | Recommended: US$8.50 |
+| | AgileAgilist Defense - English | **2** (US$) | Recommended: US$1.50 |
+| | AI-Native - Face-to-Face | **2** (US$) | Recommended: US$1.50 |
+| | Innovation - English (from the daily Google import) | **3.49** (US$) | Owner, 2 Dec: leave it running (about CA$4.80) |
+| | **Microsoft total** | **US$43.49 (about CA$60)** | At the recommended amounts: about US$31.50 (CA$43). Zero Search conversions so far |
 | **Both** | | **100** | |
 
 ## How it adjusts (no guessing)
