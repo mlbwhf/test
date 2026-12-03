@@ -795,11 +795,11 @@ describe("website sign-ups", () => {
 });
 
 describe("class boards", () => {
-  it("lists the nine classes and keeps them for signed-up trainers", async () => {
+  it("lists the thirteen classes and keeps them for signed-up trainers", async () => {
     const { call, app } = await setup();
     const list = await call("GET", "/v1/templates/boards");
     const classes = list.body.builtin.filter((b: { info: { tags: string[] } }) => b.info.tags.includes("class"));
-    expect(classes.map((b: { id: string }) => b.id)).toEqual(["tpl-builtin-class-leading-safe", "tpl-builtin-class-spc", "tpl-builtin-class-aspc", "tpl-builtin-class-popm", "tpl-builtin-class-aart", "tpl-builtin-class-aiva", "tpl-builtin-class-lpm", "tpl-builtin-class-lpm-ws", "tpl-builtin-class-rte"]);
+    expect(classes.map((b: { id: string }) => b.id)).toEqual(["tpl-builtin-class-leading-safe", "tpl-builtin-class-spc", "tpl-builtin-class-aspc", "tpl-builtin-class-popm", "tpl-builtin-class-aart", "tpl-builtin-class-aiva", "tpl-builtin-class-lpm", "tpl-builtin-class-lpm-ws", "tpl-builtin-class-rte", "tpl-builtin-class-two-chasms", "tpl-builtin-class-innovation-creator", "tpl-builtin-class-innovation-facilitator", "tpl-builtin-class-innovation-leader"]);
     // Open mode is anonymous: classes and Miro imports refuse, planning boards do not.
     const denied = await call("POST", "/v1/templates/boards/tpl-builtin-class-spc/create", { name: "SPC cohort" });
     expect(denied.status).toBe(403);

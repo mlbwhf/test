@@ -18,6 +18,7 @@ import { LEADING_SAFE_COURSE } from "./courses/leading-safe.js";
 import { AI_NATIVE_ARTS_COURSE } from "./courses/ai-native-arts.js";
 import { AI_NATIVE_VALUE_ARCHITECT_COURSE } from "./courses/ai-native-value-architect.js";
 import { LPM_COURSE, LPM_WORKSHOP_COURSE } from "./courses/lpm.js";
+import { TWO_CHASMS_LESSONS, INNOVATION_CREATOR_LESSONS, INNOVATION_FACILITATOR_LESSONS, INNOVATION_LEADER_LESSONS } from "./courses/two-chasms.js";
 import type { TemplateInfo } from "./templates.js";
 import { CANVAS_TYPES, PI_PLANNING_READINESS } from "./canvases.js";
 import { EPIC_STATES } from "./portfolio.js";
@@ -740,6 +741,44 @@ const RAW_CLASSES: ClassSpec[] = [
     // The course's exercises, listed (the board itself is built from `course`).
     lessons: RTE_COURSE.map((l) => ({ title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),
     course: RTE_COURSE,
+  },
+  // The Two Chasms Framework (courses/two-chasms.ts): the sixteen workshops from twochasms.com, and
+  // the three Innovation Framework certifications, each run on a use case from The Innovation Playground.
+  {
+    id: "two-chasms",
+    name: "Two Chasms Framework workshops",
+    short: "Two Chasms",
+    blurb: "The sixteen workshops of the Two Chasms Framework, one lesson each: find your state, then cross the Playground (control → trust), sense signals, build the immune response (metrics → signals) and keep mutating. Each workshop ends with the artifact the team keeps.",
+    days: 2,
+    welcome: ["Quick agenda", "Icebreaker"],
+    lessons: TWO_CHASMS_LESSONS,
+  },
+  {
+    id: "innovation-creator",
+    name: "Innovation Creator certification",
+    short: "Innovation Creator",
+    blurb: "Two days, no prerequisite. Run the Innovation Framework with your own team: read the assessment, charter the Playground and facilitate the flagship Innovation Matrix, on the Elevate Labs use case first and then on yours. Leave with three artifacts the team keeps.",
+    days: 2,
+    welcome: ["Quick agenda", "Icebreaker"],
+    lessons: INNOVATION_CREATOR_LESSONS,
+  },
+  {
+    id: "innovation-facilitator",
+    name: "Innovation Facilitator certification",
+    short: "Innovation Facilitator",
+    blurb: "Three days. Facilitate all seven Crossing-one workshops with the class as Elevate Labs' Task Force, administer the assessment end to end, and turn the results into a 30-60-90 day plan for your organization.",
+    days: 3,
+    welcome: ["Quick agenda", "Icebreaker"],
+    lessons: INNOVATION_FACILITATOR_LESSONS,
+  },
+  {
+    id: "innovation-leader",
+    name: "Innovation Leader certification",
+    short: "Innovation Leader",
+    blurb: "One executive day on the Deltacore use case: protect the explore budget with governance instead of goodwill, make the two-out-of-sixteen choice, measure governance latency and test a transformation that has declared itself complete.",
+    days: 1,
+    welcome: ["Quick agenda", "Icebreaker"],
+    lessons: INNOVATION_LEADER_LESSONS,
   },
 ];
 

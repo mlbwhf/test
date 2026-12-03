@@ -12,4 +12,8 @@ export const CLASS_META: { id: string; name: string; short: string }[] = [
   { id: "lpm", name: "Lean Portfolio Management (LPM)", short: "LPM" },
   { id: "lpm-ws", name: "Getting Started with LPM workshop", short: "LPM workshop" },
   { id: "rte", name: "Release Train Engineer (RTE)", short: "RTE" },
+  { id: "two-chasms", name: "Two Chasms Framework workshops", short: "Two Chasms" },
+  { id: "innovation-creator", name: "Innovation Creator certification", short: "Innovation Creator" },
+  { id: "innovation-facilitator", name: "Innovation Facilitator certification", short: "Innovation Facilitator" },
+  { id: "innovation-leader", name: "Innovation Leader certification", short: "Innovation Leader" },
 ];
