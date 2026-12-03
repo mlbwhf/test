@@ -1,0 +1,350 @@
+<!--
+  RentNova — rotating listings block (paste-ready)
+  -------------------------------------------------
+  Drop-in replacement for the 3-col "Homes ready to book" section on
+  the homepage. One listing visible at a time inside a full-width card
+  (photo left, details right), auto-advances every 6s, pauses on hover,
+  with dot indicators + arrow controls.
+
+  INSTALL (Gutenberg Custom HTML block)
+  1. Pages → Home → edit the homepage.
+  2. Find the current "Homes ready to book" / .rn-stays3 block →
+     switch to Code Editor → delete that section.
+  3. Add a Custom HTML block → paste this entire file in its place.
+  4. Save. Purge Cloudflare. Load in incognito.
+
+  TO ADD/EDIT LISTINGS: edit the <article class="rn-staysrot__slide">
+  blocks below — one per listing. The JS auto-counts them to build the
+  dots and the rotation cycle, so you don't touch the script. Match
+  the existing structure: one photo URL + loc + name + meta + price +
+  book URL per slide.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+.rn-staysrot{
+	max-width:1320px; margin:0 auto; padding:64px 56px;
+	font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+	color:#1a1a17; box-sizing:border-box;
+}
+.rn-staysrot *,.rn-staysrot *::before,.rn-staysrot *::after{ box-sizing:border-box; }
+.rn-staysrot h2,.rn-staysrot h3{ margin:0; }
+
+.rn-staysrot__head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:36px; gap:24px; flex-wrap:wrap; }
+.rn-staysrot__head h2{ font-family:'Archivo',sans-serif; font-weight:800; letter-spacing:-.03em; font-size:46px; line-height:1; }
+.rn-staysrot__head p{ font-size:15px; color:#5a574c; max-width:280px; text-align:right; margin:0; }
+
+/* Viewer — stage for one slide at a time */
+.rn-staysrot__viewer{
+	border:1px solid #d8d3c5; border-radius:10px; background:#fff; overflow:hidden;
+}
+/* All slides share one grid cell, so the track sizes to the tallest slide. */
+.rn-staysrot__track{ display:grid; }
+
+.rn-staysrot__slide{
+	grid-area:1 / 1; display:grid; grid-template-columns:1.2fr 1fr; min-height:460px;
+	opacity:0; visibility:hidden; transition:opacity .55s ease, visibility .55s ease;
+	pointer-events:none;
+}
+.rn-staysrot__slide[data-active="true"]{ opacity:1; visibility:visible; pointer-events:auto; }
+
+.rn-staysrot__photo{ width:100%; height:100%; object-fit:cover; background:#e9e5da; display:block; }
+
+.rn-staysrot__body{
+	padding:48px 44px; display:flex; flex-direction:column; justify-content:space-between; gap:24px;
+}
+.rn-staysrot__loc{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#c45e35; text-transform:uppercase; margin-bottom:12px; }
+.rn-staysrot__name{ font-family:'Archivo',sans-serif; font-size:40px; font-weight:800; letter-spacing:-.025em; line-height:1.05; color:#1a1a17; margin:0 0 14px; }
+.rn-staysrot__pitch{ font-size:16px; line-height:1.55; color:#5a574c; margin:0 0 20px; }
+.rn-staysrot__meta{ display:flex; gap:20px; flex-wrap:wrap; font-size:14px; color:#5a574c; padding-top:20px; border-top:1px solid #d8d3c5; }
+.rn-staysrot__meta span{ display:flex; flex-direction:column; gap:2px; }
+.rn-staysrot__meta b{ font-family:'Archivo',sans-serif; font-size:17px; font-weight:800; color:#1a1a17; }
+.rn-staysrot__meta em{ font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.14em; color:#8a8576; text-transform:uppercase; }
+
+.rn-staysrot__foot{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-top:auto; }
+.rn-staysrot__price b{ font-family:'Archivo',sans-serif; font-size:40px; font-weight:800; display:block; color:#1a1a17; line-height:1; }
+.rn-staysrot__price span{ font-size:12px; color:#8a8576; font-family:'IBM Plex Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+.rn-staysrot__btn{
+	display:inline-block; background:#c45e35; color:#fff; font-size:15px; font-weight:700;
+	padding:14px 24px; border-radius:4px; text-decoration:none; transition:transform .15s ease, filter .15s ease; white-space:nowrap;
+}
+.rn-staysrot__btn:hover{ transform:translateY(-1px); filter:brightness(1.05); color:#fff; }
+
+/* Controls row */
+.rn-staysrot__controls{
+	display:flex; justify-content:space-between; align-items:center; margin-top:24px; gap:16px;
+}
+.rn-staysrot__dots{ display:flex; gap:10px; }
+.rn-staysrot__dot{
+	width:36px; height:4px; border:none; padding:0; background:#d8d3c5; border-radius:2px; cursor:pointer;
+	transition:background .2s ease, width .2s ease;
+}
+.rn-staysrot__dot[aria-current="true"]{ background:#c45e35; width:56px; }
+.rn-staysrot__dot:hover{ background:#8ba090; }
+.rn-staysrot__dot[aria-current="true"]:hover{ background:#c45e35; }
+
+.rn-staysrot__nav{
+	display:flex; gap:8px;
+}
+.rn-staysrot__arrow{
+	width:46px; height:46px; border-radius:50%; border:1px solid #d8d3c5; background:#fff;
+	cursor:pointer; display:flex; align-items:center; justify-content:center;
+	font-family:'IBM Plex Mono',monospace; font-size:18px; color:#1a1a17;
+	transition:background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.rn-staysrot__arrow:hover{ background:#f1efe8; border-color:#c45e35; color:#c45e35; }
+.rn-staysrot__arrow:active{ transform:scale(.95); }
+
+.rn-staysrot__counter{
+	font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#8ba090; text-transform:uppercase;
+	min-width:70px; text-align:center;
+}
+.rn-staysrot__counter b{ color:#1a1a17; font-weight:500; }
+
+@media (max-width:1100px){
+	.rn-staysrot__head h2{ font-size:36px; }
+	.rn-staysrot__name{ font-size:32px; }
+	.rn-staysrot__body{ padding:36px 32px; }
+}
+@media (max-width:860px){
+	.rn-staysrot{ padding:48px 28px; }
+	.rn-staysrot__head{ flex-direction:column; align-items:flex-start; }
+	.rn-staysrot__head p{ text-align:left; }
+	.rn-staysrot__slide{ grid-template-columns:1fr; min-height:0; }
+	.rn-staysrot__photo{ height:260px; }
+	.rn-staysrot__body{ padding:28px 24px; gap:18px; }
+	.rn-staysrot__name{ font-size:26px; }
+	.rn-staysrot__foot{ flex-direction:column; align-items:flex-start; }
+	.rn-staysrot__controls{ flex-wrap:wrap; justify-content:center; }
+}
+@media (prefers-reduced-motion: reduce){
+	.rn-staysrot__slide{ transition:none; }
+}
+</style>
+
+<section class="rn-staysrot" aria-label="Homes ready to book" data-interval="6000">
+	<div class="rn-staysrot__head">
+		<h2>Homes ready to book.</h2>
+		<p>Every home below is one we designed, furnished and now run.</p>
+	</div>
+
+	<div class="rn-staysrot__viewer" aria-roledescription="carousel">
+		<div class="rn-staysrot__track">
+
+			<article class="rn-staysrot__slide" data-active="true" aria-roledescription="slide" aria-label="Slide 1">
+				<img class="rn-staysrot__photo" src="https://rent-nova.com/wp-content/uploads/2026/05/6019-featherhead-crescent-mississauga-W4633966-1.jpg" alt="The Two-Story Home" loading="lazy">
+				<div class="rn-staysrot__body">
+					<div>
+						<div class="rn-staysrot__loc">Erin Mills · Mississauga</div>
+						<h3 class="rn-staysrot__name">The Two-Story Home</h3>
+						<p class="rn-staysrot__pitch">The whole house. Four bedrooms, a full kitchen, walking distance to Credit River trails.</p>
+						<div class="rn-staysrot__meta">
+							<span><em>Bedrooms</em><b>4</b></span>
+							<span><em>Sleeps</em><b>6</b></span>
+							<span><em>Min nights</em><b>15</b></span>
+						</div>
+					</div>
+					<div class="rn-staysrot__foot">
+						<div class="rn-staysrot__price"><b>$167</b><span>/ night</span></div>
+						<a class="rn-staysrot__btn" href="/stays/two-story-home/">Book this stay →</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="rn-staysrot__slide" aria-roledescription="slide" aria-label="Slide 2">
+				<img class="rn-staysrot__photo" src="https://rent-nova.com/wp-content/uploads/2026/05/Bedroom-1-scaled.jpg" alt="The Erin Mills Suite" loading="lazy">
+				<div class="rn-staysrot__body">
+					<div>
+						<div class="rn-staysrot__loc">Erin Mills · Mississauga</div>
+						<h3 class="rn-staysrot__name">The Erin Mills Suite</h3>
+						<p class="rn-staysrot__pitch">A quiet one-bedroom suite with its own entrance. Perfect for short stays and business travellers.</p>
+						<div class="rn-staysrot__meta">
+							<span><em>Bedrooms</em><b>1</b></span>
+							<span><em>Sleeps</em><b>2</b></span>
+							<span><em>Min nights</em><b>3</b></span>
+						</div>
+					</div>
+					<div class="rn-staysrot__foot">
+						<div class="rn-staysrot__price"><b>$65</b><span>/ night</span></div>
+						<a class="rn-staysrot__btn" href="/stays/erin-mills-suite/">Book this stay →</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="rn-staysrot__slide" aria-roledescription="slide" aria-label="Slide 3">
+				<img class="rn-staysrot__photo" src="https://rent-nova.com/wp-content/uploads/2026/05/6019-featherhead-crescent-mississauga-W4633966-1.jpg" alt="The Garden Suite" loading="lazy">
+				<div class="rn-staysrot__body">
+					<div>
+						<div class="rn-staysrot__loc">Erin Mills · Mississauga</div>
+						<h3 class="rn-staysrot__name">The Garden Suite</h3>
+						<p class="rn-staysrot__pitch">A detached garden suite in the back of the lot. Private deck, full kitchen, your own coffee setup.</p>
+						<div class="rn-staysrot__meta">
+							<span><em>Bedrooms</em><b>1</b></span>
+							<span><em>Sleeps</em><b>2</b></span>
+							<span><em>Min nights</em><b>2</b></span>
+						</div>
+					</div>
+					<div class="rn-staysrot__foot">
+						<div class="rn-staysrot__price"><b>$89</b><span>/ night</span></div>
+						<a class="rn-staysrot__btn" href="/stays/garden-suite/">Book this stay →</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="rn-staysrot__slide" aria-roledescription="slide" aria-label="Slide 4">
+				<img class="rn-staysrot__photo" src="https://rent-nova.com/wp-content/uploads/2026/05/Bedroom-1-scaled.jpg" alt="Listing 4 — replace me" loading="lazy">
+				<div class="rn-staysrot__body">
+					<div>
+						<div class="rn-staysrot__loc">[City] · GTA West</div>
+						<h3 class="rn-staysrot__name">[Listing 4 name]</h3>
+						<p class="rn-staysrot__pitch">[1-line pitch — replace with real copy when details arrive.]</p>
+						<div class="rn-staysrot__meta">
+							<span><em>Bedrooms</em><b>—</b></span>
+							<span><em>Sleeps</em><b>—</b></span>
+							<span><em>Min nights</em><b>—</b></span>
+						</div>
+					</div>
+					<div class="rn-staysrot__foot">
+						<div class="rn-staysrot__price"><b>$—</b><span>/ night</span></div>
+						<a class="rn-staysrot__btn" href="#">Book this stay →</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="rn-staysrot__slide" aria-roledescription="slide" aria-label="Slide 5">
+				<img class="rn-staysrot__photo" src="https://rent-nova.com/wp-content/uploads/2026/05/6019-featherhead-crescent-mississauga-W4633966-1.jpg" alt="Listing 5 — replace me" loading="lazy">
+				<div class="rn-staysrot__body">
+					<div>
+						<div class="rn-staysrot__loc">[City] · GTA West</div>
+						<h3 class="rn-staysrot__name">[Listing 5 name]</h3>
+						<p class="rn-staysrot__pitch">[1-line pitch — replace with real copy when details arrive.]</p>
+						<div class="rn-staysrot__meta">
+							<span><em>Bedrooms</em><b>—</b></span>
+							<span><em>Sleeps</em><b>—</b></span>
+							<span><em>Min nights</em><b>—</b></span>
+						</div>
+					</div>
+					<div class="rn-staysrot__foot">
+						<div class="rn-staysrot__price"><b>$—</b><span>/ night</span></div>
+						<a class="rn-staysrot__btn" href="#">Book this stay →</a>
+					</div>
+				</div>
+			</article>
+
+		</div>
+	</div>
+
+	<div class="rn-staysrot__controls">
+		<div class="rn-staysrot__nav">
+			<button class="rn-staysrot__arrow" data-nav="prev" aria-label="Previous listing">←</button>
+			<button class="rn-staysrot__arrow" data-nav="next" aria-label="Next listing">→</button>
+		</div>
+		<div class="rn-staysrot__dots" role="tablist" aria-label="Choose a listing">
+			<!-- Dots are generated by JS to match the slide count -->
+		</div>
+		<div class="rn-staysrot__counter" aria-live="polite" aria-atomic="true">
+			<b class="rn-staysrot__num">1</b> / <span class="rn-staysrot__total">5</span>
+		</div>
+	</div>
+</section>
+
+<script>
+( function () {
+	var root = document.currentScript.previousElementSibling;
+	while ( root && ! root.classList.contains( 'rn-staysrot' ) ) {
+		root = root.previousElementSibling;
+	}
+	if ( ! root ) { return; }
+
+	var slides   = root.querySelectorAll( '.rn-staysrot__slide' );
+	var dotsWrap = root.querySelector( '.rn-staysrot__dots' );
+	var numEl    = root.querySelector( '.rn-staysrot__num' );
+	var totalEl  = root.querySelector( '.rn-staysrot__total' );
+	var interval = parseInt( root.getAttribute( 'data-interval' ), 10 ) || 6000;
+	var idx = 0;
+	var timer = null;
+	var paused = false;
+
+	// Build dots to match slide count (so adding/removing <article>s doesn't need JS edits).
+	slides.forEach( function ( _, i ) {
+		var b = document.createElement( 'button' );
+		b.className = 'rn-staysrot__dot';
+		b.setAttribute( 'role', 'tab' );
+		b.setAttribute( 'aria-label', 'Go to listing ' + ( i + 1 ) );
+		if ( i === 0 ) { b.setAttribute( 'aria-current', 'true' ); }
+		b.addEventListener( 'click', function () { go( i ); restart(); } );
+		dotsWrap.appendChild( b );
+	} );
+	var dots = dotsWrap.querySelectorAll( '.rn-staysrot__dot' );
+	totalEl.textContent = slides.length;
+
+	function go ( to ) {
+		idx = ( to + slides.length ) % slides.length;
+		slides.forEach( function ( s, i ) {
+			if ( i === idx ) { s.setAttribute( 'data-active', 'true' ); }
+			else { s.removeAttribute( 'data-active' ); }
+		} );
+		dots.forEach( function ( d, i ) {
+			if ( i === idx ) { d.setAttribute( 'aria-current', 'true' ); }
+			else { d.removeAttribute( 'aria-current' ); }
+		} );
+		numEl.textContent = idx + 1;
+	}
+
+	function next () { go( idx + 1 ); }
+	function prev () { go( idx - 1 ); }
+
+	function start () {
+		stop();
+		if ( paused ) { return; }
+		timer = window.setInterval( next, interval );
+	}
+	function stop () {
+		if ( timer ) { window.clearInterval( timer ); timer = null; }
+	}
+	function restart () { stop(); start(); }
+
+	// Arrow buttons
+	root.querySelectorAll( '[data-nav]' ).forEach( function ( btn ) {
+		btn.addEventListener( 'click', function () {
+			if ( btn.getAttribute( 'data-nav' ) === 'next' ) { next(); }
+			else { prev(); }
+			restart();
+		} );
+	} );
+
+	// Pause on hover / focus within
+	root.addEventListener( 'mouseenter', function () { paused = true; stop(); } );
+	root.addEventListener( 'mouseleave', function () { paused = false; start(); } );
+	root.addEventListener( 'focusin',   function () { paused = true; stop(); } );
+	root.addEventListener( 'focusout',  function () { paused = false; start(); } );
+
+	// Pause when offscreen — saves cycles when visitor scrolls past
+	if ( 'IntersectionObserver' in window ) {
+		var io = new window.IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( e ) {
+				if ( e.isIntersecting ) { start(); }
+				else { stop(); }
+			} );
+		}, { threshold: 0.25 } );
+		io.observe( root );
+	} else {
+		start();
+	}
+
+	// Keyboard: left/right when focus is inside the carousel
+	root.addEventListener( 'keydown', function ( e ) {
+		if ( e.key === 'ArrowLeft' )  { prev(); restart(); }
+		if ( e.key === 'ArrowRight' ) { next(); restart(); }
+	} );
+
+	// Respect reduced motion: don't auto-advance
+	if ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+		interval = 0;
+		stop();
+	}
+} )();
+</script>
