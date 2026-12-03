@@ -2485,7 +2485,7 @@ function aa_reg_price_list() {
 		'sa-gov'                  => array( 870, 999 ),
 		'safe-for-hardware'       => array( 870, 999 ),
 		'safe-for-hardware-teams' => array( 870, 999 ),
-		'large-solution'          => array( 870, 999 ),
+		'large-solution'          => array( 1500, 1500 ),   /* owner, 3 Dec 2026: 1,500, nothing crossed out */
 	) );
 }
 
