@@ -24,6 +24,36 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// ===== LISTINGS (homepage carousel) =====
+// One entry per listing. The carousel builds its slides, dots and counter from
+// this list, so adding a listing means copying a block and editing it.
+// 'url' takes a page path (/stays/...) or a full Airbnb / direct-booking link.
+// 'pitch' is optional.
+$rn_stays = array(
+	array(
+		'name'   => 'The Two-Story Home',
+		'loc'    => 'Erin Mills · Mississauga',
+		'pitch'  => 'The whole house: four bedrooms with room for six, set up for longer stays.',
+		'beds'   => '4',
+		'sleeps' => '6',
+		'min'    => '15',
+		'price'  => '167',
+		'url'    => '/stays/erin-mills-house/',
+		'img'    => 'https://rent-nova.com/wp-content/uploads/2026/05/6019-featherhead-crescent-mississauga-W4633966-1.jpg',
+	),
+	array(
+		'name'   => 'The Erin Mills Suite',
+		'loc'    => 'Erin Mills · Mississauga',
+		'pitch'  => 'A one-bedroom suite for two, bookable from three nights.',
+		'beds'   => '1',
+		'sleeps' => '2',
+		'min'    => '3',
+		'price'  => '65',
+		'url'    => '/stays/erin-mills-suite/',
+		'img'    => 'https://rent-nova.com/wp-content/uploads/2026/05/Bedroom-1-scaled.jpg',
+	),
+);
+
 get_header();
 
 // Load the design fonts (safe to enqueue inline here for a single page).
@@ -126,20 +156,6 @@ get_header();
 .rnbp__rev .rnbp__h2 em{ color:var(--rn-sand); font-style:normal; }
 .rnbp__rev p{ font-size:16px; line-height:1.6; color:#c7c3b6; margin:0; }
 
-/* stays */
-.rnbp__stays{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-.rnbp__stay{ border:1px solid var(--rn-line); border-radius:8px; overflow:hidden; background:#fff; transition:transform .18s ease,box-shadow .18s ease; }
-.rnbp__stay:hover{ transform:translateY(-3px); box-shadow:0 12px 28px rgba(22,36,27,.12); }
-.rnbp__stay-img{ width:100%; height:240px; object-fit:cover; background:var(--rn-paper2); }
-.rnbp__stay-body{ padding:22px; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
-.rnbp__stay-loc{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8a8576; letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px; }
-.rnbp__stay-name{ font-size:22px; font-weight:800; }
-.rnbp__stay-meta{ font-size:14px; color:var(--rn-muted); margin-top:4px; }
-.rnbp__stay-price{ text-align:right; flex:none; }
-.rnbp__stay-price b{ font-family:'Archivo',sans-serif; font-size:26px; font-weight:800; display:block; }
-.rnbp__stay-price span{ font-size:11px; color:#8a8576; }
-.rnbp__stayslink{ font-size:15px; font-weight:700; color:var(--rn-terra); }
-
 /* cta + footer band */
 .rnbp__cta{ background:var(--rn-terra); color:#fff; padding:64px var(--rn-pad); text-align:center; }
 .rnbp__cta .rnbp__h2{ font-size:48px; font-weight:900; letter-spacing:-.035em; line-height:.98; margin-bottom:14px; }
@@ -159,12 +175,63 @@ get_header();
   .rnbp__pipe{ grid-template-columns:repeat(2,1fr); }
   .rnbp__rev{ grid-template-columns:1fr; gap:20px; padding:32px; }
   .rnbp__rev .rnbp__h2{ font-size:30px; }
-  .rnbp__stays{ grid-template-columns:1fr; }
   .rnbp__head{ flex-direction:column; align-items:flex-start; }
   .rnbp__note{ text-align:left; }
   .rnbp__head .rnbp__h2{ font-size:34px; }
   .rnbp__cta .rnbp__h2{ font-size:34px; }
 }
+/* ===== Rotating listings (one at a time) ===== */
+.rn-staysrot{ max-width:1320px; margin:0 auto; padding:64px 56px; font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif; color:#1a1a17; box-sizing:border-box; }
+.rn-staysrot *,.rn-staysrot *::before,.rn-staysrot *::after{ box-sizing:border-box; }
+.rn-staysrot h2,.rn-staysrot h3,.rn-staysrot p{ margin:0; }
+.rn-staysrot__head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:36px; }
+.rn-staysrot .rn-staysrot__title{ font-family:'Archivo',sans-serif; font-weight:800; letter-spacing:-.03em; font-size:46px; line-height:1; color:#1a1a17; max-width:640px; }
+.rn-staysrot .rn-staysrot__note{ font-size:15px; color:#5a574c; max-width:300px; text-align:right; }
+.rn-staysrot a.rn-staysrot__all{ font-size:15px; font-weight:700; color:#c45e35; text-decoration:none; }
+.rn-staysrot__viewer{ border:1px solid #d8d3c5; border-radius:10px; background:#fff; overflow:hidden; }
+.rn-staysrot__track{ display:grid; }
+.rn-staysrot__slide{ grid-area:1 / 1; display:grid; grid-template-columns:1.2fr 1fr; min-height:460px; opacity:0; visibility:hidden; transition:opacity .55s ease, visibility .55s ease; }
+.rn-staysrot__slide[data-active="true"]{ opacity:1; visibility:visible; }
+.rn-staysrot img.rn-staysrot__photo{ width:100%; height:100%; min-height:320px; max-width:none; object-fit:cover; background:#e9e5da; display:block; border-radius:0; }
+.rn-staysrot__body{ padding:48px 44px; display:flex; flex-direction:column; justify-content:space-between; gap:24px; }
+.rn-staysrot__loc{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#c45e35; text-transform:uppercase; margin-bottom:12px; }
+.rn-staysrot .rn-staysrot__name{ font-family:'Archivo',sans-serif; font-size:40px; font-weight:800; letter-spacing:-.025em; line-height:1.05; color:#1a1a17; margin:0 0 14px; }
+.rn-staysrot .rn-staysrot__pitch{ font-size:16px; line-height:1.55; color:#5a574c; margin:0 0 20px; }
+.rn-staysrot__meta{ display:flex; gap:24px; flex-wrap:wrap; padding-top:20px; border-top:1px solid #d8d3c5; }
+.rn-staysrot__meta span{ display:flex; flex-direction:column; gap:2px; }
+.rn-staysrot__meta em{ font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.14em; color:#8a8576; text-transform:uppercase; }
+.rn-staysrot__meta b{ font-family:'Archivo',sans-serif; font-size:17px; font-weight:800; color:#1a1a17; }
+.rn-staysrot__foot{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+.rn-staysrot__price b{ font-family:'Archivo',sans-serif; font-size:40px; font-weight:800; display:block; color:#1a1a17; line-height:1; }
+.rn-staysrot__price span{ font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; color:#8a8576; text-transform:uppercase; }
+.rn-staysrot a.rn-staysrot__btn{ display:inline-block; background:#c45e35; color:#fff; font-size:15px; font-weight:700; padding:14px 24px; border-radius:4px; text-decoration:none; white-space:nowrap; transition:transform .15s ease, filter .15s ease; }
+.rn-staysrot a.rn-staysrot__btn:hover{ color:#fff; transform:translateY(-1px); filter:brightness(1.05); }
+.rn-staysrot__controls{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:24px; }
+.rn-staysrot__nav,.rn-staysrot__dots{ display:flex; gap:10px; align-items:center; }
+.rn-staysrot button.rn-staysrot__arrow{ width:46px; height:46px; padding:0; border-radius:50%; border:1px solid #d8d3c5; background:#fff; color:#1a1a17; box-shadow:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:18px; line-height:1; transition:background .15s ease, border-color .15s ease, color .15s ease; }
+.rn-staysrot button.rn-staysrot__arrow:hover,.rn-staysrot button.rn-staysrot__arrow:focus-visible{ background:#f1efe8; border-color:#c45e35; color:#c45e35; box-shadow:none; }
+.rn-staysrot button.rn-staysrot__dot{ width:36px; height:4px; padding:0; border:none; border-radius:2px; background:#d8d3c5; box-shadow:none; cursor:pointer; transition:background .2s ease, width .2s ease; }
+.rn-staysrot button.rn-staysrot__dot:hover{ background:#8ba090; box-shadow:none; }
+.rn-staysrot button.rn-staysrot__dot[aria-current="true"]{ width:56px; background:#c45e35; }
+.rn-staysrot__counter{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#8ba090; min-width:70px; text-align:right; }
+.rn-staysrot__counter b{ color:#1a1a17; font-weight:500; }
+.rn-staysrot[data-single] .rn-staysrot__controls{ display:none; }
+@media (max-width:1100px){
+	.rn-staysrot .rn-staysrot__title{ font-size:36px; }
+	.rn-staysrot .rn-staysrot__name{ font-size:32px; }
+	.rn-staysrot__body{ padding:36px 32px; }
+}
+@media (max-width:860px){
+	.rn-staysrot{ padding:48px 28px; }
+	.rn-staysrot__head{ flex-direction:column; align-items:flex-start; }
+	.rn-staysrot .rn-staysrot__note{ text-align:left; }
+	.rn-staysrot__slide{ grid-template-columns:1fr; min-height:0; }
+	.rn-staysrot img.rn-staysrot__photo{ height:240px; min-height:0; }
+	.rn-staysrot__body{ padding:28px 24px; gap:18px; }
+	.rn-staysrot .rn-staysrot__name{ font-size:26px; }
+	.rn-staysrot__foot{ flex-direction:column; align-items:flex-start; }
+}
+@media (prefers-reduced-motion:reduce){ .rn-staysrot__slide{ transition:none; } }
 </style>
 
 <div class="rnbp">
@@ -329,35 +396,45 @@ get_header();
 		<p>No flat invoice that ignores how the unit performs. We work on a revenue-share — paid when you're paid — and send a clean monthly statement either way.</p>
 	</section>
 
-	<!-- FEATURED STAYS -->
-	<section class="rnbp__sec" id="rnbp-stays">
-		<div class="rnbp__head">
-			<h2 class="rnbp__h2" style="font-size:38px;max-width:560px;">The homes we built, available to book.</h2>
-			<a class="rnbp__stayslink" href="#">View all stays →</a>
+	<!-- LISTINGS CAROUSEL (edit listings in $rn_stays at the top of this file) -->
+	<section class="rn-staysrot" id="rnbp-stays" aria-roledescription="carousel" aria-label="Homes ready to book" data-interval="6000">
+		<div class="rn-staysrot__head">
+			<h2 class="rn-staysrot__title">The homes we built, available to book.</h2>
+			<a class="rn-staysrot__all" href="<?php echo esc_url( home_url( '/stays/' ) ); ?>">View all stays →</a>
 		</div>
-		<div class="rnbp__stays">
-			<a class="rnbp__stay" href="#">
-				<img class="rnbp__stay-img" src="https://rent-nova.com/wp-content/uploads/2026/05/6019-featherhead-crescent-mississauga-W4633966-1.jpg" alt="The Two-Story Home, Erin Mills" loading="lazy" />
-				<div class="rnbp__stay-body">
-					<div>
-						<div class="rnbp__stay-loc">Erin Mills · Mississauga</div>
-						<div class="rnbp__stay-name">The Two-Story Home</div>
-						<div class="rnbp__stay-meta">4BR · Sleeps 6 · Min 15 nights</div>
-					</div>
-					<div class="rnbp__stay-price"><b>$167</b><span>/ night</span></div>
-				</div>
-			</a>
-			<a class="rnbp__stay" href="#">
-				<img class="rnbp__stay-img" src="https://rent-nova.com/wp-content/uploads/2026/05/Bedroom-1-scaled.jpg" alt="The Erin Mills Suite" loading="lazy" />
-				<div class="rnbp__stay-body">
-					<div>
-						<div class="rnbp__stay-loc">Erin Mills · Mississauga</div>
-						<div class="rnbp__stay-name">The Erin Mills Suite</div>
-						<div class="rnbp__stay-meta">1BR · Sleeps 2 · Min 3 nights</div>
-					</div>
-					<div class="rnbp__stay-price"><b>$65</b><span>/ night</span></div>
-				</div>
-			</a>
+		<div class="rn-staysrot__viewer">
+			<div class="rn-staysrot__track">
+				<?php foreach ( $rn_stays as $i => $s ) : ?>
+					<?php $href = preg_match( '#^https?://#', $s['url'] ) ? $s['url'] : home_url( $s['url'] ); ?>
+					<article class="rn-staysrot__slide"<?php echo 0 === $i ? ' data-active="true"' : ''; ?> aria-roledescription="slide" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' of ' . count( $rn_stays ) . ': ' . $s['name'] ); ?>">
+						<img class="rn-staysrot__photo" src="<?php echo esc_url( $s['img'] ); ?>" alt="<?php echo esc_attr( $s['name'] ); ?>"<?php echo 0 === $i ? '' : ' loading="lazy"'; ?>>
+						<div class="rn-staysrot__body">
+							<div>
+								<div class="rn-staysrot__loc"><?php echo esc_html( $s['loc'] ); ?></div>
+								<h3 class="rn-staysrot__name"><?php echo esc_html( $s['name'] ); ?></h3>
+								<?php if ( ! empty( $s['pitch'] ) ) : ?><p class="rn-staysrot__pitch"><?php echo esc_html( $s['pitch'] ); ?></p><?php endif; ?>
+								<div class="rn-staysrot__meta">
+									<span><em>Bedrooms</em><b><?php echo esc_html( $s['beds'] ); ?></b></span>
+									<span><em>Sleeps</em><b><?php echo esc_html( $s['sleeps'] ); ?></b></span>
+									<span><em>Min nights</em><b><?php echo esc_html( $s['min'] ); ?></b></span>
+								</div>
+							</div>
+							<div class="rn-staysrot__foot">
+								<div class="rn-staysrot__price"><b>$<?php echo esc_html( $s['price'] ); ?></b><span>/ night</span></div>
+								<a class="rn-staysrot__btn" href="<?php echo esc_url( $href ); ?>">Book this stay →</a>
+							</div>
+						</div>
+					</article>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<div class="rn-staysrot__controls">
+			<div class="rn-staysrot__nav">
+				<button type="button" class="rn-staysrot__arrow" data-nav="prev" aria-label="Previous listing">←</button>
+				<button type="button" class="rn-staysrot__arrow" data-nav="next" aria-label="Next listing">→</button>
+			</div>
+			<div class="rn-staysrot__dots"></div>
+			<div class="rn-staysrot__counter"><b class="rn-staysrot__num">1</b> / <span class="rn-staysrot__total"><?php echo count( $rn_stays ); ?></span></div>
 		</div>
 	</section>
 
@@ -387,6 +464,60 @@ get_header();
 		}, { threshold: 0.35 } );
 		io.observe( bp );
 	}
+} )();
+</script>
+
+<script>
+( function () {
+	document.querySelectorAll( '.rn-staysrot:not([data-rot-ready])' ).forEach( function ( root ) {
+		root.setAttribute( 'data-rot-ready', '1' );
+		var slides = root.querySelectorAll( '.rn-staysrot__slide' );
+		if ( slides.length < 2 ) { root.setAttribute( 'data-single', '' ); return; }
+
+		var dotsWrap = root.querySelector( '.rn-staysrot__dots' );
+		var numEl = root.querySelector( '.rn-staysrot__num' );
+		var interval = parseInt( root.getAttribute( 'data-interval' ), 10 ) || 6000;
+		var reduced = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		var idx = 0, timer = null, hold = false, onscreen = true;
+
+		root.querySelector( '.rn-staysrot__total' ).textContent = slides.length;
+		slides.forEach( function ( _, i ) {
+			var d = document.createElement( 'button' );
+			d.type = 'button';
+			d.className = 'rn-staysrot__dot';
+			d.setAttribute( 'aria-label', 'Show listing ' + ( i + 1 ) );
+			d.addEventListener( 'click', function () { go( i ); } );
+			dotsWrap.appendChild( d );
+		} );
+		var dots = dotsWrap.querySelectorAll( '.rn-staysrot__dot' );
+
+		function go( to ) {
+			idx = ( to + slides.length ) % slides.length;
+			slides.forEach( function ( s, i ) { if ( i === idx ) { s.setAttribute( 'data-active', 'true' ); } else { s.removeAttribute( 'data-active' ); } } );
+			dots.forEach( function ( d, i ) { if ( i === idx ) { d.setAttribute( 'aria-current', 'true' ); } else { d.removeAttribute( 'aria-current' ); } } );
+			numEl.textContent = idx + 1;
+			sync();
+		}
+		function sync() {
+			if ( timer ) { clearInterval( timer ); timer = null; }
+			if ( ! reduced && ! hold && onscreen ) { timer = setInterval( function () { go( idx + 1 ); }, interval ); }
+		}
+
+		root.querySelector( '[data-nav="prev"]' ).addEventListener( 'click', function () { go( idx - 1 ); } );
+		root.querySelector( '[data-nav="next"]' ).addEventListener( 'click', function () { go( idx + 1 ); } );
+		root.addEventListener( 'mouseenter', function () { hold = true; sync(); } );
+		root.addEventListener( 'mouseleave', function () { hold = false; sync(); } );
+		root.addEventListener( 'focusin', function () { hold = true; sync(); } );
+		root.addEventListener( 'focusout', function ( e ) { if ( ! root.contains( e.relatedTarget ) ) { hold = false; sync(); } } );
+		root.addEventListener( 'keydown', function ( e ) {
+			if ( e.key === 'ArrowLeft' ) { go( idx - 1 ); }
+			if ( e.key === 'ArrowRight' ) { go( idx + 1 ); }
+		} );
+		if ( 'IntersectionObserver' in window ) {
+			new IntersectionObserver( function ( entries ) { onscreen = entries[0].isIntersecting; sync(); }, { threshold: 0.25 } ).observe( root );
+		}
+		go( 0 );
+	} );
 } )();
 </script>
 

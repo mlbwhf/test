@@ -43,7 +43,6 @@
 .rn-why__c p{ font-size:15px; line-height:1.55; color:var(--rn-muted); margin:0; }
 
 /* featured stays 3-col */
-.rn-stays3{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
 
 /* list-with-us band */
 .rn-lwu{ max-width:calc(var(--rn-max) - var(--rn-pad)*2); margin:0 auto; background:var(--rn-ink); color:var(--rn-paper); border-radius:10px; padding:40px 44px; display:flex; justify-content:space-between; align-items:center; gap:32px; }
@@ -73,11 +72,62 @@
   .rn-why{ grid-template-columns:1fr; }
   .rn-why__c{ border-right:none; border-bottom:1px solid var(--rn-line); }
   .rn-why__c:last-child{ border-bottom:none; }
-  .rn-stays3{ grid-template-columns:1fr; }
   .rn-lwu{ flex-direction:column; align-items:flex-start; padding:32px; }
   .rn-comply__in{ grid-template-columns:1fr; }
   .rn-trust__in{ font-size:10px; }
 }
+/* ===== Rotating listings (one at a time) ===== */
+.rn-staysrot{ max-width:1320px; margin:0 auto; padding:64px 56px; font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif; color:#1a1a17; box-sizing:border-box; }
+.rn-staysrot *,.rn-staysrot *::before,.rn-staysrot *::after{ box-sizing:border-box; }
+.rn-staysrot h2,.rn-staysrot h3,.rn-staysrot p{ margin:0; }
+.rn-staysrot__head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:36px; }
+.rn-staysrot .rn-staysrot__title{ font-family:'Archivo',sans-serif; font-weight:800; letter-spacing:-.03em; font-size:46px; line-height:1; color:#1a1a17; max-width:640px; }
+.rn-staysrot .rn-staysrot__note{ font-size:15px; color:#5a574c; max-width:300px; text-align:right; }
+.rn-staysrot a.rn-staysrot__all{ font-size:15px; font-weight:700; color:#c45e35; text-decoration:none; }
+.rn-staysrot__viewer{ border:1px solid #d8d3c5; border-radius:10px; background:#fff; overflow:hidden; }
+.rn-staysrot__track{ display:grid; }
+.rn-staysrot__slide{ grid-area:1 / 1; display:grid; grid-template-columns:1.2fr 1fr; min-height:460px; opacity:0; visibility:hidden; transition:opacity .55s ease, visibility .55s ease; }
+.rn-staysrot__slide[data-active="true"]{ opacity:1; visibility:visible; }
+.rn-staysrot img.rn-staysrot__photo{ width:100%; height:100%; min-height:320px; max-width:none; object-fit:cover; background:#e9e5da; display:block; border-radius:0; }
+.rn-staysrot__body{ padding:48px 44px; display:flex; flex-direction:column; justify-content:space-between; gap:24px; }
+.rn-staysrot__loc{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#c45e35; text-transform:uppercase; margin-bottom:12px; }
+.rn-staysrot .rn-staysrot__name{ font-family:'Archivo',sans-serif; font-size:40px; font-weight:800; letter-spacing:-.025em; line-height:1.05; color:#1a1a17; margin:0 0 14px; }
+.rn-staysrot .rn-staysrot__pitch{ font-size:16px; line-height:1.55; color:#5a574c; margin:0 0 20px; }
+.rn-staysrot__meta{ display:flex; gap:24px; flex-wrap:wrap; padding-top:20px; border-top:1px solid #d8d3c5; }
+.rn-staysrot__meta span{ display:flex; flex-direction:column; gap:2px; }
+.rn-staysrot__meta em{ font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.14em; color:#8a8576; text-transform:uppercase; }
+.rn-staysrot__meta b{ font-family:'Archivo',sans-serif; font-size:17px; font-weight:800; color:#1a1a17; }
+.rn-staysrot__foot{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+.rn-staysrot__price b{ font-family:'Archivo',sans-serif; font-size:40px; font-weight:800; display:block; color:#1a1a17; line-height:1; }
+.rn-staysrot__price span{ font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; color:#8a8576; text-transform:uppercase; }
+.rn-staysrot a.rn-staysrot__btn{ display:inline-block; background:#c45e35; color:#fff; font-size:15px; font-weight:700; padding:14px 24px; border-radius:4px; text-decoration:none; white-space:nowrap; transition:transform .15s ease, filter .15s ease; }
+.rn-staysrot a.rn-staysrot__btn:hover{ color:#fff; transform:translateY(-1px); filter:brightness(1.05); }
+.rn-staysrot__controls{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:24px; }
+.rn-staysrot__nav,.rn-staysrot__dots{ display:flex; gap:10px; align-items:center; }
+.rn-staysrot button.rn-staysrot__arrow{ width:46px; height:46px; padding:0; border-radius:50%; border:1px solid #d8d3c5; background:#fff; color:#1a1a17; box-shadow:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:18px; line-height:1; transition:background .15s ease, border-color .15s ease, color .15s ease; }
+.rn-staysrot button.rn-staysrot__arrow:hover,.rn-staysrot button.rn-staysrot__arrow:focus-visible{ background:#f1efe8; border-color:#c45e35; color:#c45e35; box-shadow:none; }
+.rn-staysrot button.rn-staysrot__dot{ width:36px; height:4px; padding:0; border:none; border-radius:2px; background:#d8d3c5; box-shadow:none; cursor:pointer; transition:background .2s ease, width .2s ease; }
+.rn-staysrot button.rn-staysrot__dot:hover{ background:#8ba090; box-shadow:none; }
+.rn-staysrot button.rn-staysrot__dot[aria-current="true"]{ width:56px; background:#c45e35; }
+.rn-staysrot__counter{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#8ba090; min-width:70px; text-align:right; }
+.rn-staysrot__counter b{ color:#1a1a17; font-weight:500; }
+.rn-staysrot[data-single] .rn-staysrot__controls{ display:none; }
+@media (max-width:1100px){
+	.rn-staysrot .rn-staysrot__title{ font-size:36px; }
+	.rn-staysrot .rn-staysrot__name{ font-size:32px; }
+	.rn-staysrot__body{ padding:36px 32px; }
+}
+@media (max-width:860px){
+	.rn-staysrot{ padding:48px 28px; }
+	.rn-staysrot__head{ flex-direction:column; align-items:flex-start; }
+	.rn-staysrot .rn-staysrot__note{ text-align:left; }
+	.rn-staysrot__slide{ grid-template-columns:1fr; min-height:0; }
+	.rn-staysrot img.rn-staysrot__photo{ height:240px; min-height:0; }
+	.rn-staysrot__body{ padding:28px 24px; gap:18px; }
+	.rn-staysrot .rn-staysrot__name{ font-size:26px; }
+	.rn-staysrot__foot{ flex-direction:column; align-items:flex-start; }
+}
+@media (prefers-reduced-motion:reduce){ .rn-staysrot__slide{ transition:none; } }
 </style>
 </head>
 <body>
@@ -147,48 +197,60 @@
     </div>
   </div>
 
-  <!-- FEATURED STAYS -->
-  <section class="rn-section">
-    <div class="rn-head">
-      <h2 class="rn-h2">Homes ready to book.</h2>
-      <p class="rn-head__note">Every home below is one we designed, furnished and now run.</p>
-    </div>
-    <div class="rn-stays3">
-      <a class="rn-stay" href="#">
-        <img class="rn-stay__img" src="https://rent-nova.com/wp-content/uploads/2026/05/6019-featherhead-crescent-mississauga-W4633966-1.jpg" alt="The Two-Story Home" loading="lazy">
-        <div class="rn-stay__body">
-          <div>
-            <div class="rn-stay__loc">Erin Mills · Mississauga</div>
-            <div class="rn-stay__name">The Two-Story Home</div>
-            <div class="rn-stay__meta">4BR · Sleeps 6 · Min 15 nights</div>
-          </div>
-          <div class="rn-stay__price"><b>$167</b><span>/ night</span></div>
-        </div>
-      </a>
-      <a class="rn-stay" href="#">
-        <img class="rn-stay__img" src="https://rent-nova.com/wp-content/uploads/2026/05/Bedroom-1-scaled.jpg" alt="The Erin Mills Suite" loading="lazy">
-        <div class="rn-stay__body">
-          <div>
-            <div class="rn-stay__loc">Erin Mills · Mississauga</div>
-            <div class="rn-stay__name">The Erin Mills Suite</div>
-            <div class="rn-stay__meta">1BR · Sleeps 2 · Min 3 nights</div>
-          </div>
-          <div class="rn-stay__price"><b>$65</b><span>/ night</span></div>
-        </div>
-      </a>
-      <a class="rn-stay" href="#">
-        <img class="rn-stay__img" src="https://rent-nova.com/wp-content/uploads/2026/05/6019-featherhead-crescent-mississauga-W4633966-1.jpg" alt="The Garden Suite" loading="lazy">
-        <div class="rn-stay__body">
-          <div>
-            <div class="rn-stay__loc">Erin Mills · Mississauga</div>
-            <div class="rn-stay__name">The Garden Suite</div>
-            <div class="rn-stay__meta">1BR · Sleeps 2 · Min 2 nights</div>
-          </div>
-          <div class="rn-stay__price"><b>$89</b><span>/ night</span></div>
-        </div>
-      </a>
-    </div>
-  </section>
+  <section class="rn-staysrot" id="stays" aria-roledescription="carousel" aria-label="Homes ready to book" data-interval="6000">
+		<div class="rn-staysrot__head">
+			<h2 class="rn-staysrot__title">Homes ready to book.</h2>
+			<a class="rn-staysrot__all" href="/stays/">View all stays →</a>
+		</div>
+		<div class="rn-staysrot__viewer">
+			<div class="rn-staysrot__track">
+														<article class="rn-staysrot__slide" data-active="true" aria-roledescription="slide" aria-label="1 of 2: The Two-Story Home">
+						<img class="rn-staysrot__photo" src="https://rent-nova.com/wp-content/uploads/2026/05/6019-featherhead-crescent-mississauga-W4633966-1.jpg" alt="The Two-Story Home">
+						<div class="rn-staysrot__body">
+							<div>
+								<div class="rn-staysrot__loc">Erin Mills · Mississauga</div>
+								<h3 class="rn-staysrot__name">The Two-Story Home</h3>
+								<p class="rn-staysrot__pitch">The whole house: four bedrooms with room for six, set up for longer stays.</p>								<div class="rn-staysrot__meta">
+									<span><em>Bedrooms</em><b>4</b></span>
+									<span><em>Sleeps</em><b>6</b></span>
+									<span><em>Min nights</em><b>15</b></span>
+								</div>
+							</div>
+							<div class="rn-staysrot__foot">
+								<div class="rn-staysrot__price"><b>$167</b><span>/ night</span></div>
+								<a class="rn-staysrot__btn" href="/stays/erin-mills-house/">Book this stay →</a>
+							</div>
+						</div>
+					</article>
+														<article class="rn-staysrot__slide" aria-roledescription="slide" aria-label="2 of 2: The Erin Mills Suite">
+						<img class="rn-staysrot__photo" src="https://rent-nova.com/wp-content/uploads/2026/05/Bedroom-1-scaled.jpg" alt="The Erin Mills Suite" loading="lazy">
+						<div class="rn-staysrot__body">
+							<div>
+								<div class="rn-staysrot__loc">Erin Mills · Mississauga</div>
+								<h3 class="rn-staysrot__name">The Erin Mills Suite</h3>
+								<p class="rn-staysrot__pitch">A one-bedroom suite for two, bookable from three nights.</p>								<div class="rn-staysrot__meta">
+									<span><em>Bedrooms</em><b>1</b></span>
+									<span><em>Sleeps</em><b>2</b></span>
+									<span><em>Min nights</em><b>3</b></span>
+								</div>
+							</div>
+							<div class="rn-staysrot__foot">
+								<div class="rn-staysrot__price"><b>$65</b><span>/ night</span></div>
+								<a class="rn-staysrot__btn" href="/stays/erin-mills-suite/">Book this stay →</a>
+							</div>
+						</div>
+					</article>
+							</div>
+		</div>
+		<div class="rn-staysrot__controls">
+			<div class="rn-staysrot__nav">
+				<button type="button" class="rn-staysrot__arrow" data-nav="prev" aria-label="Previous listing">←</button>
+				<button type="button" class="rn-staysrot__arrow" data-nav="next" aria-label="Next listing">→</button>
+			</div>
+			<div class="rn-staysrot__dots"></div>
+			<div class="rn-staysrot__counter"><b class="rn-staysrot__num">1</b> / <span class="rn-staysrot__total">2</span></div>
+		</div>
+	</section>
 
   <!-- WHY BOOK DIRECT -->
   <section class="rn-section" style="padding-top:0;">
@@ -260,6 +322,60 @@
     <span class="rn-footer__copy">© 2026 RentNova · Mississauga &amp; GTA West · STR #[STR-LICENSE]</span>
   </div>
 </footer>
+
+<script>
+( function () {
+	document.querySelectorAll( '.rn-staysrot:not([data-rot-ready])' ).forEach( function ( root ) {
+		root.setAttribute( 'data-rot-ready', '1' );
+		var slides = root.querySelectorAll( '.rn-staysrot__slide' );
+		if ( slides.length < 2 ) { root.setAttribute( 'data-single', '' ); return; }
+
+		var dotsWrap = root.querySelector( '.rn-staysrot__dots' );
+		var numEl = root.querySelector( '.rn-staysrot__num' );
+		var interval = parseInt( root.getAttribute( 'data-interval' ), 10 ) || 6000;
+		var reduced = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		var idx = 0, timer = null, hold = false, onscreen = true;
+
+		root.querySelector( '.rn-staysrot__total' ).textContent = slides.length;
+		slides.forEach( function ( _, i ) {
+			var d = document.createElement( 'button' );
+			d.type = 'button';
+			d.className = 'rn-staysrot__dot';
+			d.setAttribute( 'aria-label', 'Show listing ' + ( i + 1 ) );
+			d.addEventListener( 'click', function () { go( i ); } );
+			dotsWrap.appendChild( d );
+		} );
+		var dots = dotsWrap.querySelectorAll( '.rn-staysrot__dot' );
+
+		function go( to ) {
+			idx = ( to + slides.length ) % slides.length;
+			slides.forEach( function ( s, i ) { if ( i === idx ) { s.setAttribute( 'data-active', 'true' ); } else { s.removeAttribute( 'data-active' ); } } );
+			dots.forEach( function ( d, i ) { if ( i === idx ) { d.setAttribute( 'aria-current', 'true' ); } else { d.removeAttribute( 'aria-current' ); } } );
+			numEl.textContent = idx + 1;
+			sync();
+		}
+		function sync() {
+			if ( timer ) { clearInterval( timer ); timer = null; }
+			if ( ! reduced && ! hold && onscreen ) { timer = setInterval( function () { go( idx + 1 ); }, interval ); }
+		}
+
+		root.querySelector( '[data-nav="prev"]' ).addEventListener( 'click', function () { go( idx - 1 ); } );
+		root.querySelector( '[data-nav="next"]' ).addEventListener( 'click', function () { go( idx + 1 ); } );
+		root.addEventListener( 'mouseenter', function () { hold = true; sync(); } );
+		root.addEventListener( 'mouseleave', function () { hold = false; sync(); } );
+		root.addEventListener( 'focusin', function () { hold = true; sync(); } );
+		root.addEventListener( 'focusout', function ( e ) { if ( ! root.contains( e.relatedTarget ) ) { hold = false; sync(); } } );
+		root.addEventListener( 'keydown', function ( e ) {
+			if ( e.key === 'ArrowLeft' ) { go( idx - 1 ); }
+			if ( e.key === 'ArrowRight' ) { go( idx + 1 ); }
+		} );
+		if ( 'IntersectionObserver' in window ) {
+			new IntersectionObserver( function ( entries ) { onscreen = entries[0].isIntersecting; sync(); }, { threshold: 0.25 } ).observe( root );
+		}
+		go( 0 );
+	} );
+} )();
+</script>
 
 </body>
 </html>
