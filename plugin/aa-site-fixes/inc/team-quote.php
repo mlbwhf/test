@@ -5,6 +5,8 @@
  * The form on /team-training/. Every course page's "Request a team quote"
  * strip links here with ?course=<slug>, and the form opens with that class
  * already chosen and its public per-seat price shown.
+ * ?course=innovation-framework opens it on the Innovation Framework track,
+ * for a private cohort where the certification is still to be decided.
  *
  *  - Posts to admin-post.php (no nonce: the page is cached, and a cached nonce
  *    expires). Spam is stopped by a hidden field, a token set by JavaScript at
@@ -23,6 +25,9 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( ! function_exists( 'aa_tq_courses' ) ) :
+
+/** The form value for "the Innovation Framework track, certification not chosen yet". */
+if ( ! defined( 'AA_TQ_INNOVATION' ) ) { define( 'AA_TQ_INNOVATION', 'innovation-framework' ); }
 
 function aa_tq_notify_to() { return apply_filters( 'aa_tq_notify', 'info@agile-agilist.com' ); }
 
@@ -45,7 +50,34 @@ function aa_tq_courses() {
 			$out[ $slug ] = array( wp_strip_all_tags( (string) $c['name'] ), isset( $c['code'] ) ? (string) $c['code'] : '', 'Classes' );
 		}
 	}
+	/* THE INNOVATION FRAMEWORK CERTIFICATIONS are not in the Training menu's
+	   own category list (menu-innovation.php adds them to the menu afterwards),
+	   so the loop above never sees them. They get their own group here, led by
+	   an entry for the track itself: the certifications page and twochasms.com
+	   send private-cohort requests to ?course=innovation-framework, before the
+	   visitor has said which of the three they want. */
+	if ( function_exists( 'aa_reg_courses' ) ) {
+		$inn = array();
+		foreach ( aa_reg_courses() as $slug => $c ) {
+			if ( empty( $c['crumb'] ) || $c['crumb'] !== 'Innovation Framework' ) { continue; }
+			unset( $out[ $slug ] );
+			$inn[ $slug ] = array( ! empty( $c['code'] ) ? (string) $c['code'] : wp_strip_all_tags( (string) $c['name'] ), '', 'Innovation Framework' );
+		}
+		if ( $inn ) {
+			$out[ AA_TQ_INNOVATION ] = array( 'Innovation Framework (certification to be decided)', '', 'Innovation Framework' );
+			$out += $inn;
+		}
+	}
+	$out = (array) apply_filters( 'aa_tq_courses', $out );
 	return $out;
+}
+
+/** Whether a class has no exam, so the form does not promise one. */
+function aa_tq_no_exam( $slug ) {
+	if ( $slug === AA_TQ_INNOVATION ) { return true; }
+	if ( ! function_exists( 'aa_reg_courses' ) ) { return false; }
+	$all = aa_reg_courses();
+	return isset( $all[ $slug ] ) && ! empty( $all[ $slug ]['no_exam'] );
 }
 
 /** "Name (CODE)", without doubling a code the name already carries. */
@@ -55,7 +87,7 @@ function aa_tq_label( $c ) {
 
 /** Public per-seat price for a class, or 0 when the register cannot say. */
 function aa_tq_price( $slug ) {
-	if ( ! function_exists( 'aa_reg_course' ) ) { return 0; }
+	if ( $slug === AA_TQ_INNOVATION || ! function_exists( 'aa_reg_course' ) ) { return 0; }
 	$c = aa_reg_course( $slug );
 	return is_array( $c ) && ! empty( $c['price'] ) && is_numeric( $c['price'] ) ? (int) $c['price'] : 0;
 }
@@ -231,7 +263,7 @@ add_shortcode( 'aa_team_quote', function () {
 	foreach ( $courses as $slug => $c ) {
 		if ( $c[2] !== $grp ) { $copt .= ( $grp !== null ? '</optgroup>' : '' ) . '<optgroup label="' . esc_attr( $c[2] ) . '">'; $grp = $c[2]; }
 		$pr    = aa_tq_price( $slug );
-		$copt .= '<option value="' . esc_attr( $slug ) . '"' . ( $pr ? ' data-price="' . esc_attr( number_format( $pr ) ) . '"' : '' ) . '>' . esc_html( aa_tq_label( $c ) ) . '</option>';
+		$copt .= '<option value="' . esc_attr( $slug ) . '"' . ( $pr ? ' data-price="' . esc_attr( number_format( $pr ) ) . '"' : '' ) . ( aa_tq_no_exam( $slug ) ? ' data-noexam' : '' ) . '>' . esc_html( aa_tq_label( $c ) ) . '</option>';
 	}
 	$copt .= ( $grp !== null ? '</optgroup>' : '' ) . '<option value="several">Several classes or a full programme</option>';
 
@@ -273,7 +305,7 @@ add_shortcode( 'aa_team_quote', function () {
 	</form>
 </div>
 <script id="aa-tq-js">(function(){var r=document.getElementById('aa-tq');if(!r)return;var f=r.querySelector('form'),s=f.querySelector('[name=tq_course]'),p=f.querySelector('.aa-tq-price'),q=new URLSearchParams(location.search);
-function price(){var o=s.options[s.selectedIndex],v=o&&o.getAttribute('data-price');p.textContent=v?'Public price $'+v+' USD per seat, exam included. Teams of 5+ get group pricing.':'';}
+function price(){var o=s.options[s.selectedIndex],v=o&&o.getAttribute('data-price');p.textContent=v?'Public price $'+v+' USD per seat'+(o.hasAttribute('data-noexam')?'':', exam included')+'. Teams of 5+ get group pricing.':'';}
 var c=q.get('course');if(c){for(var i=0;i<s.options.length;i++){if(s.options[i].value===c){s.selectedIndex=i;break;}}}price();s.addEventListener('change',price);
 if(q.get('sent')){f.hidden=true;r.querySelector('.aa-tq-done').hidden=false;window.dataLayer=window.dataLayer||[];dataLayer.push({event:'team_quote_submitted',aa_course:q.get('c')||'',aa_team_size:q.get('n')||''});}
 f.addEventListener('submit',function(e){var bad=null;[].forEach.call(f.querySelectorAll('[required]'),function(x){var ok=x.value.trim()!==''&&(x.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value));x.toggleAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=x;});
