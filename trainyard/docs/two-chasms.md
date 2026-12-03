@@ -2,7 +2,7 @@
 
 _Started 2026-12-03. Status: in progress (class boards built; purpose-built boards to follow)._
 
-**What it is.** The Two Chasms Framework (Mark Saymen, *The Innovation Playground*) has sixteen workshops and three
+**What it is.** The Two Chasms Framework (Mark Saymen, *The Innovation Playground*) has fourteen workshops (P1–P7, S1–S7; M1–M2 are the Mutation add-ons) and three
 certifications. twochasms.com carries the method and the content; **Trainyard is the only place the workshops run.**
 Registration and payment for the certifications stay on agile-agilist.com.
 
@@ -20,7 +20,7 @@ Registration and payment for the certifications stay on agile-agilist.com.
   Officer), Athena (no face, no voice; speaks in text). Former names Layla Sharif and Rhea Kapoor are retired.
 
 **Links that point here (do not break).** twochasms.com workshop buttons go to Trainyard; until per-workshop deep links
-exist they land on `/classes/two-chasms`. If you add deep links, keep the workshop ids above.
+exist after release they should point at `/classes/two-chasms`. If you add deep links, keep the workshop ids above.
 
 **Next.** Purpose-built Class Studio boards for the flagship workshops (P6 Innovation Matrix with circling two of
 sixteen cells, S6 SignalNet rings with silent logging and dot-voting), reusing the LPM pattern (`board: "<kind>"`,

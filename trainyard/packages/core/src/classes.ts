@@ -748,7 +748,7 @@ const RAW_CLASSES: ClassSpec[] = [
     id: "two-chasms",
     name: "Two Chasms Framework workshops",
     short: "Two Chasms",
-    blurb: "The sixteen workshops of the Two Chasms Framework, one lesson each: find your state, then cross the Playground (control → trust), sense signals, build the immune response (metrics → signals) and keep mutating. Each workshop ends with the artifact the team keeps.",
+    blurb: "The fourteen workshops of the Two Chasms Framework (plus M1 and M2 for teams that have landed), one lesson each: find your state, then cross the Playground (control → trust), sense signals, build the immune response (metrics → signals) and keep mutating. Each workshop ends with the artifact the team keeps.",
     days: 2,
     welcome: ["Quick agenda", "Icebreaker"],
     lessons: TWO_CHASMS_LESSONS,
