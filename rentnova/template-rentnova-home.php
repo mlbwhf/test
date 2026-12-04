@@ -45,7 +45,7 @@ $rn_stays = array(
 		'min'    => '15',
 		'price'  => '167',
 		'url'    => '/stays/erin-mills-house/',
-		'img'    => 'https://rent-nova.com/wp-content/uploads/2026/05/6019-featherhead-crescent-mississauga-W4633966-1.jpg',
+		'img'    => 'images/two-story-home/01-living-wide.jpg',
 	),
 	array(
 		'name'   => 'The Erin Mills Suite',
