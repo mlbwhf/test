@@ -1273,6 +1273,51 @@ function aa_reg_slot_hours( $slot ) {
 }
 
 /**
+ * PARIS TIME BESIDE EASTERN, ON FRENCH PAGES (owner, 3 Dec 2026).
+ *
+ * A visitor from France read "9-5 ET" and had to work out that the class ends
+ * at 11 at night. On a French page the hours now read
+ * "9 h-17 h ET · 15 h-23 h Paris". Worked out from the class's own first day,
+ * not a fixed six hours: Europe and North America change their clocks on
+ * different weekends, so for a few weeks a year the gap is five.
+ * Every other language keeps the Eastern hours as they were.
+ */
+function aa_reg_hours_local( $slot, $start ) {
+	$et = aa_reg_slot_hours( $slot );
+	if ( aa_reg_lang() !== 'fr' || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $start ) ) { return $et; }
+	$span = $slot === 'afternoon' ? array( 13, 21 ) : ( $slot === 'evening' ? array( 18, 22 ) : array( 9, 17 ) );
+	$out  = array();
+	try {
+		$ny  = new DateTimeZone( 'America/New_York' );
+		$par = new DateTimeZone( 'Europe/Paris' );
+		foreach ( $span as $h ) {
+			$d = new DateTime( $start . ' ' . $h . ':00', $ny );
+			$d->setTimezone( $par );
+			$out[] = (int) $d->format( 'G' ) . ' h';
+		}
+	} catch ( Exception $e ) { return $et; }
+	return $span[0] . ' h–' . $span[1] . ' h ET · ' . $out[0] . '–' . $out[1] . ' Paris';
+}
+
+/**
+ * THE LANGUAGE A CLASS IS TAUGHT IN, SAID AT THE TOP OF A FRENCH PAGE
+ * (owner, 3 Dec 2026).
+ *
+ * The French classes are taught in French with French material. Two are the
+ * exception -- RTE and ASPC have no French translation of the material, so
+ * the class is taught in French while the material and the exam are in
+ * English. A visitor arriving from an ad reads this in the hero's first line
+ * of facts instead of finding it out at checkout.
+ */
+function aa_reg_lang_note( $slug ) {
+	if ( aa_reg_lang() !== 'fr' ) { return ''; }
+	$english = (array) apply_filters( 'aa_reg_fr_english_material', array( 'rte', 'aspc' ) );
+	return in_array( aa_reg_en_slug( (string) $slug, 'fr' ), $english, true )
+		? 'Cours en français · supports et examen en anglais'
+		: 'Cours et supports en français';
+}
+
+/**
  * Turn the cadence into dated cohorts, holiday rule applied.
  *
  * Blocked starts are not simply dropped — a fortnight with no ASPC in it is a
@@ -1918,7 +1963,7 @@ function aa_reg_make( $slug, $course, $start, $slot, $reason = '', $place = null
 		'batch' => ( aa_reg_kind_mixed( $start, $days, $region )
 			? aa_reg_t( 'batch_mixed', 'Weekday + weekend batch' )
 			: ( $kind === 'weekend' ? aa_reg_t( 'batch_weekend', 'Weekend batch' ) : aa_reg_slot_label( $slot ) ) ) . $note,
-		'hours' => aa_reg_slot_hours( $slot ),
+		'hours' => aa_reg_hours_local( $slot, $start ),
 	);
 
 	/* A classroom course carries where it runs. The id has to carry it too:
@@ -3540,6 +3585,8 @@ function aa_reg_hero( $atts ) {
 		$h .= '<p class="aahero-lede">' . esc_html( $lede ) . '</p>';
 	}
 	$h .= '<ul class="aahero-proof">';
+	$lang_note = aa_reg_lang_note( $a['course'] );
+	if ( $lang_note !== '' ) { $h .= '<li class="aahero-proof-lang">' . esc_html( $lang_note ) . '</li>'; }
 	foreach ( $course['proof'] as $p ) { $h .= '<li>' . esc_html( $p ) . '</li>'; }
 	/* The salary sits with the proof pills rather than in its own row: it is
 	   the same kind of claim as "exam fee included" -- one short fact about
