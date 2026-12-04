@@ -88,7 +88,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:207"
+  "where": "apps/web/lib/public.ts:227"
  },
  "- **Accept** — knowingly keep the risk because the remaining exposure is within the organization's tolerance. State why it is acceptable, any conditions or monitoring required, and who owns that decision.": {
   "fr": "",
@@ -244,7 +244,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:190"
+  "where": "apps/web/lib/public.ts:210"
  },
  "- Are there configurations you could make instead?": {
   "fr": "- Y a-t-il des configurations que vous pourriez faire à la place?",
@@ -370,7 +370,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:179"
+  "where": "apps/web/lib/public.ts:199"
  },
  "- Brainstorm 8 to 10 Feature level SAFe implementation items that would achieve the desired transformation outcomes": {
   "fr": "- Trouvez de 8 à 10 éléments de mise en œuvre de SAFe, du niveau d’une fonctionnalité, qui permettraient d’atteindre les résultats de transformation souhaités",
@@ -490,7 +490,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:178"
+  "where": "apps/web/lib/public.ts:198"
  },
  "- Click on \"Share Chatbot\" in the API Endpoint Menu": {
   "fr": "",
@@ -508,7 +508,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:190"
+  "where": "apps/web/lib/public.ts:210"
  },
  "- Collaborate with the team.": {
   "fr": "- Collaborez avec l’équipe.",
@@ -796,7 +796,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:184"
+  "where": "apps/web/lib/public.ts:204"
  },
  "- Evidence from the proposal": {
   "fr": "",
@@ -892,7 +892,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:180"
+  "where": "apps/web/lib/public.ts:200"
  },
  "- From the “During Class” section on your class page in Studio, download the L2 - RAG info for CARS document. Upload this document to your LLM.": {
   "fr": "- Dans la section « During Class » de la page de votre formation dans Studio, téléchargez le document L2 - RAG info for CARS. Téléversez ce document dans votre LLM.",
@@ -922,7 +922,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:183"
+  "where": "apps/web/lib/public.ts:203"
  },
  "- He decided to turn the materials into charcoal briquettes by mixing charred wood chips with starch and compressing them.": {
   "fr": "",
@@ -1493,7 +1493,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:179"
+  "where": "apps/web/lib/public.ts:199"
  },
  "- Once you felt you understood the Business Owner’s motivations and fears, how did you proceed?": {
   "fr": "- Une fois que vous avez eu le sentiment de comprendre les motivations et les craintes du responsable d’affaires, comment avez-vous procédé?",
@@ -1589,7 +1589,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:177"
+  "where": "apps/web/lib/public.ts:197"
  },
  "- Pick one approach": {
   "fr": "",
@@ -1625,7 +1625,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:176"
+  "where": "apps/web/lib/public.ts:196"
  },
  "- Product Manager → Release Notes/Technical Docs": {
   "fr": "",
@@ -1795,6 +1795,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/value-architect-companion.ts:1234"
  },
+ "- SAFe roadmaps: portfolio, solution and PI roadmap with milestones and outcomes: {0}/roadmaps": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:199"
+ },
  "- Sales/CS Manager → Product FAQ/Playbook": {
   "fr": "",
   "status": "course",
@@ -1877,7 +1883,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:182"
+  "where": "apps/web/lib/public.ts:202"
  },
  "- Surfacing risks, dependencies, and timing conflicts": {
   "fr": "- Faire ressortir les risques, les dépendances et les conflits de calendrier",
@@ -2711,7 +2717,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:208"
+  "where": "apps/web/lib/public.ts:228"
  },
  "- When would you choose to use a specific technique, like a role-based or verification prompt?": {
   "fr": "",
@@ -2981,7 +2987,7 @@
   "fr": " semaines; ajustez pour les membres à temps partiel. Retirez un point par jour de congé et jour férié. Attribuez un point à un récit qui demande environ une demi-journée de développement et une demi-journée de test et de validation, puis estimez chaque autre récit par rapport à celui-ci.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:936",
+  "where": "apps/web/components/planning-pages.tsx:946",
   "note": "source starts '-week' right after a number; leading space needed in French"
  },
  "— choose it above": {
@@ -3000,7 +3006,7 @@
   "fr": "— Non lié —",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:617"
+  "where": "apps/web/components/planning-pages.tsx:627"
  },
  ", a SWOT and a TOWS. Trainyard drafts four candidate future states, each leaning on different TOWS quadrants: offensive (SO + WO), defensive (ST + WT), fix first (WO + WT) and balanced. Edit any of them, or add your own, before deciding.": {
   "fr": "",
@@ -3022,7 +3028,7 @@
  },
  ", and only partly: {0}": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:111"
  },
@@ -3078,7 +3084,7 @@
   "fr": ", y compris l’itération IP. Les boutons − et + de la jauge ajustent toujours une seule itération en plus de ce réglage.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:976",
+  "where": "apps/web/components/planning-pages.tsx:986",
   "note": "sentence fragment joined with other text in JSX; check the assembled sentence"
  },
  ", minmax(70px,1fr)) 90px": {
@@ -3096,7 +3102,7 @@
  },
  ", not Trainyard.": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:108"
  },
@@ -3104,7 +3110,7 @@
   "fr": ", désormais dans la bande",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:835"
+  "where": "apps/web/components/planning-pages.tsx:845"
  },
  ", only when the AI assistant is turned on for a workspace: processes the prompts sent to it.": {
   "fr": "",
@@ -3123,6 +3129,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/workspace-banner.tsx:40"
+ },
+ ", or walk a full worked example at": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/insights/page.tsx:113"
  },
  ", over capacity": {
   "fr": "",
@@ -3258,6 +3270,12 @@
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:67"
  },
+ ": epics link to the objective they serve, so unfunded work shows. Or read": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:92"
+ },
  ": for": {
   "fr": " : pour",
   "status": "draft",
@@ -3367,7 +3385,7 @@
   "fr": ". Alt + flèches pour la déplacer.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:483",
+  "where": "apps/web/components/lane-board.tsx:487",
   "note": "fragment appended to a sentence; 'it' assumed to be a card/note (feminine)"
  },
  ". Auto-picked from points; tap a size to override.": {
@@ -3702,7 +3720,7 @@
   "fr": "· ENABLER",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:698"
+  "where": "apps/web/components/planning-pages.tsx:708"
  },
  "· failed": {
   "fr": "",
@@ -3786,7 +3804,7 @@
   "fr": "· absent du tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:168"
+  "where": "apps/web/components/planning-pages.tsx:172"
  },
  "· on the Team Kanban:": {
   "fr": "",
@@ -3877,7 +3895,7 @@
   "fr": "· non financée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:288",
+  "where": "apps/web/components/planning-pages.tsx:298",
   "note": "assumes it qualifies an epic (feminine)"
  },
  "· unlimited on your plan": {
@@ -4685,73 +4703,73 @@
   "fr": "[ concurrent, solution actuelle ou solution inexistante ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:720"
+  "where": "apps/web/components/planning-pages.tsx:730"
  },
  "[ customers ]": {
   "fr": "[ clients ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:720"
+  "where": "apps/web/components/planning-pages.tsx:730"
  },
  "[ do something ]": {
   "fr": "[ font quelque chose ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:720"
+  "where": "apps/web/components/planning-pages.tsx:730"
  },
  "[ does something better, the 'why' ]": {
   "fr": "[ fait quelque chose de mieux, le « pourquoi » ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:720"
+  "where": "apps/web/components/planning-pages.tsx:730"
  },
  "[ Name of the epic owner ]": {
   "fr": "[ Nom du responsable d’épopée ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:719"
+  "where": "apps/web/components/planning-pages.tsx:729"
  },
  "[ NFRs associated with the epic ]": {
   "fr": "[ NFR associées à l’épopée ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:721"
+  "where": "apps/web/components/planning-pages.tsx:731"
  },
  "[ provides this value ]": {
   "fr": "[ apporte cette valeur ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:720"
+  "where": "apps/web/components/planning-pages.tsx:730"
  },
  "[ solution ]": {
   "fr": "[ solution ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:720"
+  "where": "apps/web/components/planning-pages.tsx:730"
  },
  "[ something, the 'how' ]": {
   "fr": "[ quelque chose, le « comment » ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:720"
+  "where": "apps/web/components/planning-pages.tsx:730"
  },
  "[ The date the epic entered the funnel ]": {
   "fr": "[ Date d’entrée de l’épopée dans l’entonnoir ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:719"
+  "where": "apps/web/components/planning-pages.tsx:729"
  },
  "[ The early measures that help predict the business outcome hypothesis ]": {
   "fr": "[ Les mesures précoces qui aident à prédire l’hypothèse de résultat d’affaires ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:721"
+  "where": "apps/web/components/planning-pages.tsx:731"
  },
  "[ The measurable benefits the business can anticipate if the epic hypothesis is proven correct ]": {
   "fr": "[ Les bénéfices mesurables que l’entreprise peut anticiper si l’hypothèse de l’épopée se vérifie ]",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:721"
+  "where": "apps/web/components/planning-pages.tsx:731"
  },
  "[...] name an event": {
   "fr": "[...] nommez un événement",
@@ -4854,7 +4872,7 @@
   "fr": "{0} / {1} pts chargés",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:882"
+  "where": "apps/web/components/planning-pages.tsx:892"
  },
  "{0} a year instead of {1}; the difference for the current period is settled now.": {
   "fr": "",
@@ -4934,19 +4952,31 @@
   "fr": "{0} épopée{1} sans objectif lié",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:290"
+  "where": "apps/web/components/planning-pages.tsx:300"
  },
  "{0} features · {1} stories from {2} file{3}.": {
   "fr": "{0} fonctionnalités · {1} récits issus de {2} fichier{3}.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:526"
+  "where": "apps/web/components/planning-pages.tsx:536"
  },
  "{0} features · {1} stories from {2} work items.": {
   "fr": "{0} fonctionnalités · {1} récits issus de {2} éléments de travail.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:535"
+  "where": "apps/web/components/planning-pages.tsx:545"
+ },
+ "{0} fit equally well.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:108"
+ },
+ "{0} fits best.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:108"
  },
  "{0} guardrails satisfied, {1} not, {2} to decide": {
   "fr": "{0} garde-fous respectés, {1} non respectés, {2} à décider",
@@ -5168,7 +5198,7 @@
   "fr": "{0} risque{1} en cours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:627",
+  "where": "apps/web/components/planning-pages.tsx:637",
   "note": "'en cours' chosen because it is invariable ({1} is the plural suffix)"
  },
  "{0} people; the healthy band is 50 to 125": {
@@ -5193,7 +5223,7 @@
   "fr": "{0} points par itération",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:929"
+  "where": "apps/web/components/planning-pages.tsx:939"
  },
  "{0} points planned against {1} of capacity{2}.": {
   "fr": "",
@@ -5273,6 +5303,12 @@
   "phase": "1",
   "where": "packages/core/src/classes.ts:422",
   "note": "Plural handled with (s); code gives only a number"
+ },
+ "{0}, {1}: {2}. Show evidence": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:133"
  },
  "{0}, rather than: {1}": {
   "fr": "{0}, plutôt que : {1}",
@@ -5405,22 +5441,34 @@
   "fr": "@keyframes glow{0%,100%{box-shadow:0 0 0 0 #ff3d8f}50%{box-shadow:0 0 0 7px transparent}}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes unfold{from{opacity:0;transform:perspective(1200px) rotateX(-70deg) scale(.9);transform-origin:top center}to{opacity:1;transform:none}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes deal{from{opacity:0;transform:translate(-50px,-70px) rotate(-14deg)}to{opacity:1;transform:none}}",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1044",
+  "where": "apps/web/components/planning-pages.tsx:1054",
   "note": "not UI text"
  },
  "@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ff3d8f}50%{box-shadow:0 0 0 8px transparent}}@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}": {
   "fr": "@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ff3d8f}50%{box-shadow:0 0 0 8px transparent}}@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}",
-  "status": "draft",
+  "status": "stale",
   "phase": "1",
   "where": "apps/web/components/planning-pages.tsx:234",
   "note": "not UI text"
  },
  "@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}": {
   "fr": "@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}",
-  "status": "draft",
+  "status": "stale",
   "phase": "1",
   "where": "apps/web/components/planning-pages.tsx:293",
   "note": "not UI text"
+ },
+ "@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes okr-fill{from{stroke-dasharray:0 1400}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/planning-pages.tsx:303"
+ },
+ "@media (prefers-reduced-motion:reduce){*{animation:none!important}}@keyframes rm-grow{from{opacity:0;transform:scaleX(.15);transform-origin:left center}to{opacity:1;transform:none}}@keyframes rm-drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ff3d8f}50%{box-shadow:0 0 0 8px transparent}}@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/planning-pages.tsx:244"
  },
  "**1. Read the Scenarios (2 min)**": {
   "fr": "",
@@ -5684,73 +5732,85 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:172"
+  "where": "apps/web/lib/public.ts:192"
  },
  "# Trainyard, in full": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:197"
+  "where": "apps/web/lib/public.ts:217"
  },
  "## Class boards for trainers": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:209"
+  "where": "apps/web/lib/public.ts:229"
  },
  "## Comparisons": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:206"
+  "where": "apps/web/lib/public.ts:226"
  },
  "## Frequently asked": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:204"
+  "where": "apps/web/lib/public.ts:224"
  },
  "## Guides": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:188 apps/web/lib/public.ts:217"
+  "where": "apps/web/lib/public.ts:208 apps/web/lib/public.ts:241"
  },
  "## Interactive example: OKRs and KPIs in SAFe (Northstar Bank)": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:215"
+  "where": "apps/web/lib/public.ts:239"
+ },
+ "## OKR and KPI dashboard": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:237"
  },
  "## Pages": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:175"
+  "where": "apps/web/lib/public.ts:195"
  },
  "## Pricing": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:185 apps/web/lib/public.ts:201"
+  "where": "apps/web/lib/public.ts:205 apps/web/lib/public.ts:221"
+ },
+ "## Roadmaps": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:235"
  },
  "## Source": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:190"
+  "where": "apps/web/lib/public.ts:210"
  },
  "## Trademarks": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:191"
+  "where": "apps/web/lib/public.ts:211"
  },
  "## What it does": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:198"
+  "where": "apps/web/lib/public.ts:218"
  },
  "#1 Follow unmarked, virtual roads": {
   "fr": "#1 Suivre des routes virtuelles non balisées",
@@ -6155,7 +6215,7 @@
   "fr": "↑ engager",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:791"
+  "where": "apps/web/components/planning-pages.tsx:801"
  },
  "↓ decompose into features": {
   "fr": "↓ décomposer en fonctionnalités",
@@ -6167,7 +6227,7 @@
   "fr": "↓ désengager",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:791"
+  "where": "apps/web/components/planning-pages.tsx:801"
  },
  "↗ Link": {
   "fr": "↗ Relier",
@@ -6672,7 +6732,7 @@
   "fr": "+ Rôle",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:967"
+  "where": "apps/web/components/planning-pages.tsx:977"
  },
  "+ Row": {
   "fr": "+ Ligne",
@@ -7006,7 +7066,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:173"
+  "where": "apps/web/lib/public.ts:193"
  },
  "~3 months out → POC": {
   "fr": "",
@@ -7162,7 +7222,7 @@
   "fr": "⚙ ENABLER",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:761"
+  "where": "apps/web/components/planning-pages.tsx:771"
  },
  "⚙ ENABLER TYPE": {
   "fr": "⚙ TYPE D’ENABLER",
@@ -7355,13 +7415,13 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:186"
+  "where": "apps/web/lib/public.ts:206"
  },
  "${0} {1}, or ${2} {3} billed yearly": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:202"
+  "where": "apps/web/lib/public.ts:222"
  },
  "$0.60 by Q4": {
   "fr": "",
@@ -8358,7 +8418,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:43 apps/web/components/landing.tsx:336"
+  "where": "apps/web/app/insights/page.tsx:50 apps/web/components/landing.tsx:336"
  },
  "4 · Business people and developers work together daily": {
   "fr": "4 · Métier et développeurs travaillent ensemble au quotidien",
@@ -8502,7 +8562,7 @@
   "fr": "5 équipes sur des indicateurs communs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:250"
+  "where": "apps/web/components/planning-pages.tsx:260"
  },
  "5 Ws and an H": {
   "fr": "",
@@ -8985,6 +9045,12 @@
   "where": "apps/web/components/studio-model-lpm.ts:116",
   "note": "\"Fiduciary\" (SAFe role) rendered as \"responsable fiduciaire\"; check."
  },
+ "A forecast of when epics, enablers and features are likely to land, drawn across Planning Intervals (PIs). Trainyard draws three horizons on one board: the portfolio roadmap over one to three years, the solution roadmap over six PIs, and the PI roadmap over the next three PIs, where the team commits what it can.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:170"
+ },
  "A fresh sheet. Write the first ART objective below, ⇡ promote one from a team, or synthesize them all.": {
   "fr": "Une fiche vierge. Écrivez le premier objectif d’ART ci-dessous, ⇡ promouvez-en un depuis une équipe, ou synthétisez-les tous.",
   "status": "draft",
@@ -9038,6 +9104,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/lib/help.ts:52"
+ },
+ "A key result measures a change you are driving and ends when it is reached; a KPI watches ongoing health and stays. The same figure can be either, and the dashboard lets each entity say which is which.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:180"
  },
  "a KPI": {
   "fr": "",
@@ -9128,7 +9200,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/classes/page.tsx:69 apps/web/app/insights/page.tsx:98"
+  "where": "apps/web/app/classes/page.tsx:69 apps/web/app/insights/page.tsx:115"
  },
  "a month. Practice includes the templates free for one hosted room.": {
   "fr": "",
@@ -9230,13 +9302,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/compare-tool.tsx:36"
+  "where": "apps/web/components/compare-tool.tsx:38"
  },
  "A printable one-pager per entity: outcomes, KPIs, initiatives with funders, spend and what it bought.": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:15"
+  "where": "apps/web/app/insights/page.tsx:17"
  },
  "A product demo, a support session with a Trainyard specialist, or a billing call:": {
   "fr": "",
@@ -9266,7 +9338,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/compare-tool.tsx:35"
+  "where": "apps/web/components/compare-tool.tsx:37"
  },
  "A question I did not ask": {
   "fr": "",
@@ -9315,6 +9387,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/bright.tsx:39"
+ },
+ "A roadmap whose rows are ART outcomes (roofshots and moonshots) rather than features, with the measurable signals, milestones and releases that prove each outcome is happening. Trainyard has it as the Outcomes tab, with a worked AI-assistant example.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:172"
  },
  "A room holds the boards and views for one purpose (an ART's planning room, the OKR room, the portfolio room, a class) and decides who may enter. Rooms are optional: boards outside a room are open to the whole workspace.": {
   "fr": "",
@@ -9614,7 +9692,7 @@
   "fr": "L’ABV est évaluée avec les responsables d’affaires lors de la démonstration du système",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:796",
+  "where": "apps/web/components/planning-pages.tsx:806",
   "note": "ABV (actual business value) not in glossary; acronym kept"
  },
  "Academy": {
@@ -9664,7 +9742,7 @@
   "fr": "ACCEPTATION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:507 apps/web/components/planning-pages.tsx:508 apps/web/components/planning-pages.tsx:510"
+  "where": "apps/web/components/planning-pages.tsx:517 apps/web/components/planning-pages.tsx:518 apps/web/components/planning-pages.tsx:520"
  },
  "Acceptance criteria": {
   "fr": "Critères d’acceptation",
@@ -9694,7 +9772,7 @@
   "fr": "Accepté",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/board/page.tsx:33 apps/web/app/(app)/readiness/page.tsx:31 apps/web/components/planning-pages.tsx:327",
+  "where": "apps/web/app/(app)/board/page.tsx:33 apps/web/app/(app)/readiness/page.tsx:31 apps/web/components/planning-pages.tsx:337",
   "note": "ROAM status; check: may be a value"
  },
  "accepts no liability for them. Nothing here limits liability that cannot be limited by law, or your rights as a consumer where those apply.": {
@@ -12387,7 +12465,7 @@
   "fr": "ALICE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:340 apps/web/components/studio-model-lsa.ts:49",
+  "where": "apps/web/components/planning-pages.tsx:350 apps/web/components/studio-model-lsa.ts:49",
   "note": "name of the sample vehicle, kept"
  },
  "Align on ART cadence": {
@@ -12466,7 +12544,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:13"
+  "where": "apps/web/app/insights/page.tsx:15"
  },
  "Alignment Brief": {
   "fr": "",
@@ -12556,7 +12634,7 @@
   "fr": "Toutes les épopées",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:902"
+  "where": "apps/web/components/planning-pages.tsx:912"
  },
  "All five elements are in.": {
   "fr": "Les cinq éléments y sont.",
@@ -12748,7 +12826,7 @@
   "fr": "Permettre aux utilisateurs de choisir leur mode de livraison préféré",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:345"
+  "where": "apps/web/components/planning-pages.tsx:355"
  },
  "Allow voice ordering through Alexa-capable devices": {
   "fr": "Permettre la commande vocale via les appareils compatibles Alexa",
@@ -12821,6 +12899,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:591"
+ },
+ "always in": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:71"
  },
  "Always include this cost breakdown in your response:": {
   "fr": "",
@@ -13214,7 +13298,7 @@
   "fr": "Analyse",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/planning-pages.tsx:731 apps/web/components/planning-pages.tsx:731",
+  "where": "apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/planning-pages.tsx:741 apps/web/components/planning-pages.tsx:741",
   "note": "Portfolio Kanban state; check: may be a value"
  },
  "Analyzing (WIP 2)": {
@@ -13322,6 +13406,12 @@
   "phase": "2",
   "where": "packages/core/src/templates.ts:136"
  },
+ "Animated example roadmap: three ARTs across eight Planning Intervals, with milestones and a release": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:49"
+ },
  "Annual objectives": {
   "fr": "",
   "status": "new",
@@ -13379,8 +13469,8 @@
  "Answer": {
   "fr": "Réponse",
   "status": "draft",
-  "phase": "1",
-  "where": "apps/web/app/page.tsx:37 apps/web/app/pricing/page.tsx:25 apps/web/components/canvas-editor.tsx:619"
+  "phase": "3",
+  "where": "apps/web/app/insights/page.tsx:26 apps/web/app/page.tsx:37 apps/web/app/pricing/page.tsx:25"
  },
  "Answer both scales to place your portfolio.": {
   "fr": "Répondez aux deux échelles pour situer votre portefeuille.",
@@ -13536,7 +13626,7 @@
   "fr": "Toute autre chose que l’équipe doit savoir",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:513"
+  "where": "apps/web/components/planning-pages.tsx:523"
  },
  "Anything the RTE must fix before the review": {
   "fr": "Tout ce que le RTE doit régler avant la revue",
@@ -13602,7 +13692,7 @@
   "fr": "S’applique à chaque wagon de",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:976",
+  "where": "apps/web/components/planning-pages.tsx:986",
   "note": "sentence fragment joined with other text in JSX; check the assembled sentence"
  },
  "Apply": {
@@ -13795,7 +13885,7 @@
   "fr": "avr.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "Arch Help": {
   "fr": "archi. système",
@@ -13838,7 +13928,7 @@
   "fr": "Architecture",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:497 apps/web/components/planning-pages.tsx:709 packages/core/src/canvases.ts:641",
+  "where": "apps/web/app/(app)/value-streams/page.tsx:497 apps/web/components/planning-pages.tsx:719 packages/core/src/canvases.ts:641",
   "note": "check: may be a value"
  },
  "Architecture and compliance work that makes features possible.": {
@@ -14154,7 +14244,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/[tool]/page.tsx:27 apps/web/app/compare/page.tsx:22 apps/web/lib/pricing.ts:101"
+  "where": "apps/web/app/compare/[tool]/page.tsx:27 apps/web/components/compare-tool.tsx:46 apps/web/lib/pricing.ts:101"
  },
  "ART and team boards, PI planning board with milestones and dependency strings, ROAM, WSJF, retrospectives": {
   "fr": "",
@@ -14166,7 +14256,7 @@
   "fr": "Carnet de l’ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:584 apps/web/components/planning-pages.tsx:733 apps/web/components/planning-pages.tsx:745"
+  "where": "apps/web/components/planning-pages.tsx:594 apps/web/components/planning-pages.tsx:743 apps/web/components/planning-pages.tsx:755"
  },
  "ART backlog · architectural runway": {
   "fr": "Carnet de l’ART · piste d’architecture",
@@ -14184,7 +14274,7 @@
   "fr": "Carnet de l’ART · aucune équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:661 apps/web/components/planning-pages.tsx:702"
+  "where": "apps/web/components/planning-pages.tsx:671 apps/web/components/planning-pages.tsx:712"
  },
  "ART backlog · refinement and PI planning prep": {
   "fr": "Carnet de l’ART · affinage et préparation du PI Planning",
@@ -14256,13 +14346,13 @@
   "fr": "KANBAN DE L’ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:732"
+  "where": "apps/web/components/planning-pages.tsx:742"
  },
  "ART KANBAN · FEATURES": {
   "fr": "KANBAN DE L’ART · FONCTIONNALITÉS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:732 apps/web/components/planning-pages.tsx:732 apps/web/components/planning-pages.tsx:732"
+  "where": "apps/web/components/planning-pages.tsx:742 apps/web/components/planning-pages.tsx:742 apps/web/components/planning-pages.tsx:742"
  },
  "ART Kanban with WSJF": {
   "fr": "",
@@ -14420,7 +14510,7 @@
   "fr": "PRÉVISIBILITÉ DE L’ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:837"
+  "where": "apps/web/components/planning-pages.tsx:847"
  },
  "ART predictability line chart by PI": {
   "fr": "Graphique linéaire de la prévisibilité de l’ART par PI",
@@ -14608,7 +14698,7 @@
   "fr": "EN TANT QUE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:507"
+  "where": "apps/web/components/planning-pages.tsx:517"
  },
  "As a [role], I want [activity] so that [business value].": {
   "fr": "",
@@ -16411,7 +16501,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:58 apps/web/components/landing.tsx:348"
+  "where": "apps/web/app/insights/page.tsx:65 apps/web/components/landing.tsx:348"
  },
  "At risk": {
   "fr": "",
@@ -16435,7 +16525,7 @@
   "fr": "à risque ou non planifiées",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:901"
+  "where": "apps/web/components/planning-pages.tsx:911"
  },
  "at the minimum ·": {
   "fr": "au minimum ·",
@@ -16519,7 +16609,7 @@
   "fr": "août",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "Austin": {
   "fr": "",
@@ -16617,7 +16707,7 @@
   "fr": "Livraison autonome",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:346"
+  "where": "apps/web/components/planning-pages.tsx:356"
  },
  "Autonomous delivery vehicle": {
   "fr": "Véhicule de livraison autonome",
@@ -16696,7 +16786,7 @@
   "fr": "DISPONIBILITÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:943"
+  "where": "apps/web/components/planning-pages.tsx:953"
  },
  "Availability (breakdowns · changeovers)": {
   "fr": "",
@@ -16900,7 +16990,7 @@
   "fr": "Revenir aux valeurs par défaut",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:974"
+  "where": "apps/web/components/planning-pages.tsx:984"
  },
  "Back to home": {
   "fr": "",
@@ -16996,7 +17086,7 @@
   "fr": "Carnet",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:731 apps/web/components/studio-model-lpm.ts:118 apps/web/components/studio-model.ts:609",
+  "where": "apps/web/components/planning-pages.tsx:741 apps/web/components/studio-model-lpm.ts:118 apps/web/components/studio-model.ts:609",
   "note": "check: may be a value (Kanban column)"
  },
  "Backlog Item": {
@@ -17107,7 +17197,7 @@
   "fr": "Bande passante pour diffuser la position du véhicule vers l’application mobile",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:342"
+  "where": "apps/web/components/planning-pages.tsx:352"
  },
  "Bangalore": {
   "fr": "",
@@ -17591,7 +17681,7 @@
   "fr": "HYPOTHÈSE DE BÉNÉFICE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:508 apps/web/components/planning-pages.tsx:510"
+  "where": "apps/web/components/planning-pages.tsx:518 apps/web/components/planning-pages.tsx:520"
  },
  "Benefit hypothesis:": {
   "fr": "Hypothèse de bénéfice :",
@@ -17622,6 +17712,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/activity-editor.tsx:155"
+ },
+ "Best fit": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:118"
  },
  "Bet": {
   "fr": "",
@@ -17669,7 +17765,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/[tool]/page.tsx:28 apps/web/app/compare/page.tsx:22 apps/web/lib/public.ts:130"
+  "where": "apps/web/app/compare/[tool]/page.tsx:28 apps/web/components/compare-tool.tsx:46 apps/web/lib/public.ts:130"
  },
  "Bid": {
   "fr": "Mise",
@@ -17713,7 +17809,7 @@
   "fr": "Cartes et boutons plus grands pour un écran de salle",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:395"
+  "where": "apps/web/components/lane-board.tsx:399"
  },
  "BigPicture is the better pick when project portfolio reporting inside Jira (Gantt, resources) matters more than the planning room itself.": {
   "fr": "",
@@ -17785,7 +17881,7 @@
   "fr": "Tableau vierge pour chaque équipe. Créez vos propres tickets.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:350"
+  "where": "apps/web/components/planning-pages.tsx:360"
  },
  "Blank window? The Flowise server must allow being shown inside other sites; the ↗ button always works.": {
   "fr": "",
@@ -17896,7 +17992,7 @@
   "fr": "Tableau copié en Markdown",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:353"
+  "where": "apps/web/components/lane-board.tsx:357"
  },
  "Board intro: how to work here": {
   "fr": "Présentation du tableau : comment travailler ici",
@@ -17932,7 +18028,7 @@
   "fr": "Outils du tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:562"
+  "where": "apps/web/components/lane-board.tsx:566"
  },
  "Boards": {
   "fr": "",
@@ -18082,7 +18178,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:28"
+  "where": "apps/web/app/insights/page.tsx:35"
  },
  "Boundaries": {
   "fr": "",
@@ -18706,7 +18802,7 @@
   "fr": "Créer l’écran pour",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:353",
+  "where": "apps/web/components/planning-pages.tsx:363",
   "note": "prefix concatenated with a feature name in code"
  },
  "Build the strongest case against your own idea — then refute it.": {
@@ -19044,7 +19140,7 @@
   "fr": "Résultats d’affaires",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:721 packages/core/src/canvases.ts:166"
+  "where": "apps/web/components/planning-pages.tsx:731 packages/core/src/canvases.ts:166"
  },
  "Business Outcomes:": {
   "fr": "Résultats d’affaires :",
@@ -19111,7 +19207,7 @@
   "fr": "Les responsables d’affaires attribuent une BV de 1 à 10 à chaque objectif",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:796"
+  "where": "apps/web/components/planning-pages.tsx:806"
  },
  "Business Owners set planned value at PI planning and score actual value at the system demo. Achievement is actual over planned: uncommitted objectives add to the actual, never to the plan.": {
   "fr": "",
@@ -19377,7 +19473,7 @@
   "fr": "Calculer la capacité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:931"
+  "where": "apps/web/components/planning-pages.tsx:941"
  },
  "Calculate from data": {
   "fr": "",
@@ -19449,7 +19545,7 @@
   "fr": "Formation du centre d’appels",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:345"
+  "where": "apps/web/components/planning-pages.tsx:355"
  },
  "Call to action": {
   "fr": "Appel à l’action",
@@ -19462,6 +19558,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-views.tsx:165"
+ },
+ "Cameras": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:17"
  },
  "Can be addressed over time": {
   "fr": "",
@@ -19486,6 +19588,18 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/lib/rooms.ts:20"
+ },
+ "Can I pin milestones and releases?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:173"
+ },
+ "Can I see what funding bought?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:183"
  },
  "Can I use my own boards?": {
   "fr": "",
@@ -19626,6 +19740,12 @@
   "phase": "2",
   "where": "apps/web/app/coverage/page.tsx:39"
  },
+ "Capabilities and enablers sequenced over six Planning Intervals, with the releases and external milestones that pin them.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:23"
+ },
  "Capabilities from a side-by-side evaluation of PI planning dashboard tools and each vendor&apos;s public pages. Products change; check each vendor for its current features. Product names are trademarks of their owners.": {
   "fr": "",
   "status": "new",
@@ -19642,7 +19762,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/page.tsx:18"
+  "where": "apps/web/app/compare/page.tsx:20"
  },
  "Capabilities with state": {
   "fr": "",
@@ -19654,21 +19774,21 @@
   "fr": "Capacité (capability)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/ado-bar.tsx:24 apps/web/components/planning-pages.tsx:318 apps/web/components/planning-pages.tsx:1025",
+  "where": "apps/web/components/ado-bar.tsx:24 apps/web/components/planning-pages.tsx:328 apps/web/components/planning-pages.tsx:1035",
   "note": "glossary form; check fit in a short label"
  },
  "CAPABILITY": {
   "fr": "CAPACITÉ (CAPABILITY)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:600 apps/web/components/planning-pages.tsx:732 apps/web/components/planning-views.tsx:377",
+  "where": "apps/web/components/planning-pages.tsx:610 apps/web/components/planning-pages.tsx:742 apps/web/components/planning-views.tsx:377",
   "note": "glossary form; long for a card-type chip"
  },
  "CAPABILITY · BENEFIT HYPOTHESIS": {
   "fr": "CAPACITÉ (CAPABILITY) · HYPOTHÈSE DE BÉNÉFICE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:698"
+  "where": "apps/web/components/planning-pages.tsx:708"
  },
  "Capability analysis": {
   "fr": "",
@@ -20831,7 +20951,7 @@
   "fr": "Abandon au paiement sous 20 %",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:249"
+  "where": "apps/web/components/planning-pages.tsx:259"
  },
  "Checkout latency budget": {
   "fr": "",
@@ -20927,7 +21047,7 @@
   "fr": "ENFANTS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:706"
+  "where": "apps/web/components/planning-pages.tsx:716"
  },
  "CHK": {
   "fr": "",
@@ -21197,7 +21317,7 @@
   "fr": "Attrition sous 3 %",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:247"
+  "where": "apps/web/components/planning-pages.tsx:257"
  },
  "Circumstances": {
   "fr": "Circonstances",
@@ -21373,13 +21493,13 @@
   "fr": "SALLE DE LA FORMATION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:918"
+  "where": "apps/web/components/planning-pages.tsx:928"
  },
  "CLASS SIMULATION": {
   "fr": "SIMULATION DE FORMATION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1019"
+  "where": "apps/web/components/planning-pages.tsx:1029"
  },
  "Classes": {
   "fr": "Formations",
@@ -21481,7 +21601,7 @@
   "fr": "Effacer",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/ai/[id]/page.tsx:91 apps/web/components/planning-pages.tsx:999 apps/web/components/planning-views.tsx:550"
+  "where": "apps/web/app/(app)/ai/[id]/page.tsx:91 apps/web/components/planning-pages.tsx:1009 apps/web/components/planning-views.tsx:550"
  },
  "Clear all tables’ bids": {
   "fr": "Effacer les enchères de toutes les tables",
@@ -21505,7 +21625,7 @@
   "fr": "Effacer l’encre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:574"
+  "where": "apps/web/components/lane-board.tsx:578"
  },
  "Clear my answers": {
   "fr": "Effacer mes réponses",
@@ -21691,7 +21811,7 @@
   "fr": "Cliquez sur un récit, puis sur une carte.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1036"
+  "where": "apps/web/components/planning-pages.tsx:1046"
  },
  "Click a team's name to set its capacity: typed in, from members, or from velocity.": {
   "fr": "",
@@ -21877,7 +21997,7 @@
   "fr": "Fermer le calculateur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:931"
+  "where": "apps/web/components/planning-pages.tsx:941"
  },
  "Close help": {
   "fr": "",
@@ -22344,7 +22464,7 @@
   "fr": "ENGAGÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:180 apps/web/components/planning-pages.tsx:772 apps/web/components/planning-views.tsx:438",
+  "where": "apps/web/components/planning-pages.tsx:184 apps/web/components/planning-pages.tsx:782 apps/web/components/planning-views.tsx:438",
   "note": "check: may be a value; gender assumes « objectif »"
  },
  "committed ·": {
@@ -22369,7 +22489,7 @@
   "fr": "Objectif engagé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:644"
+  "where": "apps/web/components/planning-pages.tsx:654"
  },
  "Committed or uncommitted": {
   "fr": "Engagé ou non engagé",
@@ -22515,7 +22635,7 @@
   "fr": "Comparer",
   "status": "draft",
   "phase": "3",
-  "where": "apps/web/app/compare/[tool]/page.tsx:33 apps/web/app/compare/page.tsx:16 apps/web/components/popm-boards.tsx:1337"
+  "where": "apps/web/app/compare/[tool]/page.tsx:33 apps/web/app/compare/page.tsx:18 apps/web/components/popm-boards.tsx:1337"
  },
  "Compare all plans": {
   "fr": "",
@@ -22593,7 +22713,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/compare-tool.tsx:72"
+  "where": "apps/web/components/compare-tool.tsx:66"
  },
  "Competency": {
   "fr": "Compétence",
@@ -22746,7 +22866,7 @@
   "fr": "Conformité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:497 apps/web/components/planning-pages.tsx:709 packages/core/src/ainative.ts:290",
+  "where": "apps/web/app/(app)/value-streams/page.tsx:497 apps/web/components/planning-pages.tsx:719 packages/core/src/ainative.ts:290",
   "note": "check: may be a value"
  },
  "Compliance multiplying": {
@@ -23114,7 +23234,7 @@
   "fr": "Connecté : les modifications des autres équipes apparaissent dès leur enregistrement.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:917"
+  "where": "apps/web/components/planning-pages.tsx:927"
  },
  "Connection": {
   "fr": "",
@@ -23638,7 +23758,7 @@
   "fr": "Développement maîtrisé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:816"
+  "where": "apps/web/components/planning-pages.tsx:826"
  },
  "Controlled steps": {
   "fr": "",
@@ -23758,7 +23878,7 @@
   "fr": "Copier en texte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:401"
+  "where": "apps/web/components/lane-board.tsx:405"
  },
  "Copy backlog": {
   "fr": "Copier le carnet",
@@ -23782,7 +23902,7 @@
   "fr": "La copie est bloquée dans ce navigateur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:355"
+  "where": "apps/web/components/lane-board.tsx:359"
  },
  "Copy it now; it is not shown again.": {
   "fr": "",
@@ -24131,7 +24251,7 @@
   "fr": "Impossible d’enregistrer ce déplacement.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:195"
+  "where": "apps/web/components/lane-board.tsx:199"
  },
  "Could not start the class": {
   "fr": "Impossible de démarrer la formation",
@@ -24209,7 +24329,7 @@
   "fr": "COMPTÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:943",
+  "where": "apps/web/components/planning-pages.tsx:953",
   "note": "unclear what 'COUNTS' means (counted toward capacity?)"
  },
  "Counts connections and finds the most connected idea": {
@@ -24661,13 +24781,19 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:16"
+  "where": "apps/web/app/insights/page.tsx:18"
  },
  "CRM, finance, surveys": {
   "fr": "CRM, finance, enquêtes",
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/site-nav.tsx:48"
+ },
+ "CRM, finance, the learning platform, survey vendors and Jira, by CSV today and scheduled connectors on request. Epics from the roadmap link to the objective they serve, so unfunded work and unfunded objectives both show.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:184"
  },
  "CRM, provisioning and help desk": {
   "fr": "",
@@ -24826,7 +24952,7 @@
   "fr": "alternative actuelle",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Current condition": {
   "fr": "",
@@ -25319,7 +25445,7 @@
   "fr": "Réduire de 40 % les transferts manuels",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:248"
+  "where": "apps/web/components/planning-pages.tsx:258"
  },
  "Cut pick-and-pack cost on promoted baskets": {
   "fr": "",
@@ -25433,7 +25559,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/(app)/dashboards/page.tsx:74 apps/web/app/insights/page.tsx:22 apps/web/components/embed-bar.tsx:15"
+  "where": "apps/web/app/(app)/dashboards/page.tsx:74 apps/web/app/insights/page.tsx:29 apps/web/components/embed-bar.tsx:15"
  },
  "Dashboards · OKRs & KPIs": {
   "fr": "",
@@ -25445,7 +25571,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:26"
+  "where": "apps/web/app/insights/page.tsx:33"
  },
  "DASHBOARDS · REPORTING": {
   "fr": "",
@@ -25469,7 +25595,7 @@
   "fr": "Tableaux de bord en ligne pour tous les ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:250"
+  "where": "apps/web/components/planning-pages.tsx:260"
  },
  "Data": {
   "fr": "",
@@ -25748,7 +25874,7 @@
   "fr": "déc.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "Decelerate and brake": {
   "fr": "Décélérer et freiner",
@@ -26492,13 +26618,13 @@
   "fr": "Spike de livraison",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:49 apps/web/components/planning-pages.tsx:252 apps/web/components/planning-pages.tsx:254"
+  "where": "apps/web/components/planning-pages.tsx:49 apps/web/components/planning-pages.tsx:262 apps/web/components/planning-pages.tsx:264"
  },
  "Delivery tests": {
   "fr": "Tests de livraison",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:347"
+  "where": "apps/web/components/planning-pages.tsx:357"
  },
  "Delivery time continually sent": {
   "fr": "Heure de livraison envoyée en continu",
@@ -26644,7 +26770,7 @@
   "fr": "DÉPENDANCE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:600 apps/web/components/planning-pages.tsx:698 apps/web/components/planning-pages.tsx:871"
+  "where": "apps/web/components/planning-pages.tsx:610 apps/web/components/planning-pages.tsx:708 apps/web/components/planning-pages.tsx:881"
  },
  "Dependency & risk log": {
   "fr": "Registre des dépendances et des risques",
@@ -26916,7 +27042,7 @@
   "fr": "Détails",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/app/(app)/users/page.tsx:180 apps/web/components/popm-boards.tsx:546"
+  "where": "apps/web/app/(app)/users/page.tsx:180 apps/web/components/compare-tool.tsx:187 apps/web/components/popm-boards.tsx:546"
  },
  "Details (optional): are there any specific requirements?": {
   "fr": "Détails (facultatif) : y a-t-il des exigences particulières?",
@@ -27055,7 +27181,7 @@
   "fr": "Développeurs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:314 apps/web/components/studio-model-lsa.ts:239"
+  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:239"
  },
  "Developing a Transformation Strategy": {
   "fr": "Élaborer une stratégie de transformation",
@@ -28068,6 +28194,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/ai-native-arts.ts:316"
  },
+ "Does the roadmap connect to Jira or Azure DevOps?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:174"
+ },
  "Does the work every day. He knows where agents search for answers and where human review could become a reflex click.": {
   "fr": "",
   "status": "new",
@@ -28102,7 +28234,7 @@
   "fr": "En cours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:321 apps/web/components/planning-pages.tsx:731 apps/web/components/studio-views.tsx:235",
+  "where": "apps/web/components/landing.tsx:321 apps/web/components/planning-pages.tsx:741 apps/web/components/studio-views.tsx:235",
   "note": "check: may be a value (board column)"
  },
  "Doing · WIP 3": {
@@ -28133,7 +28265,7 @@
   "fr": "TERMINÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:506 apps/web/components/studio-views-agenda.tsx:23",
+  "where": "apps/web/components/lane-board.tsx:510 apps/web/components/studio-views-agenda.tsx:23",
   "note": "check: may be a value"
  },
  "Done (meets the Definition of Done)": {
@@ -28567,7 +28699,7 @@
   "fr": "Glissez sur un wagon",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:672"
+  "where": "apps/web/components/planning-pages.tsx:682"
  },
  "Drag or tap to the other end": {
   "fr": "Faites glisser ou touchez l’autre extrémité",
@@ -28615,8 +28747,14 @@
   "fr": "Dessinez la",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-views.tsx:18",
+  "where": "apps/web/app/roadmaps/page.tsx:41 apps/web/components/planning-views.tsx:18",
   "note": "sentence fragment joined with other text in JSX; check the assembled sentence"
+ },
+ "Draw the forecast, not a promise: a portfolio roadmap over one to three years, a solution roadmap over six PIs and a PI roadmap over three, with milestones, releases, committed versus forecast work and an outcome-driven view. Free to start, open source.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:9"
  },
  "Draw the rings, from outside in: suppliers, internal systems, people (10 min).": {
   "fr": "",
@@ -28646,7 +28784,7 @@
   "fr": "Augmenter les taux de conversion",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:249 apps/web/components/planning-pages.tsx:334"
+  "where": "apps/web/components/planning-pages.tsx:259 apps/web/components/planning-pages.tsx:344"
  },
  "Driver": {
   "fr": "",
@@ -29666,7 +29804,7 @@
   "fr": "Vide",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:427"
+  "where": "apps/web/components/lane-board.tsx:431"
  },
  "Empty stack. Deal the first card below.": {
   "fr": "Pile vide. Distribuez la première carte ci-dessous.",
@@ -29690,7 +29828,7 @@
   "fr": "Trains vides",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:350"
+  "where": "apps/web/components/planning-pages.tsx:360"
  },
  "Empty: every feature is with a team.": {
   "fr": "Vide : chaque fonctionnalité est attribuée à une équipe.",
@@ -29756,14 +29894,14 @@
   "fr": "Enabler",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/portfolio/vision/page.tsx:313 apps/web/components/canvas-editor.tsx:21 apps/web/components/planning-pages.tsx:26",
+  "where": "apps/web/app/(app)/portfolio/vision/page.tsx:313 apps/web/app/roadmaps/page.tsx:67 apps/web/components/canvas-editor.tsx:21",
   "note": "glossary keeps Enabler in English"
  },
  "ENABLER": {
   "fr": "ENABLER",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:600 apps/web/components/planning-pages.tsx:695 apps/web/components/planning-pages.tsx:1032"
+  "where": "apps/web/components/planning-pages.tsx:610 apps/web/components/planning-pages.tsx:705 apps/web/components/planning-pages.tsx:1042"
  },
  "ENABLER (ANY LEVEL)": {
   "fr": "ENABLER (TOUT NIVEAU)",
@@ -29877,7 +30015,7 @@
   "fr": "Récit enabler",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:724 packages/core/src/kanban.ts:82 packages/core/src/templates.ts:95"
+  "where": "apps/web/components/planning-pages.tsx:734 packages/core/src/kanban.ts:82 packages/core/src/templates.ts:95"
  },
  "Enablers": {
   "fr": "Enablers",
@@ -30225,7 +30363,7 @@
   "fr": "ÉPOPÉE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:600 apps/web/components/planning-pages.tsx:604 apps/web/components/planning-pages.tsx:699"
+  "where": "apps/web/components/planning-pages.tsx:610 apps/web/components/planning-pages.tsx:614 apps/web/components/planning-pages.tsx:709"
  },
  "EPIC · GROW THE BUSINESS": {
   "fr": "ÉPOPÉE · DÉVELOPPER L’ENTREPRISE",
@@ -30237,19 +30375,19 @@
   "fr": "ÉPOPÉE · ÉNONCÉ D’HYPOTHÈSE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:698"
+  "where": "apps/web/components/planning-pages.tsx:708"
  },
  "Epic / capability": {
   "fr": "Épopée / capacité (capability)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1028"
+  "where": "apps/web/components/planning-pages.tsx:1038"
  },
  "EPIC / CAPABILITY": {
   "fr": "ÉPOPÉE / CAPACITÉ (CAPABILITY)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:699"
+  "where": "apps/web/components/planning-pages.tsx:709"
  },
  "Epic / Lean business case": {
   "fr": "",
@@ -30370,7 +30508,7 @@
   "fr": "Responsable d’épopée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:719 packages/core/src/canvases.ts:164 packages/core/src/canvases.ts:177"
+  "where": "apps/web/components/planning-pages.tsx:729 packages/core/src/canvases.ts:164 packages/core/src/canvases.ts:177"
  },
  "Epic Owner": {
   "fr": "Responsable d’épopée",
@@ -30438,11 +30576,23 @@
   "phase": "2",
   "where": "apps/web/app/(app)/portfolio/vision/page.tsx:116"
  },
+ "Epics and enablers across years, in the coarse grain a forecast deserves. Certainty fades from quarters to half years to years, and the board shows it.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:22"
+ },
  "Epics and enablers, from an idea to a funded, measured bet.": {
   "fr": "",
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/coverage/page.tsx:27"
+ },
+ "Epics and features come from the same collection the PI planning board and portfolio Kanban use, and that collection syncs two ways with Jira and Azure DevOps on the Trainer and Academy plans.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:174"
  },
  "Epics and the Portfolio Kanban": {
   "fr": "",
@@ -30557,7 +30707,7 @@
   "fr": "ERREUR",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:102 apps/web/components/planning-pages.tsx:269 apps/web/components/planning-pages.tsx:483"
+  "where": "apps/web/components/planning-pages.tsx:102 apps/web/components/planning-pages.tsx:279 apps/web/components/planning-pages.tsx:493"
  },
  "ERROR 404 · PAGE NOT FOUND": {
   "fr": "",
@@ -30972,7 +31122,7 @@
   "fr": "Chaque épopée soutient un objectif",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:290"
+  "where": "apps/web/components/planning-pages.tsx:300"
  },
  "Every exercise keeps one copy per team; each student works on their team&apos;s copy and the trainer switches between them on the board. New students join the smallest team.": {
   "fr": "Chaque exercice garde une copie par équipe; chaque participant travaille sur la copie de son équipe et le formateur passe de l’une à l’autre sur le tableau. Les nouveaux participants rejoignent la plus petite équipe.",
@@ -31063,13 +31213,13 @@
   "fr": "Chaque objectif a une valeur d’affaires",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:594"
+  "where": "apps/web/components/planning-pages.tsx:604"
  },
  "Every objective shows its key results with progress from baseline to target. Drag a key result to another objective to realign it.": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:13"
+  "where": "apps/web/app/insights/page.tsx:15"
  },
  "Every paid plan starts with a": {
   "fr": "",
@@ -31081,13 +31231,13 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:187"
+  "where": "apps/web/lib/public.ts:207"
  },
  "Every paid plan starts with a free 30-day trial, then month by month; yearly is a switch after the first paid month. The first paid month carries a 30-day money-back guarantee the customer claims from Plan & billing: the charge is refunded, the subscription ends, the workspace stays on the free plan with everything kept. Each customer gets a workspace of their own.": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:203"
+  "where": "apps/web/lib/public.ts:223"
  },
  "Every PI outcome has contributing team outcomes, every outcome has a measure, every team has voted, and nothing is left unanswered.": {
   "fr": "",
@@ -31124,7 +31274,7 @@
   "fr": "Chaque risque est traité ROAM",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:594",
+  "where": "apps/web/components/planning-pages.tsx:604",
   "note": "'ROAMed' rendered as 'traité ROAM'; used consistently"
  },
  "Every row needs a type, a treatment (Accept · Mitigate · Transfer) and **an owner with a name.** The risks nobody names are the risks nobody owns.": {
@@ -31161,13 +31311,13 @@
   "fr": "Chaque récit est sur un wagon",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:594"
+  "where": "apps/web/components/planning-pages.tsx:604"
  },
  "Every story is sized": {
   "fr": "Chaque récit est estimé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:594"
+  "where": "apps/web/components/planning-pages.tsx:604"
  },
  "Every team gets its own train. Every exercise runs on all of them at once, and you can hop between teams or watch the whole yard.": {
   "fr": "Chaque équipe a son propre train. Chaque exercice s’exécute sur tous à la fois, et vous pouvez passer d’une équipe à l’autre ou observer toute la gare de triage.",
@@ -31294,7 +31444,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/compare-tool.tsx:40"
+  "where": "apps/web/components/compare-tool.tsx:42"
  },
  "Everything that has to be true before PI planning: readiness checks, the ART backlog ranked by WSJF, risks with ROAM, and the launch canvases.": {
   "fr": "",
@@ -31916,7 +32066,7 @@
   "fr": "Exploration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:709 apps/web/components/studio-model.ts:682 apps/web/components/studio-model.ts:701",
+  "where": "apps/web/components/planning-pages.tsx:719 apps/web/components/studio-model.ts:682 apps/web/components/studio-model.ts:701",
   "note": "check: may be a value"
  },
  "Exploration enabler": {
@@ -32091,7 +32241,7 @@
   "fr": "Exposer l’API pour",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:353",
+  "where": "apps/web/components/planning-pages.tsx:363",
   "note": "prefix concatenated with a feature name in code"
  },
  "Extend loan terms": {
@@ -32392,7 +32542,7 @@
   "fr": "FONCTIONNALITÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:600 apps/web/components/planning-pages.tsx:699 apps/web/components/planning-pages.tsx:732"
+  "where": "apps/web/components/planning-pages.tsx:610 apps/web/components/planning-pages.tsx:709 apps/web/components/planning-pages.tsx:742"
  },
  "Feature · example": {
   "fr": "Fonctionnalité · exemple",
@@ -32404,7 +32554,7 @@
   "fr": "FONCTIONNALITÉ · HYPOTHÈSE, OBJECTIFS, LIEN D’ÉPOPÉE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:698"
+  "where": "apps/web/components/planning-pages.tsx:708"
  },
  "Feature {0} of at least three": {
   "fr": "Fonctionnalité {0} sur au moins trois",
@@ -32646,7 +32796,7 @@
   "fr": "fonctionnalités sur le tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:901"
+  "where": "apps/web/components/planning-pages.tsx:911"
  },
  "Features per iteration": {
   "fr": "",
@@ -32712,7 +32862,7 @@
   "fr": "févr.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "Feedback": {
   "fr": "Rétroaction",
@@ -32803,6 +32953,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/card-types/page.tsx:93"
+ },
+ "Field test": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:20"
  },
  "Field type": {
   "fr": "",
@@ -33338,7 +33494,7 @@
  },
  "fit equally well.": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:106"
  },
@@ -33362,7 +33518,7 @@
  },
  "fits best": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:108"
  },
@@ -33480,6 +33636,12 @@
   "status": "draft",
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:1120"
+ },
+ "Flat price, not per person": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:38"
  },
  "Fleet Management": {
   "fr": "Gestion de flotte",
@@ -33801,7 +33963,7 @@
   "fr": "Suivre l’itinéraire",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:41 apps/web/components/planning-pages.tsx:252 apps/web/components/planning-pages.tsx:254"
+  "where": "apps/web/app/roadmaps/page.tsx:16 apps/web/components/planning-pages.tsx:41 apps/web/components/planning-pages.tsx:262"
  },
  "Follow the link from your trainer to SAFe CoFund and join your group’s table (or use the table below).": {
   "fr": "Suivez le lien fourni par votre formateur vers SAFe CoFund et joignez-vous à la table de votre groupe (ou utilisez le tableau ci-dessous).",
@@ -33861,13 +34023,13 @@
   "fr": "Pour",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:720 apps/web/components/popm-boards.tsx:2857 apps/web/components/popm-boards.tsx:2873"
+  "where": "apps/web/components/planning-pages.tsx:730 apps/web/components/popm-boards.tsx:2857 apps/web/components/popm-boards.tsx:2873"
  },
  "FOR": {
   "fr": "POUR",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "For … who …": {
   "fr": "",
@@ -33939,7 +34101,7 @@
   "fr": "Pour chaque membre à temps plein de l’équipe Agile contribuant au développement de la solution, attribuez à l’équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:936",
+  "where": "apps/web/components/planning-pages.tsx:946",
   "note": "sentence fragment joined with other text in JSX; check the assembled sentence"
  },
  "For every material concern, state:": {
@@ -34036,7 +34198,7 @@
   "fr": "Prévision",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/ai/[id]/page.tsx:198 apps/web/components/planning-views.tsx:142 apps/web/components/popm-boards.tsx:2139"
+  "where": "apps/web/app/(app)/ai/[id]/page.tsx:198 apps/web/app/roadmaps/page.tsx:67 apps/web/components/planning-views.tsx:142"
  },
  "Forecast accuracy (planned/actual)": {
   "fr": "Exactitude des prévisions (prévu/réel)",
@@ -34048,7 +34210,7 @@
   "fr": "Précision des prévisions portée à 85 %",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:250"
+  "where": "apps/web/components/planning-pages.tsx:260"
  },
  "Forecast in half years": {
   "fr": "Prévision par semestres",
@@ -34072,7 +34234,7 @@
   "fr": "prévision.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-views.tsx:18",
+  "where": "apps/web/app/roadmaps/page.tsx:41 apps/web/components/planning-views.tsx:18",
   "note": "sentence fragment joined with other text in JSX; check the assembled sentence"
  },
  "Forecasted costs": {
@@ -34412,7 +34574,7 @@
   "fr": "Gare de triage",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:585 apps/web/components/planning-pages.tsx:740",
+  "where": "apps/web/components/planning-pages.tsx:595 apps/web/components/planning-pages.tsx:750",
   "note": "'freight yard' metaphor rendered as gare de triage (echoes Trainyard); used consistently"
  },
  "FREIGHT YARD · UNPLANNED": {
@@ -34667,7 +34829,7 @@
   "fr": "Caméra avant",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:348"
+  "where": "apps/web/components/planning-pages.tsx:358"
  },
  "Frontiers in AI": {
   "fr": "",
@@ -34890,14 +35052,14 @@
   "fr": "Entonnoir",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/planning-pages.tsx:731 apps/web/components/planning-pages.tsx:731",
+  "where": "apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/planning-pages.tsx:741 apps/web/components/planning-pages.tsx:741",
   "note": "Portfolio Kanban state; check: may be a value"
  },
  "Funnel entry date": {
   "fr": "Date d’entrée dans l’entonnoir",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:719 packages/core/src/canvases.ts:164 packages/core/src/canvases.ts:177"
+  "where": "apps/web/components/planning-pages.tsx:729 packages/core/src/canvases.ts:164 packages/core/src/canvases.ts:177"
  },
  "Funnel Entry Date": {
   "fr": "Date d’entrée dans l’entonnoir",
@@ -35253,7 +35415,7 @@
   "fr": "Étant donné … Lorsque … Alors …",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:507 apps/web/components/planning-pages.tsx:508 apps/web/components/planning-pages.tsx:510"
+  "where": "apps/web/components/planning-pages.tsx:517 apps/web/components/planning-pages.tsx:518 apps/web/components/planning-pages.tsx:520"
  },
  "Given two stops, return distance and ETA using the road graph.": {
   "fr": "Pour deux arrêts donnés, renvoyer la distance et l’heure d’arrivée estimée à l’aide du graphe routier.",
@@ -35313,7 +35475,7 @@
   "fr": "glow .7s 3",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:612 apps/web/components/planning-pages.tsx:866",
+  "where": "apps/web/components/planning-pages.tsx:622 apps/web/components/planning-pages.tsx:876",
   "note": "not UI text"
  },
  "Glow + Grow Share-out": {
@@ -35494,7 +35656,7 @@
   "fr": "GPS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:40 apps/web/components/planning-pages.tsx:252 apps/web/components/planning-pages.tsx:254"
+  "where": "apps/web/app/roadmaps/page.tsx:16 apps/web/components/planning-pages.tsx:40 apps/web/components/planning-pages.tsx:262"
  },
  "GPS delivery location": {
   "fr": "Lieu de livraison GPS",
@@ -35506,13 +35668,13 @@
   "fr": "Expertise GPS pour calculer les heures d’arrivée et les temps de trajet",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:342"
+  "where": "apps/web/components/planning-pages.tsx:352"
  },
  "GPS integration": {
   "fr": "Intégration GPS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:347"
+  "where": "apps/web/components/planning-pages.tsx:357"
  },
  "GPU quota for fraud model retraining not approved": {
   "fr": "",
@@ -35804,7 +35966,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:67 apps/web/components/landing.tsx:357"
+  "where": "apps/web/app/insights/page.tsx:74 apps/web/components/landing.tsx:357"
  },
  "Grow the challenge community": {
   "fr": "",
@@ -36443,6 +36605,12 @@
   "phase": "2",
   "where": "apps/web/components/bright.tsx:334 apps/web/components/bright.tsx:359"
  },
+ "Hide": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:187"
+ },
  "Hide check": {
   "fr": "Masquer la vérification",
   "status": "draft",
@@ -36465,7 +36633,7 @@
   "fr": "Élevé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:255 apps/web/components/popm-boards.tsx:713 apps/web/components/studio-model-lab.ts:12",
+  "where": "apps/web/components/planning-pages.tsx:265 apps/web/components/popm-boards.tsx:713 apps/web/components/studio-model-lab.ts:12",
   "note": "check: may be a value; gender depends on the noun it qualifies"
  },
  "high (sampled 10%)": {
@@ -36688,7 +36856,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:174"
+  "where": "apps/web/lib/public.ts:194"
  },
  "Hosted by us or on your servers": {
   "fr": "",
@@ -36718,7 +36886,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/[tool]/page.tsx:25 apps/web/app/compare/page.tsx:22 apps/web/lib/public.ts:130"
+  "where": "apps/web/app/compare/[tool]/page.tsx:25 apps/web/components/compare-tool.tsx:46 apps/web/lib/public.ts:130"
  },
  "HOSTING": {
   "fr": "",
@@ -37092,6 +37260,12 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:156"
  },
+ "How does the weekly check-in work?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:182"
+ },
  "How effectively do the town hall meetings—and the leaders who lead them—communicate the workforce’s role in the transformation?": {
   "fr": "Dans quelle mesure les assemblées du personnel, et les dirigeants qui les animent, communiquent-elles efficacement le rôle des employés dans la transformation?",
   "status": "draft",
@@ -37133,6 +37307,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc-lab.ts:147"
+ },
+ "How is the objective score calculated?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:181"
  },
  "How is your value proposition as a change leader helping this organization move forward?": {
   "fr": "En quoi votre proposition de valeur comme leader du changement aide-t-elle cette organisation à avancer?",
@@ -37624,7 +37804,7 @@
   "fr": "Énorme",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:906"
+  "where": "apps/web/components/planning-pages.tsx:916"
  },
  "Human + AI Comparison": {
   "fr": "",
@@ -37762,7 +37942,7 @@
   "fr": "JE VEUX",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:507"
+  "where": "apps/web/components/planning-pages.tsx:517"
  },
  "I want to improve…": {
   "fr": "Je veux améliorer…",
@@ -38045,7 +38225,7 @@
   "fr": "s arrivent",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:866",
+  "where": "apps/web/components/planning-pages.tsx:876",
   "note": "word-ending fragment of 'stor'+'ies land'; French needs 'récit'+this; code must change the stem too"
  },
  "If a payment fails and isn&apos;t fixed, or a subscription ends, the workspace is frozen: you can still read and export everything, but not make changes, until a plan is active again.": {
@@ -38336,7 +38516,7 @@
   "fr": "Mettre en place un mode de livraison entièrement fonctionnel",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:345"
+  "where": "apps/web/components/planning-pages.tsx:355"
  },
  "Implementation roadmap · LACE": {
   "fr": "Feuille de route de mise en œuvre · LACE",
@@ -38360,7 +38540,7 @@
   "fr": "Mise en œuvre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/planning-pages.tsx:731 apps/web/components/planning-pages.tsx:731",
+  "where": "apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/planning-pages.tsx:741 apps/web/components/planning-pages.tsx:741",
   "note": "Portfolio Kanban state; check: may be a value"
  },
  "Implementing · MVP": {
@@ -38830,7 +39010,7 @@
  },
  "in full": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:120"
  },
@@ -38904,7 +39084,7 @@
   "fr": "En cours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/ai/[id]/page.tsx:278 apps/web/components/planning-pages.tsx:749 apps/web/components/value-max.tsx:158",
+  "where": "apps/web/app/(app)/ai/[id]/page.tsx:278 apps/web/components/planning-pages.tsx:759 apps/web/components/value-max.tsx:158",
   "note": "check: may be a value"
  },
  "In Progress": {
@@ -39009,7 +39189,7 @@
   "fr": "Dans le carnet de l’ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:745"
+  "where": "apps/web/components/planning-pages.tsx:755"
  },
  "in the data warehouse": {
   "fr": "",
@@ -39069,13 +39249,13 @@
   "fr": "dans la bande cible",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:816 apps/web/components/planning-pages.tsx:835"
+  "where": "apps/web/components/planning-pages.tsx:826 apps/web/components/planning-pages.tsx:845"
  },
  "In the yard": {
   "fr": "En gare de triage",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:706"
+  "where": "apps/web/components/planning-pages.tsx:716"
  },
  "in this quarter": {
   "fr": "",
@@ -39388,7 +39568,7 @@
   "fr": "Augmenter la satisfaction client",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:247 apps/web/components/planning-pages.tsx:334"
+  "where": "apps/web/components/planning-pages.tsx:257 apps/web/components/planning-pages.tsx:344"
  },
  "Increase diabetic/heart-health household diet-swap completion from 15% to": {
   "fr": "",
@@ -39700,7 +39880,7 @@
   "fr": "Infrastructure",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:709 apps/web/components/value-max.tsx:21",
+  "where": "apps/web/components/planning-pages.tsx:719 apps/web/components/value-max.tsx:21",
   "note": "check: may be a value"
  },
  "Infrastructure enabler": {
@@ -40038,7 +40218,7 @@
   "fr": "Installer les communications sur le véhicule mulet",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:348",
+  "where": "apps/web/components/planning-pages.tsx:358",
   "note": "'mule' read as test mule vehicle"
  },
  "Instant collaboration module": {
@@ -40124,7 +40304,7 @@
   "fr": "Intégrer l’analytique avancée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:250 apps/web/components/planning-pages.tsx:334"
+  "where": "apps/web/components/planning-pages.tsx:260 apps/web/components/planning-pages.tsx:344"
  },
  "Integrate carrier tracking": {
   "fr": "Intégrer le suivi du transporteur",
@@ -40178,7 +40358,7 @@
   "fr": "Intégration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/compare/[tool]/page.tsx:29 apps/web/app/compare/page.tsx:22 apps/web/components/studio-model.ts:682"
+  "where": "apps/web/app/compare/[tool]/page.tsx:29 apps/web/components/compare-tool.tsx:46 apps/web/components/studio-model.ts:682"
  },
  "INTEGRATION": {
   "fr": "",
@@ -40523,7 +40703,7 @@
   "fr": "Démo investisseurs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:888"
+  "where": "apps/web/components/planning-pages.tsx:898"
  },
  "Invite a team to share their readout (15 minutes).": {
   "fr": "Invitez une équipe à partager son compte rendu (15 minutes).",
@@ -40608,7 +40788,7 @@
   "fr": "Itération IP",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/ado-bar.tsx:25 apps/web/components/planning-pages.tsx:542 apps/web/components/studio-model-rte.ts:41"
+  "where": "apps/web/components/ado-bar.tsx:25 apps/web/components/planning-pages.tsx:552 apps/web/components/studio-model-rte.ts:41"
  },
  "IP iteration · Inspect & Adapt": {
   "fr": "",
@@ -40639,13 +40819,13 @@
   "fr": "Est un(e)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:720 packages/core/src/canvases.ts:41 packages/core/src/canvases.ts:50"
+  "where": "apps/web/components/planning-pages.tsx:730 packages/core/src/canvases.ts:41 packages/core/src/canvases.ts:50"
  },
  "IS A": {
   "fr": "EST UN(E)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Is a complementary metric needed?": {
   "fr": "Une mesure complémentaire est-elle nécessaire?",
@@ -40754,6 +40934,12 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/templates.ts:496"
+ },
+ "Is the SAFe sample safe to load?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:175"
  },
  "Is the scope (product, system, technology domains) of the planning process understood? Have we identified our value stream(s) and Agile Release Train(s)?": {
   "fr": "Le périmètre (produit, système, domaines technologiques) du processus de planification est-il compris? Avons-nous identifié nos flux de valeur et nos trains de livraison agiles?",
@@ -41205,7 +41391,7 @@
   "fr": "janv.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "Jen": {
   "fr": "",
@@ -41436,7 +41622,7 @@
   "fr": "juil.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "Jump to an exercise": {
   "fr": "Aller à un exercice",
@@ -41460,7 +41646,7 @@
   "fr": "juin",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "Just enough pre-planning": {
   "fr": "Juste assez de préplanification",
@@ -41772,7 +41958,7 @@
   "fr": "bénéfice clé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Key business result": {
   "fr": "",
@@ -41882,6 +42068,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/okr-explorer.tsx:56"
+ },
+ "Key results are grouped as on track, at risk or off track. The data proposes a status; drag a key result to what is true this week and your check-in wins until the next one.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:182"
  },
  "Key results grouped by the objective they prove.": {
   "fr": "",
@@ -42297,7 +42489,7 @@
   "fr": "Maintien dans la voie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:347"
+  "where": "apps/web/components/planning-pages.tsx:357"
  },
  "Lane name": {
   "fr": "",
@@ -42642,7 +42834,7 @@
   "fr": "Délai d’exécution de 90 à 45 jours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:248"
+  "where": "apps/web/components/planning-pages.tsx:258"
  },
  "Lead time to scale: teal is work, grey is waiting, amber the longest queue": {
   "fr": "",
@@ -42769,7 +42961,7 @@
   "fr": "Indicateurs avancés",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:721 packages/core/src/canvases.ts:167 packages/core/src/canvases.ts:180"
+  "where": "apps/web/components/planning-pages.tsx:731 packages/core/src/canvases.ts:167 packages/core/src/canvases.ts:180"
  },
  "Leading Indicators": {
   "fr": "Indicateurs avancés",
@@ -42781,7 +42973,7 @@
   "fr": "INDICATEURS AVANCÉS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Leading indicators of happier customers": {
   "fr": "Indicateurs avancés de clients plus satisfaits",
@@ -43697,7 +43889,7 @@
   "fr": "Liez-le sur le tableau des OKR",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:605"
+  "where": "apps/web/components/planning-pages.tsx:615"
  },
  "Link record": {
   "fr": "Lier un enregistrement",
@@ -43775,7 +43967,7 @@
   "fr": "Liste",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:372"
+  "where": "apps/web/components/lane-board.tsx:376"
  },
  "List approved AI tools": {
   "fr": "Dresser la liste des outils d’IA approuvés",
@@ -43854,7 +44046,7 @@
   "fr": "EN DIRECT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/bright.tsx:344 apps/web/components/planning-pages.tsx:833 apps/web/components/planning-pages.tsx:917"
+  "where": "apps/web/components/bright.tsx:344 apps/web/components/planning-pages.tsx:843 apps/web/components/planning-pages.tsx:927"
  },
  "LIVE — in the room": {
   "fr": "",
@@ -44066,7 +44258,7 @@
   "fr": "Chargé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:914 apps/web/components/planning-pages.tsx:706",
+  "where": "apps/web/app/(app)/outcomes/page.tsx:914 apps/web/components/planning-pages.tsx:716",
   "note": "check: may be a value"
  },
  "Loaded {0} rows in {1} value stream{2}. Check “requires” and “excludes” below if your list has such rules.": {
@@ -44151,7 +44343,7 @@
   "fr": "Localiser",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:170 apps/web/components/planning-views.tsx:790"
+  "where": "apps/web/components/planning-pages.tsx:174 apps/web/components/planning-views.tsx:790"
  },
  "Location": {
   "fr": "",
@@ -44163,7 +44355,7 @@
   "fr": "EMPLACEMENT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:706"
+  "where": "apps/web/components/planning-pages.tsx:716"
  },
  "Location and status": {
   "fr": "Position et état",
@@ -44320,7 +44512,7 @@
   "fr": "Faible",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:255 apps/web/components/popm-boards.tsx:713 apps/web/components/studio-model-lab.ts:12",
+  "where": "apps/web/components/planning-pages.tsx:265 apps/web/components/popm-boards.tsx:713 apps/web/components/studio-model-lab.ts:12",
   "note": "check: may be a value"
  },
  "Low demand": {
@@ -44747,7 +44939,7 @@
   "fr": "Effectuer les virages",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:42"
+  "where": "apps/web/app/roadmaps/page.tsx:16 apps/web/components/planning-pages.tsx:42"
  },
  "Make value flow without interruptions": {
   "fr": "Faire circuler la valeur sans interruption",
@@ -44923,7 +45115,7 @@
   "fr": "Coût de la licence de cartographie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:348"
+  "where": "apps/web/components/planning-pages.tsx:358"
  },
  "Map name": {
   "fr": "",
@@ -44983,13 +45175,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:81"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:81 apps/web/app/roadmaps/page.tsx:16"
  },
  "Mapping software": {
   "fr": "Logiciel de cartographie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:43 apps/web/components/planning-pages.tsx:252 apps/web/components/planning-pages.tsx:254"
+  "where": "apps/web/components/planning-pages.tsx:43 apps/web/components/planning-pages.tsx:262 apps/web/components/planning-pages.tsx:264"
  },
  "Maps onto the plan as": {
   "fr": "",
@@ -45001,7 +45193,7 @@
   "fr": "mars",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "Marco": {
   "fr": "",
@@ -45248,7 +45440,7 @@
   "fr": "mai",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "Maya": {
   "fr": "",
@@ -45476,7 +45668,7 @@
   "fr": "Moy.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:255",
+  "where": "apps/web/components/planning-pages.tsx:265",
   "note": "check: may be a value"
  },
  "Median": {
@@ -46038,7 +46230,7 @@
   "fr": "Mitigé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/board/page.tsx:34 apps/web/app/(app)/readiness/page.tsx:32 apps/web/components/planning-pages.tsx:327",
+  "where": "apps/web/app/(app)/board/page.tsx:34 apps/web/app/(app)/readiness/page.tsx:32 apps/web/components/planning-pages.tsx:337",
   "note": "ROAM status (glossary); « atténué » is more correct French; check: may be a value"
  },
  "Mitigation, owner, decision": {
@@ -46094,7 +46286,7 @@
   "fr": "Modéliser les données pour",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:353",
+  "where": "apps/web/components/planning-pages.tsx:363",
   "note": "prefix concatenated with a feature name in code; check word order"
  },
  "Model updates": {
@@ -46360,7 +46552,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/compare-tool.tsx:38"
+  "where": "apps/web/components/compare-tool.tsx:40"
  },
  "More than three obstacles": {
   "fr": "Plus de trois obstacles",
@@ -46564,7 +46756,7 @@
   "fr": "Passer en engagé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:791"
+  "where": "apps/web/components/planning-pages.tsx:801"
  },
  "Move to desirable": {
   "fr": "",
@@ -46588,7 +46780,7 @@
   "fr": "Passer en non engagé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:791"
+  "where": "apps/web/components/planning-pages.tsx:801"
  },
  "Move up": {
   "fr": "Monter",
@@ -46698,7 +46890,7 @@
   "fr": "MVP",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509 apps/web/components/studio-model-lpm.ts:429 packages/core/src/kanban.ts:58"
+  "where": "apps/web/components/planning-pages.tsx:519 apps/web/components/studio-model-lpm.ts:429 packages/core/src/kanban.ts:58"
  },
  "MVP cost": {
   "fr": "Coût du MVP",
@@ -46806,7 +46998,7 @@
   "fr": "nom de la solution",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Name of the volunteer": {
   "fr": "Nom du volontaire",
@@ -47143,7 +47335,7 @@
   "fr": "besoin ou problème",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Needed": {
   "fr": "Nécessaire",
@@ -47183,7 +47375,7 @@
  },
  "Needs": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:90"
  },
@@ -47220,7 +47412,7 @@
  },
  "needs in full": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:111"
  },
@@ -47235,13 +47427,13 @@
   "fr": "Besoin d’aide Arch. système",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:854"
+  "where": "apps/web/components/planning-pages.tsx:864"
  },
  "Needs UX help": {
   "fr": "Besoin d’aide UX",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:854"
+  "where": "apps/web/components/planning-pages.tsx:864"
  },
  "Needs UX Help": {
   "fr": "Besoin d’aide UX",
@@ -47357,7 +47549,7 @@
   "fr": "Nouveau résultat de l’ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:196"
+  "where": "apps/web/components/planning-pages.tsx:200"
  },
  "New blank whiteboard": {
   "fr": "",
@@ -47393,7 +47585,7 @@
   "fr": "Nouvelle carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:159 apps/web/components/planning-pages.tsx:212 apps/web/components/planning-pages.tsx:213"
+  "where": "apps/web/components/planning-pages.tsx:159 apps/web/components/planning-pages.tsx:216 apps/web/components/planning-pages.tsx:217"
  },
  "New card title": {
   "fr": "Titre de la nouvelle carte",
@@ -47556,7 +47748,7 @@
   "fr": "Nouveau jalon",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcome-planning/page.tsx:790 apps/web/components/planning-pages.tsx:210"
+  "where": "apps/web/app/(app)/outcome-planning/page.tsx:790 apps/web/components/planning-pages.tsx:214"
  },
  "New name": {
   "fr": "",
@@ -47568,7 +47760,7 @@
   "fr": "Nouvel objectif",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:618 apps/web/components/planning-pages.tsx:1034 apps/web/components/team-board.tsx:255"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:618 apps/web/components/planning-pages.tsx:1044 apps/web/components/team-board.tsx:255"
  },
  "New outcome": {
   "fr": "",
@@ -47792,7 +47984,7 @@
   "fr": "PI suivant",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcome-planning/page.tsx:447 apps/web/components/planning-pages.tsx:585 apps/web/components/planning-pages.tsx:865"
+  "where": "apps/web/app/(app)/outcome-planning/page.tsx:447 apps/web/components/planning-pages.tsx:595 apps/web/components/planning-pages.tsx:875"
  },
  "Next review date": {
   "fr": "",
@@ -47913,7 +48105,7 @@
   "fr": "Non",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:737 apps/web/components/compare-tool.tsx:42 apps/web/components/studio-model-lsa.ts:54",
+  "where": "apps/web/components/class-board.tsx:737 apps/web/components/compare-tool.tsx:44 apps/web/components/studio-model-lsa.ts:54",
   "note": "check: may be a value"
  },
  "No ·": {
@@ -47921,6 +48113,12 @@
   "status": "draft",
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:2417"
+ },
+ "No · Details shows the facts each mark is read from.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:204"
  },
  "no 1": {
   "fr": "",
@@ -47980,7 +48178,7 @@
   "fr": "pas encore de BV",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1033"
+  "where": "apps/web/components/planning-pages.tsx:1043"
  },
  "No causes yet. Add them in the root cause analysis step.": {
   "fr": "Aucune cause pour l’instant. Ajoutez-en à l’étape d’analyse des causes racines.",
@@ -48083,7 +48281,7 @@
   "fr": "Aucune épopée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:604 apps/web/components/planning-pages.tsx:865"
+  "where": "apps/web/components/planning-pages.tsx:614 apps/web/components/planning-pages.tsx:875"
  },
  "No epic has a 1 for": {
   "fr": "",
@@ -48185,7 +48383,7 @@
   "fr": "aucun couloir",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:483",
+  "where": "apps/web/components/lane-board.tsx:487",
   "note": "'lane' translated as « couloir »; check consistency with other chunks"
  },
  "no limit": {
@@ -48198,7 +48396,7 @@
   "fr": "Pas de flux en direct depuis le serveur pour le moment : la page vérifie les modifications toutes les quelques secondes.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:917"
+  "where": "apps/web/components/planning-pages.tsx:927"
  },
  "No longer a risk": {
   "fr": "",
@@ -48258,7 +48456,7 @@
   "fr": "Aucun objectif lié",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:632 apps/web/components/planning-pages.tsx:902"
+  "where": "apps/web/components/planning-pages.tsx:642 apps/web/components/planning-pages.tsx:912"
  },
  "No objectives for this entity yet. Add one under Objectives.": {
   "fr": "",
@@ -48342,7 +48540,7 @@
   "fr": "aucun PI évalué pour l’instant",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:835"
+  "where": "apps/web/components/planning-pages.tsx:845"
  },
  "No PIs scored yet. Fill in ABV on the team sheets to plot this PI live, record past PIs below, or load the SAFe example.": {
   "fr": "Aucun PI évalué pour l’instant. Saisissez l’ABV sur les fiches d’équipe pour tracer ce PI en direct, enregistrez les PI passés ci-dessous ou chargez l’exemple SAFe.",
@@ -48390,7 +48588,7 @@
   "fr": "aucun risque pour l’instant",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:627"
+  "where": "apps/web/components/planning-pages.tsx:637"
  },
  "No risks yet. Raise the ones you already know before the room meets; the rest come up in the breakouts.": {
   "fr": "",
@@ -48426,7 +48624,7 @@
   "fr": "AUCUNE DONNÉE INITIALE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:919"
+  "where": "apps/web/components/planning-pages.tsx:929"
  },
  "No shared customer data platform": {
   "fr": "Pas de plateforme de données clients partagée",
@@ -48450,7 +48648,7 @@
   "fr": "Aucun récit pour l’instant",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:865"
+  "where": "apps/web/components/planning-pages.tsx:875"
  },
  "No students yet.": {
   "fr": "Aucun participant pour l’instant.",
@@ -48600,7 +48798,7 @@
   "fr": "Aucun wagon en surcapacité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:594"
+  "where": "apps/web/components/planning-pages.tsx:604"
  },
  "No-more-AI-silos-The-CIO-integration-playbook - Techtarget": {
   "fr": "",
@@ -48714,7 +48912,7 @@
   "fr": "Exigences non fonctionnelles (NFR)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:721"
+  "where": "apps/web/components/planning-pages.tsx:731"
  },
  "Nonfunctional Requirements (NFRs):": {
   "fr": "Exigences non fonctionnelles (NFR) :",
@@ -48769,7 +48967,7 @@
   "fr": "Pas une promesse.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-views.tsx:18"
+  "where": "apps/web/app/roadmaps/page.tsx:41 apps/web/components/planning-views.tsx:18"
  },
  "Not a starting point after all": {
   "fr": "Finalement pas un point de départ",
@@ -48823,7 +49021,7 @@
   "fr": "Non calculée : les jauges par défaut s’appliquent",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:929"
+  "where": "apps/web/components/planning-pages.tsx:939"
  },
  "Not connected": {
   "fr": "Non connecté",
@@ -48865,7 +49063,7 @@
   "fr": "Pas assez d’informations",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:906"
+  "where": "apps/web/components/planning-pages.tsx:916"
  },
  "NOT FUNDED": {
   "fr": "NON FINANCÉE",
@@ -48907,13 +49105,13 @@
   "fr": "Non lié à une fonctionnalité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:871"
+  "where": "apps/web/components/planning-pages.tsx:881"
  },
  "Not linked to an objective": {
   "fr": "Non lié à un objectif",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:605"
+  "where": "apps/web/components/planning-pages.tsx:615"
  },
  "Not looked at yet: {0}. The middle fills in when all three have.": {
   "fr": "Pas encore examiné : {0}. Le centre se remplit lorsque les trois l’ont été.",
@@ -49009,19 +49207,19 @@
   "fr": "Pas encore traité ROAM",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:645"
+  "where": "apps/web/components/planning-pages.tsx:655"
  },
  "Not rolled up": {
   "fr": "Non remonté",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:792"
+  "where": "apps/web/components/planning-pages.tsx:802"
  },
  "NOT ROLLED UP": {
   "fr": "NON REMONTÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:789",
+  "where": "apps/web/components/planning-pages.tsx:799",
   "note": "'rolled up' (to the ART) rendered as remonté"
  },
  "not satisfied": {
@@ -49088,7 +49286,7 @@
   "fr": "Non commencé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:749 apps/web/components/value-max.tsx:66",
+  "where": "apps/web/components/planning-pages.tsx:759 apps/web/components/value-max.tsx:66",
   "note": "check: may be a value"
  },
  "Not Started": {
@@ -49162,7 +49360,7 @@
   "fr": "Pas encore traité ROAM",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:706"
+  "where": "apps/web/components/planning-pages.tsx:716"
  },
  "not yet voted": {
   "fr": "pas encore votée",
@@ -49204,7 +49402,7 @@
   "fr": "Couleur de note {0}",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:578"
+  "where": "apps/web/components/lane-board.tsx:582"
  },
  "Note from Trainyard:": {
   "fr": "",
@@ -49222,7 +49420,7 @@
   "fr": "Texte de la note",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:542"
+  "where": "apps/web/components/lane-board.tsx:546"
  },
  "Note where this chat is stored. You will come back to it in subsequent lessons.": {
   "fr": "Notez où ce clavardage est enregistré. Vous y reviendrez dans les leçons suivantes.",
@@ -49258,7 +49456,7 @@
   "fr": "NOTES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:513"
+  "where": "apps/web/components/planning-pages.tsx:523"
  },
  "Notes & ideas: copy the goal, the sprint questions, your favourite demos; rough thoughts": {
   "fr": "Notes et idées : recopiez l’objectif, les questions du sprint, vos démos préférées; idées brutes",
@@ -49288,7 +49486,7 @@
   "fr": "Rien",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/dashboards/page.tsx:19 apps/web/components/planning-pages.tsx:618"
+  "where": "apps/web/app/(app)/dashboards/page.tsx:19 apps/web/components/planning-pages.tsx:628"
  },
  "Nothing (a class is run, not synced)": {
   "fr": "Rien (une formation se déroule, elle ne se synchronise pas)",
@@ -49609,7 +49807,7 @@
   "fr": "nov.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "Now": {
   "fr": "",
@@ -49637,7 +49835,7 @@
  },
  "Now pick what matters, and each tool gets a fit score.": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:100"
  },
@@ -49699,7 +49897,7 @@
   "fr": "NPS de 32 à 50",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:247"
+  "where": "apps/web/components/planning-pages.tsx:257"
  },
  "Nudge format validated": {
   "fr": "",
@@ -49777,7 +49975,7 @@
   "fr": "Respecter le code de la route",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:46 apps/web/components/planning-pages.tsx:252 apps/web/components/planning-pages.tsx:254"
+  "where": "apps/web/components/planning-pages.tsx:46 apps/web/components/planning-pages.tsx:262 apps/web/components/planning-pages.tsx:264"
  },
  "Obey Unique Lane Markings": {
   "fr": "Respecter les marquages de voie spécifiques",
@@ -49807,7 +50005,7 @@
   "fr": "OBJECTIF",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:605 apps/web/components/planning-pages.tsx:605 apps/web/components/planning-pages.tsx:698"
+  "where": "apps/web/components/planning-pages.tsx:615 apps/web/components/planning-pages.tsx:615 apps/web/components/planning-pages.tsx:708"
  },
  "Objective 1": {
   "fr": "",
@@ -49849,7 +50047,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:216"
+  "where": "apps/web/lib/public.ts:240"
  },
  "Objectives": {
   "fr": "Objectifs",
@@ -49861,7 +50059,7 @@
   "fr": "OBJECTIFS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:508"
+  "where": "apps/web/components/planning-pages.tsx:518"
  },
  "Objectives achieved %": {
   "fr": "% d’objectifs atteints",
@@ -49873,7 +50071,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/(app)/portfolio/page.tsx:228 apps/web/app/insights/page.tsx:13"
+  "where": "apps/web/app/(app)/portfolio/page.tsx:228 apps/web/app/insights/page.tsx:15"
  },
  "Objectives and Key Results (OKRs)": {
   "fr": "Objectifs et résultats clés (OKR)",
@@ -49989,7 +50187,7 @@
   "fr": "Détection d’obstacles",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:347"
+  "where": "apps/web/components/planning-pages.tsx:357"
  },
  "Obtain certifications for advanced self-driving features.": {
   "fr": "Obtenir les certifications pour les fonctions avancées de conduite autonome.",
@@ -50007,7 +50205,7 @@
   "fr": "oct.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "October": {
   "fr": "octobre",
@@ -50106,7 +50304,7 @@
  },
  "of your": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:111"
  },
@@ -50132,7 +50330,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:61 apps/web/components/landing.tsx:351 apps/web/components/okrs.tsx:129"
+  "where": "apps/web/app/insights/page.tsx:68 apps/web/components/landing.tsx:351 apps/web/components/okrs.tsx:129"
  },
  "Off track": {
   "fr": "",
@@ -50157,7 +50355,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/page.tsx:26 apps/web/app/pricing/page.tsx:23"
+  "where": "apps/web/app/insights/page.tsx:25 apps/web/app/page.tsx:26 apps/web/app/pricing/page.tsx:23"
  },
  "Offer a draft": {
   "fr": "",
@@ -50187,7 +50385,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:7"
+  "where": "apps/web/app/insights/page.tsx:9"
  },
  "OKR board": {
   "fr": "tableau OKR",
@@ -50205,13 +50403,19 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/components/okrs.tsx:85 apps/web/lib/help.ts:34 apps/web/lib/spaces.ts:44"
+  "where": "apps/web/app/roadmaps/page.tsx:92 apps/web/components/okrs.tsx:85 apps/web/lib/help.ts:34"
  },
  "OKR dashboard example": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:40 apps/web/components/landing.tsx:333"
+  "where": "apps/web/app/insights/page.tsx:47 apps/web/components/landing.tsx:333"
+ },
+ "OKR dashboard questions, answered": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/insights/page.tsx:106"
  },
  "OKR progress": {
   "fr": "",
@@ -50255,6 +50459,12 @@
   "phase": "3",
   "where": "apps/web/app/examples/okrs-kpis/page.tsx:14"
  },
+ "OKRs and KPIs in SAFe": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/insights/page.tsx:113 apps/web/app/roadmaps/page.tsx:92"
+ },
  "OKRs and KPIs in SAFe: an interactive example (Northstar Bank)": {
   "fr": "",
   "status": "new",
@@ -50289,7 +50499,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:30"
+  "where": "apps/web/app/insights/page.tsx:37"
  },
  "OKRs, KPIs and funding from every system that holds the evidence: CRM, finance, the learning platform, surveys, Jira. Weekly check-ins by drag, one-pagers for the executive team and the board.": {
   "fr": "",
@@ -50301,7 +50511,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:8"
+  "where": "apps/web/app/insights/page.tsx:10"
  },
  "OKRs, KPIs and reports for executives.": {
   "fr": "",
@@ -50415,13 +50625,13 @@
   "fr": "Sur le tableau des OKR",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:605"
+  "where": "apps/web/components/planning-pages.tsx:615"
  },
  "On the Roadmap · shared by every team": {
   "fr": "Sur la feuille de route · partagée par toutes les équipes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:604"
+  "where": "apps/web/components/planning-pages.tsx:614"
  },
  "On the siding": {
   "fr": "Sur la voie de garage",
@@ -50445,7 +50655,7 @@
   "fr": "en bonne voie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/insights/page.tsx:55 apps/web/components/landing.tsx:345 apps/web/components/planning-pages.tsx:901"
+  "where": "apps/web/app/insights/page.tsx:62 apps/web/components/landing.tsx:345 apps/web/components/planning-pages.tsx:911"
  },
  "On track": {
   "fr": "",
@@ -50461,9 +50671,15 @@
  },
  "ON WHAT YOU PICKED": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:104"
+ },
+ "ON WHAT YOU TICKED": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:107"
  },
  "On-road certification": {
   "fr": "Homologation routière",
@@ -50511,7 +50727,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/page.tsx:23"
+  "where": "apps/web/app/compare/page.tsx:25"
  },
  "ONE BOARD AT A TIME": {
   "fr": "UN TABLEAU À LA FOIS",
@@ -50524,6 +50740,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/planning-views.tsx:19"
+ },
+ "One board for every horizon. Stretch epics across Planning Intervals, pin milestones and releases, and commit only the next PI.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:43"
  },
  "One board, every part": {
   "fr": "",
@@ -50577,7 +50799,7 @@
   "fr": "Un fichier par fonctionnalité au format du support de cours (lignes Item Name, Item Description, Item Type avec SIZE et Feature), ou une feuille avec les colonnes Feature, Title, Description, Type et Points. Jira et Azure DevOps utilisent la connexion du serveur : les fonctionnalités avec les récits qui en dépendent.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1002",
+  "where": "apps/web/components/planning-pages.tsx:1012",
   "note": "column/field names kept in English because the importer matches them"
  },
  "One frame per lesson": {
@@ -50759,6 +50981,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/harbor-mobile.ts:23"
+ },
+ "One screen that shows each objective, the key results that prove it, and how far each has moved from baseline to target. Trainyard draws each objective as a dial: every ring is a key result, filled by progress and coloured by health, with the objective score from 0 to 1 in the middle.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:179"
  },
  "One sentence": {
   "fr": "",
@@ -50986,7 +51214,13 @@
   "fr": "Seuls les récits et les récits enablers vont dans une itération. Les fonctionnalités restent en gare de triage : ouvrez la pile ▤ et planifiez leurs récits.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:564"
+  "where": "apps/web/components/planning-pages.tsx:574"
+ },
+ "Only the next PI is committed; everything beyond it is a forecast that changes as the teams learn. On the Trainyard roadmap, committed cards are solid and forecast cards are dashed, and the certainty row fades from quarters to half years to years.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:171"
  },
  "Only the workspace admin can change the plan.": {
   "fr": "",
@@ -51192,7 +51426,7 @@
   "fr": "risques en cours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:901"
+  "where": "apps/web/components/planning-pages.tsx:911"
  },
  "Open Roadmap": {
   "fr": "Ouvrir la feuille de route",
@@ -51415,7 +51649,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:197"
+  "where": "apps/web/lib/public.ts:217"
  },
  "Open-source planning rooms for coaches, trainers and Agile Release Trains: PI planning board with milestones and dependency strings, ROAM, SAFe canvases and value stream maps measured from Jira or Azure DevOps. Self-host it free, or pay per trainer or per train, never per person in the room.": {
   "fr": "",
@@ -51451,7 +51685,7 @@
   "fr": "Ouvert depuis une formation : objectifs de PI des équipes, sans consolidation de l’ART ni rapport de prévisibilité.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1019"
+  "where": "apps/web/components/planning-pages.tsx:1029"
  },
  "Opening the Trainyard demo…": {
   "fr": "",
@@ -51692,7 +51926,7 @@
   "fr": "Optimiser les processus opérationnels",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:248 apps/web/components/planning-pages.tsx:334"
+  "where": "apps/web/components/planning-pages.tsx:258 apps/web/components/planning-pages.tsx:344"
  },
  "Optimize systemically": {
   "fr": "Optimiser de façon systémique",
@@ -52348,7 +52582,7 @@
   "fr": "notre solution",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:720 packages/core/src/courses/aspc.ts:761"
+  "where": "apps/web/components/planning-pages.tsx:730 packages/core/src/courses/aspc.ts:761"
  },
  "our Solution": {
   "fr": "notre solution",
@@ -52367,7 +52601,7 @@
   "fr": "NOTRE SOLUTION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Our Solution(s) meet appropriate performance, security, and usability standards": {
   "fr": "Notre ou nos solutions respectent les normes appropriées de performance, de sécurité et d’utilisabilité",
@@ -52638,7 +52872,7 @@
   "fr": "Développement hors de contrôle",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:816"
+  "where": "apps/web/components/planning-pages.tsx:826"
  },
  "Outcome": {
   "fr": "",
@@ -52752,8 +52986,14 @@
   "fr": "Résultats",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcome-planning/page.tsx:116 apps/web/components/planning-pages.tsx:203 apps/web/components/studio-model-aart.ts:21",
+  "where": "apps/web/app/(app)/outcome-planning/page.tsx:116 apps/web/components/planning-pages.tsx:207 apps/web/components/studio-model-aart.ts:21",
   "note": "Outcomes; check: may be a value"
+ },
+ "OUTCOMES": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:25"
  },
  "Outcomes · the change sought": {
   "fr": "",
@@ -52855,7 +53095,7 @@
   "fr": "hors de la bande cible",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:816 apps/web/components/planning-pages.tsx:835"
+  "where": "apps/web/components/planning-pages.tsx:826 apps/web/components/planning-pages.tsx:845"
  },
  "Outsourcing strategy changes": {
   "fr": "Changements de stratégie d’externalisation",
@@ -52945,7 +53185,7 @@
   "fr": "Possédé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/board/page.tsx:32 apps/web/app/(app)/readiness/page.tsx:30 apps/web/components/planning-pages.tsx:327",
+  "where": "apps/web/app/(app)/board/page.tsx:32 apps/web/app/(app)/readiness/page.tsx:30 apps/web/components/planning-pages.tsx:337",
   "note": "ROAM status (glossary); check: may be a value"
  },
  "Owned by one train, {0}: it can change this step on its own.": {
@@ -53207,6 +53447,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:140"
  },
+ "Pair the roadmap with the": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:92"
+ },
  "Pair the SWOT's internal factors with its external ones to turn analysis into strategy.": {
   "fr": "Associez les facteurs internes du SWOT à ses facteurs externes pour transformer l’analyse en stratégie.",
   "status": "draft",
@@ -53417,7 +53663,7 @@
   "fr": "En partie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/compare-tool.tsx:42 apps/web/components/studio-model-lsa.ts:54 packages/core/src/coachsync.ts:24"
+  "where": "apps/web/components/compare-tool.tsx:44 apps/web/components/compare-tool.tsx:204 apps/web/components/studio-model-lsa.ts:54"
  },
  "Partner Activity": {
   "fr": "",
@@ -53759,7 +54005,7 @@
   "fr": "EN PAUSE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:506"
+  "where": "apps/web/components/lane-board.tsx:510"
  },
  "Pay {0} and start": {
   "fr": "",
@@ -53837,7 +54083,7 @@
   "fr": "Limite de débit du fournisseur de paiement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:345"
+  "where": "apps/web/components/planning-pages.tsx:355"
  },
  "Payments": {
   "fr": "",
@@ -53939,7 +54185,7 @@
   "fr": "Stylo",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:570"
+  "where": "apps/web/components/lane-board.tsx:574"
  },
  "People": {
   "fr": "Personnes",
@@ -53951,7 +54197,7 @@
   "fr": "PERSONNES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:943"
+  "where": "apps/web/components/planning-pages.tsx:953"
  },
  "people ·": {
   "fr": "",
@@ -54078,6 +54324,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/vs-breakdown.tsx:121"
+ },
+ "Per pack of ten data sources per month, after a free 30-day trial": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/insights/page.tsx:25"
  },
  "Per PI outcome, across teams: how each team contributes, and the milestones that keep them aligned.": {
   "fr": "",
@@ -54367,13 +54619,13 @@
   "fr": "Objectif de PI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/link-picker.tsx:13 apps/web/components/planning-pages.tsx:1025 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/link-picker.tsx:13 apps/web/components/planning-pages.tsx:1035 apps/web/components/studio-views-lsa.tsx:214"
  },
  "PI OBJECTIVE": {
   "fr": "OBJECTIF DE PI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:600"
+  "where": "apps/web/components/planning-pages.tsx:610"
  },
  "PI objectives": {
   "fr": "",
@@ -54531,13 +54783,13 @@
   "fr": "Plan du PI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:203"
+  "where": "apps/web/components/planning-pages.tsx:207"
  },
  "PI planning": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/[tool]/page.tsx:26 apps/web/app/compare/page.tsx:22 apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/compare/[tool]/page.tsx:26 apps/web/app/layout.tsx:18 apps/web/components/compare-tool.tsx:46"
  },
  "PI Planning": {
   "fr": "PI Planning",
@@ -54641,7 +54893,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/templates.ts:85"
+  "where": "apps/web/components/compare-tool.tsx:37 packages/core/src/templates.ts:85"
  },
  "PI planning simulation": {
   "fr": "",
@@ -54677,7 +54929,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/page.tsx:33"
+  "where": "apps/web/app/compare/page.tsx:35"
  },
  "PI planning tools compared: iObeya, Easy Agile, Agile Hive, BigPicture, PIPlanning.io, Miro and Trainyard": {
   "fr": "",
@@ -54737,7 +54989,13 @@
   "fr": "Feuille de route du PI · 3 PI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:204"
+  "where": "apps/web/components/planning-pages.tsx:208"
+ },
+ "PI ROADMAP · 3 PIs": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:24"
  },
  "PI START DATE": {
   "fr": "DATE DE DÉBUT DU PI",
@@ -54883,7 +55141,7 @@
   "fr": "Choisissez une équipe…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:896"
+  "where": "apps/web/components/planning-pages.tsx:906"
  },
  "Pick a template on the left and preview it as lanes or as a whiteboard.": {
   "fr": "",
@@ -54905,7 +55163,7 @@
  },
  "Pick a tool above to line it up against Trainyard.": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:100"
  },
@@ -54972,7 +55230,7 @@
  },
  "Pick as many as apply. The comparison is scored on these only.": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:89"
  },
@@ -55129,7 +55387,7 @@
  },
  "Pick up to three. Trainyard is always in the comparison.": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:77"
  },
@@ -55149,7 +55407,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/page.tsx:17"
+  "where": "apps/web/app/compare/page.tsx:19"
  },
  "Pick-path change validated in 10 stores": {
   "fr": "",
@@ -55288,7 +55546,7 @@
   "fr": "Placer",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:170"
+  "where": "apps/web/components/planning-pages.tsx:174"
  },
  "Place all HMWs on the common board at the end": {
   "fr": "Placez tous les CPN sur le tableau commun à la fin",
@@ -55476,6 +55734,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model-lsa.ts:49"
  },
+ "Plan the work behind each objective on the": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/insights/page.tsx:113"
+ },
  "plan to": {
   "fr": "",
   "status": "new",
@@ -55499,7 +55763,7 @@
   "fr": "PLANIFIÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:785"
+  "where": "apps/web/components/planning-pages.tsx:795"
  },
  "Planned and actual business value per team and for the ART (predictability), flow metrics, and what the numbers do not show.": {
   "fr": "Valeur d’affaires prévue et réelle par équipe et pour l’ART (prévisibilité), indicateurs de flux, et ce que les chiffres ne montrent pas.",
@@ -55874,7 +56138,7 @@
   "fr": "POINTS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:943 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/planning-pages.tsx:953 apps/web/components/studio-views-lsa.tsx:214"
  },
  "points =": {
   "fr": "points =",
@@ -55886,7 +56150,7 @@
   "fr": "points par itération de",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:936",
+  "where": "apps/web/components/planning-pages.tsx:946",
   "note": "sentence fragment joined with other text in JSX; check the assembled sentence (N points par itération de N semaines)"
  },
  "Points per full-timer per iteration": {
@@ -55899,7 +56163,7 @@
   "fr": "points par itération",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:973"
+  "where": "apps/web/components/planning-pages.tsx:983"
  },
  "POLICIES": {
   "fr": "POLITIQUES",
@@ -55985,11 +56249,17 @@
   "phase": "2",
   "where": "apps/web/app/(app)/portfolio/page.tsx:36 apps/web/app/(app)/portfolio/page.tsx:74 apps/web/app/(app)/templates/page.tsx:40"
  },
+ "PORTFOLIO · 1–3 YEARS": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:22"
+ },
  "Portfolio · 1–3 yr": {
   "fr": "Portefeuille · 1 à 3 ans",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:204"
+  "where": "apps/web/components/planning-pages.tsx:208"
  },
  "PORTFOLIO AND BEYOND": {
   "fr": "",
@@ -56019,7 +56289,7 @@
   "fr": "Carnet du portefeuille",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/planning-pages.tsx:731 packages/core/src/kanban.ts:56",
+  "where": "apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/planning-pages.tsx:741 packages/core/src/kanban.ts:56",
   "note": "Portfolio Kanban state; check: may be a value"
  },
  "portfolio budget": {
@@ -56111,7 +56381,7 @@
   "fr": "KANBAN DU PORTEFEUILLE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:732"
+  "where": "apps/web/components/planning-pages.tsx:742"
  },
  "Portfolio Kanban · analyzing": {
   "fr": "Kanban du portefeuille · analyse",
@@ -56336,6 +56606,18 @@
   "phase": "1",
   "where": "packages/core/src/canvases.ts:75 packages/core/src/canvases.ts:87"
  },
+ "Portfolio, roadmaps, reporting": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:40"
+ },
+ "Portfolio, solution and PI roadmaps on one board, with milestones, releases and outcomes.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:11"
+ },
  "Positions kept:": {
   "fr": "",
   "status": "new",
@@ -56527,7 +56809,7 @@
   "fr": "PRÉVISIBILITÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:785"
+  "where": "apps/web/components/planning-pages.tsx:795"
  },
  "Predictability = Σ actual BV ÷ Σ planned BV of committed objectives. Aim for 80–100%.": {
   "fr": "Prévisibilité = Σ BV réelle ÷ Σ BV prévue des objectifs engagés. Visez 80–100 %.",
@@ -56551,7 +56833,7 @@
   "fr": "Prévisible · sous contrôle",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:835"
+  "where": "apps/web/components/planning-pages.tsx:845"
  },
  "Predictable: inside 80 to 100%": {
   "fr": "",
@@ -56980,7 +57262,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/[tool]/page.tsx:30 apps/web/app/compare/page.tsx:22 apps/web/lib/public.ts:130"
+  "where": "apps/web/app/compare/[tool]/page.tsx:30 apps/web/components/compare-tool.tsx:46 apps/web/lib/public.ts:130"
  },
  "PRICED BY": {
   "fr": "",
@@ -57535,7 +57817,7 @@
   "fr": "catégorie de produit",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Product context": {
   "fr": "",
@@ -57653,7 +57935,7 @@
   "fr": "Product Owner",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:314 apps/web/components/studio-model-lsa.ts:239 packages/core/src/classes.ts:804"
+  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:239 packages/core/src/classes.ts:804"
  },
  "Product Owner (PO)": {
   "fr": "Product Owner (PO)",
@@ -58294,7 +58576,7 @@
   "fr": "pts · auto",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:743"
+  "where": "apps/web/components/planning-pages.tsx:753"
  },
  "pts · auto estimate, summed from": {
   "fr": "pts · estimation auto, somme des",
@@ -58380,13 +58662,13 @@
   "fr": "Récupérer depuis Azure DevOps",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:998"
+  "where": "apps/web/components/planning-pages.tsx:1008"
  },
  "Pull from Jira": {
   "fr": "Récupérer depuis Jira",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:997"
+  "where": "apps/web/components/planning-pages.tsx:1007"
  },
  "Pull over safely": {
   "fr": "Se garer en sécurité sur le bas-côté",
@@ -58446,7 +58728,7 @@
   "fr": "Récupération depuis {0}…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:532"
+  "where": "apps/web/components/planning-pages.tsx:542"
  },
  "Pulling the agenda…": {
   "fr": "",
@@ -58544,7 +58826,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:42 apps/web/components/landing.tsx:335"
+  "where": "apps/web/app/insights/page.tsx:49 apps/web/components/landing.tsx:335"
  },
  "QA + UAT": {
   "fr": "",
@@ -58646,8 +58928,8 @@
  "Question": {
   "fr": "Question",
   "status": "draft",
-  "phase": "1",
-  "where": "apps/web/app/page.tsx:37 apps/web/app/pricing/page.tsx:25 apps/web/components/class-board.tsx:747"
+  "phase": "3",
+  "where": "apps/web/app/insights/page.tsx:26 apps/web/app/page.tsx:37 apps/web/app/pricing/page.tsx:25"
  },
  "QUESTION": {
   "fr": "QUESTION",
@@ -58865,11 +59147,17 @@
   "phase": "2",
   "where": "packages/core/src/valuestreams.ts:204"
  },
+ "Radar": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:18"
+ },
  "Radar components": {
   "fr": "Composants radar",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:348"
+  "where": "apps/web/components/planning-pages.tsx:358"
  },
  "radial-gradient(#0d181833 1.3px,transparent 1.5px)": {
   "fr": "",
@@ -58983,7 +59271,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:68 apps/web/components/landing.tsx:358"
+  "where": "apps/web/app/insights/page.tsx:75 apps/web/components/landing.tsx:358"
  },
  "Raised by": {
   "fr": "",
@@ -59326,7 +59614,7 @@
   "fr": "Lecture…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:1390 apps/web/components/planning-pages.tsx:522"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:1390 apps/web/components/planning-pages.tsx:532"
  },
  "README": {
   "fr": "",
@@ -59344,7 +59632,7 @@
   "fr": "Prêt",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/board/page.tsx:256 apps/web/app/(app)/readiness/page.tsx:126 apps/web/components/planning-pages.tsx:731",
+  "where": "apps/web/app/(app)/board/page.tsx:256 apps/web/app/(app)/readiness/page.tsx:126 apps/web/components/planning-pages.tsx:741",
   "note": "check: may be a value"
  },
  "READY": {
@@ -59405,7 +59693,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:15"
+  "where": "apps/web/app/insights/page.tsx:17"
  },
  "Ready to deliver": {
   "fr": "",
@@ -60075,7 +60363,7 @@
   "fr": "ACTUALISATION TOUTES LES 3 S",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:917"
+  "where": "apps/web/components/planning-pages.tsx:927"
  },
  "Refund my first month": {
   "fr": "",
@@ -60231,13 +60519,13 @@
   "fr": "Lié à",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1028"
+  "where": "apps/web/components/planning-pages.tsx:1038"
  },
  "RELATES TO": {
   "fr": "EN LIEN AVEC",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:699"
+  "where": "apps/web/components/planning-pages.tsx:709"
  },
  "Relationship": {
   "fr": "",
@@ -60261,7 +60549,7 @@
   "fr": "Mise en production",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/ainative.tsx:53 apps/web/components/outcome-roadmap.tsx:16 apps/web/components/planning-pages.tsx:186",
+  "where": "apps/web/app/roadmaps/page.tsx:67 apps/web/components/ainative.tsx:53 apps/web/components/outcome-roadmap.tsx:16",
   "note": "Release: AI-native lifecycle stage; check: may be a value"
  },
  "Release · where teams coordinate go-to-market activity": {
@@ -60311,7 +60599,7 @@
   "fr": "Une mise en production par PI sans correctif urgent",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:248",
+  "where": "apps/web/components/planning-pages.tsx:258",
   "note": "Release = mise en production (aligned)."
  },
  "Release Frequency": {
@@ -60411,7 +60699,7 @@
   "fr": "Mise en production",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:731 apps/web/components/studio-model.ts:249 packages/core/src/kanban.ts:65",
+  "where": "apps/web/components/planning-pages.tsx:741 apps/web/components/studio-model.ts:249 packages/core/src/kanban.ts:65",
   "note": "check: may be a value (Kanban column)"
  },
  "Releasing (WIP 2)": {
@@ -60703,7 +60991,7 @@
   "fr": "Supprimer le minuteur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:530"
+  "where": "apps/web/components/lane-board.tsx:534"
  },
  "Remove value stream": {
   "fr": "Supprimer le flux de valeur",
@@ -60805,7 +61093,7 @@
   "fr": "repeating-linear-gradient(135deg,rgba(255,255,255,.38) 0 5px,transparent 5px 10px)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:322",
+  "where": "apps/web/components/planning-pages.tsx:332",
   "note": "not UI text"
  },
  "repeating-linear-gradient(45deg,#1b1b1b0d 0 2px,transparent 2px 12px)": {
@@ -60880,6 +61168,12 @@
   "status": "draft",
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:1883"
+ },
+ "Replace your roadmap with the SAFe sample? Your own cards and milestones on this roadmap will be replaced.": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/planning-pages.tsx:237"
  },
  "Replay": {
   "fr": "",
@@ -61072,7 +61366,7 @@
   "fr": "Réinitialiser",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/users/page.tsx:330 apps/web/components/lane-board.tsx:528 apps/web/components/studio-views-lpm.tsx:80"
+  "where": "apps/web/app/(app)/users/page.tsx:330 apps/web/components/lane-board.tsx:532 apps/web/components/studio-views-lpm.tsx:80"
  },
  "Reset board": {
   "fr": "Réinitialiser le tableau",
@@ -61132,7 +61426,7 @@
   "fr": "Résolu",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/board/page.tsx:31 apps/web/app/(app)/readiness/page.tsx:29 apps/web/components/planning-pages.tsx:327",
+  "where": "apps/web/app/(app)/board/page.tsx:31 apps/web/app/(app)/readiness/page.tsx:29 apps/web/components/planning-pages.tsx:337",
   "note": "ROAM status; check: may be a value"
  },
  "Resolved, Owned, Accepted, Mitigated.": {
@@ -61488,7 +61782,7 @@
   "fr": "Revue",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:731 packages/core/src/canvases.ts:104 packages/core/src/courses/aspc.ts:1233",
+  "where": "apps/web/components/planning-pages.tsx:741 packages/core/src/canvases.ts:104 packages/core/src/courses/aspc.ts:1233",
   "note": "check: may be a value (Kanban column)"
  },
  "Review (WIP 2)": {
@@ -61591,7 +61885,7 @@
   "fr": "Revue",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/planning-pages.tsx:731 apps/web/components/studio-model-lpm.ts:101",
+  "where": "apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/planning-pages.tsx:741 apps/web/components/studio-model-lpm.ts:101",
   "note": "Portfolio Kanban state; check: may be a value"
  },
  "Reviewing (WIP 4)": {
@@ -61676,7 +61970,7 @@
   "fr": "RISQUE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:600 apps/web/components/planning-pages.tsx:698 apps/web/components/planning-pages.tsx:871"
+  "where": "apps/web/components/planning-pages.tsx:610 apps/web/components/planning-pages.tsx:708 apps/web/components/planning-pages.tsx:881"
  },
  "Risk (ROAM)": {
   "fr": "Risque (ROAM)",
@@ -61816,7 +62110,7 @@
   "fr": "risques traités ROAM",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:627"
+  "where": "apps/web/components/planning-pages.tsx:637"
  },
  "Risks the cards suggest": {
   "fr": "Risques suggérés par les cartes",
@@ -61846,7 +62140,7 @@
   "fr": "Feuille de route",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:203 apps/web/components/planning-views.tsx:230 apps/web/components/planning-views.tsx:911"
+  "where": "apps/web/components/planning-pages.tsx:207 apps/web/components/planning-views.tsx:230 apps/web/components/planning-views.tsx:911"
  },
  "ROADMAP · PORTFOLIO, SOLUTION AND PI": {
   "fr": "FEUILLE DE ROUTE · PORTEFEUILLE, SOLUTION ET PI",
@@ -61872,6 +62166,12 @@
   "phase": "1",
   "where": "apps/web/components/planning-views.tsx:205"
  },
+ "Roadmap questions, answered": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:85"
+ },
  "Roadmap to AI-Native": {
   "fr": "",
   "status": "course",
@@ -61887,8 +62187,14 @@
  "Roadmaps": {
   "fr": "Feuilles de route",
   "status": "draft",
-  "phase": "course",
-  "where": "packages/core/src/courses/aspc-reference.ts:273"
+  "phase": "1",
+  "where": "apps/web/app/roadmaps/page.tsx:35 apps/web/components/site-nav.tsx:42 apps/web/components/site-nav.tsx:177"
+ },
+ "ROADMAPS · PORTFOLIO, SOLUTION AND PI": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:39"
  },
  "Roadshow": {
   "fr": "",
@@ -61900,7 +62206,7 @@
   "fr": "ROAM",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:706 packages/core/src/cards.ts:43"
+  "where": "apps/web/components/planning-pages.tsx:716 packages/core/src/cards.ts:43"
  },
  "ROAM ART PI risks": {
   "fr": "Appliquer ROAM aux risques du PI de l’ART",
@@ -61955,7 +62261,7 @@
   "fr": "RÔLE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:943"
+  "where": "apps/web/components/planning-pages.tsx:953"
  },
  "Role changes due to SAFe": {
   "fr": "Changements de rôle attribuables à SAFe",
@@ -62233,7 +62539,7 @@
   "fr": "Suivi d’itinéraire",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:347"
+  "where": "apps/web/components/planning-pages.tsx:357"
  },
  "Route following v1.0": {
   "fr": "Suivi d’itinéraire v1.0",
@@ -62246,6 +62552,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/value-architect-companion.ts:1384"
+ },
+ "Route v1.0": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:20"
  },
  "Routine volume follows the efficient path; ambiguous and high-stakes findings receive more capable analysis and deliberate human review.": {
   "fr": "",
@@ -62276,6 +62588,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/outcomes/page.tsx:913"
+ },
+ "Rows are ART outcomes, roofshots and moonshots, with the measurable signals that prove each one is happening. Epics link to the objective they serve.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:25"
  },
  "rows of the table (": {
   "fr": "lignes du tableau (",
@@ -62466,7 +62784,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:69 apps/web/components/landing.tsx:359"
+  "where": "apps/web/app/insights/page.tsx:76 apps/web/components/landing.tsx:359"
  },
  "Run the shared proposal through all three branches, then capture each independent review before connecting the Council Supervisor.": {
   "fr": "",
@@ -62514,7 +62832,7 @@
   "fr": "EN COURS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:506"
+  "where": "apps/web/components/lane-board.tsx:510"
  },
  "Running a train? Open Plan → Readiness, WSJF & risks, then the PI planning board.": {
   "fr": "",
@@ -62556,7 +62874,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/compare-tool.tsx:39"
+  "where": "apps/web/components/compare-tool.tsx:41"
+ },
+ "Runs on our servers": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:41"
  },
  "Runway and capacity": {
   "fr": "Piste et capacité",
@@ -62670,7 +62994,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/lib/public.ts:191"
+  "where": "apps/web/lib/public.ts:211"
  },
  "SAFe asks for": {
   "fr": "",
@@ -62835,6 +63159,18 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/readiness.ts:102"
+ },
+ "SAFe roadmap tool: portfolio, solution and PI roadmaps with milestones and outcomes": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:8"
+ },
+ "SAFe roadmaps on Trainyard": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:11"
  },
  "SAFe teams release 20% more effectively (Air France-KLM)": {
   "fr": "Les équipes SAFe livrent 20 % plus efficacement (Air France-KLM)",
@@ -63539,7 +63875,7 @@
   "fr": "Scrum Master / Team Coach",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:314 apps/web/components/studio-model-lsa.ts:239 packages/core/src/frameworks.ts:90"
+  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:239 packages/core/src/frameworks.ts:90"
  },
  "Scrum Master/Team Coach (SM/TC)": {
   "fr": "Scrum Master/Team Coach (SM/TC)",
@@ -63816,7 +64152,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:36"
+  "where": "apps/web/app/insights/page.tsx:43"
  },
  "See also the": {
   "fr": "",
@@ -63901,6 +64237,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:385"
+ },
+ "See outcomes in action": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:46"
  },
  "See plans and billing": {
   "fr": "",
@@ -64008,7 +64350,7 @@
   "fr": "Sélectionner",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:564"
+  "where": "apps/web/components/lane-board.tsx:568"
  },
  "Select {0} {1} to read it and move it on.": {
   "fr": "",
@@ -64153,7 +64495,7 @@
   "fr": "Choix du logiciel de cartographie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:348"
+  "where": "apps/web/components/planning-pages.tsx:358"
  },
  "Self-Driving Capabilities": {
   "fr": "Capacités de conduite autonome",
@@ -64285,7 +64627,7 @@
   "fr": "Envoyer l’état en temps réel",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:348"
+  "where": "apps/web/components/planning-pages.tsx:358"
  },
  "send spam through invitations or class links;": {
   "fr": "",
@@ -64405,7 +64747,7 @@
   "fr": "Retard du fournisseur de capteurs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:348"
+  "where": "apps/web/components/planning-pages.tsx:358"
  },
  "Sentence: \"On a rainy evening, the cat curled up next to the warm fireplace. The cat sat on the ___\"": {
   "fr": "",
@@ -64423,7 +64765,7 @@
   "fr": "sept.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
+  "where": "apps/web/components/planning-pages.tsx:338 apps/web/components/popm-boards.tsx:632 apps/web/components/studio-model-lpm.ts:19"
  },
  "SEPA instant payouts": {
   "fr": "",
@@ -65065,7 +65407,7 @@
   "fr": "Services partagés",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:883 packages/core/src/templates.ts:89 packages/core/src/templates.ts:241"
+  "where": "apps/web/components/planning-pages.tsx:893 packages/core/src/templates.ts:89 packages/core/src/templates.ts:241"
  },
  "Shared Services": {
   "fr": "Services partagés",
@@ -65409,7 +65751,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:28"
+  "where": "apps/web/app/insights/page.tsx:35"
  },
  "Show what the money bought.": {
   "fr": "",
@@ -65773,7 +66115,7 @@
   "fr": "TAILLE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:706"
+  "where": "apps/web/components/planning-pages.tsx:716"
  },
  "Size (points)": {
   "fr": "",
@@ -66040,13 +66382,13 @@
   "fr": "La plus petite chose qui teste l’hypothèse",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Smart board": {
   "fr": "Tableau interactif",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:397"
+  "where": "apps/web/components/lane-board.tsx:401"
  },
  "Smoke test": {
   "fr": "",
@@ -66071,7 +66413,7 @@
   "fr": "AFIN DE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:507"
+  "where": "apps/web/components/planning-pages.tsx:517"
  },
  "so that I": {
   "fr": "afin que je",
@@ -66126,7 +66468,13 @@
   "fr": "Solution · 6 PI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:204"
+  "where": "apps/web/components/planning-pages.tsx:208"
+ },
+ "SOLUTION · 6 PIs": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:23"
  },
  "SOLUTION · RUN THE BUSINESS": {
   "fr": "SOLUTION · FAIRE TOURNER L’ENTREPRISE",
@@ -66211,7 +66559,7 @@
   "fr": "KANBAN DE LA SOLUTION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:732"
+  "where": "apps/web/components/planning-pages.tsx:742"
  },
  "Solution Management": {
   "fr": "Gestion de solution",
@@ -66514,7 +66862,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:16"
+  "where": "apps/web/app/insights/page.tsx:18"
  },
  "Sources of dissatisfaction (internal · external)": {
   "fr": "",
@@ -66905,7 +67253,7 @@
   "fr": "En stabilisation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:816"
+  "where": "apps/web/components/planning-pages.tsx:826"
  },
  "STACK ·": {
   "fr": "PILE ·",
@@ -67148,7 +67496,7 @@
   "fr": "Commencer à vide",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:1067 apps/web/components/planning-pages.tsx:981"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:1067 apps/web/components/planning-pages.tsx:991"
  },
  "Start empty clears the example data. Two examples are built in: an education programme and Northstar Bank.": {
   "fr": "",
@@ -67165,8 +67513,8 @@
  "Start free": {
   "fr": "",
   "status": "new",
-  "phase": "3",
-  "where": "apps/web/app/integrations/[slug]/page.tsx:42 apps/web/components/compare-tool.tsx:133 apps/web/lib/pricing.ts:33"
+  "phase": "2",
+  "where": "apps/web/app/integrations/[slug]/page.tsx:42 apps/web/app/roadmaps/page.tsx:45 apps/web/components/compare-tool.tsx:148"
  },
  "Start free {0}-day trial": {
   "fr": "",
@@ -67244,7 +67592,7 @@
   "fr": "Partir de l’équipe exemple (3 développeurs, 2 testeurs, PO, SM)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:980"
+  "where": "apps/web/components/planning-pages.tsx:990"
  },
  "Start from the outcome-driven roadmap template": {
   "fr": "Partez du modèle de feuille de route axée sur les résultats",
@@ -67280,7 +67628,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/classes/page.tsx:34 apps/web/app/insights/page.tsx:33 apps/web/app/methods/page.tsx:38"
+  "where": "apps/web/app/classes/page.tsx:34 apps/web/app/insights/page.tsx:40 apps/web/app/methods/page.tsx:38"
  },
  "Start the class": {
   "fr": "Démarrer la formation",
@@ -67520,7 +67868,7 @@
   "fr": "STATUT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:706"
+  "where": "apps/web/components/planning-pages.tsx:716"
  },
  "Status · reason · response": {
   "fr": "",
@@ -67562,7 +67910,7 @@
   "fr": "Rester dans la voie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:45 apps/web/components/planning-pages.tsx:254 apps/web/components/planning-pages.tsx:333"
+  "where": "apps/web/app/roadmaps/page.tsx:17 apps/web/components/planning-pages.tsx:45 apps/web/components/planning-pages.tsx:264"
  },
  "Stay inside the budget and fund run-the-business first.": {
   "fr": "Rester dans le budget et financer d’abord le fonctionnement courant.",
@@ -67587,6 +67935,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/integrations/[slug]/page.tsx:50"
+ },
+ "Stays inside Jira": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:42"
  },
  "stays the same": {
   "fr": "",
@@ -69997,13 +70351,13 @@
   "fr": "Récit",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:318 apps/web/components/planning-pages.tsx:1025 apps/web/components/popm-boards.tsx:1283"
+  "where": "apps/web/components/planning-pages.tsx:328 apps/web/components/planning-pages.tsx:1035 apps/web/components/popm-boards.tsx:1283"
  },
  "STORY": {
   "fr": "RÉCIT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:600 apps/web/components/planning-pages.tsx:732 apps/web/components/planning-views.tsx:377"
+  "where": "apps/web/components/planning-pages.tsx:610 apps/web/components/planning-pages.tsx:742 apps/web/components/planning-views.tsx:377"
  },
  "Story backlog (pull into your team board)": {
   "fr": "Carnet de récits (à tirer dans le tableau de votre équipe)",
@@ -70636,6 +70990,12 @@
   "phase": "2",
   "where": "packages/core/src/templates.ts:129"
  },
+ "Suppliers' event": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:20"
+ },
  "Support": {
   "fr": "",
   "status": "new",
@@ -70706,7 +71066,7 @@
   "fr": "Première réponse du support en moins de 2 h",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:247"
+  "where": "apps/web/components/planning-pages.tsx:257"
  },
  "Support knows which issues customers report most often and which ones need quick attention.": {
   "fr": "",
@@ -70826,7 +71186,7 @@
   "fr": "Caméras périphériques",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:44 apps/web/components/planning-pages.tsx:347"
+  "where": "apps/web/components/planning-pages.tsx:44 apps/web/components/planning-pages.tsx:357"
  },
  "Survey": {
   "fr": "",
@@ -71030,7 +71390,7 @@
   "fr": "Arch. système",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:585",
+  "where": "apps/web/components/planning-pages.tsx:595",
   "note": "Sys Arch = System Architect team; check"
  },
  "System": {
@@ -71452,6 +71812,12 @@
   "where": "packages/core/src/courses/leading-safe.ts:487",
   "note": "Oui / En partie / Non must match the translated cell values in the UI."
  },
+ "Tap a mark to see the evidence behind it.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:155"
+ },
  "Tap a risk, then a quadrant. Or drag it there.": {
   "fr": "Touchez un risque, puis un quadrant. Ou faites-le glisser.",
   "status": "draft",
@@ -71517,7 +71883,7 @@
   "fr": "client cible",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "target date": {
   "fr": "",
@@ -71631,7 +71997,7 @@
   "fr": "ÉQUIPE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:706 apps/web/components/planning-pages.tsx:732 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/planning-pages.tsx:716 apps/web/components/planning-pages.tsx:742 apps/web/components/studio-views-lsa.tsx:214"
  },
  "Team · Iteration →": {
   "fr": "Équipe · Itération →",
@@ -71817,7 +72183,7 @@
   "fr": "TABLEAU DE L’ÉQUIPE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:732"
+  "where": "apps/web/components/planning-pages.tsx:742"
  },
  "Team board view": {
   "fr": "",
@@ -71835,7 +72201,7 @@
   "fr": "TABLEAUX DES ÉQUIPES · RÉCITS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:732"
+  "where": "apps/web/components/planning-pages.tsx:742"
  },
  "Team breakout": {
   "fr": "",
@@ -71889,7 +72255,7 @@
   "fr": "CAPACITÉ DE L’ÉQUIPE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:928"
+  "where": "apps/web/components/planning-pages.tsx:938"
  },
  "Team capacity from members (8 points per full-time contributor per iteration, allocation applied, one point off per day of leave, Scrum Master and Product Owner excluded), from velocity, or typed in.": {
   "fr": "",
@@ -71980,7 +72346,7 @@
   "fr": "Membre de l’équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:967 apps/web/components/planning-pages.tsx:981 apps/web/components/studio-model-lsa.ts:246"
+  "where": "apps/web/components/planning-pages.tsx:977 apps/web/components/planning-pages.tsx:991 apps/web/components/studio-model-lsa.ts:246"
  },
  "Team member X is a bottleneck. They are the only one who can handle critical parts of the implementation for an important Feature that is scheduled for delivery in the Iteration.": {
   "fr": "Le membre d’équipe X est un goulot d’étranglement. Il est le seul à pouvoir gérer des parties critiques de la mise en œuvre d’une fonctionnalité importante prévue pour livraison dans l’itération.",
@@ -72444,7 +72810,7 @@
   "fr": "MODÈLE · TABLEAU COMPLET",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1019"
+  "where": "apps/web/components/planning-pages.tsx:1029"
  },
  "Template · read only": {
   "fr": "Modèle · lecture seule",
@@ -72528,7 +72894,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:98"
+  "where": "apps/web/app/insights/page.tsx:115"
  },
  "Terms": {
   "fr": "Conditions",
@@ -72588,7 +72954,7 @@
   "fr": "Tester de bout en bout :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:353",
+  "where": "apps/web/components/planning-pages.tsx:363",
   "note": "prefix concatenated with a feature name in code"
  },
  "Test it on someone outside the team.": {
@@ -72619,19 +72985,19 @@
   "fr": "Disponibilité de la piste d’essai",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:348"
+  "where": "apps/web/components/planning-pages.tsx:358"
  },
  "Test track configured with lines, mock vehicles and heavy loads": {
   "fr": "Piste d’essai configurée avec des lignes, des véhicules factices et des charges lourdes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:342"
+  "where": "apps/web/components/planning-pages.tsx:352"
  },
  "Test track day": {
   "fr": "Journée sur piste d’essai",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:888"
+  "where": "apps/web/components/planning-pages.tsx:898"
  },
  "Test track mockup": {
   "fr": "Maquette de piste d’essai",
@@ -72667,7 +73033,7 @@
   "fr": "Testeurs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:314 apps/web/components/studio-model-lsa.ts:239"
+  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:239"
  },
  "Testing with guardrails": {
   "fr": "Tester avec les garde-fous",
@@ -72728,7 +73094,7 @@
   "fr": "QUI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "That did not work": {
   "fr": "Cela n’a pas fonctionné",
@@ -72777,7 +73143,7 @@
   "fr": "LE/LA",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509",
+  "where": "apps/web/components/planning-pages.tsx:519",
   "note": "epic hypothesis template; article depends on solution name"
  },
  "The “what and how,” or detail people and AI agents can build from": {
@@ -72929,7 +73295,7 @@
   "fr": "L’architecture, l’infrastructure ou l’apprentissage dont l’équipe a besoin avant de livrer de la valeur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:512"
+  "where": "apps/web/components/planning-pages.tsx:522"
  },
  "The ART backlog": {
   "fr": "Le carnet de l’ART",
@@ -73049,7 +73415,13 @@
   "fr": "Le véhicule de livraison autonome du support de cours Leading SAFe : sept fonctionnalités, leurs récits et leurs spikes (enablers), dimensionnés comme dans le support.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:340"
+  "where": "apps/web/components/planning-pages.tsx:350"
+ },
+ "The average progress across its key results. 0.7 and above counts as green, 0.4 to 0.7 as amber, below 0.4 as red.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:181"
  },
  "The awesome team": {
   "fr": "L’équipe géniale",
@@ -73639,7 +74011,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:16"
+  "where": "apps/web/app/insights/page.tsx:18"
  },
  "The example we chose": {
   "fr": "L’exemple que nous avons choisi",
@@ -73784,7 +74156,7 @@
   "fr": "Le tableau complet : objectifs de PI de l’ART, prévisibilité et vue des épopées.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1019"
+  "where": "apps/web/components/planning-pages.tsx:1029"
  },
  "The gap to close": {
   "fr": "",
@@ -74220,6 +74592,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:781"
  },
+ "The next PI is committed, the two after are forecast. Solid cards are commitments, dashed cards are forecasts, and nobody confuses the two.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:24"
+ },
  "The next thirty days": {
   "fr": "",
   "status": "course",
@@ -74298,7 +74676,7 @@
   "fr": "La librairie en ligne du support de cours Leading SAFe : dix fonctionnalités, leurs récits et enablers, dimensionnés comme dans le support.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:343"
+  "where": "apps/web/components/planning-pages.tsx:353"
  },
  "The operating-model change": {
   "fr": "",
@@ -74436,7 +74814,7 @@
   "fr": "La salle de planification de cette formation : les liens des participants fonctionnent ici.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:918"
+  "where": "apps/web/components/planning-pages.tsx:928"
  },
  "The planning workspace also reads epics, features and stories and writes the plan back: iteration, team and dates.": {
   "fr": "",
@@ -74845,7 +75223,7 @@
   "fr": "L’exemple de feuille de route de solution SAFe. Les épopées parentes viennent de votre feuille de route.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:346"
+  "where": "apps/web/components/planning-pages.tsx:356"
  },
  "The SAFe training example: digital payments traced from the portfolio to two ARTs": {
   "fr": "",
@@ -74863,7 +75241,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:14"
+  "where": "apps/web/app/insights/page.tsx:16"
  },
  "The same key results grouped by status. The data proposes a status; your check-in overrides it until the next one.": {
   "fr": "",
@@ -75037,7 +75415,7 @@
   "fr": "Le comportement au niveau de la solution que cela débloque",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:510"
+  "where": "apps/web/components/planning-pages.tsx:520"
  },
  "The specification is marked for review after an intent change; clear the review first.": {
   "fr": "",
@@ -75502,7 +75880,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/page.tsx:21"
+  "where": "apps/web/app/compare/page.tsx:23"
  },
  "The whole welcome board": {
   "fr": "Tout le tableau d’accueil",
@@ -76068,7 +76446,7 @@
   "fr": "Ceci est la salle de planification de l’espace de travail, sous Planifier. Les participants d’une formation travaillent dans la salle de la formation : ouvrez-la depuis l’exercice de la formation.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:918",
+  "where": "apps/web/components/planning-pages.tsx:928",
   "note": "'Plan' is a menu name; must match its translation"
  },
  "This JSON file is not a course: it has no lessons.": {
@@ -76455,6 +76833,18 @@
   "phase": "3",
   "where": "apps/web/lib/help.ts:196"
  },
+ "Tick at least one need to score the tools.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:103"
+ },
+ "Tick at least one tool to line it up against Trainyard.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:103"
+ },
  "Tick each step as your group completes it": {
   "fr": "Cochez chaque étape à mesure que votre groupe la termine",
   "status": "draft",
@@ -76563,20 +76953,20 @@
   "fr": "Temps écoulé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:195 apps/web/components/lane-board.tsx:160"
+  "where": "apps/web/components/class-board.tsx:195 apps/web/components/lane-board.tsx:164"
  },
  "Timebox": {
   "fr": "Timebox",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:282",
+  "where": "apps/web/components/lane-board.tsx:286",
   "note": "kept in English (common in French agile usage); alternative « boîte de temps »"
  },
  "TIMEBOX": {
   "fr": "TIMEBOX",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:505"
+  "where": "apps/web/components/lane-board.tsx:509"
  },
  "TIMEBOX · LIVE": {
   "fr": "",
@@ -76612,7 +77002,7 @@
   "fr": "Minuteur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:572"
+  "where": "apps/web/components/lane-board.tsx:576"
  },
  "Times are shown in your own time zone. The calendar invite and the video link come by email; reschedule or cancel from the invite.": {
   "fr": "",
@@ -76751,7 +77141,7 @@
   "fr": "À faire",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/ai/[id]/page.tsx:278 apps/web/components/landing.tsx:321 apps/web/components/planning-pages.tsx:731",
+  "where": "apps/web/app/(app)/ai/[id]/page.tsx:278 apps/web/components/landing.tsx:321 apps/web/components/planning-pages.tsx:741",
   "note": "check: may be a value"
  },
  "To enhance agility": {
@@ -76953,7 +77343,7 @@
   "fr": "Trop gros, découpez-le",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:906"
+  "where": "apps/web/components/planning-pages.tsx:916"
  },
  "Too long, wrong tone, does not answer the worry about meetings…": {
   "fr": "Trop long, mauvais ton, ne répond pas à la crainte des réunions…",
@@ -76970,8 +77360,8 @@
  "Tool": {
   "fr": "",
   "status": "new",
-  "phase": "3",
-  "where": "apps/web/app/(app)/imports/page.tsx:94 apps/web/app/(app)/imports/page.tsx:289 apps/web/app/compare/page.tsx:22"
+  "phase": "2",
+  "where": "apps/web/app/(app)/imports/page.tsx:94 apps/web/app/(app)/imports/page.tsx:289 apps/web/components/compare-tool.tsx:172"
  },
  "TOOL": {
   "fr": "",
@@ -76983,13 +77373,19 @@
   "fr": "Outils",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/compare-tool.tsx:78 apps/web/components/harbor-story.tsx:71 apps/web/components/studio-model.ts:48"
+  "where": "apps/web/components/harbor-story.tsx:71 apps/web/components/studio-model.ts:48 apps/web/components/studio-model.ts:585"
  },
  "Tools (comma separated)": {
   "fr": "",
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/agents/page.tsx:207"
+ },
+ "Tools you use or are weighing": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:69"
  },
  "Tools: + Card adds a sticky note; double-click or double-tap a card to write; drag to move it; Connect draws an arrow": {
   "fr": "Outils : + Carte ajoute un post-it; double-cliquez ou touchez deux fois une carte pour écrire; faites-la glisser pour la déplacer; Relier trace une flèche",
@@ -77249,7 +77645,13 @@
   "fr": "Règles du code de la route",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:347"
+  "where": "apps/web/components/planning-pages.tsx:357"
+ },
+ "Traffic laws": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:17"
  },
  "Traffic to trainyard.app is encrypted with HTTPS. Passwords are hashed, integration tokens are encrypted at rest, each workspace is kept separate, and access is limited to what each role needs. No service is perfectly secure; if we learn of a breach that affects you, we will tell you as the law requires. To report a vulnerability, email": {
   "fr": "",
@@ -77421,6 +77823,12 @@
   "phase": "2",
   "where": "apps/web/components/workspace-shell.tsx:168"
  },
+ "Trainyard Insights: OKR and KPI dashboard": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/insights/page.tsx:25"
+ },
  "Trainyard is a professional tool for teams and trainers. It is not meant for children under 16, and we don&apos;t knowingly collect their information.": {
   "fr": "",
   "status": "new",
@@ -77453,7 +77861,7 @@
  },
  "Trainyard meets": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:111"
  },
@@ -77475,6 +77883,12 @@
   "phase": "2",
   "where": "apps/web/lib/integrations.ts:33"
  },
+ "Trainyard roadmaps": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:31"
+ },
  "Trainyard source on GitHub": {
   "fr": "Code source de Trainyard sur GitHub",
   "status": "draft",
@@ -77491,7 +77905,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/[tool]/page.tsx:34 apps/web/app/compare/page.tsx:27 apps/web/components/compare-tool.tsx:135"
+  "where": "apps/web/app/compare/[tool]/page.tsx:34 apps/web/app/compare/page.tsx:29"
  },
  "Trainyard vs {0}: PI planning, ART boards, integration and pricing model compared": {
   "fr": "",
@@ -77624,7 +78038,7 @@
   "fr": "Conversion essai → payant de 8 à 14 %",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:249"
+  "where": "apps/web/components/planning-pages.tsx:259"
  },
  "Tribe": {
   "fr": "",
@@ -78130,6 +78544,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/readiness/page.tsx:38"
  },
+ "Ultrasonic": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:18"
+ },
  "Ultrasonic sensors": {
   "fr": "Capteurs à ultrasons",
   "status": "draft",
@@ -78166,14 +78586,14 @@
   "fr": "Non engagé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/board/page.tsx:655 apps/web/components/planning-pages.tsx:186 apps/web/components/planning-views.tsx:43",
+  "where": "apps/web/app/(app)/board/page.tsx:655 apps/web/components/planning-pages.tsx:190 apps/web/components/planning-views.tsx:43",
   "note": "check: may be a value; gender depends on noun (objectif)"
  },
  "UNCOMMITTED": {
   "fr": "NON ENGAGÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:180 apps/web/components/planning-pages.tsx:772",
+  "where": "apps/web/components/planning-pages.tsx:184 apps/web/components/planning-pages.tsx:782",
   "note": "check: may be a value; gender assumes « objectif »"
  },
  "Uncommitted (stretch) objectives identified": {
@@ -78186,13 +78606,13 @@
   "fr": "BV non engagée {0} · exclue du plan, comptée dans le réel",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:796"
+  "where": "apps/web/components/planning-pages.tsx:806"
  },
  "Uncommitted objective": {
   "fr": "Objectif non engagé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:644"
+  "where": "apps/web/components/planning-pages.tsx:654"
  },
  "Uncommitted objectives": {
   "fr": "Objectifs non engagés",
@@ -78427,7 +78847,7 @@
   "fr": "CONTRAIREMENT À",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Unlike …": {
   "fr": "",
@@ -78555,6 +78975,12 @@
   "phase": "3",
   "where": "apps/web/app/pricing/page.tsx:53"
  },
+ "up to 3": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:69"
+ },
  "Up to 5 people in one hosted room": {
   "fr": "",
   "status": "stale",
@@ -78607,7 +79033,7 @@
   "fr": "Fonctionnalité de panier mise à jour",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:345"
+  "where": "apps/web/components/planning-pages.tsx:355"
  },
  "Upgrade": {
   "fr": "",
@@ -78655,7 +79081,7 @@
   "fr": "Importez d’abord un carnet ou récupérez-en un depuis un outil de suivi.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:516"
+  "where": "apps/web/components/planning-pages.tsx:526"
  },
  "upload a board export": {
   "fr": "",
@@ -78679,19 +79105,19 @@
   "fr": "IMPORTER OU CONNECTER",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:919"
+  "where": "apps/web/components/planning-pages.tsx:929"
  },
  "Upload spreadsheets or CSV": {
   "fr": "Importer des tableurs ou un CSV",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:994"
+  "where": "apps/web/components/planning-pages.tsx:1004"
  },
  "Upload the feature spreadsheets or a CSV, or pull features and stories from Jira or Azure DevOps.": {
   "fr": "Importez les tableurs de fonctionnalités ou un CSV, ou récupérez les fonctionnalités et récits depuis Jira ou Azure DevOps.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:349"
+  "where": "apps/web/components/planning-pages.tsx:359"
  },
  "Upload this document to your LLM.": {
   "fr": "Téléversez ce document dans votre LLM.",
@@ -79209,7 +79635,7 @@
   "fr": "Récit utilisateur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:724 apps/web/components/studio-model-lsa.ts:336 packages/core/src/cards.ts:36"
+  "where": "apps/web/components/planning-pages.tsx:734 apps/web/components/studio-model-lsa.ts:336 packages/core/src/cards.ts:36"
  },
  "User Story": {
   "fr": "",
@@ -79221,7 +79647,7 @@
   "fr": "RÉCIT UTILISATEUR · EN TANT QUE / JE VEUX / AFIN DE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:698"
+  "where": "apps/web/components/planning-pages.tsx:708"
  },
  "User story map": {
   "fr": "",
@@ -79348,7 +79774,7 @@
   "fr": "UX",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:585"
+  "where": "apps/web/components/planning-pages.tsx:595"
  },
  "UX help": {
   "fr": "Aide UX",
@@ -79366,7 +79792,7 @@
   "fr": "Interface UX pas prête",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:345"
+  "where": "apps/web/components/planning-pages.tsx:355"
  },
  "UX lead": {
   "fr": "Responsable UX",
@@ -79378,7 +79804,7 @@
   "fr": "Jours de congé et fériés pendant cette itération",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:969"
+  "where": "apps/web/components/planning-pages.tsx:979"
  },
  "Vacation days + holidays": {
   "fr": "Jours de congé + jours fériés",
@@ -79415,7 +79841,7 @@
   "fr": "Validation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:731 packages/core/src/cards.ts:35",
+  "where": "apps/web/components/planning-pages.tsx:741 packages/core/src/cards.ts:35",
   "note": "check: may be a value (Kanban column)"
  },
  "Validating on staging": {
@@ -79976,7 +80402,7 @@
   "fr": "Très grand",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:906"
+  "where": "apps/web/components/planning-pages.tsx:916"
  },
  "Viability": {
   "fr": "",
@@ -80055,7 +80481,7 @@
   "fr": "Affichage",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:367 apps/web/components/popm-boards.tsx:1028 apps/web/components/readiness-board.tsx:65"
+  "where": "apps/web/components/lane-board.tsx:371 apps/web/components/popm-boards.tsx:1028 apps/web/components/readiness-board.tsx:65"
  },
  "View genres": {
   "fr": "Voir les genres",
@@ -80286,6 +80712,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:800"
  },
+ "vs Trainyard →": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:148"
+ },
  "Wait": {
   "fr": "",
   "status": "new",
@@ -80398,7 +80830,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/page.tsx:33"
+  "where": "apps/web/app/compare/page.tsx:35"
  },
  "wanted ·": {
   "fr": "voulues ·",
@@ -80496,13 +80928,13 @@
   "fr": "Nous pensons que … apportera … Nous le saurons lorsque …",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:510"
+  "where": "apps/web/components/planning-pages.tsx:520"
  },
  "We believe that [this feature] will deliver [benefit]. We will know we are right when [measurable signal].": {
   "fr": "Nous pensons que [cette fonctionnalité] apportera [bénéfice]. Nous saurons que nous avons raison lorsque [signal mesurable].",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:508"
+  "where": "apps/web/components/planning-pages.tsx:518"
  },
  "We believe this will deliver…": {
   "fr": "Nous pensons que cela apportera…",
@@ -80966,6 +81398,12 @@
   "phase": "2",
   "where": "packages/core/src/valuestreams.ts:84 packages/core/src/valuestreams.ts:551"
  },
+ "Web, self-hosted": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/insights/page.tsx:25 apps/web/app/roadmaps/page.tsx:31"
+ },
  "Webhooks off (TRAINYARD_WEBHOOK_SECRET).": {
   "fr": "",
   "status": "new",
@@ -81060,7 +81498,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/insights/page.tsx:14"
+  "where": "apps/web/app/insights/page.tsx:16"
  },
  "Weeks": {
   "fr": "",
@@ -81645,7 +82083,7 @@
   "fr": "que doit-il faire?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:507"
+  "where": "apps/web/components/planning-pages.tsx:517"
  },
  "What do they need to DO?": {
   "fr": "Que doit-elle FAIRE?",
@@ -81917,11 +82355,29 @@
   "phase": "course",
   "where": "packages/core/src/courses/popm.ts:120"
  },
+ "What is a SAFe roadmap?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:170"
+ },
  "What is an Epic in your context, and what is its hypothesis?": {
   "fr": "Quelle est une épopée dans votre contexte, et quelle est son hypothèse?",
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/leading-safe.ts:605"
+ },
+ "What is an OKR dashboard?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:179"
+ },
+ "What is an outcome-driven roadmap?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:172"
  },
  "What is changing": {
   "fr": "",
@@ -82061,6 +82517,18 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:470"
  },
+ "What is the difference between a forecast and a commitment?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:171"
+ },
+ "What is the difference between an OKR and a KPI?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:180"
+ },
  "What is the first cause? Type, then click away": {
   "fr": "Quelle est la première cause? Saisissez, puis cliquez ailleurs",
   "status": "draft",
@@ -82173,7 +82641,7 @@
   "fr": "CE QUE CELA PERMET",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:510 apps/web/components/planning-pages.tsx:512"
+  "where": "apps/web/components/planning-pages.tsx:520 apps/web/components/planning-pages.tsx:522"
  },
  "What it feels like today, and how it could feel": {
   "fr": "",
@@ -82281,7 +82749,7 @@
   "fr": "ce qui la différencie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "What makes it different from past change": {
   "fr": "",
@@ -82295,9 +82763,15 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:2862"
  },
- "What matters to you?": {
+ "What matters to you": {
   "fr": "",
   "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:85"
+ },
+ "What matters to you?": {
+  "fr": "",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:88"
  },
@@ -82757,6 +83231,18 @@
   "phase": "3",
   "where": "apps/web/lib/public.ts:159"
  },
+ "What the solution needs, in order": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:23"
+ },
+ "What the trains commit next": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:24"
+ },
  "What the transformation sets out to achieve": {
   "fr": "Ce que la transformation vise à accomplir",
   "status": "draft",
@@ -82869,7 +83355,7 @@
   "fr": "quelle valeur en retire-t-il?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:507"
+  "where": "apps/web/components/planning-pages.tsx:517"
  },
  "What value does it unlock?": {
   "fr": "",
@@ -83115,7 +83601,7 @@
   "fr": "Ce qui nous dira tôt que l’hypothèse se vérifie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "What will the initiative really cost to build, operate, maintain, and adopt?": {
   "fr": "",
@@ -83507,6 +83993,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/popm.ts:266"
  },
+ "Where does the data come from?": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:184"
+ },
  "Where does your organization feel the most pressure to respond faster?": {
   "fr": "Où votre organisation ressent-elle le plus de pression pour réagir plus rapidement?",
   "status": "draft",
@@ -83668,6 +84160,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/value-streams/page.tsx:1335"
+ },
+ "Where the portfolio is heading": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:22"
  },
  "Where the portfolio is heading: the vision statement, strategic themes and the changes that get it there.": {
   "fr": "Où va le portefeuille : l’énoncé de vision, les thèmes stratégiques et les changements qui l’y mènent.",
@@ -83901,7 +84399,7 @@
   "fr": "Quel objectif de PI ou résultat d’affaires cela sert-il?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:508"
+  "where": "apps/web/components/planning-pages.tsx:518"
  },
  "Which pivot would have helped?": {
   "fr": "Quel pivot aurait aidé?",
@@ -83989,7 +84487,7 @@
  },
  "Which tools are you using or weighing?": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:76"
  },
@@ -84033,7 +84531,7 @@
   "fr": "QUI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:509"
+  "where": "apps/web/components/planning-pages.tsx:519"
  },
  "Who answers for it": {
   "fr": "",
@@ -84225,7 +84723,7 @@
   "fr": "qui est l’utilisateur ou le rôle?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:507"
+  "where": "apps/web/components/planning-pages.tsx:517"
  },
  "Who is this for": {
   "fr": "",
@@ -84430,6 +84928,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/ai-native-arts.ts:203"
+ },
+ "Why any of it matters": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/roadmaps/page.tsx:25"
  },
  "Why are these two connected? What does one do to the other?": {
   "fr": "Pourquoi ces deux-là sont-ils connectés? Que fait l’un à l’autre?",
@@ -85369,7 +85873,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/compare-tool.tsx:37"
+  "where": "apps/web/components/compare-tool.tsx:39"
  },
  "Works with CSV from Excel, Google Sheets, Airtable, Jira and most other tools.": {
   "fr": "",
@@ -85447,7 +85951,7 @@
   "fr": "SALLE DE L’ESPACE DE TRAVAIL · PAS CELLE DES LIENS PARTICIPANTS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:918"
+  "where": "apps/web/components/planning-pages.tsx:928"
  },
  "workspaces ·": {
   "fr": "",
@@ -85725,13 +86229,13 @@
   "fr": "XL",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:686"
+  "where": "apps/web/components/planning-pages.tsx:696"
  },
  "XXL": {
   "fr": "XXL",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:686"
+  "where": "apps/web/components/planning-pages.tsx:696"
  },
  "Y · EXPLORATION": {
   "fr": "",
@@ -85743,14 +86247,14 @@
   "fr": " arrive",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:866",
+  "where": "apps/web/components/planning-pages.tsx:876",
   "note": "word-ending fragment of 'stor'+'y lands'; leading space intended after 'récit'"
  },
  "Yard": {
   "fr": "Triage",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:745",
+  "where": "apps/web/components/planning-pages.tsx:755",
   "note": "short for freight yard (gare de triage)"
  },
  "Yard · all teams": {
@@ -85795,11 +86299,23 @@
   "phase": "3",
   "where": "apps/web/app/pricing/page.tsx:57"
  },
+ "Yes. Click the milestone strip to pin one to a PI, mark it as a release, and drag a card's edge to stretch it across PIs. Several milestones in one PI show as one label with a count; hover to read them all.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:173"
+ },
  "Yes. Connect Miro, Lucid, Mural, Trello or monday.com, upload an iObeya or Lucid export, or drop a CSV. Boards arrive at their positions and colours, become templates, and map onto the plan only when you say so.": {
   "fr": "",
   "status": "new",
   "phase": "3",
   "where": "apps/web/lib/pricing.ts:113"
+ },
+ "Yes. Initiatives carry their funders, what was committed, what is spent and the outcomes they moved, so the one-pager for executives and the board shows the money next to the result.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:183"
  },
  "Yes. It is already in our data warehouse. The problem is not finding the data. The problem is how we analyze it.": {
   "fr": "",
@@ -85830,6 +86346,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/lib/pricing.ts:114"
+ },
+ "Yes. The sample (an autonomous-vehicle train with three ARTs) is built in and never changes. Loading it replaces the roadmap on screen, so Trainyard asks first when the roadmap holds your own cards.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/public.ts:175"
  },
  "Yes. We already pay for them. They just have not been turned on for this workflow.": {
   "fr": "",
@@ -86554,6 +87076,12 @@
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:40"
  },
+ "Your needs": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/compare-tool.tsx:115"
+ },
  "Your needs against your concerns; then the pros and cons your AI thinking buddy summarizes.": {
   "fr": "Vos besoins par rapport à vos préoccupations; puis les avantages et les inconvénients que résume votre partenaire de réflexion IA.",
   "status": "draft",
@@ -86588,13 +87116,13 @@
   "fr": "Votre propre carnet",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:349"
+  "where": "apps/web/components/planning-pages.tsx:359"
  },
  "YOUR OWN BACKLOG": {
   "fr": "VOTRE PROPRE CARNET",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:991"
+  "where": "apps/web/components/planning-pages.tsx:1001"
  },
  "Your own decision or question at the {0} level": {
   "fr": "",
@@ -86864,19 +87392,19 @@
   "fr": "Zoom",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/lane-board.tsx:376"
+  "where": "apps/web/components/lane-board.tsx:380"
  },
  "Zoom in": {
   "fr": "Zoom avant",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:759 apps/web/components/lane-board.tsx:381"
+  "where": "apps/web/components/canvas-editor.tsx:759 apps/web/components/lane-board.tsx:385"
  },
  "Zoom out": {
   "fr": "Zoom arrière",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:755 apps/web/components/lane-board.tsx:377"
+  "where": "apps/web/components/canvas-editor.tsx:755 apps/web/components/lane-board.tsx:381"
  },
  "Zoom-in (feature) pivot": {
   "fr": "Pivot zoom avant (fonctionnalité)",
@@ -86895,6 +87423,6 @@
   "fr": "Σ BV réelle ÷ Σ BV planifiée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:836"
+  "where": "apps/web/components/planning-pages.tsx:846"
  }
 }
