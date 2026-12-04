@@ -20,8 +20,12 @@ from asset_generator import validate_asset, validate_final_url  # noqa: E402
 CAMPAIGN = "Certifications - Français"
 FR = "https://agile-agilist.com/fr/"
 PP, EXAM = "Partenaire SAFe Platinum", "Examen inclus"
-# Owner, 4 Dec: many classes ARE taught in French; others in English. Ads say both, never "all in French".
-LANG_H, SESS_H = "Sessions en français", "En français ou en anglais"
+# Owner, 4 Dec: many classes are taught in French. Ads must match the PAGES (4 Dec check): only SPC shows
+# a dated French session; the other five say English, French on request. Upgrade a course's copy
+# to LANG_H/SESS_H as soon as its /fr/ page shows dated French sessions.
+LANG_H, SESS_H = "Sessions en français", "En français ou en anglais"          # SPC only
+REQ_H, ENG_H = "Session française sur demande", "En direct en ligne, en anglais"  # the other five
+DATES_REQ = "Session en français sur demande. Consultez les dates et inscrivez-vous."
 PREP = "Examen inclus, avec préparation à l'examen et accompagnement."
 DATES = "Sessions en français et en anglais. Consultez les dates et inscrivez-vous."
 
@@ -30,37 +34,36 @@ GROUPS = {
     "Leading SAFe (SA)": (FR + "leading-safe-sa/", "Formation", "Leading-SAFe",
         ["Certification Leading SAFe", "Formation Leading SAFe", "Certification SAFe Agilist",
          "2 jours en direct en ligne", "Diriger la transformation", "Vivre le PI Planning",
-         "Coaching de carrière inclus", "Accès SAFe Studio inclus", EXAM, PP, LANG_H, SESS_H],
-        ["Certification SAFe Agilist : 2 jours en direct en ligne, en français ou anglais.",
+         "Coaching de carrière inclus", "Accès SAFe Studio inclus", EXAM, PP, ENG_H, REQ_H],
+        ["Certification SAFe Agilist : 2 jours en direct en ligne, cours en anglais.",
          PREP,
          "Comprenez les principes SAFe, vivez le PI Planning et dirigez la transformation.",
-         DATES],
+         DATES_REQ],
         [("formation leading safe", "phrase"), ("certification safe agilist", "phrase"),
-         ("formation safe agilist", "phrase"), ("certification leading safe", "exact"),
-         ("formation safe en français", "phrase")]),
+         ("formation safe agilist", "phrase"), ("certification leading safe", "exact"),]),
     "SAFe Scrum Master": (FR + "scrum-master/", "Formation", "Scrum-Master",
         ["Certification Scrum Master", "Formation SAFe Scrum Master", "2 jours en direct en ligne",
-         "Animez des équipes Agile", EXAM, PP, LANG_H, SESS_H],
-        ["Certification SAFe Scrum Master : 2 jours en direct en ligne, français ou anglais.",
+         "Animez des équipes Agile", EXAM, PP, ENG_H, REQ_H],
+        ["Certification SAFe Scrum Master : 2 jours en direct en ligne, en anglais.",
          PREP,
          "Dirigez des équipes Agile performantes dans une entreprise SAFe.",
-         DATES],
+         DATES_REQ],
         [("certification scrum master safe", "phrase"), ("formation scrum master safe", "phrase")]),
     "POPM": (FR + "popm/", "Formation", "POPM",
         ["Certification POPM", "Formation SAFe POPM", "Product Owner / Manager SAFe",
-         "2 jours en direct en ligne", EXAM, PP, LANG_H, SESS_H],
+         "2 jours en direct en ligne", EXAM, PP, ENG_H, REQ_H],
         ["Certification SAFe Product Owner / Product Manager : 2 jours en direct en ligne.",
          PREP,
          "Gérez le backlog, menez le PI Planning et appliquez le Lean UX.",
-         DATES],
+         DATES_REQ],
         [("certification popm", "phrase"), ("formation product owner safe", "phrase")]),
     "RTE": (FR + "rte/", "Formation", "RTE",
         ["Certification SAFe RTE", "Release Train Engineer SAFe", "3 jours en direct en ligne",
-         "Facilitez le PI Planning", "Coach de l'Agile Release Train", EXAM, PP, LANG_H, SESS_H],
+         "Facilitez le PI Planning", "Coach de l'Agile Release Train", EXAM, PP, ENG_H, REQ_H],
         ["Devenez le leader-serviteur et le coach de l'ART : facilitez le PI Planning.",
          "Trois jours en direct en ligne avec un instructeur SAFe autorisé. Examen inclus.",
          "Préparation à l'examen et accompagnement inclus. Partenaire SAFe Platinum.",
-         DATES],
+         DATES_REQ],
         [("formation release train engineer", "phrase"), ("certification rte safe", "phrase")]),
     "SPC": (FR + "spc/", "Formation", "SPC",
         ["Certification SPC", "Implementing SAFe (SPC)", "SAFe Practice Consultant",
@@ -69,15 +72,16 @@ GROUPS = {
          "Dirigez une transformation Lean-Agile et formez vos équipes à SAFe.",
          PREP,
          DATES],
-        [("certification spc safe", "phrase"), ("formation implementing safe", "phrase")]),
+        [("certification spc safe", "phrase"), ("formation implementing safe", "phrase"),
+         ("formation spc en français", "phrase")]),
     "AI-Native Foundations": (FR + "ai-native-foundations/", "Formation", "AI-Native",
         ["Certification AI-Native", "AI-Native Foundations", "Maîtrisez l'IA au travail",
-         "Devenez productif avec l'IA", "Premier titre AI-Native", LANG_H,
-         EXAM, PP, SESS_H],
+         "Devenez productif avec l'IA", "Premier titre AI-Native", REQ_H,
+         EXAM, PP],
         ["Devenez réellement productif avec les outils d'IA dans votre propre travail.",
          "Le premier titre du parcours AI-Native, prérequis de Value Architect.",
          PREP,
-         DATES],
+         DATES_REQ],
         [("formation ai native", "phrase"), ("certification ai native", "phrase")]),
 }
 NEGATIVES = ["gratuit", "gratuite", "pdf", "emploi", "offre d'emploi", "salaire", "cpf", "mooc",
@@ -139,8 +143,10 @@ def main() -> int:
 
     md = f"""# French campaign "{CAMPAIGN}": APPROVED 2 Dec (replaces Spanish)
 
-**Language (owner, 4 Dec):** many classes **are taught in French**, others in English. The ads say
-"Sessions en français" / "En français ou en anglais", and never claim every class is in French.
+**Language (owner, 4 Dec):** many classes **are taught in French**, others in English. The ads follow
+what each page shows today. **SPC** has a dated French session, so its ad says "Sessions en français".
+The other five say "En direct en ligne, en anglais" + "Session française sur demande". Each one
+upgrades once its page shows dated French sessions.
 **The /fr/ pages must show which dates are French-taught.** Today they say "en anglais, également
 dispensé en français", which undersells the French sessions.
 
