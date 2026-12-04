@@ -80,8 +80,8 @@ export function RoadmapView({ v }: { v: any }) {
 <div style={{ width: "150px", flex: "none", padding: "12px 14px", font: "700 12px ui-monospace,Menlo,monospace", color: "#5b5b6e", display: "flex", alignItems: "flex-end" } as any}>MILESTONES</div>
 <div id="mileTrack" onClick={v.mileClick} style={{ flex: "1", position: "relative", height: "82px", cursor: "copy", backgroundImage: "linear-gradient(90deg,#e3ddcf 1px,transparent 1px)", backgroundSize: `${v.cellPct}% 100%` } as any}>
 {(v.miles || []).map((m: any, m_n: number) => (<Fragment key={m_n}>
-<div onClick={m.pick} style={{ position: "absolute", left: `${m.left}`, width: `${m.w}`, top: "6px", textAlign: "center", cursor: "pointer", zIndex: "2" } as any}>
-<div style={{ font: "600 12px/1.2 'Instrument Sans',sans-serif", height: "30px", overflow: "hidden", padding: "0 4px" } as any}>{m.title}</div>
+<div onClick={m.pick} title={m.tip} style={{ position: "absolute", left: `${m.left}`, width: `${m.w}`, top: "6px", textAlign: "center", cursor: "pointer", zIndex: "2" } as any}>
+<div style={{ font: "600 12px/15px 'Instrument Sans',sans-serif", height: "30px", boxSizing: "border-box", overflow: "hidden", padding: `${m.pad}px 4px 0`, whiteSpace: `${m.ws}`, textOverflow: "ellipsis" } as any}>{m.title}</div>
 <div style={{ width: "20px", height: "20px", margin: "6px auto 0", background: `${m.fill}`, border: "2px solid #14123a", transform: "rotate(45deg)", outline: `${m.outline}`, outlineOffset: "3px", display: "grid", placeItems: "center", fontSize: "11px" } as any}></div>
 </div>
 </Fragment>))}
@@ -185,10 +185,10 @@ export function OkrBoardView({ v }: { v: any }) {
 <div style={{ flex: "0 1 420px", fontSize: "16px", lineHeight: "1.5", color: "#c9c7ee" } as any}>Each dial is one objective. Each ring is a key result, filled clockwise by progress and coloured by health. The number in the middle is the objective score from 0 to 1. Link epics below to see what is funded to move it.</div>
 </header>
 
-<section style={{ padding: "34px 4vw 0", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,270px),1fr))", gap: "18px" } as any}>
+<section style={{ padding: "34px 4vw 0", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,210px),1fr))", gap: "18px" } as any}>
 {(v.cards || []).map((o: any, o_n: number) => (<Fragment key={o_n}>
 <article onClick={o.pick} style={{ background: "#f4f1ea", borderRadius: "10px", borderTop: `6px solid ${o.accent}`, padding: "14px 14px 12px", cursor: "pointer", outline: `${o.outline}`, outlineOffset: "3px" } as any}>
-<input value={o.title} onChange={o.rename} onClick={o.stop} style={{ width: "100%", boxSizing: "border-box", border: "0", background: "transparent", font: "700 17px 'Familjen Grotesk',sans-serif", color: `${o.ink}`, padding: "0" } as any} />
+<textarea value={o.title} onChange={o.rename} onClick={o.stop} rows={2} aria-label="Objective" style={{ width: "100%", boxSizing: "border-box", border: "0", background: "transparent", font: "700 16px/1.2 'Familjen Grotesk',sans-serif", color: `${o.ink}`, padding: "0", resize: "none", overflow: "hidden", height: "2.4em", display: "block" } as any} />
 <div style={{ fontSize: "12px", color: "#5b5b6e", margin: "2px 0 4px" } as any}>2026 · {o.krCount} key results</div>
 <div style={{ position: "relative", width: "100%", maxWidth: "236px", margin: "0 auto", aspectRatio: "1" } as any}>
 <svg viewBox="0 0 220 220" style={{ width: "100%", height: "100%", display: "block" } as any}>

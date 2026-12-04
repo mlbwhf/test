@@ -162,7 +162,11 @@ export function RoadmapPage() {
   });
   const pis: any[] = [], bands: any[] = [];
   for (let k = 0; k < N; k++) { const a = from + k, b = a <= 4 ? 0 : a <= 8 ? 1 : 2; pis.push({ label: "PI " + a, tint: TINT[b] }); bands.push({ tint: TINT[b], label: k === 0 || a === 5 || a === 9 ? BAND[b] : "" }); }
-  const miles = s.miles.filter((m) => markKind(m) !== "outcome" && m.at >= from && m.at < from + N).map((m) => ({ title: m.title, left: `calc(${pct(m.at - from + 0.5)} - ${N > 6 ? 55 : 80}px)`, w: `${N > 6 ? 110 : 160}px`, fill: m.release ? "#ffe14d" : "#8a8a99", outline: selM?.id === m.id ? "3px solid #ff3d8f" : "none", pick: (e: React.MouseEvent) => { e.stopPropagation(); set(() => ({ sel: { k: "m", id: m.id } })); } }));
+  // One label per PI on the timeline: marks that belong to an ART outcome live on the Outcomes tab,
+  // and several in one PI collapse to the first with a "+N more" count instead of stacking.
+  const inView = s.miles.filter((m) => markKind(m) !== "outcome" && !m.out && m.at >= from && m.at < from + N);
+  const firstPerPI = inView.filter((m, i) => inView.findIndex((x) => x.at === m.at) === i);
+  const miles = firstPerPI.map((m) => { const more = inView.filter((x) => x.at === m.at).length - 1; return { more, all: inView.filter((x) => x.at === m.at).map((x) => x.title).join(" · "), m }; }).map(({ m, more, all }) => ({ title: more ? `${m.title} +${more}` : m.title, tip: all, pad: N > 6 && m.at % 2 === 0 ? 15 : 0, ws: N > 6 ? "nowrap" : "normal", left: N > 6 ? `calc(${pct(m.at - from - 0.5)} + 2px)` : `calc(${pct(m.at - from + 0.5)} - 80px)`, w: N > 6 ? `calc(${pct(2)} - 4px)` : "160px", fill: m.release ? "#ffe14d" : "#8a8a99", outline: selM?.id === m.id ? "3px solid #ff3d8f" : "none", pick: (e: React.MouseEvent) => { e.stopPropagation(); set(() => ({ sel: { k: "m", id: m.id } })); } }));
   const cards = s.items.map((i) => ({
     title: i.title, color: COL[i.type], op: i.placed ? 1 : 0.6, cursor: i.placed ? "default" : "grab", bg: selI?.id === i.id ? "#fff4c2" : "#fff",
     sub: TN[i.type] + (i.placed ? ` · ${s.lanes.find((l) => l.id === i.lane)?.name ?? ""} · PI ${i.start}` : " · not on board"),
@@ -226,7 +230,13 @@ export function RoadmapPage() {
     toggleCommit: () => mapI((i) => ({ committed: !i.committed })), toCollection: () => mapI(() => ({ placed: false })),
     mileLeft: () => mapM((m) => ({ at: Math.max(1, m.at - 1) })), mileRight: () => mapM((m) => ({ at: Math.min(MAX, m.at + 1) })), toggleRelease: () => mapM((m) => ({ release: !m.release, kind: m.release ? "milestone" : "release" })),
     delSel: () => set((t) => (t.sel?.k === "i" ? { items: t.items.filter((i) => i.id !== t.sel!.id), sel: null } : { miles: t.miles.filter((m) => m.id !== t.sel!.id), sel: null })),
-    loadSample: () => set((t) => ({ ...structuredClone(ROADMAP_SAMPLE), sel: null, checked: {}, from: 1, count: t.tab === "outcomes" ? 3 : t.count })),
+    // The sample is built in and never changes; loading it replaces this roadmap, so ask first
+    // when the roadmap holds work of its own.
+    loadSample: () => {
+      const mine = JSON.stringify({ i: s.items, m: s.miles }) !== JSON.stringify({ i: ROADMAP_SAMPLE.items, m: ROADMAP_SAMPLE.miles });
+      if (mine && (s.items.length || s.miles.length) && !window.confirm("Replace your roadmap with the SAFe sample? Your own cards and milestones on this roadmap will be replaced.")) return;
+      set((t) => ({ ...structuredClone(ROADMAP_SAMPLE), sel: null, checked: {}, from: 1, count: t.tab === "outcomes" ? 3 : t.count }));
+    },
     loadBlank: () => set(() => ({ ...structuredClone(BLANK_ROADMAP), sel: null, checked: {}, from: 1 })),
   };
   return (
@@ -278,7 +288,7 @@ export function OkrBoardPage() {
     const sc = score(o), ep = (s.links[o.id] ?? []).map((t) => byTitle[t]).filter(Boolean) as { start: number; len: number }[];
     const cover = Array.from({ length: 12 }, (_, k) => ({ bg: ep.some((e) => k + 1 >= e.start && k + 1 < e.start + e.len) ? ACC[oi % 4] : "#d9d4c7" }));
     return { title: o.title, accent: ACC[oi % 4], ink: "#14123a", krCount: o.krs.length, score: sc.toFixed(2), scoreColor: hue(sc), epicCount: ep.length, cover, outline: s.sel === o.id ? "3px solid #ffe14d" : "none", pick: () => set(() => ({ sel: o.id })), stop: (e: React.SyntheticEvent) => e.stopPropagation(),
-      rename: (e: React.ChangeEvent<HTMLInputElement>) => { const val = e.target.value; set((t) => ({ objs: t.objs.map((x) => (x.id === o.id ? { ...x, title: val } : x)) })); },
+      rename: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { const val = e.target.value; set((t) => ({ objs: t.objs.map((x) => (x.id === o.id ? { ...x, title: val } : x)) })); },
       rings: o.krs.map((k, i) => { const r = 98 - i * 20, c = 2 * Math.PI * r, p = prog(k), on = s.hov === o.id + i; return { r, w: on ? 17 : 13, color: hue(p), dash: `${p * c} ${c}` }; }) };
   });
   const so = s.objs.find((o) => o.id === s.sel) ?? s.objs[0]!, si = s.objs.indexOf(so);

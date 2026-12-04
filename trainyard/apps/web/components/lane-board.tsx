@@ -66,9 +66,13 @@ function geometry(lanes: Lane[], cards: LaneCard[], layout: "cols" | "rows", ch:
   const out: Geo[] = [];
   let x = PAD;
   let y = PAD;
+  // Columns share the visible width: they stretch or shrink to fit it, within readable limits,
+  // so the last lane is never hidden off the right edge.
+  const want = lanes.reduce((n, l) => n + (l.w ?? 240), 0);
+  const fit = lanes.length ? (width - PAD * 2 - GAP * (lanes.length - 1)) / want : 1;
   for (const lane of lanes) {
     const rows = layout === "rows";
-    const w = rows ? Math.max(640, width - PAD * 2) : (lane.w ?? 240);
+    const w = rows ? Math.max(640, width - PAD * 2) : Math.round(Math.min(560, Math.max(220, (lane.w ?? 240) * fit)));
     const cols = rows ? Math.max(1, Math.floor((w - 24) / 280)) : 1;
     const hh = rows ? HEAD_ROWS : HEAD_COLS;
     const cw = (w - 24 - (cols - 1) * 10) / cols;
@@ -136,7 +140,7 @@ export function LaneBoard({ title, theme, lanes, cards, layout = "cols", cardHei
   const ch = cardHeight + (coarse && cardFoot ? 24 : 0);
   const geo = useMemo(() => geometry(lanes, local, layout, ch, !!th.equal, width), [lanes, local, layout, ch, th.equal, width]);
   // At least as wide as the view, so the pen, notes and panning work on every bit of a wide screen.
-  const contentW = Math.max(...geo.map((g) => g.x + g.w), ...notes.map((n) => n.x + 200), 900) + 120;
+  const contentW = Math.max(...geo.map((g) => g.x + g.w + PAD), ...notes.map((n) => n.x + 320), 1020);
   const innerW = Math.max(contentW, Math.floor(width));
   const innerH = Math.max(...geo.map((g) => g.y + g.h), ...notes.map((n) => n.y + 140), 560) + 120;
   const sc = scale;
