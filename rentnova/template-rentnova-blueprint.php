@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // One entry per listing. The carousel builds its slides, dots and counter from
 // this list, so adding a listing means copying a block and editing it.
 // 'url' takes a page path (/stays/...) or a full Airbnb / direct-booking link.
-// 'pitch' is optional.
+// 'pitch', 'sleeps', 'min', 'price' and 'cta' are optional; empty ones are hidden.
 $rn_stays = array(
 	array(
 		'name'   => 'The Two-Story Home',
@@ -51,6 +51,19 @@ $rn_stays = array(
 		'price'  => '65',
 		'url'    => '/stays/erin-mills-suite/',
 		'img'    => 'https://rent-nova.com/wp-content/uploads/2026/05/Bedroom-1-scaled.jpg',
+	),
+	array(
+		'name'   => 'The Meadowvale Suite',
+		'loc'    => 'Meadowvale · Mississauga',
+		'pitch'  => 'A bright one-bedroom suite with its own living room, full kitchen and in-suite laundry.',
+		'beds'   => '1',
+		'sleeps' => '',
+		'min'    => '',
+		'price'  => '',
+		'url'    => '/contact/',
+		'cta'    => 'Ask about dates →',
+		// Relative 'img' paths load from the active theme folder (upload rentnova/images/ there).
+		'img'    => 'images/meadowvale/01-bedroom.jpg',
 	),
 );
 
@@ -405,23 +418,26 @@ get_header();
 		<div class="rn-staysrot__viewer">
 			<div class="rn-staysrot__track">
 				<?php foreach ( $rn_stays as $i => $s ) : ?>
-					<?php $href = preg_match( '#^https?://#', $s['url'] ) ? $s['url'] : home_url( $s['url'] ); ?>
+					<?php
+					$href = preg_match( '#^https?://#', $s['url'] ) ? $s['url'] : home_url( $s['url'] );
+					$img  = preg_match( '#^https?://#', $s['img'] ) ? $s['img'] : get_stylesheet_directory_uri() . '/' . $s['img'];
+					?>
 					<article class="rn-staysrot__slide"<?php echo 0 === $i ? ' data-active="true"' : ''; ?> aria-roledescription="slide" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' of ' . count( $rn_stays ) . ': ' . $s['name'] ); ?>">
-						<img class="rn-staysrot__photo" src="<?php echo esc_url( $s['img'] ); ?>" alt="<?php echo esc_attr( $s['name'] ); ?>"<?php echo 0 === $i ? '' : ' loading="lazy"'; ?>>
+						<img class="rn-staysrot__photo" src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $s['name'] ); ?>"<?php echo 0 === $i ? '' : ' loading="lazy"'; ?>>
 						<div class="rn-staysrot__body">
 							<div>
 								<div class="rn-staysrot__loc"><?php echo esc_html( $s['loc'] ); ?></div>
 								<h3 class="rn-staysrot__name"><?php echo esc_html( $s['name'] ); ?></h3>
 								<?php if ( ! empty( $s['pitch'] ) ) : ?><p class="rn-staysrot__pitch"><?php echo esc_html( $s['pitch'] ); ?></p><?php endif; ?>
 								<div class="rn-staysrot__meta">
-									<span><em>Bedrooms</em><b><?php echo esc_html( $s['beds'] ); ?></b></span>
-									<span><em>Sleeps</em><b><?php echo esc_html( $s['sleeps'] ); ?></b></span>
-									<span><em>Min nights</em><b><?php echo esc_html( $s['min'] ); ?></b></span>
+									<?php foreach ( array( 'beds' => 'Bedrooms', 'sleeps' => 'Sleeps', 'min' => 'Min nights' ) as $k => $label ) : ?>
+										<?php if ( ! empty( $s[ $k ] ) ) : ?><span><em><?php echo esc_html( $label ); ?></em><b><?php echo esc_html( $s[ $k ] ); ?></b></span><?php endif; ?>
+									<?php endforeach; ?>
 								</div>
 							</div>
 							<div class="rn-staysrot__foot">
-								<div class="rn-staysrot__price"><b>$<?php echo esc_html( $s['price'] ); ?></b><span>/ night</span></div>
-								<a class="rn-staysrot__btn" href="<?php echo esc_url( $href ); ?>">Book this stay →</a>
+								<?php if ( ! empty( $s['price'] ) ) : ?><div class="rn-staysrot__price"><b>$<?php echo esc_html( $s['price'] ); ?></b><span>/ night</span></div><?php else : ?><div></div><?php endif; ?>
+								<a class="rn-staysrot__btn" href="<?php echo esc_url( $href ); ?>"><?php echo esc_html( ! empty( $s['cta'] ) ? $s['cta'] : 'Book this stay →' ); ?></a>
 							</div>
 						</div>
 					</article>
