@@ -27,7 +27,7 @@ export const PLANS: Plan[] = [
     name: "Practice",
     monthly: null,
     yearly: null,
-    unit: "/ forever",
+    unit: "/ month, always free",
     blurb: "Self-host the whole product, or start on ours with five boards and ten people. Free; paid plans start when you outgrow that.",
     items: ["Teach the five SAFe classes, free", "Fifty ready-made templates, or bring your own", "Every planning board, canvas and value stream tool", "Self-hosted: unlimited people and trains", "Hosted: five boards or classes at a time, up to 10 people", "Companies: every instructor and co-instructor you need, five classes at a time", "Community support"],
     cta: "Start free",
