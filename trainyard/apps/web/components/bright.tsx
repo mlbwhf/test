@@ -7,7 +7,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import type { StateOp } from "@trainyard/core";
-import { SoundButton, Spoken, useNarrateOn, useSpeech } from "@/components/narrator";
+import { Presenter, registerNarration, primeSpeech, SoundButton, Spoken, useNarrateOn, useSpeech } from "@/components/narrator";
 
 type St = Record<string, unknown>;
 type Op = (c: StateOp) => void;
@@ -83,9 +83,10 @@ function Film({ shots, label, color = "#0b6b6b" }: { shots: Shot[]; label: strin
   const s = shots[at]!;
   const [sound, setSound] = useNarrateOn();
   const said = (s.caption ?? []).join(" ");
-  const sp = useSpeech(said, playing && sound, 0);
-  const asked = useSpeech(asking && s.stop ? s.stop.ask : "", asking && sound, 0);
-  void asked;
+  const sp = useSpeech(said, playing && sound, "n");
+  const asked = useSpeech(asking && s.stop ? s.stop.ask : "", asking && sound, "n");
+  void asked.idx;
+  useEffect(() => registerNarration(shots.flatMap((x) => [["n", (x.caption ?? []).join(" ")], ["n", x.stop?.ask ?? ""]] as [string, string][])));
   useEffect(() => {
     if (!playing) return;
     const start = Date.now() - t * 1000;
@@ -109,23 +110,24 @@ function Film({ shots, label, color = "#0b6b6b" }: { shots: Shot[]; label: strin
       <header className="hb-head"><span className="ex-mono">{label}{stops ? ` · interactive · ${answered} of ${stops} answered` : ""}</span><h3>{s.title}</h3></header>
       <div className="hb-stage bs-stage" key={at}>
         {s.view}
+        <Presenter media={asking ? asked.media : sp.media} className="actor pip" />
         {asking && s.stop ? (
           <div className="bs-stop" role="dialog" aria-label={s.stop.ask}>
             <span className="ex-mono">Your turn · the video waits for you</span>
             <b>{s.stop.ask}</b>
             <div className="bs-stopbody">{s.stop.body}</div>
-            <div className="bs-stopacts"><button className="po-btn plain" onClick={() => (setAsking(false), setT(0), setPlaying(true))}>↺ Replay this part</button><button className="po-btn" onClick={next}>{at < shots.length - 1 ? "Continue ▶" : "Done"}</button></div>
+            <div className="bs-stopacts"><button className="po-btn plain" onClick={() => (setAsking(false), setT(0), setPlaying(true))}>↺ Replay this part</button><button className="po-btn" onClick={() => (sound && primeSpeech(), next())}>{at < shots.length - 1 ? "Continue ▶" : "Done"}</button></div>
           </div>
         ) : null}
       </div>
       <figcaption className={`hb-cap${sound ? " nr" : ""}`} key={`c${at}`}><Spoken lines={s.caption ?? []} idx={sp.idx} on={sound && (playing || sp.idx > 0)} /></figcaption>
       <div className="hb-controls">
         <button className="hb-nav" aria-label="Back" onClick={() => go(at - 1)} disabled={at === 0}>‹</button>
-        <button className="hb-play-btn" aria-label={playing ? "Pause" : end ? "Replay" : "Play"} onClick={() => (end ? (go(0), setPlaying(true)) : asking ? next() : setPlaying(!playing))}>{playing ? "❚❚" : end ? "↺" : "▶"}</button>
+        <button className="hb-play-btn" aria-label={playing ? "Pause" : end ? "Replay" : "Play"} onClick={() => (sound && primeSpeech(), end ? (go(0), setPlaying(true)) : asking ? next() : setPlaying(!playing))}>{playing ? "❚❚" : end ? "↺" : "▶"}</button>
         <button className="hb-nav" aria-label="Next" onClick={() => go(at + 1)} disabled={at === shots.length - 1}>›</button>
         <div className="hb-track">{shots.map((x, i) => (<button key={i} className={`picture${i === at ? " on" : ""}${x.stop ? " stopmark" : ""}${x.stop?.done ? " done" : ""}`} style={{ ["--pc" as string]: "#8accce" }} onClick={() => go(i)} aria-label={x.stop ? `${x.title} (asks you something)` : x.title}><i style={{ width: `${prog(i, x) * 100}%` }} /></button>))}</div>
         <span className="hb-count">{at + 1}/{shots.length}</span>
-        <SoundButton on={sound} set={setSound} />
+        <SoundButton on={sound} set={setSound} problem={sp.problem} />
       </div>
     </figure>
   );

@@ -2994,7 +2994,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:322"
+  "where": "apps/web/components/bright.tsx:324"
  },
  "— over limit": {
   "fr": "— limite dépassée",
@@ -3312,7 +3312,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:298 apps/web/components/bright.tsx:538"
+  "where": "apps/web/components/bright.tsx:300 apps/web/components/bright.tsx:540"
  },
  ": our email, and Google Calendar for booked sessions.": {
   "fr": "",
@@ -3444,7 +3444,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:467"
+  "where": "apps/web/components/bright.tsx:469"
  },
  ". Name one action that closes the gap.": {
   "fr": ". Nommez une action qui comble l’écart.",
@@ -3623,7 +3623,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:160"
+  "where": "apps/web/components/bright.tsx:162"
  },
  "· {0} need help": {
   "fr": "",
@@ -4098,13 +4098,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:229"
+  "where": "apps/web/components/bright.tsx:231"
  },
  "“Customers don’t leave because the answer was no.”": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:228"
+  "where": "apps/web/components/bright.tsx:230"
  },
  "“Data security and compliance are non-negotiable. Innovation cannot come at the cost of privacy or trust.”": {
   "fr": "« La sécurité des données et la conformité ne sont pas négociables. L’innovation ne peut pas se faire au détriment de la vie privée ou de la confiance. »",
@@ -4128,7 +4128,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:232"
+  "where": "apps/web/components/bright.tsx:234"
  },
  "“Every customer gets a real answer within the hour.” — Arthur, CEO": {
   "fr": "",
@@ -4140,7 +4140,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:541"
+  "where": "apps/web/components/bright.tsx:543"
  },
  "\"How can AI improve customer support?\"": {
   "fr": "",
@@ -4194,7 +4194,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:402"
+  "where": "apps/web/components/bright.tsx:404"
  },
  "“I know the answer is in the help pages somewhere. It’s faster to write it from memory.” — Sam, experienced support agent": {
   "fr": "",
@@ -4254,7 +4254,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:148"
+  "where": "apps/web/components/bright.tsx:150"
  },
  "“Open as support” switches this browser into the customer&apos;s workspace: you see what they see, every change you make lands in their audit log under your name, and the visit is noted on the workspace. Leave from the banner at the top.": {
   "fr": "",
@@ -4278,7 +4278,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:159"
+  "where": "apps/web/components/bright.tsx:161"
  },
  "“The green vehicle initiative is ambitious but must balance innovation with stability. We can’t jeopardize our core business while pursuing transformation.”": {
   "fr": "« L’initiative du véhicule vert est ambitieuse, mais elle doit concilier innovation et stabilité. Nous ne pouvons pas mettre en péril nos activités principales en poursuivant la transformation. »",
@@ -4296,7 +4296,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:158"
+  "where": "apps/web/components/bright.tsx:160"
  },
  "“We don’t have time to restructure both ARTs, so we need to change the activities we do together.”": {
   "fr": "« Nous n’avons pas le temps de restructurer les deux ART; nous devons donc changer les activités que nous faisons ensemble. »",
@@ -4835,7 +4835,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:287"
+  "where": "apps/web/components/bright.tsx:289"
  },
  "{0} · the set": {
   "fr": "",
@@ -4853,7 +4853,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:126"
+  "where": "apps/web/components/bright.tsx:128"
  },
  "{0} (future state · {1})": {
   "fr": "{0} (état futur · {1})",
@@ -6239,7 +6239,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:117"
+  "where": "apps/web/components/bright.tsx:119"
  },
  "↻ Re-import": {
   "fr": "↻ Réimporter",
@@ -6420,13 +6420,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:422 apps/web/components/bright.tsx:569"
+  "where": "apps/web/components/bright.tsx:424 apps/web/components/bright.tsx:571"
  },
  "+ Add another stakeholder": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:563"
+  "where": "apps/web/components/bright.tsx:565"
  },
  "+ Add chevron": {
   "fr": "+ Ajouter un chevron",
@@ -7078,7 +7078,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:145"
+  "where": "apps/web/components/bright.tsx:147"
  },
  "~5,000 comments": {
   "fr": "",
@@ -7204,7 +7204,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:405"
+  "where": "apps/web/components/bright.tsx:407"
  },
  "★ Top 3 by votes": {
   "fr": "★ Top 3 des votes",
@@ -7319,7 +7319,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:459"
+  "where": "apps/web/components/bright.tsx:461"
  },
  "✓ Ready to share": {
   "fr": "✓ Prêt à partager",
@@ -7343,7 +7343,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:476"
+  "where": "apps/web/components/bright.tsx:478"
  },
  "✕ Drop": {
   "fr": "✕ Abandonner",
@@ -8206,7 +8206,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:400"
+  "where": "apps/web/components/bright.tsx:402"
  },
  "25 Atlanta · 15 Redmond · 30 Estonia · 30 Bangalore": {
   "fr": "",
@@ -9458,7 +9458,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:164"
+  "where": "apps/web/components/bright.tsx:166"
  },
  "A small piece of a feature a team finishes in an iteration.": {
   "fr": "",
@@ -9960,13 +9960,13 @@
   "fr": "",
   "status": "course",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:366"
+  "where": "apps/web/components/bright.tsx:368"
  },
  "Across tables: did tables choose different entry points on the same evidence? What does that tell you about where the energy lives?": {
   "fr": "",
   "status": "course",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:499"
+  "where": "apps/web/components/bright.tsx:501"
  },
  "Act": {
   "fr": "Agir",
@@ -11083,13 +11083,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:420 apps/web/components/bright.tsx:568"
+  "where": "apps/web/components/bright.tsx:422 apps/web/components/bright.tsx:570"
  },
  "Additional signal {0}": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:317"
+  "where": "apps/web/components/bright.tsx:319"
  },
  "Additional supporting data": {
   "fr": "Données complémentaires",
@@ -12484,7 +12484,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:295 apps/web/components/bright.tsx:537"
+  "where": "apps/web/components/bright.tsx:297 apps/web/components/bright.tsx:539"
  },
  "Align the transformation metrics with the business metrics they support: on each transformation result, pick the business results it leads to.": {
   "fr": "Alignez les indicateurs de transformation sur les indicateurs d’affaires qu’ils soutiennent : pour chaque résultat de transformation, choisissez les résultats d’affaires auxquels il mène.",
@@ -12988,13 +12988,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:155"
+  "where": "apps/web/components/bright.tsx:157"
  },
  "An agent reviews and decides": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:217"
+  "where": "apps/web/components/bright.tsx:219"
  },
  "An AI tool analyses onboarding data and finds that many new users abandon the product before completing setup. It recommends simplifying onboarding by removing steps and introducing a guided 'quick start' experience to help users reach value faster.": {
   "fr": "Un outil d’IA analyse les données d’intégration et constate que beaucoup de nouveaux utilisateurs abandonnent le produit avant d’avoir terminé la configuration. Il recommande de simplifier l’intégration en supprimant des étapes et en ajoutant une expérience guidée de « démarrage rapide » pour aider les utilisateurs à obtenir de la valeur plus vite.",
@@ -13336,7 +13336,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:468"
+  "where": "apps/web/components/bright.tsx:470"
  },
  "and dependencies": {
   "fr": "et les dépendances",
@@ -14166,7 +14166,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Arrange and rearrange": {
   "fr": "Disposez et redisposez",
@@ -14614,7 +14614,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:231"
+  "where": "apps/web/components/bright.tsx:233"
  },
  "Arthur promised a one-hour answer": {
   "fr": "",
@@ -14626,13 +14626,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:233"
+  "where": "apps/web/components/bright.tsx:235"
  },
  "Arthur, CEO, to the board": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:232"
+  "where": "apps/web/components/bright.tsx:234"
  },
  "Artifact": {
   "fr": "",
@@ -15854,19 +15854,19 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:236"
+  "where": "apps/web/components/bright.tsx:238"
  },
  "As the Value Architect, you now have three important facts. These facts will help you shape the Alignment Brief later.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:165"
+  "where": "apps/web/components/bright.tsx:167"
  },
  "As the Value Architect, your job is to make the pressure visible without letting it replace evidence.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:233"
+  "where": "apps/web/components/bright.tsx:235"
  },
  "As vehicle communications, I can send a notification to the requester’s mobile app, so that the requester knows the current delivery status.": {
   "fr": "En tant que communications du véhicule, je peux envoyer une notification à l’application mobile du demandeur, afin que celui-ci connaisse l’état actuel de la livraison.",
@@ -16312,13 +16312,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:47 apps/web/components/bright.tsx:402 apps/web/components/bright.tsx:413"
+  "where": "apps/web/components/bright.tsx:47 apps/web/components/bright.tsx:404 apps/web/components/bright.tsx:415"
  },
  "Assets — Brightside has about forty help pages, but agents do not know which ones to trust.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:413"
+  "where": "apps/web/components/bright.tsx:415"
  },
  "ASSIGN": {
   "fr": "RÉPARTITION",
@@ -16428,19 +16428,19 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:344"
+  "where": "apps/web/components/bright.tsx:346"
  },
  "ASYNC — consulted": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:313"
+  "where": "apps/web/components/bright.tsx:315"
  },
  "ASYNC · consulted ·": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:362"
+  "where": "apps/web/components/bright.tsx:364"
  },
  "AT": {
   "fr": "À",
@@ -16482,7 +16482,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:425 apps/web/components/bright.tsx:570"
+  "where": "apps/web/components/bright.tsx:427 apps/web/components/bright.tsx:572"
  },
  "at most": {
   "fr": "",
@@ -16960,7 +16960,7 @@
   "fr": "Retour",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:123 apps/web/components/harbor-story.tsx:176 apps/web/components/popm-boards.tsx:1466"
+  "where": "apps/web/components/bright.tsx:125 apps/web/components/harbor-story.tsx:178 apps/web/components/popm-boards.tsx:1466"
  },
  "Back to": {
   "fr": "",
@@ -17038,7 +17038,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:152"
+  "where": "apps/web/components/harbor-story.tsx:153"
  },
  "Back to the slide&apos;s curves": {
   "fr": "Revenir aux courbes de la diapositive",
@@ -17512,13 +17512,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:177"
+  "where": "apps/web/components/bright.tsx:179"
  },
  "Before the workshop, you will create one page: the Alignment Brief. It answers six practical questions. This brief connects the case to the workshop.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:252"
+  "where": "apps/web/components/bright.tsx:254"
  },
  "Before this session, how would you have explained AI to someone who knew nothing about it? Now write down one key distinction between human and machine intelligence that you'd emphasize differently. What surprised you most about how AI, ML, deep learning, and generative AI relate to each other?": {
   "fr": "",
@@ -17548,7 +17548,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:184"
+  "where": "apps/web/components/bright.tsx:186"
  },
  "Before you start": {
   "fr": "",
@@ -18190,13 +18190,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:547"
+  "where": "apps/web/components/bright.tsx:549"
  },
  "Boundaries · IN / OUT / NOT DECIDED HERE · you write these": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:301"
+  "where": "apps/web/components/bright.tsx:303"
  },
  "Boundaries · you write these": {
   "fr": "",
@@ -18352,7 +18352,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:296"
+  "where": "apps/web/components/bright.tsx:298"
  },
  "Brightside · Inbox Assistant": {
   "fr": "",
@@ -18364,31 +18364,31 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:467"
+  "where": "apps/web/components/bright.tsx:469"
  },
  "Brightside Case Coach ↗": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:467"
+  "where": "apps/web/components/bright.tsx:469"
  },
  "Brightside covers shipping when an item arrives damaged.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:151"
+  "where": "apps/web/components/bright.tsx:153"
  },
  "Brightside Discovery Partner": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:477"
+  "where": "apps/web/components/bright.tsx:479"
  },
  "Brightside has about forty help pages, but agents do not know which ones to trust.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:402"
+  "where": "apps/web/components/bright.tsx:404"
  },
  "Brightside Inbox Assistant": {
   "fr": "",
@@ -18400,19 +18400,19 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:144"
+  "where": "apps/web/components/bright.tsx:146"
  },
  "Brightside Is Considering an Inbox Assistant": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:216"
+  "where": "apps/web/components/bright.tsx:218"
  },
  "Brightside today · Customer support is harder than it should be": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:145"
+  "where": "apps/web/components/bright.tsx:147"
  },
  "Brightside's Implementation Tracker": {
   "fr": "",
@@ -18430,7 +18430,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:145"
+  "where": "apps/web/components/bright.tsx:147"
  },
  "Bring a board →": {
   "fr": "",
@@ -18528,7 +18528,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:251 apps/web/components/bright.tsx:258"
+  "where": "apps/web/components/bright.tsx:253 apps/web/components/bright.tsx:260"
  },
  "Broaden personalized diet recommendations": {
   "fr": "",
@@ -20324,19 +20324,19 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:143"
+  "where": "apps/web/components/bright.tsx:145"
  },
  "Case roster": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:184"
+  "where": "apps/web/components/bright.tsx:186"
  },
  "Case roster · Meet the People Behind the Decision": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:183"
+  "where": "apps/web/components/bright.tsx:185"
  },
  "Case study 1: charting the road ahead": {
   "fr": "Étude de cas 1 : tracer la route à suivre",
@@ -20546,13 +20546,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:59 apps/web/components/bright.tsx:543"
+  "where": "apps/web/components/bright.tsx:59 apps/web/components/bright.tsx:545"
  },
  "Champion — name and role": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:543"
+  "where": "apps/web/components/bright.tsx:545"
  },
  "Champion their Epic’s business case and MVP.": {
   "fr": "Défendre le dossier d’affaires et le MVP de leur épopée.",
@@ -20588,7 +20588,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:222"
+  "where": "apps/web/components/bright.tsx:224"
  },
  "Change comment": {
   "fr": "Modifier le commentaire",
@@ -21065,7 +21065,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:377 apps/web/components/bright.tsx:398"
+  "where": "apps/web/components/bright.tsx:379 apps/web/components/bright.tsx:400"
  },
  "Choose a new password": {
   "fr": "",
@@ -21221,13 +21221,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:322 apps/web/components/bright.tsx:572"
+  "where": "apps/web/components/bright.tsx:324 apps/web/components/bright.tsx:574"
  },
  "Choose the Entry Point": {
   "fr": "",
   "status": "course",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:493 packages/core/src/courses/value-architect-companion.ts:930"
+  "where": "apps/web/components/bright.tsx:495 packages/core/src/courses/value-architect-companion.ts:930"
  },
  "Choose the feature you will refine. Steps 2 to 4 below are ready when you are.": {
   "fr": "Choisissez la fonctionnalité que vous allez raffiner. Les étapes 2 à 4 ci-dessous sont prêtes quand vous l’êtes.",
@@ -21287,7 +21287,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:405"
+  "where": "apps/web/components/bright.tsx:407"
  },
  "Choose Your Review Board Path": {
   "fr": "",
@@ -21775,13 +21775,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:206"
+  "where": "apps/web/components/bright.tsx:208"
  },
  "Click a person to set their relationship and the decisions they own or inform.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:356"
+  "where": "apps/web/components/bright.tsx:358"
  },
  "Click a shape to rename it, connect it, or flag a challenge. Drag shapes to arrange them.": {
   "fr": "Cliquez sur une forme pour la renommer, la relier ou signaler une difficulté. Faites glisser les formes pour les organiser.",
@@ -22015,7 +22015,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:205"
+  "where": "apps/web/components/harbor-story.tsx:207"
  },
  "Close the PI": {
   "fr": "Clore le PI",
@@ -22806,7 +22806,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:493"
+  "where": "apps/web/components/bright.tsx:495"
  },
  "Complete the LPM Readiness Checklist": {
   "fr": "Remplir la liste de contrôle de préparation à la LPM",
@@ -23619,7 +23619,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:117"
+  "where": "apps/web/components/bright.tsx:119"
  },
  "Continue Feature implementation until WSJF determines otherwise": {
   "fr": "Poursuivre la mise en œuvre des fonctionnalités jusqu’à ce que le WSJF en décide autrement",
@@ -23800,7 +23800,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:290"
+  "where": "apps/web/components/bright.tsx:292"
  },
  "Convey tension and urgency": {
   "fr": "",
@@ -23848,7 +23848,7 @@
   "fr": "Copié ✓",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:474 apps/web/components/council.tsx:24 apps/web/components/popm-boards.tsx:2981"
+  "where": "apps/web/components/bright.tsx:476 apps/web/components/council.tsx:24 apps/web/components/popm-boards.tsx:2981"
  },
  "Copied all": {
   "fr": "Tout copié",
@@ -23926,7 +23926,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:474 apps/web/components/council.tsx:155"
+  "where": "apps/web/components/bright.tsx:476 apps/web/components/council.tsx:155"
  },
  "Copy proposal": {
   "fr": "",
@@ -24017,7 +24017,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:473"
+  "where": "apps/web/components/bright.tsx:475"
  },
  "Core banking": {
   "fr": "",
@@ -24209,13 +24209,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:221"
+  "where": "apps/web/components/bright.tsx:223"
  },
  "Could not": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:222"
+  "where": "apps/web/components/bright.tsx:224"
  },
  "Could not calculate": {
   "fr": "",
@@ -25060,7 +25060,7 @@
   "fr": "Client",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/ainative.tsx:447 apps/web/components/bright.tsx:158 apps/web/components/bright.tsx:160"
+  "where": "apps/web/components/ainative.tsx:447 apps/web/components/bright.tsx:160 apps/web/components/bright.tsx:162"
  },
  "Customer & Business Value": {
   "fr": "Valeur client et d’affaires",
@@ -25138,7 +25138,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:217"
+  "where": "apps/web/components/bright.tsx:219"
  },
  "Customer example · Northstar Bank · illustrative": {
   "fr": "",
@@ -25336,7 +25336,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:145"
+  "where": "apps/web/components/bright.tsx:147"
  },
  "Customer(s)": {
   "fr": "Client(s)",
@@ -25535,7 +25535,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Dashboard": {
   "fr": "Tableau de bord",
@@ -25849,7 +25849,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:365 apps/web/components/bright.tsx:498"
+  "where": "apps/web/components/bright.tsx:367 apps/web/components/bright.tsx:500"
  },
  "Debrief the conversation from both sides.": {
   "fr": "Faites le bilan de la conversation des deux points de vue.",
@@ -26019,13 +26019,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:544"
+  "where": "apps/web/components/bright.tsx:546"
  },
  "Decision Maker — name and role": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:544"
+  "where": "apps/web/components/bright.tsx:546"
  },
  "Decision needed": {
   "fr": "",
@@ -26091,7 +26091,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:312 apps/web/components/bright.tsx:552"
+  "where": "apps/web/components/bright.tsx:314 apps/web/components/bright.tsx:554"
  },
  "Decisions queue for the next steering meeting.": {
   "fr": "Les décisions attendent le prochain comité de pilotage.",
@@ -27681,25 +27681,25 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:296 packages/core/src/templates.ts:83"
+  "where": "apps/web/components/bright.tsx:298 packages/core/src/templates.ts:83"
  },
  "Discovery insights": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:320 apps/web/components/bright.tsx:571"
+  "where": "apps/web/components/bright.tsx:322 apps/web/components/bright.tsx:573"
  },
  "Discovery insights — human read + AI pressure-test": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:320 apps/web/components/bright.tsx:571"
+  "where": "apps/web/components/bright.tsx:322 apps/web/components/bright.tsx:573"
  },
  "Discovery question {0}": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:426 apps/web/components/bright.tsx:570"
+  "where": "apps/web/components/bright.tsx:428 apps/web/components/bright.tsx:572"
  },
  "Discovery questions": {
   "fr": "",
@@ -28259,7 +28259,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/ai/[id]/page.tsx:278 apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/bright.tsx:117"
+  "where": "apps/web/app/(app)/ai/[id]/page.tsx:278 apps/web/app/(app)/portfolio/page.tsx:23 apps/web/components/bright.tsx:119"
  },
  "DONE": {
   "fr": "TERMINÉ",
@@ -28380,13 +28380,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:468"
+  "where": "apps/web/components/bright.tsx:470"
  },
  "Download the Brightside Case Pack ↗": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:468"
+  "where": "apps/web/components/bright.tsx:470"
  },
  "Download the class record": {
   "fr": "Télécharger le dossier de la formation",
@@ -28441,7 +28441,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:221"
+  "where": "apps/web/components/bright.tsx:223"
  },
  "Draft a transformation roadmap": {
   "fr": "Ébaucher une feuille de route de transformation",
@@ -28603,7 +28603,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:217"
+  "where": "apps/web/components/bright.tsx:219"
  },
  "Drafts PI objectives, suggests ROAM, reviews a board and writes the readout. You approve everything.": {
   "fr": "",
@@ -29062,13 +29062,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:426"
+  "where": "apps/web/components/bright.tsx:428"
  },
  "e.g., Walk me through the last email that took three days. Where did the time actually go?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:426"
+  "where": "apps/web/components/bright.tsx:428"
  },
  "Each AI-Native team has a clear mission and the Product, Builder, and Domain Expert capabilities to fulfill it.": {
   "fr": "Chaque équipe native de l’IA a une mission claire et les capacités Produit, Bâtisseur et Expert du domaine pour l’accomplir.",
@@ -29092,7 +29092,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:397"
+  "where": "apps/web/components/bright.tsx:399"
  },
  "Each class is a board: a start-here strip, one frame per lesson holding its exercises, and a PI planning simulation. Open one per cohort, hand out the link, and participants work in the room.": {
   "fr": "",
@@ -29521,7 +29521,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:429"
+  "where": "apps/web/components/bright.tsx:431"
  },
  "Eight Common Acceleration Signals · name the kind of signal you are hearing": {
   "fr": "",
@@ -31619,13 +31619,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:156"
+  "where": "apps/web/components/bright.tsx:158"
  },
  "Example: Which policy is current?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:146"
+  "where": "apps/web/components/bright.tsx:148"
  },
  "Examples": {
   "fr": "Exemples",
@@ -32338,7 +32338,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:545"
+  "where": "apps/web/components/bright.tsx:547"
  },
  "Facilitates portfolio operations": {
   "fr": "Facilite les opérations du portefeuille",
@@ -32440,7 +32440,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:232"
+  "where": "apps/web/components/bright.tsx:234"
  },
  "Failure mode": {
   "fr": "",
@@ -33309,7 +33309,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:217"
+  "where": "apps/web/components/bright.tsx:219"
  },
  "Finish ▸": {
   "fr": "Terminer ▸",
@@ -34071,7 +34071,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:264"
+  "where": "apps/web/components/bright.tsx:266"
  },
  "For each customization that passed the guardrail test: what will success look like, and how will it be measured? Summarize it in the Benefit column.": {
   "fr": "Pour chaque personnalisation qui a réussi le test des garde-fous : à quoi ressemblera la réussite, et comment sera-t-elle mesurée? Résumez le tout dans la colonne Avantage.",
@@ -34400,7 +34400,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:377"
+  "where": "apps/web/components/bright.tsx:379"
  },
  "Frame": {
   "fr": "Cadre",
@@ -34643,7 +34643,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:249"
+  "where": "apps/web/components/bright.tsx:251"
  },
  "From Customer Feedback to Product Decisions": {
   "fr": "",
@@ -34691,7 +34691,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:316 apps/web/components/bright.tsx:565"
+  "where": "apps/web/components/bright.tsx:318 apps/web/components/bright.tsx:567"
  },
  "From strategy to measurable outcomes.": {
   "fr": "",
@@ -34709,7 +34709,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:300"
+  "where": "apps/web/components/bright.tsx:302"
  },
  "From the formal events to every other chance, to knowing it has landed, with AI helping along the way. A stop fills in as the class adds to it.": {
   "fr": "Des événements officiels à toutes les autres occasions, jusqu’à savoir que le message est passé, avec l’aide de l’IA en cours de route. Un arrêt se remplit à mesure que les participants y contribuent.",
@@ -35602,13 +35602,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Google US English": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Google Workspace": {
   "fr": "",
@@ -36050,7 +36050,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:222"
+  "where": "apps/web/components/bright.tsx:224"
  },
  "Guest checkout needs wallet tokens": {
   "fr": "",
@@ -36110,7 +36110,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Habits": {
   "fr": "",
@@ -36188,7 +36188,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:151"
+  "where": "apps/web/components/harbor-story.tsx:152"
  },
  "Harbor Mobile creates an efficient path and a deeper-review path": {
   "fr": "",
@@ -36447,7 +36447,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:566"
+  "where": "apps/web/components/bright.tsx:568"
  },
  "Heijunka box": {
   "fr": "",
@@ -36495,31 +36495,31 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:151"
+  "where": "apps/web/components/bright.tsx:153"
  },
  "Help page · older": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:150"
+  "where": "apps/web/components/bright.tsx:152"
  },
  "Help page 1": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:226"
+  "where": "apps/web/components/bright.tsx:228"
  },
  "Help page 2": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:226"
+  "where": "apps/web/components/bright.tsx:228"
  },
  "Help page 3": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:226"
+  "where": "apps/web/components/bright.tsx:228"
  },
  "Helpful AI or Robot": {
   "fr": "",
@@ -36603,7 +36603,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:334 apps/web/components/bright.tsx:359"
+  "where": "apps/web/components/bright.tsx:336 apps/web/components/bright.tsx:361"
  },
  "Hide": {
   "fr": "",
@@ -37828,13 +37828,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:465"
+  "where": "apps/web/components/bright.tsx:467"
  },
  "Human first, then AI. What did the AI catch that you missed? What did you catch that it didn’t?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:571"
+  "where": "apps/web/components/bright.tsx:573"
  },
  "Human in the loop": {
   "fr": "",
@@ -38262,7 +38262,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:469"
+  "where": "apps/web/components/bright.tsx:471"
  },
  "If someone asked your organization today, \"How are we actually using AI?\"—what would your answer be?": {
   "fr": "",
@@ -38280,7 +38280,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:302 apps/web/components/bright.tsx:548"
+  "where": "apps/web/components/bright.tsx:304 apps/web/components/bright.tsx:550"
  },
  "If the idea is below the Epic threshold, move to the appropriate ART Kanban.": {
   "fr": "Si l’idée est sous le seuil d’épopée, passez-la au Kanban de l’ART concerné.",
@@ -38946,13 +38946,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:304 apps/web/components/bright.tsx:549"
+  "where": "apps/web/components/bright.tsx:306 apps/web/components/bright.tsx:551"
  },
  "IN — what this initiative may change. OUT — what stays untouched. NOT DECIDED HERE — what belongs to a later decision, or to someone else.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:302 apps/web/components/bright.tsx:548"
+  "where": "apps/web/components/bright.tsx:304 apps/web/components/bright.tsx:550"
  },
  "in a minute, or check the email from Stripe.": {
   "fr": "",
@@ -39048,13 +39048,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:251 apps/web/components/bright.tsx:257"
+  "where": "apps/web/components/bright.tsx:253 apps/web/components/bright.tsx:259"
  },
  "In one line: what outcome do people actually want?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:230"
+  "where": "apps/web/components/bright.tsx:232"
  },
  "in place": {
   "fr": "",
@@ -39917,13 +39917,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:227"
+  "where": "apps/web/components/bright.tsx:229"
  },
  "Ingrid, Head of Customer Care": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:229"
+  "where": "apps/web/components/bright.tsx:231"
  },
  "Initial Prompt": {
   "fr": "Requête initiale",
@@ -40721,7 +40721,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:402 apps/web/components/bright.tsx:414"
+  "where": "apps/web/components/bright.tsx:404 apps/web/components/bright.tsx:416"
  },
  "Invite students": {
   "fr": "",
@@ -41017,7 +41017,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:222"
+  "where": "apps/web/components/bright.tsx:224"
  },
  "Issue changelogs through the connected Jira site. Narrow it with JQL.": {
   "fr": "",
@@ -41403,7 +41403,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Jessica": {
   "fr": "Jessica",
@@ -41427,7 +41427,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:232"
+  "where": "apps/web/components/bright.tsx:234"
  },
  "Jira": {
   "fr": "",
@@ -41766,7 +41766,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Keep": {
   "fr": "",
@@ -41904,7 +41904,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:232"
+  "where": "apps/web/components/bright.tsx:234"
  },
  "Keeps learning and unlearning, treats failure as data, and stays curious about what is next.": {
   "fr": "Continue d’apprendre et de désapprendre, considère l’échec comme une donnée et reste curieux de la suite.",
@@ -42254,7 +42254,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:251 apps/web/components/bright.tsx:258"
+  "where": "apps/web/components/bright.tsx:253 apps/web/components/bright.tsx:260"
  },
  "Knows the approved models, data, infrastructure, and governance constraints. Configures and stewards the reusable solution.": {
   "fr": "",
@@ -42272,13 +42272,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:251 apps/web/components/bright.tsx:258"
+  "where": "apps/web/components/bright.tsx:253 apps/web/components/bright.tsx:260"
  },
  "knows the systems and data": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:251 apps/web/components/bright.tsx:258"
+  "where": "apps/web/components/bright.tsx:253 apps/web/components/bright.tsx:260"
  },
  "Kofi Mensah": {
   "fr": "Kofi Mensah",
@@ -43455,7 +43455,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:378"
+  "where": "apps/web/components/bright.tsx:380"
  },
  "LENS": {
   "fr": "ANGLE",
@@ -43467,7 +43467,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:290"
+  "where": "apps/web/components/bright.tsx:292"
  },
  "Leo Brandt": {
   "fr": "",
@@ -43600,7 +43600,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:252"
+  "where": "apps/web/components/bright.tsx:254"
  },
  "Lesson 5 discussion: enabling alignment across the ART with sync events": {
   "fr": "Discussion de la leçon 5 : favoriser l’alignement au sein de l’ART grâce aux événements de synchronisation",
@@ -43618,7 +43618,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:251"
+  "where": "apps/web/components/bright.tsx:253"
  },
  "Lesson links": {
   "fr": "Liens de la leçon",
@@ -44046,25 +44046,25 @@
   "fr": "EN DIRECT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/bright.tsx:344 apps/web/components/planning-pages.tsx:843 apps/web/components/planning-pages.tsx:927"
+  "where": "apps/web/components/bright.tsx:346 apps/web/components/planning-pages.tsx:843 apps/web/components/planning-pages.tsx:927"
  },
  "LIVE — in the room": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:313"
+  "where": "apps/web/components/bright.tsx:315"
  },
  "LIVE · in the room ·": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:361"
+  "where": "apps/web/components/bright.tsx:363"
  },
  "LIVE / ASYNC": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:312 apps/web/components/bright.tsx:552"
+  "where": "apps/web/components/bright.tsx:314 apps/web/components/bright.tsx:554"
  },
  "Live across all tables. ● fully funded · ◐ partially funded (a candidate to descope or stop). Debrief: what got funded, what didn’t, what caused debate?": {
   "fr": "En direct sur toutes les tables. ● entièrement financé · ◐ partiellement financé (candidat à une réduction de périmètre ou à l’arrêt). Débriefing : qu’est-ce qui a été financé, qu’est-ce qui ne l’a pas été, qu’est-ce qui a fait débat?",
@@ -44100,7 +44100,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:356 apps/web/components/bright.tsx:551"
+  "where": "apps/web/components/bright.tsx:358 apps/web/components/bright.tsx:553"
  },
  "LIVE or ASYNC": {
   "fr": "",
@@ -45133,7 +45133,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:310 apps/web/components/bright.tsx:356 apps/web/components/bright.tsx:550"
+  "where": "apps/web/components/bright.tsx:312 apps/web/components/bright.tsx:358 apps/web/components/bright.tsx:552"
  },
  "Map people to decisions: mark each stakeholder LIVE (in the room) or ASYNC (consulted) — and hunt the hidden voices.": {
   "fr": "",
@@ -45730,7 +45730,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:184"
+  "where": "apps/web/components/bright.tsx:186"
  },
  "Meet the Stakeholders": {
   "fr": "",
@@ -45839,7 +45839,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:400"
+  "where": "apps/web/components/bright.tsx:402"
  },
  "Message from the Senior Developer": {
   "fr": "Message du développeur principal",
@@ -46143,7 +46143,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:226"
+  "where": "apps/web/components/bright.tsx:228"
  },
  "Minutes per promoted basket from 6.5 to": {
   "fr": "",
@@ -46341,7 +46341,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Monday": {
   "fr": "",
@@ -47094,7 +47094,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:233"
+  "where": "apps/web/components/bright.tsx:235"
  },
  "Name the primary customer and the benefit": {
   "fr": "Nommez le client principal et le bénéfice",
@@ -47154,7 +47154,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:380 apps/web/components/bright.tsx:398"
+  "where": "apps/web/components/bright.tsx:382 apps/web/components/bright.tsx:400"
  },
  "Name, e.g. Autonomous healthcare delivery": {
   "fr": "Nom, p. ex. Livraison autonome de soins de santé",
@@ -47184,25 +47184,25 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:100"
+  "where": "apps/web/components/narrator.tsx:206"
  },
  "Narration off — turn on": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:100"
+  "where": "apps/web/components/narrator.tsx:206"
  },
  "Narration on": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:100"
+  "where": "apps/web/components/narrator.tsx:206"
  },
  "Narration on — turn off": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:100"
+  "where": "apps/web/components/narrator.tsx:206"
  },
  "Narrative coherence": {
   "fr": "",
@@ -47244,7 +47244,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Navigate autonomously from distribution center the most frequent destination": {
   "fr": "Naviguer de façon autonome du centre de distribution jusqu’à la destination la plus fréquente",
@@ -47476,7 +47476,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:155"
+  "where": "apps/web/components/bright.tsx:157"
  },
  "Net Promoter Score": {
   "fr": "Net Promoter Score",
@@ -47495,7 +47495,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Neutral": {
   "fr": "Neutre",
@@ -48632,6 +48632,12 @@
   "phase": "1",
   "where": "packages/core/src/canvases.ts:657"
  },
+ "No speech voice is installed in this browser.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/narrator.tsx:165"
+ },
  "no spend yet": {
   "fr": "",
   "status": "new",
@@ -48788,6 +48794,12 @@
   "phase": "1",
   "where": "apps/web/components/handout-scenarios.ts:26"
  },
+ "No voice came through. Check the device volume, or try Chrome, Edge or Safari.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/narrator.tsx:170"
+ },
  "No volunteer yet": {
   "fr": "Aucun volontaire pour l’instant",
   "status": "draft",
@@ -48846,7 +48858,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:315"
+  "where": "apps/web/components/bright.tsx:317"
  },
  "Nobody yet": {
   "fr": "Personne pour l’instant",
@@ -49051,7 +49063,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:306 apps/web/components/bright.tsx:549"
+  "where": "apps/web/components/bright.tsx:308 apps/web/components/bright.tsx:551"
  },
  "Not Done": {
   "fr": "",
@@ -49153,7 +49165,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:358"
+  "where": "apps/web/components/bright.tsx:360"
  },
  "not rated": {
   "fr": "non évalué",
@@ -50559,7 +50571,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:227"
+  "where": "apps/web/components/bright.tsx:229"
  },
  "On hold · consider later": {
   "fr": "En attente · à voir plus tard",
@@ -51414,7 +51426,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:425 apps/web/components/bright.tsx:570"
+  "where": "apps/web/components/bright.tsx:427 apps/web/components/bright.tsx:572"
  },
  "Open readiness, WSJF and risks →": {
   "fr": "",
@@ -51486,7 +51498,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:467"
+  "where": "apps/web/components/bright.tsx:469"
  },
  "Open the [Brightside Case Coach](https://chatgpt.com/g/g-6a636df7ab388191b755fe5feee557d8-ainva-brightside-custom-gpt), copy the prompt, and let it pressure-test Sections 1–4. Record its two findings in the Tension Scan fields above. The coach identifies tensions; your table still decides what to change.": {
   "fr": "",
@@ -51613,7 +51625,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:205"
+  "where": "apps/web/components/harbor-story.tsx:207"
  },
  "Open the workshop": {
   "fr": "",
@@ -51974,7 +51986,7 @@
   "fr": "Option",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/bright.tsx:459 apps/web/components/studio-model-lsa.ts:31"
+  "where": "apps/web/components/bright.tsx:461 apps/web/components/studio-model-lsa.ts:31"
  },
  "OPTION A": {
   "fr": "OPTION A",
@@ -52154,7 +52166,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:226"
+  "where": "apps/web/components/bright.tsx:228"
  },
  "Order status page": {
   "fr": "Page d’état de la commande",
@@ -52166,7 +52178,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:145"
+  "where": "apps/web/components/bright.tsx:147"
  },
  "Order tracking": {
   "fr": "Suivi de commande",
@@ -52347,13 +52359,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:564 apps/web/components/bright.tsx:564"
+  "where": "apps/web/components/bright.tsx:566 apps/web/components/bright.tsx:566"
  },
  "Other or hidden voices — the roster nobody handed you.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:359"
+  "where": "apps/web/components/bright.tsx:361"
  },
  "Other product teams": {
   "fr": "",
@@ -52625,7 +52637,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:418"
+  "where": "apps/web/components/bright.tsx:420"
  },
  "Our team achieves alignment with the other teams, and stakeholders, as a result of PI Planning": {
   "fr": "Notre équipe s’aligne avec les autres équipes et les parties prenantes grâce au PI Planning",
@@ -52848,7 +52860,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:305 apps/web/components/bright.tsx:549"
+  "where": "apps/web/components/bright.tsx:307 apps/web/components/bright.tsx:551"
  },
  "Out of reach": {
   "fr": "Hors de portée",
@@ -52974,7 +52986,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:541"
+  "where": "apps/web/components/bright.tsx:543"
  },
  "Outcome: the change sought": {
   "fr": "",
@@ -53222,7 +53234,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:150 apps/web/components/bright.tsx:151"
+  "where": "apps/web/components/bright.tsx:152 apps/web/components/bright.tsx:153"
  },
  "owner: Priya": {
   "fr": "",
@@ -53945,7 +53957,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:477"
+  "where": "apps/web/components/bright.tsx:479"
  },
  "Paste what it gives you into the message on the first tab, then make it yours.": {
   "fr": "Collez ce qu’il vous donne dans le message du premier onglet, puis appropriez-vous-le.",
@@ -53987,7 +53999,7 @@
   "fr": "Pause",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/bright.tsx:124 apps/web/components/class-board.tsx:201 apps/web/components/harbor-story.tsx:177"
+  "where": "apps/web/components/bright.tsx:126 apps/web/components/class-board.tsx:201 apps/web/components/harbor-story.tsx:179"
  },
  "Pause the tour": {
   "fr": "",
@@ -56022,7 +56034,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:124 apps/web/components/harbor-story.tsx:177"
+  "where": "apps/web/components/bright.tsx:126 apps/web/components/harbor-story.tsx:179"
  },
  "Play the tour": {
   "fr": "",
@@ -56211,7 +56223,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:483"
+  "where": "apps/web/components/bright.tsx:485"
  },
  "Poor quality": {
   "fr": "Qualité insuffisante",
@@ -57062,13 +57074,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:250 apps/web/components/bright.tsx:254"
+  "where": "apps/web/components/bright.tsx:252 apps/web/components/bright.tsx:256"
  },
  "Prepare the working session": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:254"
+  "where": "apps/web/components/bright.tsx:256"
  },
  "Prepare to share your learning lab experience. Choose a person in your group to do the readout.": {
   "fr": "Préparez-vous à partager votre expérience du laboratoire d’apprentissage. Choisissez une personne de votre groupe pour présenter le compte rendu.",
@@ -57196,7 +57208,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:465"
+  "where": "apps/web/components/bright.tsx:467"
  },
  "Preview": {
   "fr": "Aperçu",
@@ -57220,25 +57232,25 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:204"
+  "where": "apps/web/components/harbor-story.tsx:206"
  },
  "Previous bot": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:159"
+  "where": "apps/web/components/bright.tsx:161"
  },
  "Previous replies": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:145"
+  "where": "apps/web/components/bright.tsx:147"
  },
  "Previous reply": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:226"
+  "where": "apps/web/components/bright.tsx:228"
  },
  "Previous step": {
   "fr": "Étape précédente",
@@ -57702,7 +57714,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:232"
+  "where": "apps/web/components/bright.tsx:234"
  },
  "Product": {
   "fr": "",
@@ -59091,7 +59103,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:429"
+  "where": "apps/web/components/bright.tsx:431"
  },
  "Quick wins: publish the verified-source list and fix the returns page in week one.": {
   "fr": "",
@@ -59109,7 +59121,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:376 apps/web/components/bright.tsx:398"
+  "where": "apps/web/components/bright.tsx:378 apps/web/components/bright.tsx:400"
  },
  "Quote the strongest signal": {
   "fr": "",
@@ -59121,7 +59133,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:398"
+  "where": "apps/web/components/bright.tsx:400"
  },
  "quotes and applications": {
   "fr": "",
@@ -59458,7 +59470,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:152"
+  "where": "apps/web/components/harbor-story.tsx:153"
  },
  "READ OUT: START WITH THE ORIGINAL PROBLEM, END WITH THE BACKLOG ITEMS": {
   "fr": "RESTITUTION : COMMENCEZ PAR LE PROBLÈME D’ORIGINE, TERMINEZ PAR LES ÉLÉMENTS DU CARNET",
@@ -59482,13 +59494,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:156"
+  "where": "apps/web/components/harbor-story.tsx:157"
  },
  "Read the Evidence Before You Ask AI": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:397"
+  "where": "apps/web/components/bright.tsx:399"
  },
  "Read the history": {
   "fr": "",
@@ -60531,7 +60543,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:312 apps/web/components/bright.tsx:552"
+  "where": "apps/web/components/bright.tsx:314 apps/web/components/bright.tsx:554"
  },
  "Relationships and time": {
   "fr": "Relations et temps",
@@ -61179,7 +61191,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:124 apps/web/components/harbor-story.tsx:177"
+  "where": "apps/web/components/bright.tsx:126 apps/web/components/harbor-story.tsx:179"
  },
  "Replenishment": {
   "fr": "",
@@ -63302,7 +63314,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:34 apps/web/components/bright.tsx:412"
+  "where": "apps/web/components/bright.tsx:34 apps/web/components/bright.tsx:414"
  },
  "Sam co-designs the checklist from week one (the veterans' credibility is the whole ballgame) · training happens on shift, not as homework · a flagged bad draft gets a visible fix within a week · the five pilot agents demo to the rest at week four.": {
   "fr": "",
@@ -63326,13 +63338,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:402 apps/web/components/bright.tsx:411"
+  "where": "apps/web/components/bright.tsx:404 apps/web/components/bright.tsx:413"
  },
  "Samantha": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/narrator.tsx:9"
+  "where": "apps/web/components/narrator.tsx:88"
  },
  "Same Epic hypothesis statement as the epic card on the PI planning board. Your answers here prefill the Lean business case in 3-17.": {
   "fr": "Même énoncé d’hypothèse d’épopée que la carte d’épopée du tableau de PI Planning. Vos réponses ici préremplissent le dossier d’affaires Lean en 3-17.",
@@ -63736,7 +63748,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:296 apps/web/components/okr-explorer.tsx:179"
+  "where": "apps/web/components/bright.tsx:298 apps/web/components/okr-explorer.tsx:179"
  },
  "Scope (in · out)": {
   "fr": "",
@@ -63754,7 +63766,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:299 apps/web/components/bright.tsx:539"
+  "where": "apps/web/components/bright.tsx:301 apps/web/components/bright.tsx:541"
  },
  "SCOPE IDEAS": {
   "fr": "IDÉES DE PÉRIMÈTRE",
@@ -64050,7 +64062,7 @@
   "fr": "Section",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:494 apps/web/components/bright.tsx:573 packages/core/src/courses/aspc-lab.ts:170"
+  "where": "apps/web/components/bright.tsx:496 apps/web/components/bright.tsx:575 packages/core/src/courses/aspc-lab.ts:170"
  },
  "Section 1: Value Proposal": {
   "fr": "",
@@ -64230,7 +64242,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:408"
+  "where": "apps/web/components/bright.tsx:410"
  },
  "See How the Model Shifts": {
   "fr": "",
@@ -64266,7 +64278,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:204"
+  "where": "apps/web/components/harbor-story.tsx:206"
  },
  "See the delivery speed for each shipping method": {
   "fr": "",
@@ -64591,7 +64603,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:222"
+  "where": "apps/web/components/bright.tsx:224"
  },
  "Send back to": {
   "fr": "",
@@ -64675,7 +64687,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:399"
+  "where": "apps/web/components/bright.tsx:401"
  },
  "Sense & Respond": {
   "fr": "",
@@ -65690,7 +65702,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:221"
+  "where": "apps/web/components/bright.tsx:223"
  },
  "Show nickname - comments": {
   "fr": "Afficher le pseudo – commentaires",
@@ -67301,7 +67313,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:312 apps/web/components/bright.tsx:552"
+  "where": "apps/web/components/bright.tsx:314 apps/web/components/bright.tsx:554"
  },
  "Stakeholder feedback": {
   "fr": "",
@@ -67405,7 +67417,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:264"
+  "where": "apps/web/components/bright.tsx:266"
  },
  "Start a class": {
   "fr": "Démarrer une formation",
@@ -67664,13 +67676,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:144"
+  "where": "apps/web/components/bright.tsx:146"
  },
  "Start with: who owns the data or documents that nobody claims?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:359 apps/web/components/bright.tsx:564"
+  "where": "apps/web/components/bright.tsx:361 apps/web/components/bright.tsx:566"
  },
  "Start writing: the meter estimates speaking time.": {
   "fr": "Commencez à écrire : la jauge estime le temps de parole.",
@@ -67748,7 +67760,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:540"
+  "where": "apps/web/components/bright.tsx:542"
  },
  "state: type straight into the boxes and cells. Switch the tab above to edit the other state. Leave wait empty for “variable”.": {
   "fr": "",
@@ -70181,7 +70193,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:476"
+  "where": "apps/web/components/bright.tsx:478"
  },
  "Still missing: {0}.": {
   "fr": "Il manque encore : {0}.",
@@ -70706,7 +70718,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:317"
+  "where": "apps/web/components/bright.tsx:319"
  },
  "Strongest:": {
   "fr": "Point le plus fort :",
@@ -73118,7 +73130,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:230"
+  "where": "apps/web/components/bright.tsx:232"
  },
  "That payment session expired before it was paid.": {
   "fr": "",
@@ -73192,7 +73204,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:543"
+  "where": "apps/web/components/bright.tsx:545"
  },
  "The agent appears here once its public link is pasted.": {
   "fr": "",
@@ -73277,13 +73289,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:298 apps/web/components/bright.tsx:538"
+  "where": "apps/web/components/bright.tsx:300 apps/web/components/bright.tsx:540"
  },
  "The Alignment Brief Prepares the Workshop · it answers six practical questions": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:262"
+  "where": "apps/web/components/bright.tsx:264"
  },
  "The API is running open: anyone who can reach it acts as an admin. Create the first user to turn authentication on.": {
   "fr": "",
@@ -73476,7 +73488,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:264"
+  "where": "apps/web/components/bright.tsx:266"
  },
  "The blank Value Blueprint Form and the Value Blueprint Playbook — course take-homes. Start a blueprint the next time someone says “we should use AI for this.”": {
   "fr": "",
@@ -73531,6 +73543,18 @@
   "status": "stale",
   "phase": "2",
   "where": "apps/web/app/(app)/templates/page.tsx:125"
+ },
+ "The browser blocked the sound. Tap ▶ again.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/narrator.tsx:55"
+ },
+ "The browser blocked the voice. Tap ▶ or 🔊 to allow it.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/narrator.tsx:164"
  },
  "The business objective": {
   "fr": "",
@@ -73650,7 +73674,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:575"
+  "where": "apps/web/components/bright.tsx:577"
  },
  "The challenges, in alphabetical order: Charting the Road Ahead; Communicating the Transformation Strategy; Navigating the Portfolio Realignment Debate; Using Facts as Our Guide.": {
   "fr": "Les défis, par ordre alphabétique anglais : Tracer la route à venir; Communiquer la stratégie de transformation; Naviguer dans le débat sur le réalignement du portefeuille; Nous laisser guider par les faits.",
@@ -73849,7 +73873,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:164"
+  "where": "apps/web/components/bright.tsx:166"
  },
  "The curves start as on the slide. Drag any point up or down to reshape a market&apos;s rhythm (or focus a point and use the arrow keys). Click a month in the row below the chart to mark a release window.": {
   "fr": "Les courbes partent de celles de la diapositive. Faites glisser un point vers le haut ou vers le bas pour remodeler le rythme d’un marché (ou sélectionnez un point et utilisez les touches fléchées). Cliquez sur un mois dans la rangée sous le graphique pour marquer une fenêtre de mise en production.",
@@ -73867,13 +73891,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:150"
+  "where": "apps/web/components/bright.tsx:152"
  },
  "The customer still has no answer and must contact Brightside again. That is why the team does not trust automation simply because it responds quickly. Any new idea must help agents give better answers—not just send messages faster.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:162"
+  "where": "apps/web/components/bright.tsx:164"
  },
  "The customer wants to borrow money and approaches the bank through any existing channel": {
   "fr": "",
@@ -73999,7 +74023,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:233 apps/web/components/bright.tsx:238"
+  "where": "apps/web/components/bright.tsx:235 apps/web/components/bright.tsx:240"
  },
  "The evidence Brightside brought forward": {
   "fr": "",
@@ -74216,7 +74240,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:224"
+  "where": "apps/web/components/bright.tsx:226"
  },
  "The Idea on the Table": {
   "fr": "",
@@ -74240,7 +74264,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:218"
+  "where": "apps/web/components/bright.tsx:220"
  },
  "The Increment (Done items)": {
   "fr": "",
@@ -74415,7 +74439,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:402 apps/web/components/bright.tsx:413"
+  "where": "apps/web/components/bright.tsx:404 apps/web/components/bright.tsx:415"
  },
  "The lever": {
   "fr": "",
@@ -74427,7 +74451,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:224 apps/web/components/bright.tsx:238"
+  "where": "apps/web/components/bright.tsx:226 apps/web/components/bright.tsx:240"
  },
  "The link must start with https://": {
   "fr": "",
@@ -74562,6 +74586,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/two-chasms.ts:192"
  },
+ "The narration file could not load.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/narrator.tsx:47"
+ },
  "The need to deliver multiple, smaller products requires us to review our team structure": {
   "fr": "La nécessité de livrer plusieurs produits plus petits nous oblige à revoir la structure de nos équipes",
   "status": "draft",
@@ -74578,7 +74608,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:155"
+  "where": "apps/web/components/bright.tsx:157"
  },
  "the next column": {
   "fr": "la colonne suivante",
@@ -74608,13 +74638,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:541"
+  "where": "apps/web/components/bright.tsx:543"
  },
  "The older page: the customer pays": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:155"
+  "where": "apps/web/components/bright.tsx:157"
  },
  "The one core message": {
   "fr": "",
@@ -74718,7 +74748,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:230 apps/web/components/bright.tsx:238"
+  "where": "apps/web/components/bright.tsx:232 apps/web/components/bright.tsx:240"
  },
  "The page you were on (copy the address) and what you expected to happen.": {
   "fr": "",
@@ -74754,7 +74784,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:544"
+  "where": "apps/web/components/bright.tsx:546"
  },
  "The person who will defend this when it gets uncomfortable": {
   "fr": "",
@@ -74905,7 +74935,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:233 apps/web/components/bright.tsx:238"
+  "where": "apps/web/components/bright.tsx:235 apps/web/components/bright.tsx:240"
  },
  "The printable report is downloading.": {
   "fr": "Le rapport imprimable est en cours de téléchargement.",
@@ -74929,7 +74959,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:322 apps/web/components/bright.tsx:572"
+  "where": "apps/web/components/bright.tsx:324 apps/web/components/bright.tsx:574"
  },
  "The product solves a real problem, but for a different customer segment than the one you planned for.": {
   "fr": "Le produit résout un vrai problème, mais pour un autre segment de clientèle que celui que vous aviez prévu.",
@@ -74959,7 +74989,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:473"
+  "where": "apps/web/components/bright.tsx:475"
  },
  "The prompt to paste into your GenAI tool": {
   "fr": "La requête à coller dans votre outil de GenAI",
@@ -74977,7 +75007,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:215"
+  "where": "apps/web/components/bright.tsx:217"
  },
  "the Province of Ontario and the federal laws of Canada that apply there": {
   "fr": "",
@@ -75127,7 +75157,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:296 packages/core/src/templates.ts:83"
+  "where": "apps/web/components/bright.tsx:298 packages/core/src/templates.ts:83"
  },
  "The room holds people who are not tracker users: business owners, customers, a class. Trainyard counts trainers or trains, so they cost nothing.": {
   "fr": "",
@@ -75157,7 +75187,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:564"
+  "where": "apps/web/components/bright.tsx:566"
  },
  "The RTE": {
   "fr": "Le RTE",
@@ -75265,7 +75295,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:145"
+  "where": "apps/web/components/bright.tsx:147"
  },
  "The Scaling Success Gap": {
   "fr": "",
@@ -75367,7 +75397,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:402 apps/web/components/bright.tsx:412"
+  "where": "apps/web/components/bright.tsx:404 apps/web/components/bright.tsx:414"
  },
  "The Signal Arrives Faster Than the Team Can Interpret It": {
   "fr": "",
@@ -75457,7 +75487,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:299 apps/web/components/bright.tsx:539"
+  "where": "apps/web/components/bright.tsx:301 apps/web/components/bright.tsx:541"
  },
  "The Steel Man": {
   "fr": "",
@@ -75494,7 +75524,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:376"
+  "where": "apps/web/components/bright.tsx:378"
  },
  "The subscription is not active.": {
   "fr": "",
@@ -75573,7 +75603,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:164"
+  "where": "apps/web/components/bright.tsx:166"
  },
  "The team has plans to adjust as necessary.": {
   "fr": "L’équipe a prévu de s’ajuster si nécessaire.",
@@ -75760,7 +75790,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:256"
+  "where": "apps/web/components/bright.tsx:258"
  },
  "The Value Blueprint Workshop": {
   "fr": "",
@@ -75910,7 +75940,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:310 apps/web/components/bright.tsx:356 apps/web/components/bright.tsx:550"
+  "where": "apps/web/components/bright.tsx:312 apps/web/components/bright.tsx:358 apps/web/components/bright.tsx:552"
  },
  "The workshop we run first": {
   "fr": "",
@@ -75952,7 +75982,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:376"
+  "where": "apps/web/components/bright.tsx:378"
  },
  "their@email": {
   "fr": "son@courriel",
@@ -76343,7 +76373,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:265"
+  "where": "apps/web/components/bright.tsx:267"
+ },
+ "This browser has no speech voice.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/narrator.tsx:140"
  },
  "This changes the {0} shown above only.": {
   "fr": "Cela ne modifie que le {0} affiché ci-dessus.",
@@ -76513,7 +76549,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:298 apps/web/components/bright.tsx:538"
+  "where": "apps/web/components/bright.tsx:300 apps/web/components/bright.tsx:540"
  },
  "This part is led from the room. Capture what matters here.": {
   "fr": "",
@@ -76681,13 +76717,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:454"
+  "where": "apps/web/components/bright.tsx:456"
  },
  "Three discovery questions": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:319 apps/web/components/bright.tsx:424 apps/web/components/bright.tsx:570"
+  "where": "apps/web/components/bright.tsx:321 apps/web/components/bright.tsx:426 apps/web/components/bright.tsx:572"
  },
  "Three discovery questions you’d ask before proposing anything": {
   "fr": "",
@@ -76699,7 +76735,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:163"
+  "where": "apps/web/components/bright.tsx:165"
  },
  "Three independent obstacles": {
   "fr": "Trois obstacles indépendants",
@@ -79250,13 +79286,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:468"
+  "where": "apps/web/components/bright.tsx:470"
  },
  "Use Another Group": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:469"
+  "where": "apps/web/components/bright.tsx:471"
  },
  "Use approved data and models.": {
   "fr": "",
@@ -79364,7 +79400,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:478"
+  "where": "apps/web/components/bright.tsx:480"
  },
  "Use questions to expose the holes in your own logic.": {
   "fr": "",
@@ -79407,7 +79443,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:467"
+  "where": "apps/web/components/bright.tsx:469"
  },
  "Use the checkout team's experience to add buy-now-pay-later": {
   "fr": "S’appuyer sur l’expérience de l’équipe paiement pour ajouter le paiement fractionné",
@@ -79485,7 +79521,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:430"
+  "where": "apps/web/components/bright.tsx:432"
  },
  "Use this prompt to help map out your workflow:": {
   "fr": "",
@@ -79509,7 +79545,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:459"
+  "where": "apps/web/components/bright.tsx:461"
  },
  "Use this template": {
   "fr": "",
@@ -79726,13 +79762,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:217"
+  "where": "apps/web/components/bright.tsx:219"
  },
  "uses current information": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:232"
+  "where": "apps/web/components/bright.tsx:234"
  },
  "Using AI today": {
   "fr": "L’IA aujourd’hui",
@@ -79909,20 +79945,20 @@
   "fr": "Value Architect",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/bright.tsx:61 apps/web/components/bright.tsx:545 apps/web/components/site-nav.tsx:40",
+  "where": "apps/web/components/bright.tsx:61 apps/web/components/bright.tsx:547 apps/web/components/site-nav.tsx:40",
   "note": "Kept in English as a likely course/mode name; check."
  },
  "Value Architect — name and role": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:545"
+  "where": "apps/web/components/bright.tsx:547"
  },
  "Value Architect · Working document": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:295 apps/web/components/bright.tsx:537"
+  "where": "apps/web/components/bright.tsx:297 apps/web/components/bright.tsx:539"
  },
  "Value Capture": {
   "fr": "Capture de valeur",
@@ -80000,7 +80036,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:204"
+  "where": "apps/web/components/harbor-story.tsx:206"
  },
  "Value Maximization Worksheet": {
   "fr": "",
@@ -80384,7 +80420,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:219"
+  "where": "apps/web/components/bright.tsx:221"
  },
  "Version zero": {
   "fr": "",
@@ -80728,7 +80764,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:221"
+  "where": "apps/web/components/bright.tsx:223"
  },
  "Wait time": {
   "fr": "",
@@ -81675,7 +81711,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:162"
+  "where": "apps/web/components/bright.tsx:164"
  },
  "What a team commits to for the PI, with business value.": {
   "fr": "",
@@ -81921,7 +81957,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:380 apps/web/components/bright.tsx:402 apps/web/components/bright.tsx:414"
+  "where": "apps/web/components/bright.tsx:382 apps/web/components/bright.tsx:404 apps/web/components/bright.tsx:416"
  },
  "What changes between the current and the future state, and why.": {
   "fr": "Ce qui change entre l’état actuel et l’état futur, et pourquoi.",
@@ -82029,7 +82065,7 @@
   "fr": "",
   "status": "course",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:499"
+  "where": "apps/web/components/bright.tsx:501"
  },
  "What did the room say?": {
   "fr": "Qu’a dit la salle?",
@@ -82041,7 +82077,7 @@
   "fr": "",
   "status": "course",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:499"
+  "where": "apps/web/components/bright.tsx:501"
  },
  "What did you connect, and what flows between the RTE and it?": {
   "fr": "Qu’avez-vous connecté, et qu’est-ce qui circule entre le RTE et cet élément?",
@@ -82071,7 +82107,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:200"
+  "where": "apps/web/components/bright.tsx:202"
  },
  "What do they need to do differently? What job(s) do they want or need to get done? What decision(s) do they need to make? How will we know they were successful?": {
   "fr": "Que doit-elle faire différemment? Quelle(s) tâche(s) veut-elle ou doit-elle accomplir? Quelle(s) décision(s) doit-elle prendre? Comment saurons-nous qu’elle a réussi?",
@@ -82095,7 +82131,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:201"
+  "where": "apps/web/components/bright.tsx:203"
  },
  "What do they see in the marketplace and in their immediate environment? What do they see others saying and doing? What are they watching and reading?": {
   "fr": "Que voit-elle sur le marché et dans son environnement immédiat? Que voit-elle les autres dire et faire? Que regarde-t-elle et que lit-elle?",
@@ -82347,7 +82383,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:225"
+  "where": "apps/web/components/bright.tsx:227"
  },
  "What insights would require direct customer validation?": {
   "fr": "Quels enseignements nécessiteraient une validation directe auprès des clients?",
@@ -82689,7 +82725,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:481"
+  "where": "apps/web/components/bright.tsx:483"
  },
  "What it tells us": {
   "fr": "",
@@ -82803,7 +82839,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:162"
+  "where": "apps/web/components/bright.tsx:164"
  },
  "What needs do you have for customizing SAFe?": {
   "fr": "Quels sont vos besoins de personnalisation de SAFe?",
@@ -83043,7 +83079,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:454"
+  "where": "apps/web/components/bright.tsx:456"
  },
  "What should change": {
   "fr": "",
@@ -83181,7 +83217,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:481"
+  "where": "apps/web/components/bright.tsx:483"
  },
  "What the facilitator would flag": {
   "fr": "",
@@ -83289,7 +83325,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:398"
+  "where": "apps/web/components/bright.tsx:400"
  },
  "What to include": {
   "fr": "",
@@ -83427,13 +83463,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:483"
+  "where": "apps/web/components/bright.tsx:485"
  },
  "What we caught that it didn’t": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:483"
+  "where": "apps/web/components/bright.tsx:485"
  },
  "What we collect": {
   "fr": "",
@@ -83661,13 +83697,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:202"
+  "where": "apps/web/components/bright.tsx:204"
  },
  "What would change for them?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:202"
+  "where": "apps/web/components/bright.tsx:204"
  },
  "What would have to change?": {
   "fr": "",
@@ -84111,7 +84147,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:63 apps/web/components/bright.tsx:493"
+  "where": "apps/web/components/bright.tsx:63 apps/web/components/bright.tsx:495"
  },
  "Where should the prompt live?": {
   "fr": "",
@@ -84219,13 +84255,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:153"
+  "where": "apps/web/components/bright.tsx:155"
  },
  "Which answer would your table stand behind?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:155"
+  "where": "apps/web/components/bright.tsx:157"
  },
  "Which areas do we need to support the teams who are adopting Agile?": {
   "fr": "",
@@ -84267,7 +84303,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:401"
+  "where": "apps/web/components/bright.tsx:403"
  },
  "Which challenge does this change make most important to solve immediately?": {
   "fr": "Quel défi ce changement rend-il le plus important à relever immédiatement?",
@@ -84357,7 +84393,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:224"
+  "where": "apps/web/components/bright.tsx:226"
  },
  "Which of the AI's suggestions felt the most 'disruptive' to how you currently work, and what is stopping you from doing it that way today?": {
   "fr": "",
@@ -84459,7 +84495,7 @@
   "fr": "",
   "status": "course",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:366"
+  "where": "apps/web/components/bright.tsx:368"
  },
  "Which sync events the class is leaning on": {
   "fr": "Les événements de synchronisation sur lesquels les participants s’appuient",
@@ -84597,7 +84633,7 @@
   "fr": "",
   "status": "course",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:499"
+  "where": "apps/web/components/bright.tsx:501"
  },
  "Who checks": {
   "fr": "",
@@ -84633,7 +84669,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:177"
+  "where": "apps/web/components/bright.tsx:179"
  },
  "Who does it": {
   "fr": "",
@@ -84645,7 +84681,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:380"
+  "where": "apps/web/components/bright.tsx:382"
  },
  "Who does the readout": {
   "fr": "Qui présente le compte rendu",
@@ -84861,13 +84897,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:207"
+  "where": "apps/web/components/bright.tsx:209"
  },
  "Who's on your map that wasn't in the scenario's obvious cast?": {
   "fr": "",
   "status": "course",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:366"
+  "where": "apps/web/components/bright.tsx:368"
  },
  "Whole lesson": {
   "fr": "Toute la leçon",
@@ -85083,13 +85119,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:495 apps/web/components/bright.tsx:574 apps/web/components/bright.tsx:574"
+  "where": "apps/web/components/bright.tsx:497 apps/web/components/bright.tsx:576 apps/web/components/bright.tsx:576"
  },
  "Why start there?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:495"
+  "where": "apps/web/components/bright.tsx:497"
  },
  "Why the Lean-Agile Center of Excellence exists, what it covers and how success is measured.": {
   "fr": "Pourquoi le centre d’excellence Lean-Agile existe, ce qu’il couvre et comment son succès est mesuré.",
@@ -85638,19 +85674,19 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:408"
+  "where": "apps/web/components/bright.tsx:410"
  },
  "Worked example · Orientation": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:150"
+  "where": "apps/web/components/harbor-story.tsx:151"
  },
  "Worked example · See how one quote changes the brief": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:402"
+  "where": "apps/web/components/bright.tsx:404"
  },
  "Workflow": {
   "fr": "",
@@ -86467,7 +86503,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:144"
+  "where": "apps/web/components/bright.tsx:146"
  },
  "You are eager to learn about the competitive landscape of your new employer, CARS. Decide what you want to learn first about the auto industry.": {
   "fr": "Vous avez hâte de connaître le paysage concurrentiel de votre nouvel employeur, CARS. Décidez ce que vous voulez apprendre en premier sur l’industrie automobile.",
@@ -86497,13 +86533,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:251 apps/web/components/bright.tsx:259"
+  "where": "apps/web/components/bright.tsx:253 apps/web/components/bright.tsx:261"
  },
  "You are our Discovery Partner for the Brightside case. Use the Brightside Case Pack as the only source of case facts. Challenge our group’s reading of the evidence. Briefly identify: (1) one signal we may have missed, (2) one assumption we should test, (3) one discovery question we should improve, and (4) something only a person in the room could notice. Do not propose a solution. Do not choose our Blueprint entry point. OUR GROUP’S READ - Signal: {0} - Lens: {1} - What we think should change: {2} - Our discovery questions: 1. {3} 2. {4} 3. {5}": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:442"
+  "where": "apps/web/components/bright.tsx:444"
  },
  "You are signed in with the bootstrap admin key. To sign in with email and password, create your own admin user below, sign in with its key once, and set a password here.": {
   "fr": "",
@@ -86725,7 +86761,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:250 apps/web/components/bright.tsx:254"
+  "where": "apps/web/components/bright.tsx:252 apps/web/components/bright.tsx:256"
  },
  "You only pick the four scores. Cost of delay, WSJF and the rank are calculated for you, and the list re-sorts as you score, highest first.": {
   "fr": "Vous ne choisissez que les quatre notes. Le coût du délai, le WSJF et le rang sont calculés pour vous, et la liste se retrie à mesure que vous notez, du plus élevé au plus bas.",
@@ -86785,7 +86821,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:207"
+  "where": "apps/web/components/bright.tsx:209"
  },
  "You:": {
   "fr": "Vous :",
@@ -86875,7 +86911,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:198 apps/web/components/popm-boards.tsx:2993"
+  "where": "apps/web/components/harbor-story.tsx:200 apps/web/components/popm-boards.tsx:2993"
  },
  "Your approach:": {
   "fr": "",
@@ -87001,13 +87037,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:465"
+  "where": "apps/web/components/bright.tsx:467"
  },
  "Your group makes the first judgment": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:401"
+  "where": "apps/web/components/bright.tsx:403"
  },
  "YOUR GROUP’S STEPS TO SOLVE IT": {
   "fr": "LES ÉTAPES DE VOTRE GROUPE POUR LE RÉSOUDRE",
@@ -87236,7 +87272,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/harbor-story.tsx:191"
+  "where": "apps/web/components/harbor-story.tsx:193"
  },
  "Your sign-in": {
   "fr": "",
@@ -87260,7 +87296,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:473"
+  "where": "apps/web/components/bright.tsx:475"
  },
  "Your task is to align the CARS executive team to communicate a unified vision of the CEO's vision, goals, and how the workforce can contribute to achieving it. With the context and data above, use what you’ve learned in the ASPC class to solve this challenge. Use the full timebox to discuss, ideate and practice in the role of ASPCs at CARS.": {
   "fr": "Votre tâche consiste à aligner l’équipe de direction de CARS afin qu’elle communique de façon unifiée la vision et les objectifs du chef de la direction, ainsi que la façon dont le personnel peut contribuer à les réaliser. À l’aide du contexte et des données ci-dessus, appliquez ce que vous avez appris dans la formation ASPC pour relever ce défi. Utilisez tout le temps alloué pour discuter, trouver des idées et vous exercer dans le rôle d’ASPC chez CARS.",
@@ -87326,7 +87362,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:114"
+  "where": "apps/web/components/bright.tsx:116"
  },
  "Your Value Architect Roadmap": {
   "fr": "",
