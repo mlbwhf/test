@@ -127,10 +127,8 @@ owner_directives:
     - satisfait ou remboursé
     - remboursé
     - remboursement
-    # classes are taught in English; French only on request (web team, 2 Dec)
-    - formation en français
-    - cours en français
-    - formation safe en français
+    # (4 Dec, owner: many classes ARE taught in French; ads may say "sessions en français",
+    #  and the /fr/ pages must show which dates are French-taught)
     approved_support_phrase: exam prep and support
     approved_support_phrase_fr: préparation à l'examen et accompagnement
     no_cad_pricing_for_us: true       # no CAD / CA$ in copy served to US audiences

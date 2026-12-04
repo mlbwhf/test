@@ -20,10 +20,10 @@ from asset_generator import validate_asset, validate_final_url  # noqa: E402
 CAMPAIGN = "Certifications - Français"
 FR = "https://agile-agilist.com/fr/"
 PP, EXAM = "Partenaire SAFe Platinum", "Examen inclus"
-# Owner/web team 2 Dec: classes are taught in ENGLISH; French sessions on request. Ads must say so.
-LANG_H, SESS_H = "En direct en ligne, en anglais", "Session française sur demande"
+# Owner, 4 Dec: many classes ARE taught in French; others in English. Ads say both, never "all in French".
+LANG_H, SESS_H = "Sessions en français", "En français ou en anglais"
 PREP = "Examen inclus, avec préparation à l'examen et accompagnement."
-DATES = "Session en français sur demande. Consultez les dates et inscrivez-vous."
+DATES = "Sessions en français et en anglais. Consultez les dates et inscrivez-vous."
 
 # ad group -> (url, path1, path2, headlines, descriptions, [(keyword, match)])
 GROUPS = {
@@ -31,16 +31,17 @@ GROUPS = {
         ["Certification Leading SAFe", "Formation Leading SAFe", "Certification SAFe Agilist",
          "2 jours en direct en ligne", "Diriger la transformation", "Vivre le PI Planning",
          "Coaching de carrière inclus", "Accès SAFe Studio inclus", EXAM, PP, LANG_H, SESS_H],
-        ["Certification SAFe Agilist : 2 jours en direct en ligne, cours en anglais.",
+        ["Certification SAFe Agilist : 2 jours en direct en ligne, en français ou anglais.",
          PREP,
          "Comprenez les principes SAFe, vivez le PI Planning et dirigez la transformation.",
          DATES],
         [("formation leading safe", "phrase"), ("certification safe agilist", "phrase"),
-         ("formation safe agilist", "phrase"), ("certification leading safe", "exact")]),
+         ("formation safe agilist", "phrase"), ("certification leading safe", "exact"),
+         ("formation safe en français", "phrase")]),
     "SAFe Scrum Master": (FR + "scrum-master/", "Formation", "Scrum-Master",
         ["Certification Scrum Master", "Formation SAFe Scrum Master", "2 jours en direct en ligne",
          "Animez des équipes Agile", EXAM, PP, LANG_H, SESS_H],
-        ["Certification SAFe Scrum Master : 2 jours en direct en ligne, en anglais.",
+        ["Certification SAFe Scrum Master : 2 jours en direct en ligne, français ou anglais.",
          PREP,
          "Dirigez des équipes Agile performantes dans une entreprise SAFe.",
          DATES],
@@ -48,7 +49,7 @@ GROUPS = {
     "POPM": (FR + "popm/", "Formation", "POPM",
         ["Certification POPM", "Formation SAFe POPM", "Product Owner / Manager SAFe",
          "2 jours en direct en ligne", EXAM, PP, LANG_H, SESS_H],
-        ["Certification SAFe Product Owner / Product Manager, 2 jours en ligne, en anglais.",
+        ["Certification SAFe Product Owner / Product Manager : 2 jours en direct en ligne.",
          PREP,
          "Gérez le backlog, menez le PI Planning et appliquez le Lean UX.",
          DATES],
@@ -57,21 +58,21 @@ GROUPS = {
         ["Certification SAFe RTE", "Release Train Engineer SAFe", "3 jours en direct en ligne",
          "Facilitez le PI Planning", "Coach de l'Agile Release Train", EXAM, PP, LANG_H, SESS_H],
         ["Devenez le leader-serviteur et le coach de l'ART : facilitez le PI Planning.",
-         "Trois jours en direct en ligne, en anglais, avec un instructeur SAFe autorisé.",
+         "Trois jours en direct en ligne avec un instructeur SAFe autorisé. Examen inclus.",
          "Préparation à l'examen et accompagnement inclus. Partenaire SAFe Platinum.",
          DATES],
         [("formation release train engineer", "phrase"), ("certification rte safe", "phrase")]),
     "SPC": (FR + "spc/", "Formation", "SPC",
         ["Certification SPC", "Implementing SAFe (SPC)", "SAFe Practice Consultant",
          "4 jours en direct en ligne", "Dirigez une transformation", EXAM, PP, LANG_H, SESS_H],
-        ["Implementing SAFe avec certification SPC : 4 jours en direct en ligne, en anglais.",
+        ["Implementing SAFe avec certification SPC : 4 jours en direct en ligne.",
          "Dirigez une transformation Lean-Agile et formez vos équipes à SAFe.",
          PREP,
          DATES],
         [("certification spc safe", "phrase"), ("formation implementing safe", "phrase")]),
     "AI-Native Foundations": (FR + "ai-native-foundations/", "Formation", "AI-Native",
         ["Certification AI-Native", "AI-Native Foundations", "Maîtrisez l'IA au travail",
-         "Devenez productif avec l'IA", "Premier titre AI-Native", "Cours donné en anglais",
+         "Devenez productif avec l'IA", "Premier titre AI-Native", LANG_H,
          EXAM, PP, SESS_H],
         ["Devenez réellement productif avec les outils d'IA dans votre propre travail.",
          "Le premier titre du parcours AI-Native, prérequis de Value Architect.",
@@ -138,15 +139,15 @@ def main() -> int:
 
     md = f"""# French campaign "{CAMPAIGN}": APPROVED 2 Dec (replaces Spanish)
 
-**Correction (2 Dec, from the website):** classes are **taught in English**; French sessions are
-available **on request** ("En direct en ligne, en anglais. Également dispensé en espagnol, français et
-arabe"). Every ad now says so, and none promises a French-taught class. The keyword
-"formation safe en français" was removed.
+**Language (owner, 4 Dec):** many classes **are taught in French**, others in English. The ads say
+"Sessions en français" / "En français ou en anglais", and never claim every class is in French.
+**The /fr/ pages must show which dates are French-taught.** Today they say "en anglais, également
+dispensé en français", which undersells the French sessions.
 
 **Owner decisions (2 Dec):** French **replaces** Spanish. "Certificaciones - Spanish" was already paused
 in Google and isn't live in Microsoft; it stays paused (not removed, to keep its history). Budget
 CA$5/day (the suggested start). Classes
-are taught in English with French sessions on request (see the correction above). Show in **Canada,
+are taught in French or English (see "Language" above). Show in **Canada,
 France, Belgium and Switzerland**.
 
 **What's in it:** {len(GROUPS)} ad groups, {len(GROUPS)} ads ({n} strings), {n_kw} keywords (phrase/exact
@@ -177,8 +178,9 @@ yes, remove it). "gratuit", "emploi" and "salaire" stop job and free-course sear
 | Budget | **Your decision.** Suggestion: CA$5/day to start. The Microsoft copy arrives converted to US$. |
 
 ## Before it runs (web team)
-1. **Say the language near the top of each /fr/ page** ("Cours en anglais · session en français sur
-   demande"). Today it's only in the registration section. Offered by the web agent; recommended.
+1. **Show the French-taught dates** on each /fr/ page (e.g. a "FR" label on French cohorts), and put a
+   line near the top: "Sessions en français et en anglais". Today the page says classes are in English
+   with French on request, which contradicts the ads.
 2. **AI-Native Foundations, French page** says "En présentiel" (in person); the English page says live
    online. Same open question as before.
 3. **Time zones:** regular classes run 9:00-17:00 Eastern, which is 15:00-23:00 in Paris. Show Paris
