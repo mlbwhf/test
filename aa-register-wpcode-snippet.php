@@ -2531,6 +2531,7 @@ function aa_reg_price_list() {
 		'safe-for-hardware'       => array( 870, 999 ),
 		'safe-for-hardware-teams' => array( 870, 999 ),
 		'large-solution'          => array( 1500, 1500 ),   /* owner, 3 Dec 2026: 1,500, nothing crossed out */
+		'ai-native-ready-certification' => array( 1200, 1200 ),   /* AI-Native SAFe Fundamentals: 1,200, owner 4 Dec 2026; replaces the row's 850 */
 	) );
 }
 
