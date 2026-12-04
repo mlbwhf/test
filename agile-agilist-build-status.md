@@ -12,6 +12,11 @@
   The team quote form (`plugin/aa-site-fixes/inc/team-quote.php`, plugin 2026.12.03.1) now has an Innovation Framework
   group, so `?course=innovation-framework` (constant `AA_TQ_INNOVATION`) and `?course=innovation-{creator,facilitator,leader}`
   preselect a class. Do not rename that value: twochasms.com links to it.
+- 2026-12-04: new page `/training/innovation-framework/partner/` (ID 40801, LIVE, source `pages/innovation/innovation-partner.html`):
+  "Become a partner", for organisations and trainers who want to deliver the certifications. Linked from page 39220
+  (line under the Coach/Master cards), from Main Nav under Innovation Framework, and from the desktop Training menu's
+  Innovation Framework heading (plugin 2026.12.04.2). Coach and Master are in both menus marked "coming soon";
+  Creator, Facilitator and Leader are not.
 - Workshops are now run on trainyard.app (Two Chasms class boards); twochasms.com and agile-agilist.com describe them,
   Trainyard runs them.
 

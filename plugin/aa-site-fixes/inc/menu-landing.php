@@ -11,6 +11,8 @@
  * title is a link, and a "See all Advanced SAFe classes ⟶" link sits under
  * the description. Same URLs the WordPress menu (Main Nav) uses, so the
  * mobile accordion and the desktop panel agree.
+ * A category can add its own link after "See all" through the
+ * aa_sf_mm_band_extra filter (Innovation Framework: "Become a partner").
  *
  * Done on the finished HTML of the panel (the header dropdown and the
  * [aa_training_menu] page), so the WPCode menu snippet is not touched.
@@ -40,7 +42,8 @@ function aa_sf_mm_landing( $html ) {
 			$u    = esc_url( home_url( $urls[ $m[2] ] ) );
 			$name = trim( wp_strip_all_tags( $m[3] ) );
 			return $m[1] . '<a class="aa-mm__hlink" href="' . $u . '">' . $m[3] . '</a>' . $m[4] . $m[5]
-			     . '<a class="aa-mm__all" href="' . $u . '">' . esc_html( sprintf( 'See all %s classes', $name ) ) . ' <span aria-hidden="true">&#10230;</span></a>' . $m[6];
+			     . '<a class="aa-mm__all" href="' . $u . '">' . esc_html( sprintf( 'See all %s classes', $name ) ) . ' <span aria-hidden="true">&#10230;</span></a>'
+			     . (string) apply_filters( 'aa_sf_mm_band_extra', '', $m[2] ) . $m[6];
 		},
 		$html
 	);
