@@ -69,7 +69,7 @@ describe("PI outcome planning", () => {
 describe("class boards", () => {
   it("builds every class with a start strip, one frame per lesson, and the shared exercises", async () => {
     const { CLASSES, classBoard, classTemplates } = await import("./classes.js");
-    expect(CLASSES.map((c) => c.id)).toEqual(["leading-safe", "spc", "aspc", "popm", "aart", "ainf", "aiva", "lpm", "lpm-ws", "rte"]);
+    expect(CLASSES.map((c) => c.id)).toEqual(["leading-safe", "spc", "aspc", "popm", "aart", "ainf", "aiva", "lpm", "lpm-ws", "rte", "two-chasms", "innovation-creator", "innovation-facilitator", "innovation-leader"]);
     const spc = classBoard(CLASSES[1]!);
     const top = spc.frames.filter((f) => !f.parentId);
     expect(top[0]!.title).toBe("Welcome");
@@ -105,7 +105,7 @@ describe("class boards", () => {
     expect(popm.frames.filter((f) => f.activity?.board).map((f) => f.activity!.board)).toEqual(["agenda", "po-intro", "po-mind", "po-ai", "po-msg", "po-rhythm", "po-ai", "po-feat", "po-refine", "po-cap", "wsjf", "quad", "po-vision", "po-ai", "po-deps", "po-ai", "po-map", "rse", "po-iter", "po-ai", "po-ai", "po-ai", "po-check"]);
     const aspc = classBoard(CLASSES[2]!);
     expect(aspc.frames.filter((f) => f.activity?.board && f.activity.board !== "agenda").map((f) => f.activity!.board)).toEqual(["as-ppf", "po-ai", "as-balance", "po-ai", "as-cars", "po-ai", "po-ai", "po-ai", "po-ai", "po-msg", "po-check", "po-ai", "po-check", "po-ai", "po-ai", "po-check", "po-ai", "po-ai", "po-ai", "as-hard", "po-ai", "po-check", "po-ai", "as-roadmap", "po-ai", "as-canvas", "as-canvas", "as-canvas", "as-canvas", "po-ai", "as-backlog", "as-backlog", "as-backlog", "as-story", "po-ai", "as-mix", "as-themes", "po-ai", "as-epic", "po-ai", "as-roleplay", "po-ai", "po-ai", "po-ai", "po-ai", "po-ai", "as-guard", "as-gq", "as-gq", "as-blueprint", "as-blueprint", "as-blueprint", "as-blueprint", "po-ai", "po-ai", "po-ai", "po-ai", "po-ai", "po-ai", "as-hex", "as-lab", "po-ai", "as-lab", "po-ai", "po-ai", "as-lab", "po-ai", "as-lab", "po-ai", "po-ai", "po-check", "po-ai", "po-check"]);
-    expect(classTemplates().map((t) => t.info.id)).toEqual(["class-leading-safe", "class-spc", "class-aspc", "class-popm", "class-aart", "class-ainf", "class-aiva", "class-lpm", "class-lpm-ws", "class-rte"]);
+    expect(classTemplates().map((t) => t.info.id)).toEqual(["class-leading-safe", "class-spc", "class-aspc", "class-popm", "class-aart", "class-ainf", "class-aiva", "class-lpm", "class-lpm-ws", "class-rte", "class-two-chasms", "class-innovation-creator", "class-innovation-facilitator", "class-innovation-leader"]);
   });
 });
 

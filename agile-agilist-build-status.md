@@ -1,4 +1,15 @@
 # Agile Agilist — Build Status & Draft Register
+
+## 2026-12-03 — changes made from twochasms.com work (read before editing these pages)
+- `/training/innovation-framework/` (ID 39220, LIVE): the "The book" section now shows eight character portraits
+  hot-linked from twochasms.com (`/wp-content/uploads/2026/12/head-<name>.webp`), each linking to its persona page
+  `https://twochasms.com/cast/<name>/`; a "Reserve the novel" link to `https://twochasms.com/pre-order/`; and an
+  "In the book" row of two portraits on each of the Creator, Facilitator and Leader cards. Nothing else on the page changed.
+- Inbound from twochasms.com: `/training/innovation-framework/innovation-{creator,facilitator,leader}/#enroll`
+  (registration) and `/team-training/?course=innovation-framework#quote` (private cohorts). Keep these anchors.
+- Workshops are now run on trainyard.app (Two Chasms class boards); twochasms.com and agile-agilist.com describe them,
+  Trainyard runs them.
+
 _Updated 2026-06-07. All items below are DRAFTS. Nothing live, no existing slug/URL/redirect/ad target touched._
 
 ## ✅ Created this session (drafts — safe, new slugs)
