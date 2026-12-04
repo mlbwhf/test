@@ -17,6 +17,15 @@
   (line under the Coach/Master cards), from Main Nav under Innovation Framework, and from the desktop Training menu's
   Innovation Framework heading (plugin 2026.12.04.2). Coach and Master are in both menus marked "coming soon";
   Creator, Facilitator and Leader are not.
+- 2026-12-04: **student dashboard** (`plugin/aa-site-fixes/inc/student-portal.php`, plugin 2026.12.05.1). Page `/my-classes/`
+  (ID 40823, `[aa_my_classes]`): a student enters their email, gets a one-use sign-in link, and sees their classes, one
+  assessment matched to the course, their Trainyard student link and the trainer's links. Data comes from
+  `POST /wp-json/aa/v1/student/{link,session,me,signout}` (no-store), so the page itself stays cacheable. wp-admin →
+  **Students**: all registrations, Add students (Eventbrite, Corsizio, invoice; upcoming classes only), Student links
+  (links per site, course or class, and the Trainyard board id per course or class). A registration's own screen moves
+  the student to another class. Trainyard calls (`POST /v1/boards/<id>/students`) are made only when `AA_TRAINYARD_API`
+  and `AA_TRAINYARD_KEY` are defined in wp-config.php; not yet run against the live Trainyard. Not built: automatic
+  Eventbrite import.
 - Workshops are now run on trainyard.app (Two Chasms class boards); twochasms.com and agile-agilist.com describe them,
   Trainyard runs them.
 
