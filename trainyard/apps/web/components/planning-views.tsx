@@ -80,7 +80,7 @@ export function RoadmapView({ v }: { v: any }) {
 <div style={{ width: "150px", flex: "none", padding: "12px 14px", font: "700 12px ui-monospace,Menlo,monospace", color: "#5b5b6e", display: "flex", alignItems: "flex-end" } as any}>MILESTONES</div>
 <div id="mileTrack" onClick={v.mileClick} style={{ flex: "1", position: "relative", height: "82px", cursor: "copy", backgroundImage: "linear-gradient(90deg,#e3ddcf 1px,transparent 1px)", backgroundSize: `${v.cellPct}% 100%` } as any}>
 {(v.miles || []).map((m: any, m_n: number) => (<Fragment key={m_n}>
-<div onClick={m.pick} title={m.tip} style={{ position: "absolute", left: `${m.left}`, width: `${m.w}`, top: "6px", textAlign: "center", cursor: "pointer", zIndex: "2" } as any}>
+<div onClick={m.pick} title={m.tip} style={{ position: "absolute", left: `${m.left}`, width: `${m.w}`, top: "6px", textAlign: "center", cursor: "pointer", zIndex: "2", animation: `rm-drop .5s ${200 + m_n * 70}ms cubic-bezier(.2,.9,.3,1.3) both` } as any}>
 <div style={{ font: "600 12px/15px 'Instrument Sans',sans-serif", height: "30px", boxSizing: "border-box", overflow: "hidden", padding: `${m.pad}px 4px 0`, whiteSpace: `${m.ws}`, textOverflow: "ellipsis" } as any}>{m.title}</div>
 <div style={{ width: "20px", height: "20px", margin: "6px auto 0", background: `${m.fill}`, border: "2px solid #14123a", transform: "rotate(45deg)", outline: `${m.outline}`, outlineOffset: "3px", display: "grid", placeItems: "center", fontSize: "11px" } as any}></div>
 </div>
@@ -187,7 +187,7 @@ export function OkrBoardView({ v }: { v: any }) {
 
 <section style={{ padding: "34px 4vw 0", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,210px),1fr))", gap: "18px" } as any}>
 {(v.cards || []).map((o: any, o_n: number) => (<Fragment key={o_n}>
-<article onClick={o.pick} style={{ background: "#f4f1ea", borderRadius: "10px", borderTop: `6px solid ${o.accent}`, padding: "14px 14px 12px", cursor: "pointer", outline: `${o.outline}`, outlineOffset: "3px" } as any}>
+<article onClick={o.pick} style={{ background: "#f4f1ea", borderRadius: "10px", borderTop: `6px solid ${o.accent}`, padding: "14px 14px 12px", cursor: "pointer", outline: `${o.outline}`, outlineOffset: "3px", animation: `rise .6s ${o_n * 110}ms both` } as any}>
 <textarea value={o.title} onChange={o.rename} onClick={o.stop} rows={2} aria-label="Objective" style={{ width: "100%", boxSizing: "border-box", border: "0", background: "transparent", font: "700 16px/1.2 'Familjen Grotesk',sans-serif", color: `${o.ink}`, padding: "0", resize: "none", overflow: "hidden", height: "2.4em", display: "block" } as any} />
 <div style={{ fontSize: "12px", color: "#5b5b6e", margin: "2px 0 4px" } as any}>2026 · {o.krCount} key results</div>
 <div style={{ position: "relative", width: "100%", maxWidth: "236px", margin: "0 auto", aspectRatio: "1" } as any}>
@@ -195,7 +195,7 @@ export function OkrBoardView({ v }: { v: any }) {
 <line x1="110" y1="4" x2="110" y2="216" stroke="#14123a" strokeOpacity=".18" /><line x1="4" y1="110" x2="216" y2="110" stroke="#14123a" strokeOpacity=".18" />
 {(o.rings || []).map((r: any, r_n: number) => (<Fragment key={r_n}>
 <circle cx="110" cy="110" r={r.r} fill="none" stroke="#14123a" strokeOpacity=".09" strokeWidth={r.w} />
-<circle cx="110" cy="110" r={r.r} fill="none" stroke={r.color} strokeWidth={r.w} strokeDasharray={r.dash} transform="rotate(-90 110 110)" style={{ transition: "stroke-dasharray .4s,stroke-width .15s" } as any} />
+<circle cx="110" cy="110" r={r.r} fill="none" stroke={r.color} strokeWidth={r.w} strokeDasharray={r.dash} transform="rotate(-90 110 110)" style={{ transition: "stroke-dasharray .4s,stroke-width .15s", animation: `okr-fill 1.1s ${o_n * 120 + 150}ms cubic-bezier(.2,.7,.2,1) both` } as any} />
 </Fragment>))}
 <text x="114" y="12" fontSize="9" fill="#14123a" fillOpacity=".5">Q1</text><text x="198" y="124" fontSize="9" fill="#14123a" fillOpacity=".5">Q2</text><text x="114" y="214" fontSize="9" fill="#14123a" fillOpacity=".5">Q3</text><text x="6" y="124" fontSize="9" fill="#14123a" fillOpacity=".5">Q4</text>
 </svg>

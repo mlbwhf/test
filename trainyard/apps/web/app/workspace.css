@@ -1974,3 +1974,10 @@ details.bs-signals > summary { cursor: pointer; display: flex; gap: 10px; align-
 @keyframes nr-cam { from { transform: scale(1.06) translateY(6px); } to { transform: none; } }
 .hb-stage .bs-stop { z-index: 6; }
 @media (prefers-reduced-motion: reduce) { .hb-stage::after, .hb-stage > * { animation: none !important; } }
+
+/* Lane boards (alignment, check-in): cards deal in once when the board opens. */
+.lb-card { animation: lb-deal .45s cubic-bezier(.2,.8,.2,1) backwards; }
+.lb-lane { animation: lb-lane .5s backwards; }
+@keyframes lb-deal { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes lb-lane { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lb-card, .lb-lane { animation: none; } }

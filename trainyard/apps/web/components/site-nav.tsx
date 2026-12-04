@@ -39,7 +39,7 @@ export function SiteLogo({ size = 58 }: { size?: number }) {
 const MODULES = [
   { tag: "CLASSES · TRAINER", t: "Classes", href: "/classes", bg: "#ffe27a", fg: "#14123a", d: "Class boards for SAFe trainers, one per cohort.", items: [["Leading SAFe", "/classes/leading-safe"], ["SPC", "/classes/spc"], ["Advanced SPC", "/classes/aspc"], ["POPM", "/classes/popm"], ["ART Leader", "/classes/aart"], ["Value Architect", "/classes/aiva"], ["LPM", "/classes/lpm"], ["LPM workshop", "/classes/lpm-ws"], ["RTE", "/classes/rte"], ["Two Chasms", "/classes/two-chasms"], ["Innovation Creator", "/classes/innovation-creator"], ["Innovation Facilitator", "/classes/innovation-facilitator"], ["Innovation Leader", "/classes/innovation-leader"]] },
   { tag: "TEMPLATES · ANY METHOD", t: "Templates", href: "/methods", bg: "#4a5fe8", fg: "#fff", d: "Pick a method and the whole board changes shape.", items: [["SAFe", "/methods#safe"], ["Scrum", "/methods#scrum"], ["Kanban", "/methods#kanban"], ["Lean", "/methods#lean"], ["Six Sigma", "/methods#six-sigma"], ["Manufacturing", "/methods#manufacturing"], ["General", "/methods#general"]] },
-  { tag: "DASHBOARDS · REPORTING", t: "Dashboards", href: "/insights", bg: "#ff9fc6", fg: "#14123a", d: "OKRs, KPIs and reports for executives.", items: [["OKRs", "/insights#dashboard"], ["Alignment", "/insights#alignment"], ["Check-in", "/insights#checkin"], ["Executive reports", "/insights#onepager"], ["Live example", "/examples/okrs-kpis"]] },
+  { tag: "DASHBOARDS · REPORTING", t: "Dashboards", href: "/insights", bg: "#ff9fc6", fg: "#14123a", d: "OKRs, KPIs and reports for executives.", items: [["OKRs", "/insights#dashboard"], ["Alignment", "/insights#alignment"], ["Check-in", "/insights#checkin"], ["Executive reports", "/insights#onepager"], ["Roadmaps", "/roadmaps"], ["Live example", "/examples/okrs-kpis"]] },
 ] as const;
 
 export const INTEGRATIONS = [
@@ -174,7 +174,7 @@ export function SiteFooter({ giant = true }: { giant?: boolean }) {
       <div className="meta">
         <span>Trainyard · Apache-2.0 · built by Agile Agilist</span>
         <span>
-          <Link href="/classes">Classes</Link> · <Link href="/methods">Templates</Link> · <Link href="/coverage">Coverage</Link> · <Link href="/insights">Dashboards</Link> · <Link href="/integrations">Integrations</Link> · <Link href="/#faq">FAQ</Link> · <Link href="/pricing">Pricing</Link> · <Link href="/guides">Guides</Link> · <Link href="/support">Support</Link> · <Link href="/book">Book a session</Link> · <Link href="/compare">Compare</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <a href="/llms.txt">llms.txt</a> · <Link href="/login">Sign in</Link> ·{" "}
+          <Link href="/classes">Classes</Link> · <Link href="/methods">Templates</Link> · <Link href="/coverage">Coverage</Link> · <Link href="/insights">Dashboards</Link> · <Link href="/roadmaps">Roadmaps</Link> · <Link href="/integrations">Integrations</Link> · <Link href="/#faq">FAQ</Link> · <Link href="/pricing">Pricing</Link> · <Link href="/guides">Guides</Link> · <Link href="/support">Support</Link> · <Link href="/book">Book a session</Link> · <Link href="/compare">Compare</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <a href="/llms.txt">llms.txt</a> · <Link href="/login">Sign in</Link> ·{" "}
           <a href={REPO_URL} rel="noopener">
             Source
           </a>

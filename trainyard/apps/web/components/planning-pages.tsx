@@ -157,7 +157,7 @@ export function RoadmapPage() {
     return {
       id: l.id, name: l.name, info: `${s.items.filter((i) => i.placed && i.lane === l.id).length} cards`, h: Math.max(84, rows * 46 + 14),
       dbl: (e: React.MouseEvent) => { if (e.target !== e.currentTarget) return; const r = e.currentTarget.getBoundingClientRect(); addCardRaw("New card", { placed: true, lane: l.id, start: Math.floor((e.clientX - r.left) / (r.width / N)) + from, type: "epic" }); },
-      items: out.map(({ i, r, s: a, e }) => { const on = selI?.id === i.id; return { title: i.title, left: pct(a - from), w: `calc(${pct(e - a)} - 4px)`, top: 7 + r * 46, color: COL[i.type], border: i.committed ? "solid" : "dashed", op: i.committed ? 1 : 0.82, outline: on ? "3px solid #ff3d8f" : "none", z: on ? 5 : 1, anim: s.flash === i.id ? "pulse .7s 3" : "none", down: (ev: React.PointerEvent) => drag(ev, i.id, "move"), resize: (ev: React.PointerEvent) => drag(ev, i.id, "resize") }; }),
+      items: out.map(({ i, r, s: a, e }, n) => { const on = selI?.id === i.id; return { title: i.title, left: pct(a - from), w: `calc(${pct(e - a)} - 4px)`, top: 7 + r * 46, color: COL[i.type], border: i.committed ? "solid" : "dashed", op: i.committed ? 1 : 0.82, outline: on ? "3px solid #ff3d8f" : "none", z: on ? 5 : 1, anim: s.flash === i.id ? "pulse .7s 3" : `rm-grow .55s ${120 + n * 45}ms cubic-bezier(.2,.8,.2,1) both`, down: (ev: React.PointerEvent) => drag(ev, i.id, "move"), resize: (ev: React.PointerEvent) => drag(ev, i.id, "resize") }; }),
     };
   });
   const pis: any[] = [], bands: any[] = [];
@@ -241,7 +241,7 @@ export function RoadmapPage() {
   };
   return (
     <div style={page("#f4f1ea")}>
-      <style>{`@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ff3d8f}50%{box-shadow:0 0 0 8px transparent}}@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}`}</style>
+      <style>{`@media (prefers-reduced-motion:reduce){*{animation:none!important}}@keyframes rm-grow{from{opacity:0;transform:scaleX(.15);transform-origin:left center}to{opacity:1;transform:none}}@keyframes rm-drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ff3d8f}50%{box-shadow:0 0 0 8px transparent}}@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}`}</style>
       <Note text={error} />
       <RoadmapView v={v} />
     </div>
@@ -300,7 +300,7 @@ export function OkrBoardPage() {
   const v = { cards, krs, selTitle: so.title.toUpperCase(), selAccent: ACC[si % 4], objCount: s.objs.length, mapHead: s.objs.map((o, i) => ({ title: o.title, accent: ACC[i % 4] })), mapRows, unfundedMsg: un ? `${un} epic${un > 1 ? "s" : ""} not tied to any objective` : "Every epic supports an objective", unfundedColor: un ? "#c8372d" : "#2f7d1f" };
   return (
     <div style={page("#0b0a2e")}>
-      <style>{`@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}`}</style>
+      <style>{`@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes okr-fill{from{stroke-dasharray:0 1400}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}`}</style>
       <Note text={error} />
       <OkrBoardView v={v} />
     </div>

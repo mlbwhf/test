@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ModulePage, PriceStrip } from "@/components/module-page";
 import { PLANS } from "@/lib/pricing";
+import { OKR_FAQ } from "@/lib/public";
+import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "OKR and KPI dashboard for executives and boards: outcomes, funding and one-pagers",
@@ -18,8 +20,13 @@ const CARDS: [string, string, string, string, string][] = [
 
 export default function InsightsPage() {
   const insights = PLANS.find((p) => p.id === "insights")!;
+  const base = siteUrl();
+  const jsonLd = [
+    { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Trainyard Insights: OKR and KPI dashboard", applicationCategory: "BusinessApplication", operatingSystem: "Web, self-hosted", url: `${base}/insights`, description: metadata.description, offers: { "@type": "Offer", price: String(insights.monthly), priceCurrency: "USD", description: "Per pack of ten data sources per month, after a free 30-day trial" }, featureList: CARDS.map((c) => `${c[2]}: ${c[3]}`) },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: OKR_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  ];
   return (
-    <ModulePage crumb={{ href: "/insights", label: "Dashboards" }}>
+    <ModulePage crumb={{ href: "/insights", label: "Dashboards" }} jsonLd={jsonLd}>
       <header className="mp-hero">
         <div className="mp-split">
           <div>
@@ -46,7 +53,7 @@ export default function InsightsPage() {
               <div className="ring">
                 <svg width="98" height="98" viewBox="0 0 120 120" aria-hidden="true">
                   <circle cx="60" cy="60" r="50" fill="none" stroke="#0f234222" strokeWidth="11" />
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="#0f2342" strokeWidth="11" strokeLinecap="round" strokeDasharray={`${2 * Math.PI * 50 * 0.87} ${2 * Math.PI * 50}`} transform="rotate(-90 60 60)" />
+                  <circle className="md-ring-v" cx="60" cy="60" r="50" fill="none" stroke="#0f2342" strokeWidth="11" strokeLinecap="round" strokeDasharray={`${2 * Math.PI * 50 * 0.87} ${2 * Math.PI * 50}`} transform="rotate(-90 60 60)" />
                 </svg>
                 <b>87%</b>
               </div>
@@ -68,14 +75,14 @@ export default function InsightsPage() {
                 ["Raise learning impact", 100],
                 ["Run the programme efficiently", 75],
               ] as const
-            ).map(([t, v]) => (
+            ).map(([t, v], i) => (
               <div key={t} className="obj">
                 <div className="row">
                   <span>{t}</span>
                   <span>{v}%</span>
                 </div>
                 <div className="bar">
-                  <span style={{ width: `${v}%` }} />
+                  <span style={{ width: `${v}%`, animationDelay: `${500 + i * 150}ms` }} />
                 </div>
               </div>
             ))}
@@ -85,7 +92,7 @@ export default function InsightsPage() {
       <section style={{ paddingTop: 80 }}>
         <div className="mp-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" }}>
           {CARDS.map(([id, tag, h, p, bg]) => (
-            <article key={id} id={id} className="mp-card" style={{ background: bg }}>
+            <article key={id} id={id} className="mp-card rise-in" style={{ background: bg }}>
               <div className="top">
                 <span>{tag}</span>
               </div>
@@ -94,6 +101,16 @@ export default function InsightsPage() {
             </article>
           ))}
         </div>
+      </section>
+      <section className="faq-block">
+        <h2>OKR dashboard questions, answered</h2>
+        {OKR_FAQ.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+        <p className="faq-more">Plan the work behind each objective on the <Link href="/roadmaps">roadmap</Link>, or walk a full worked example at <Link href="/examples/okrs-kpis">OKRs and KPIs in SAFe</Link>.</p>
       </section>
       <PriceStrip tag="INSIGHTS · OKRs" amount={`$${insights.monthly}`} unit="/ 10 sources / month" bg="#ff9fc6" text={<>Ten data sources per pack: CRM, finance, learning platform, surveys, vendors, Jira. Unlimited viewers, up to five editors. 30-day free trial; yearly is ${insights.yearly} a month.</>} />
     </ModulePage>

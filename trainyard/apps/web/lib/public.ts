@@ -164,6 +164,26 @@ export const GUIDES: Guide[] = [
 ];
 export const guide = (slug: string) => GUIDES.find((g) => g.slug === slug);
 
+// ---- roadmaps and the OKR dashboard: the questions people and assistants ask -------------------
+
+export const ROADMAP_FAQ: { q: string; a: string }[] = [
+  { q: "What is a SAFe roadmap?", a: "A forecast of when epics, enablers and features are likely to land, drawn across Planning Intervals (PIs). Trainyard draws three horizons on one board: the portfolio roadmap over one to three years, the solution roadmap over six PIs, and the PI roadmap over the next three PIs, where the team commits what it can." },
+  { q: "What is the difference between a forecast and a commitment?", a: "Only the next PI is committed; everything beyond it is a forecast that changes as the teams learn. On the Trainyard roadmap, committed cards are solid and forecast cards are dashed, and the certainty row fades from quarters to half years to years." },
+  { q: "What is an outcome-driven roadmap?", a: "A roadmap whose rows are ART outcomes (roofshots and moonshots) rather than features, with the measurable signals, milestones and releases that prove each outcome is happening. Trainyard has it as the Outcomes tab, with a worked AI-assistant example." },
+  { q: "Can I pin milestones and releases?", a: "Yes. Click the milestone strip to pin one to a PI, mark it as a release, and drag a card's edge to stretch it across PIs. Several milestones in one PI show as one label with a count; hover to read them all." },
+  { q: "Does the roadmap connect to Jira or Azure DevOps?", a: "Epics and features come from the same collection the PI planning board and portfolio Kanban use, and that collection syncs two ways with Jira and Azure DevOps on the Trainer and Academy plans." },
+  { q: "Is the SAFe sample safe to load?", a: "Yes. The sample (an autonomous-vehicle train with three ARTs) is built in and never changes. Loading it replaces the roadmap on screen, so Trainyard asks first when the roadmap holds your own cards." },
+];
+
+export const OKR_FAQ: { q: string; a: string }[] = [
+  { q: "What is an OKR dashboard?", a: "One screen that shows each objective, the key results that prove it, and how far each has moved from baseline to target. Trainyard draws each objective as a dial: every ring is a key result, filled by progress and coloured by health, with the objective score from 0 to 1 in the middle." },
+  { q: "What is the difference between an OKR and a KPI?", a: "A key result measures a change you are driving and ends when it is reached; a KPI watches ongoing health and stays. The same figure can be either, and the dashboard lets each entity say which is which." },
+  { q: "How is the objective score calculated?", a: "The average progress across its key results. 0.7 and above counts as green, 0.4 to 0.7 as amber, below 0.4 as red." },
+  { q: "How does the weekly check-in work?", a: "Key results are grouped as on track, at risk or off track. The data proposes a status; drag a key result to what is true this week and your check-in wins until the next one." },
+  { q: "Can I see what funding bought?", a: "Yes. Initiatives carry their funders, what was committed, what is spent and the outcomes they moved, so the one-pager for executives and the board shows the money next to the result." },
+  { q: "Where does the data come from?", a: "CRM, finance, the learning platform, survey vendors and Jira, by CSV today and scheduled connectors on request. Epics from the roadmap link to the objective they serve, so unfunded work and unfunded objectives both show." },
+];
+
 // ---- the whole public site as text, for language models --------------------------------------
 
 /** The short llms.txt: what Trainyard is, where each public page is, and the facts an assistant is most often asked. Built from the same data as the pages. */
@@ -176,7 +196,7 @@ export function llmsText(base: string): string {
   lines.push(`- Home: ${base}/`, `- Pricing, free trial and money-back guarantee: ${base}/pricing`, `- Interactive OKRs and KPIs example (Northstar Bank): ${base}/examples/okrs-kpis`);
   lines.push(`- PI planning tools compared: ${base}/compare` + COMPETITORS.map((c) => `, ${base}/compare/${c.slug}`).join(""));
   lines.push(`- Class boards for trainers: ${base}/classes` + CLASSES.map((c) => `, ${base}/classes/${c.id}`).join(""));
-  lines.push(`- Board templates by method (SAFe, Scrum, Kanban, Lean, Six Sigma, manufacturing): ${base}/methods`, `- OKR and KPI dashboard for executives and boards (Insights): ${base}/insights`);
+  lines.push(`- Board templates by method (SAFe, Scrum, Kanban, Lean, Six Sigma, manufacturing): ${base}/methods`, `- OKR and KPI dashboard for executives and boards (Insights): ${base}/insights`, `- SAFe roadmaps: portfolio, solution and PI roadmap with milestones and outcomes: ${base}/roadmaps`);
   lines.push(`- Framework coverage (SAFe, Scrum, Kanban, Lean, Six Sigma, manufacturing): ${base}/coverage`);
   lines.push(`- Integrations: ${base}/integrations` + INTEGRATION_LIST.map((i) => `, ${i.name} (${i.kind.toLowerCase()}): ${base}/integrations/${i.slug}`).join(""));
   lines.push(`- Support, help and how to use every page: ${base}/support`);
@@ -212,6 +232,10 @@ export function llmsFullText(base: string): string {
     c.lessons.forEach((l, i) => lines.push(`- Lesson ${i + 1}: ${l.title}. Exercises: ${l.exercises.map((e) => e.title).join("; ")}.`));
     lines.push("");
   }
+  lines.push("## Roadmaps", `Source: ${base}/roadmaps`, "");
+  for (const f of ROADMAP_FAQ) lines.push(`Q: ${f.q}`, `A: ${f.a}`, "");
+  lines.push("## OKR and KPI dashboard", `Source: ${base}/insights`, "");
+  for (const f of OKR_FAQ) lines.push(`Q: ${f.q}`, `A: ${f.a}`, "");
   lines.push("## Interactive example: OKRs and KPIs in SAFe (Northstar Bank)", `Source: ${base}/examples/okrs-kpis`, "");
   lines.push("Objective: make business payments faster, easier and more reliable. Key results: digital adoption 40% to 65%; abandonment 30% to 10%. Ongoing KPIs: adoption rate, payment success rate, cost per transaction. Alignment: portfolio (grow profitable digital payments, adoption 40% to 65%), development value stream (faster, reliable payments, journey 5 min to 1 min), Payments ART (reliability, success 98.5% to 99.9%), Digital Channels ART (frictionless journeys, abandonment 30% to 10%), teams (stories: APIs, UX, automated tests). Dashboard (hypothetical current values): adoption 58% vs 65%; cost per payment $0.78 vs $0.60; development flow time 24 vs 15 days; payment completion time 1.4 vs 1.0 min; success 99.7% vs 99.9%; abandonment 14% vs 10%. Measurement lenses: outcomes, flow, competency. Quarterly review: did we achieve the change, are health KPIs stable, did the ARTs improve the capabilities, what to fund, stop, improve or experiment with next.", "");
   lines.push("## Guides", `Source: ${base}/guides`, "");
@@ -247,7 +271,8 @@ export function publicPaths(): { path: string; priority: number; updated: string
     { path: "/coverage", priority: 0.9, updated: SITE_UPDATED },
     { path: "/integrations", priority: 0.9, updated: SITE_UPDATED },
     ...INTEGRATION_LIST.map((i) => ({ path: `/integrations/${i.slug}`, priority: 0.8, updated: SITE_UPDATED })),
-    { path: "/insights", priority: 0.9, updated: SITE_UPDATED },
+    { path: "/insights", priority: 0.9, updated: "2026-12-04" },
+    { path: "/roadmaps", priority: 0.9, updated: "2026-12-04" },
     { path: "/support", priority: 0.6, updated: SITE_UPDATED },
     { path: "/book", priority: 0.6, updated: SITE_UPDATED },
     { path: "/privacy", priority: 0.3, updated: SITE_UPDATED },
