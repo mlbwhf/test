@@ -199,6 +199,8 @@ describe.skipIf(!url)("Postgres integration", () => {
     const reloaded = await core.getEvent(org.id, cohort.id);
     expect(reloaded.sessions[0]?.title).toBe("Day 1");
     expect((await repos.ticketTypes.get(tt.id))?.earlyBird?.priceMinor).toBe(90_000);
+    await repos.ticketTypes.updatePrice(tt.id, 95_000, { USD: 75_000 });
+    expect(await repos.ticketTypes.get(tt.id)).toMatchObject({ priceMinor: 95_000, prices: { USD: 75_000 }, earlyBird: { priceMinor: 90_000 } });
     await core.recordInvoicePayment(org.id, { invoiceId: a.invoice.id, amountMinor: 1_000, method: "wire", reference: "W1" });
     const done = await core.recordInvoicePayment(org.id, { invoiceId: a.invoice.id, amountMinor: a.invoice.totalMinor - 1_000, method: "bank_transfer" });
     expect(done.status).toBe("paid");

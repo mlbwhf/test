@@ -143,6 +143,8 @@ export interface TicketTypeRepo {
   create(t: TicketType): Promise<void>;
   get(id: string): Promise<TicketType | undefined>;
   listByEvent(eventId: string): Promise<TicketType[]>;
+  /** Saves a new price (base and regional); seats already sold keep what they paid. */
+  updatePrice(id: string, priceMinor: number, prices: Record<string, number> | null): Promise<void>;
   /** Atomically increment sold by qty if capacity allows; returns false when sold out. */
   reserve(id: string, qty: number): Promise<boolean>;
   release(id: string, qty: number): Promise<void>;

@@ -34,6 +34,35 @@ describe("API", () => {
     expect((await app.inject({ method: "POST", url: "/v1/organizations", payload: { name: "x", country: "US", currency: "USD" } })).statusCode).toBe(401);
   });
 
+  it("changes a ticket's price, optionally on every upcoming date of the course", async () => {
+    const course = (await app.inject({ method: "POST", url: "/v1/courses", headers: H(), payload: { slug: "spc-reprice", name: "SPC" } })).json();
+    const mk = async (startsAt: string, price: number, name = "General Admission") => {
+      const ev = (await app.inject({ method: "POST", url: "/v1/events", headers: H(), payload: { name: "SPC", startsAt, courseId: course.id } })).json();
+      const tt = (await app.inject({ method: "POST", url: `/v1/events/${ev.id}/ticket-types`, headers: H(), payload: { name, priceMinor: price, quantity: 25 } })).json();
+      return { ev, tt };
+    };
+    const a = await mk("2099-02-01T14:00:00Z", 299_500);
+    const b = await mk("2099-03-01T14:00:00Z", 299_500);
+    const special = await mk("2099-04-01T14:00:00Z", 250_000);
+    const past = await mk("2001-01-01T14:00:00Z", 299_500);
+    const price = async (x: { ev: { id: string } }) => (await app.inject({ url: `/v1/events/${x.ev.id}/ticket-types`, headers: H() })).json().items[0].priceMinor;
+
+    const one = await app.inject({ method: "PATCH", url: `/v1/events/${a.ev.id}/ticket-types/${a.tt.id}`, headers: H(), payload: { priceMinor: 289_900 } });
+    expect(one.statusCode).toBe(200);
+    expect(one.json().updated).toHaveLength(1);
+    expect(await price(a)).toBe(289_900);
+    expect(await price(b)).toBe(299_500);
+
+    const all = await app.inject({ method: "PATCH", url: `/v1/events/${b.ev.id}/ticket-types/${b.tt.id}`, headers: H(), payload: { priceMinor: 289_900, upcomingDates: true } });
+    expect(all.statusCode).toBe(200);
+    expect(await price(b)).toBe(289_900);
+    expect(await price(special)).toBe(250_000); // a different price was set on purpose
+    expect(await price(past)).toBe(299_500); // past dates keep their price
+
+    expect((await app.inject({ method: "PATCH", url: `/v1/events/${a.ev.id}/ticket-types/${b.tt.id}`, headers: H(), payload: { priceMinor: 1 } })).statusCode).toBe(404);
+    expect((await app.inject({ method: "PATCH", url: `/v1/events/${a.ev.id}/ticket-types/${a.tt.id}`, headers: H(), payload: { priceMinor: -1 } })).statusCode).toBe(400);
+  });
+
   it("runs the full flow: event -> ticket -> order -> payment -> balances -> refund", async () => {
     const ev = await app.inject({ method: "POST", url: "/v1/events", headers: H(), payload: { name: "Leading SAFe", startsAt: "2026-11-01T09:00:00Z" } });
     expect(ev.statusCode).toBe(201);

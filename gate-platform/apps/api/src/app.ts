@@ -688,6 +688,16 @@ ${v.cohort ? `<p style="font-size:16px;color:#64748b;margin:0">${esc(v.cohort.na
       const t = await deps.core.createTicketType(org(req).id, req.params.id, { ...rest, earlyBird: earlyBird ? { until: new Date(earlyBird.until), priceMinor: earlyBird.priceMinor, ...(earlyBird.prices ? { prices: earlyBird.prices } : {}) } : undefined });
       return reply.code(201).send(S.toTicketType(t));
     });
+    api.patch("/v1/events/:id/ticket-types/:ticketTypeId", {
+      schema: {
+        tags: ["events"], params: z.object({ id: z.string(), ticketTypeId: z.string() }),
+        body: z.object({ priceMinor: S.Minor, prices: z.record(S.Currency, S.Minor).nullable().optional(), upcomingDates: z.boolean().optional() }),
+        response: { 200: z.object({ ticketType: S.TicketTypeSchema, updated: z.array(z.object({ eventId: z.string(), ticketTypeId: z.string() })) }), 400: S.ErrorSchema, 404: S.ErrorSchema },
+      },
+    }, async (req) => {
+      const r = await deps.core.updateTicketPrice(org(req).id, req.params.id, req.params.ticketTypeId, req.body);
+      return { ticketType: S.toTicketType(r.ticketType), updated: r.updated };
+    });
     api.get("/v1/seats", { schema: { tags: ["seats"], querystring: z.object({ eventId: z.string().optional(), orderId: z.string().optional() }), response: { 200: z.object({ items: z.array(S.SeatSchema) }) } } }, async (req) => ({ items: (await deps.core.listSeats(org(req).id, req.query)).map((s) => withTicket(tickets, s)) }));
 
     api.get("/v1/orders", { schema: { tags: ["orders"], querystring: z.object({ limit: z.coerce.number().int().min(1).max(500).optional() }), response: { 200: z.object({ items: z.array(S.OrderSchema) }) } } }, async (req) => ({ items: (await deps.core.listOrders(org(req).id, req.query.limit)).map(S.toOrder) }));

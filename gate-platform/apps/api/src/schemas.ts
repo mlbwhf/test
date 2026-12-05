@@ -8,7 +8,7 @@ export const ErrorSchema = z.object({
 });
 
 export const Currency = z.string().regex(/^[A-Z]{3}$/, "ISO 4217 code");
-const Minor = z.number().int().min(0);
+export const Minor = z.number().int().min(0);
 
 export const SplitRuleSchema = z.discriminatedUnion("kind", [
   z.object({ partyId: z.string(), kind: z.literal("percent"), bps: z.number().int().min(0).max(10_000), label: z.string().optional() }),

@@ -632,6 +632,41 @@ export class Core {
   }
 
   /**
+   * Changes a ticket's price. Seats already sold keep what they paid; the new price
+   * applies to the next booking. With `upcomingDates`, every upcoming, not-cancelled
+   * date of the same course whose ticket has the same name and the same old price
+   * changes too, so one edit reprices a whole course without touching special prices.
+   */
+  async updateTicketPrice(
+    organizationId: string,
+    eventId: string,
+    ticketTypeId: string,
+    input: { priceMinor: MinorUnits; prices?: Record<string, MinorUnits> | null | undefined; upcomingDates?: boolean | undefined },
+  ): Promise<{ ticketType: TicketType; updated: { eventId: string; ticketTypeId: string }[] }> {
+    const event = await this.getEvent(organizationId, eventId);
+    const t = await this.repos.ticketTypes.get(ticketTypeId);
+    if (!t || t.organizationId !== organizationId || t.eventId !== event.id) throw notFound("ticket type", ticketTypeId);
+    if (!Number.isSafeInteger(input.priceMinor) || input.priceMinor < 0) throw new DomainError("VALIDATION", "priceMinor must be a non-negative integer");
+    // Regional prices: left as they are unless given; null removes them.
+    const prices = input.prices === undefined ? (t.prices ?? null) : (validatePriceList(input.prices ?? undefined) ?? null);
+    const targets: TicketType[] = [t];
+    if (input.upcomingDates && event.courseId) {
+      const now = this.clock.now().getTime();
+      for (const e of await this.repos.events.listByCourse(event.courseId)) {
+        if (e.id === event.id || e.organizationId !== organizationId || e.status === "cancelled" || e.status === "ended" || e.startsAt.getTime() <= now) continue;
+        for (const other of await this.repos.ticketTypes.listByEvent(e.id)) {
+          if (other.name === t.name && other.priceMinor === t.priceMinor) targets.push(other);
+        }
+      }
+    }
+    for (const x of targets) await this.repos.ticketTypes.updatePrice(x.id, input.priceMinor, prices);
+    const ticketType: TicketType = { ...t, priceMinor: input.priceMinor };
+    if (prices) ticketType.prices = prices;
+    else delete ticketType.prices;
+    return { ticketType, updated: targets.map((x) => ({ eventId: x.eventId, ticketTypeId: x.id })) };
+  }
+
+  /**
    * The unit price a buyer pays right now in a currency: early-bird tier while
    * its window is open, else the list price. Base currency always resolves;
    * other currencies only when the ticket lists them (no silent FX).

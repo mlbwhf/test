@@ -191,6 +191,26 @@ export async function createTicketTypeAction(_prev: ActionState, formData: FormD
   return { status: "ok", message: `Created ticket type "${result.data.name}".`, details };
 }
 
+export async function changeTicketPriceAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const eventId = field(formData, "eventId");
+  const ticketTypeId = field(formData, "ticketTypeId");
+  const currency = field(formData, "currency").toUpperCase() || "USD";
+  if (!eventId || !ticketTypeId) return fail("Choose a ticket.");
+  const priceMinor = parseMajorToMinor(field(formData, "price"), currency);
+  if (priceMinor === null) return fail(`Enter the new price in ${currency}, e.g. 2899.`);
+  const upcomingDates = formData.get("upcomingDates") === "on";
+  const result = await api.updateTicketPrice(eventId, ticketTypeId, { priceMinor, upcomingDates });
+  if (!result.ok) return fail(describeFailure(result.error));
+  revalidatePath(`/events/${eventId}`);
+  revalidatePath("/events");
+  const others = result.data.updated.length - 1;
+  const price = formatMoney(priceMinor, currency).replace(/\.00$/, "");
+  return {
+    status: "ok",
+    message: `"${result.data.ticketType.name}" is now ${price}${others > 0 ? ` here and on ${others} upcoming date${others === 1 ? "" : "s"} of this course` : ""}. Seats already sold keep the price paid.`,
+  };
+}
+
 export async function sellTestTicketAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const eventId = field(formData, "eventId");
   const ticketTypeId = field(formData, "ticketTypeId");

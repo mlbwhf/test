@@ -317,6 +317,8 @@ export function permissionFor(method: string, url: string): Permission {
   if (/^\/v1\/copilot\/explain-order$/.test(path)) return "money:read";
   if (/^\/v1\/events\/[^/]+\/(release|release-early|cancel|instructor-fees)$/.test(path)) return write ? "money:write" : "money:read";
   if (/^\/v1\/events\/[^/]+\/(publish|instructors|schedule)$/.test(path) && write) return "settings";
+  // Repricing a class someone may already be paying for is for owners and admins.
+  if (/^\/v1\/events\/[^/]+\/ticket-types\/[^/]+$/.test(path) && write) return "settings";
   if (/^\/v1\/seats\/[^/]+\/cancel$/.test(path)) return "money:write";
   if (/^\/v1\/parties(\/|$)/.test(path) && write) return "settings";
   // Moving badges to EnrollClass changes what paid seats cost, and awarding emails past learners.

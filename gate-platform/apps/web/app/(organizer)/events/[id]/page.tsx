@@ -28,6 +28,7 @@ import {
   cancelCohortAction,
   createMeetingAction,
   createTicketTypeAction,
+  changeTicketPriceAction,
   issueCertificatesAction,
   recordAttendanceAction,
   runSequencesAction,
@@ -429,6 +430,39 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
           </div>
         )}
           </details>
+          {ticketTypes.length > 0 && meRes.ok && meRes.data.permissions.includes("settings") && (
+            <details className="inline-create">
+              <summary className="btn">Change price</summary>
+              <div className="inline-create-body">
+                <ActionForm action={changeTicketPriceAction} submitLabel="Save price" pendingLabel="Saving…" wide>
+                  <input type="hidden" name="eventId" value={event.id} />
+                  <input type="hidden" name="currency" value={event.currency} />
+                  <div className="fields">
+                    <label>
+                      Ticket
+                      <select name="ticketTypeId" defaultValue={ticketTypes[0]!.id}>
+                        {ticketTypes.map((t) => (
+                          <option key={t.id} value={t.id}>
+                            {t.name} · {formatMoney(t.priceMinor, event.currency).replace(/\.00$/, "")}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      New price ({event.currency})
+                      <input name="price" required inputMode="decimal" placeholder="2899" />
+                    </label>
+                  </div>
+                  {course && (
+                    <label className="label-check">
+                      <input type="checkbox" name="upcomingDates" defaultChecked /> Also change it on every upcoming {course.name} date with the same ticket and price
+                    </label>
+                  )}
+                  <p className="hint">Seats already sold keep the price they paid. Early-bird and regional prices stay as they are.</p>
+                </ActionForm>
+              </div>
+            </details>
+          )}
           <details className="inline-create">
             <summary className="btn">+ New ticket type</summary>
             <div className="inline-create-body">
