@@ -61,13 +61,15 @@ export function bearer(req: FastifyRequest): string | undefined {
 
 // ---------- emails ----------
 
-const shell = (title: string, body: string, cta: { href: string; label: string }, foot: string) => `<!doctype html><html><body style="margin:0;background:#eeebe2;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#14213d">
+const shell = (title: string, body: string, cta: { href: string; label: string } | null, foot: string) => `<!doctype html><html><body style="margin:0;background:#eeebe2;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#14213d">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center">
 <table role="presentation" width="440" cellpadding="0" cellspacing="0" style="max-width:440px;width:100%;background:#fdfdfb;border-radius:24px;overflow:hidden">
 <tr><td style="background:#14213d;padding:22px 26px;color:#f7f6f2;font-weight:800;font-size:16px;letter-spacing:-.03em">enrollclass</td></tr>
 <tr><td style="padding:26px"><div style="font-weight:800;font-size:24px;letter-spacing:-.03em;line-height:1.1">${title}</div><p style="font-size:15px;line-height:1.55;margin:12px 0 22px">${body}</p>
-<a href="${cta.href}" style="display:inline-block;padding:13px 24px;border-radius:999px;background:#3fcb7e;color:#14213d;font-weight:600;font-size:15px;text-decoration:none">${cta.label}</a>
+${cta ? `<a href="${cta.href}" style="display:inline-block;padding:13px 24px;border-radius:999px;background:#3fcb7e;color:#14213d;font-weight:600;font-size:15px;text-decoration:none">${cta.label}</a>` : ""}
 <p style="font-size:13px;color:#6b7280;line-height:1.5;margin:22px 0 0">${foot}</p></td></tr></table></td></tr></table></body></html>`;
+/** Reserved test domains (RFC 2606): never mail them, it only bounces. */
+const isReservedEmail = (e: string) => /@(?:[^@]+\.)?example\.(?:com|org|net)$|\.(?:test|invalid|example|localhost)$/i.test(e.trim());
 const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // ---------- routes ----------
@@ -157,6 +159,43 @@ export async function registerAuth(app: FastifyInstance, d: AuthDeps) {
       }
     });
 
+    // Change the signed-in account's email: a confirmation link goes to the NEW address and
+    // nothing changes until it is opened.
+    r.post("/auth/me/email", { schema: { tags: ["auth"], body: z.object({ email: z.string().max(254) }), response: { 202: z.object({ sent: z.boolean(), email: z.string() }), 400: S.ErrorSchema, 409: S.ErrorSchema } } }, async (req, reply) => {
+      const ctx = await ctxOf(req);
+      if (!d.mailer) throw new DomainError("INVALID_STATE", "email is not set up on this server", "ask the operator to change it with scripts/change-email.sh");
+      const { token, email } = await d.identities.requestEmailChange(ctx.user.id, req.body.email);
+      const link = `${d.publicUrl}/auth/email/change?${new URLSearchParams({ token })}`;
+      try {
+        await d.mailer.send({
+          key: `email-change:${token.slice(-12)}`, to: email, subject: "Confirm your new EnrollClass email",
+          text: `Confirm ${email} as the email for your EnrollClass account (now ${ctx.user.email}):\n\n${link}\n\nThe link works once and expires in an hour. Until you open it, nothing changes. If you did not ask for this, ignore this email.`,
+          html: shell("Confirm your new email", `Use the button below to make ${esc(email)} the email for your EnrollClass account. It works once and expires in an hour.`, { href: link, label: "Confirm new email" }, `Until you confirm, you keep signing in with ${esc(ctx.user.email)}. If you did not ask for this, ignore this email.`),
+        });
+      } catch (err) {
+        req.log.error({ reason: err instanceof Error ? err.message : String(err) }, "email change confirmation not sent");
+        throw new DomainError("EMAIL_UPSTREAM", "We couldn't send the confirmation email just now. Try again in a minute.", "if it keeps happening, write to support@enrollclass.com");
+      }
+      return reply.code(202).send({ sent: true, email });
+    });
+
+    r.get("/auth/email/change", { schema: { tags: ["auth"], security: [], querystring: z.object({ token: z.string().max(200) }) } }, async (req, reply) => {
+      try {
+        const { user, previousEmail: before } = await d.identities.confirmEmailChange(req.query.token);
+        if (before && d.mailer && !isReservedEmail(before)) {
+          // Tell the old address, best effort: if this was not them, they should know.
+          await d.mailer.send({
+            key: `email-changed:${user.id}:${Date.now()}`, to: before, subject: "Your EnrollClass email was changed",
+            text: `The email for your EnrollClass account was changed from ${before} to ${user.email}. If you did not do this, write to support@enrollclass.com.`,
+            html: shell("Your email was changed", `The email for your EnrollClass account is now ${esc(user.email)}. You sign in with that address from now on.`, null, "If you did not do this, write to support@enrollclass.com."),
+          }).catch((err: unknown) => req.log.warn({ reason: err instanceof Error ? err.message : String(err) }, "email-changed notice not sent"));
+        }
+        return await finish(reply, user.id, "/account?email=changed");
+      } catch (err) {
+        return fail(reply, err, "/account");
+      }
+    });
+
     // The web app trades the one-time code for a session token, server to server.
     r.post("/auth/exchange", { schema: { tags: ["auth"], security: [], body: z.object({ code: z.string().max(200) }), response: { 200: z.object({ token: z.string(), returnTo: z.string().nullable(), me: MeSchema }) } } }, async (req) => {
       const { token, context, returnTo } = await d.identities.exchangeLoginCode(req.body.code);
@@ -185,6 +224,17 @@ export async function registerAuth(app: FastifyInstance, d: AuthDeps) {
       const ctx = await ctxOf(req);
       const m = await d.identities.acceptInvitation(req.body.token, ctx.user.id);
       return meOut(await d.identities.switchOrganization(bearer(req)!, m.organizationId));
+    });
+
+    // Break-glass for the operator: change an account's email without a confirmation email
+    // (scripts/change-email.sh), e.g. while email delivery is down. Old address stops signing in.
+    r.post("/v1/users/change-email", {
+      schema: { tags: ["organizations"], security: [{ adminKey: [] }], body: z.object({ from: z.string().max(254), to: z.string().max(254) }), response: { 200: z.object({ userId: z.string(), email: z.string() }), 400: S.ErrorSchema, 401: S.ErrorSchema, 404: S.ErrorSchema, 409: S.ErrorSchema } },
+    }, async (req) => {
+      if (!secretMatches(req.headers["x-admin-key"], d.adminKey)) throw new DomainError("UNAUTHORIZED", "x-admin-key required");
+      const user = await d.identities.changeEmailByAddress(req.body.from, req.body.to);
+      req.log.info({ userId: user.id }, "account email changed by operator");
+      return { userId: user.id, email: user.email };
     });
 
     // Break-glass for the operator: a sign-in link for an address, plus an owner invitation,

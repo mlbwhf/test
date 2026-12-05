@@ -89,6 +89,7 @@ function AccountMenu({ me, placement }: { me: Me & { organization: NonNullable<M
         <Link href="/help" target="_blank" rel="noopener">
           Help &amp; guides
         </Link>
+        <Link href="/account">Change email</Link>
         <Link href="/onboarding?new=1">Create another organization</Link>
         <form action="/auth/signout" method="post">
           <button type="submit">Sign out</button>

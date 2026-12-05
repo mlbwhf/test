@@ -2988,7 +2988,7 @@ td .action-form-inline .result {
 .ev-chips a {
   padding: 6px 14px;
   border-radius: 999px;
-  background: var(--sand);
+  background: var(--surface-2);
   color: var(--text);
   font-size: 14px;
   font-weight: 500;
@@ -3027,7 +3027,7 @@ td .action-form-inline .result {
 }
 .ev-row:hover {
   text-decoration: none;
-  background: var(--sand);
+  background: var(--surface-2);
 }
 .ev-row[aria-current="true"] {
   background: var(--ink);
@@ -3078,6 +3078,17 @@ td .action-form-inline .result {
 }
 .ev-row[aria-current="true"] .ev-seats.is-low {
   color: var(--ink);
+}
+/* Dark mode: the page is already ink, so the selected chip and class invert to paper. */
+@media (prefers-color-scheme: dark) {
+  .ev-chips a[aria-current="true"],
+  .ev-row[aria-current="true"] {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .ev-row[aria-current="true"] .ev-seats.is-low {
+    color: var(--warn-text);
+  }
 }
 .ev-detail {
   display: flex;
@@ -3163,8 +3174,10 @@ a.chip:hover {
   background: var(--paper);
   animation: popin 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
+/* The next seat to sell: an open green ring, so it doesn't read as a sold seat. */
 .seat-grid span.is-next {
-  background: var(--green);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--green);
   animation: pulse 1.8s ease-in-out infinite;
 }
 .seat-none {

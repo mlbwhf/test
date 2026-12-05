@@ -198,6 +198,7 @@ class MemIdentities {
   async create(i: Identity) { this.rows.set(`${i.provider}:${i.subject}`, structuredClone(i)); }
   async get(provider: string, subject: string) { const i = this.rows.get(`${provider}:${subject}`); return i && structuredClone(i); }
   async listByUser(userId: string) { return [...this.rows.values()].filter((i) => i.userId === userId).map((i) => structuredClone(i)); }
+  async delete(provider: string, subject: string) { this.rows.delete(`${provider}:${subject}`); }
 }
 class MemMemberships {
   private readonly rows = new Map<string, Membership>();

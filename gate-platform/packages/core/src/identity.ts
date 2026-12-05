@@ -84,7 +84,7 @@ export interface AuthSession {
   lastSeenAt: Date;
 }
 
-export type TokenKind = "oauth_state" | "login_code" | "email_link";
+export type TokenKind = "oauth_state" | "login_code" | "email_link" | "email_change";
 export interface OneTimeToken {
   hash: string;
   kind: TokenKind;
@@ -102,6 +102,7 @@ export interface IdentityRepo {
   create(i: Identity): Promise<void>;
   get(provider: string, subject: string): Promise<Identity | undefined>;
   listByUser(userId: string): Promise<Identity[]>;
+  delete(provider: string, subject: string): Promise<void>;
 }
 export interface MembershipRepo {
   upsert(m: Membership): Promise<void>;
@@ -158,7 +159,7 @@ export interface OrganizationsPort {
 
 export const SESSION_TTL_MS = 30 * 86_400_000;
 export const INVITE_TTL_MS = 14 * 86_400_000;
-const TTL: Record<TokenKind, number> = { oauth_state: 10 * 60_000, login_code: 2 * 60_000, email_link: 20 * 60_000 };
+const TTL: Record<TokenKind, number> = { oauth_state: 10 * 60_000, login_code: 2 * 60_000, email_link: 20 * 60_000, email_change: 60 * 60_000 };
 
 export const hashSecret = (raw: string) => createHash("sha256").update(raw).digest("hex");
 const secret = (prefix: string) => `${prefix}_${randomBytes(32).toString("base64url")}`;
@@ -180,14 +181,17 @@ export class Identities {
   // ---------- one-time tokens ----------
 
   async issueToken(kind: TokenKind, payload: Record<string, unknown>): Promise<string> {
-    const raw = secret(kind === "oauth_state" ? "st" : kind === "login_code" ? "lc" : "el");
+    const raw = secret(kind === "oauth_state" ? "st" : kind === "login_code" ? "lc" : kind === "email_change" ? "ec" : "el");
     await this.repos.tokens.put({ hash: hashSecret(raw), kind, payload, expiresAt: new Date(this.clock.now().getTime() + TTL[kind]) });
     return raw;
   }
 
   async consumeToken(kind: TokenKind, raw: string): Promise<Record<string, unknown>> {
     const payload = raw ? await this.repos.tokens.consume(hashSecret(raw), kind, this.clock.now()) : undefined;
-    if (!payload) throw new DomainError("UNAUTHORIZED", kind === "email_link" ? "this sign-in link has expired or was already used" : "sign-in expired, please try again");
+    if (!payload) {
+      const message = kind === "email_link" ? "this sign-in link has expired or was already used" : kind === "email_change" ? "this email change link has expired or was already used" : "sign-in expired, please try again";
+      throw new DomainError("UNAUTHORIZED", message, kind === "email_change" ? "change your email again from your account" : undefined);
+    }
     return payload;
   }
 
@@ -227,6 +231,64 @@ export class Identities {
     await this.repos.users.update(next);
     if (next.emailVerified) await this.acceptOpenInvitations(next);
     return next;
+  }
+
+  // ---------- changing the account's email ----------
+
+  /**
+   * Step 1 of a self-service email change: checks the new address and returns a one-time
+   * token for a confirmation link, which the caller emails to the NEW address. Nothing
+   * changes until that link is opened, so a typo cannot lock anyone out.
+   */
+  async requestEmailChange(userId: string, newEmail: string): Promise<{ token: string; email: string }> {
+    const user = await this.repos.users.get(userId);
+    if (!user) throw new DomainError("NOT_FOUND", "account not found");
+    const email = await this.checkNewEmail(user, newEmail);
+    return { token: await this.issueToken("email_change", { userId, email }), email };
+  }
+
+  /** Step 2: the confirmation link was opened. Returns the updated user and the address it replaced. */
+  async confirmEmailChange(raw: string): Promise<{ user: User; previousEmail: string }> {
+    const p = await this.consumeToken("email_change", raw);
+    const before = await this.repos.users.get(String(p.userId));
+    const user = await this.changeEmail(String(p.userId), String(p.email));
+    return { user, previousEmail: before?.email ?? "" };
+  }
+
+  /** Operator break-glass (scripts/change-email.sh): change an account's email without a confirmation email. */
+  async changeEmailByAddress(from: string, to: string): Promise<User> {
+    const user = await this.repos.users.getByEmail(normEmail(from));
+    if (!user) throw new DomainError("NOT_FOUND", `no account uses ${normEmail(from)}`);
+    return this.changeEmail(user.id, to);
+  }
+
+  /**
+   * Moves the account to the new address. The old address's email sign-in stops working,
+   * so whoever reads the old inbox can no longer get into this account.
+   */
+  private async changeEmail(userId: string, newEmail: string): Promise<User> {
+    const user = await this.repos.users.get(userId);
+    if (!user) throw new DomainError("NOT_FOUND", "account not found");
+    const email = await this.checkNewEmail(user, newEmail);
+    const next: User = { ...user, email, emailVerified: true };
+    await this.repos.users.update(next);
+    await this.repos.identities.delete("email", user.email);
+    await this.repos.identities.create({ provider: "email", subject: email, userId, email, createdAt: this.clock.now() });
+    await this.acceptOpenInvitations(next);
+    return next;
+  }
+
+  private async checkNewEmail(user: User, raw: string): Promise<string> {
+    const email = normEmail(raw);
+    if (!EMAIL_RE.test(email) || email.length > 254) throw new DomainError("VALIDATION", "enter a valid email address");
+    if (email === user.email) throw new DomainError("VALIDATION", `${email} is already your email`);
+    const other = await this.repos.users.getByEmail(email);
+    if (other && other.id !== user.id) {
+      throw new DomainError("CONFLICT", `another account already uses ${email}`, "sign in with that address instead, or ask EnrollClass support to merge the two accounts");
+    }
+    const taken = await this.repos.identities.get("email", email);
+    if (taken && taken.userId !== user.id) throw new DomainError("CONFLICT", `another account already signs in with ${email}`);
+    return email;
   }
 
   /** Short-lived code that the web app trades for a session (keeps tokens out of URLs). */

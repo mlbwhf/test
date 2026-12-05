@@ -137,6 +137,83 @@ describe("sign-in", () => {
   });
 });
 
+/** Signs in through an emailed link and returns the session. */
+async function emailLogin(app: Awaited<ReturnType<typeof setup>>["app"], mailer: Awaited<ReturnType<typeof setup>>["mailer"], email: string) {
+  await app.inject({ method: "POST", url: "/auth/email", payload: { email } });
+  const link = mailer.sent.at(-1)!.text.match(/https:\/\/api\.test\/auth\/email\/verify\?token=\S+/)![0];
+  const v = await app.inject(link.replace(API, ""));
+  const code = new URL(v.headers.location as string).searchParams.get("code");
+  return (await app.inject({ method: "POST", url: "/auth/exchange", payload: { code } })).json() as { token: string; me: { user: { id: string; email: string } } };
+}
+
+describe("changing the account email", () => {
+  it("confirms by a link sent to the new address; the old address stops signing in", async () => {
+    const { app, mailer } = await setup();
+    const a = await emailLogin(app, mailer, "your-email@example.com");
+    const before = mailer.sent.length;
+
+    expect((await app.inject({ method: "POST", url: "/auth/me/email", headers: BJ(a.token), payload: { email: "not-an-email" } })).statusCode).toBe(400);
+    expect((await app.inject({ method: "POST", url: "/auth/me/email", headers: BJ(a.token), payload: { email: "your-email@example.com" } })).statusCode).toBe(400);
+    expect((await app.inject({ method: "POST", url: "/auth/me/email", payload: { email: "x@y.com" } })).statusCode).toBe(401);
+
+    const req = await app.inject({ method: "POST", url: "/auth/me/email", headers: BJ(a.token), payload: { email: " Owner@Agile-Agilist.com " } });
+    expect(req.statusCode).toBe(202);
+    expect(req.json()).toEqual({ sent: true, email: "owner@agile-agilist.com" });
+    const mail = mailer.sent.at(-1)!;
+    expect(mail.to).toBe("owner@agile-agilist.com");
+    // Nothing changes until the link is opened.
+    expect((await app.inject({ url: "/auth/me", headers: B(a.token) })).json().user.email).toBe("your-email@example.com");
+
+    const link = mail.text.match(/https:\/\/api\.test\/auth\/email\/change\?token=\S+/)![0].replace(API, "");
+    const v = await app.inject(link);
+    expect(v.headers.location).toMatch(/^https:\/\/app\.test\/auth\/complete\?code=/);
+    const code = new URL(v.headers.location as string).searchParams.get("code");
+    const ex = (await app.inject({ method: "POST", url: "/auth/exchange", payload: { code } })).json();
+    expect(ex.returnTo).toBe("/account?email=changed");
+    expect(ex.me.user).toMatchObject({ id: a.me.user.id, email: "owner@agile-agilist.com" });
+    // The reserved example.com address is not mailed a "your email changed" notice.
+    expect(mailer.sent.slice(before).map((m) => m.to)).toEqual(["owner@agile-agilist.com"]);
+    // One use only.
+    expect((await app.inject(link)).headers.location).toMatch(/\/login\?error=.*expired/);
+
+    // The new address signs in to the same account; the old one no longer does.
+    expect((await emailLogin(app, mailer, "owner@agile-agilist.com")).me.user.id).toBe(a.me.user.id);
+    expect((await emailLogin(app, mailer, "your-email@example.com")).me.user.id).not.toBe(a.me.user.id);
+  });
+
+  it("refuses an address another account already uses", async () => {
+    const { app, mailer } = await setup();
+    const a = await emailLogin(app, mailer, "a@person.com");
+    await emailLogin(app, mailer, "b@person.com");
+    const res = await app.inject({ method: "POST", url: "/auth/me/email", headers: BJ(a.token), payload: { email: "B@person.com" } });
+    expect(res.statusCode).toBe(409);
+    expect(res.json().error.message).toMatch(/another account already uses b@person.com/);
+  });
+
+  it("tells the old address when it is a real one", async () => {
+    const { app, mailer } = await setup();
+    const a = await emailLogin(app, mailer, "old@person.com");
+    await app.inject({ method: "POST", url: "/auth/me/email", headers: BJ(a.token), payload: { email: "new@person.com" } });
+    const link = mailer.sent.at(-1)!.text.match(/https:\/\/api\.test\/auth\/email\/change\?token=\S+/)![0].replace(API, "");
+    await app.inject(link);
+    const notice = mailer.sent.at(-1)!;
+    expect(notice.to).toBe("old@person.com");
+    expect(notice.text).toMatch(/changed from old@person.com to new@person.com/);
+  });
+
+  it("operator can change it directly with the admin key (email delivery down)", async () => {
+    const { app, mailer } = await setup();
+    const a = await emailLogin(app, mailer, "your-email@example.com");
+    const J = { "content-type": "application/json" };
+    expect((await app.inject({ method: "POST", url: "/v1/users/change-email", headers: J, payload: { from: "your-email@example.com", to: "me@agile-agilist.com" } })).statusCode).toBe(401);
+    expect((await app.inject({ method: "POST", url: "/v1/users/change-email", headers: { ...J, "x-admin-key": "admin" }, payload: { from: "nobody@x.com", to: "me@agile-agilist.com" } })).statusCode).toBe(404);
+    const res = await app.inject({ method: "POST", url: "/v1/users/change-email", headers: { ...J, "x-admin-key": "admin" }, payload: { from: "Your-Email@example.com", to: "me@agile-agilist.com" } });
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual({ userId: a.me.user.id, email: "me@agile-agilist.com" });
+    expect((await app.inject({ url: "/auth/me", headers: B(a.token) })).json().user.email).toBe("me@agile-agilist.com");
+  });
+});
+
 describe("teams and roles", () => {
   it("company owner invites instructor and finance; each role sees only what it should", async () => {
     const { app, mailer } = await setup({

@@ -446,6 +446,7 @@ export function createPgIdentityRepos(pool: Pool): IdentityRepos {
       async create(i) { await pool.query(`INSERT INTO identities (provider, subject, user_id, email, created_at) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING`, [i.provider, i.subject, i.userId, i.email ?? null, i.createdAt]); },
       async get(provider, subject) { const r = await pool.query(`SELECT * FROM identities WHERE provider=$1 AND subject=$2`, [provider, subject]); const x = r.rows[0]; return x ? { provider: str(x.provider), subject: str(x.subject), userId: str(x.user_id), ...(opt<string>(x.email) ? { email: str(x.email) } : {}), createdAt: date(x.created_at) } : undefined; },
       async listByUser(userId) { const r = await pool.query(`SELECT * FROM identities WHERE user_id=$1 ORDER BY created_at`, [userId]); return r.rows.map((x) => ({ provider: str(x.provider), subject: str(x.subject), userId: str(x.user_id), ...(opt<string>(x.email) ? { email: str(x.email) } : {}), createdAt: date(x.created_at) })); },
+      async delete(provider, subject) { await pool.query(`DELETE FROM identities WHERE provider=$1 AND subject=$2`, [provider, subject]); },
     },
     memberships: {
       async upsert(m) { await pool.query(`INSERT INTO memberships (organization_id, user_id, role, party_id, created_at) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (organization_id, user_id) DO UPDATE SET role=EXCLUDED.role, party_id=EXCLUDED.party_id`, [m.organizationId, m.userId, m.role, m.partyId ?? null, m.createdAt]); },

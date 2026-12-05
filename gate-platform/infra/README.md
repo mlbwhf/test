@@ -15,6 +15,7 @@ infra/scripts/deploy.sh                pull, roll, wait for /health (used by CI 
 infra/scripts/bootstrap-tenant.sh      create the first organization, print its API key
 infra/scripts/rotate-api-key.sh        replace an organization's API key
 infra/scripts/grant-owner.sh           one-time owner sign-in link for an existing organization
+infra/scripts/change-email.sh          change the email on an account (no confirmation email needed)
 .github/workflows/gate-deploy.yml      test, build, push images, roll the VPS over SSH
 ```
 
@@ -113,7 +114,7 @@ To take ownership of an organization that already exists (for example the one cr
 `bootstrap-tenant.sh`), as `deploy`:
 
 ```bash
-cd /opt/gate && ./grant-owner.sh org_XXXX you@example.com
+cd /opt/gate && ./grant-owner.sh org_XXXX you@yourcompany.com   # your real address, no < >
 ```
 
 It prints a one-time sign-in link (20 minutes) that works even before any provider or

@@ -737,6 +737,7 @@ export const api = {
   emailSignIn: (email: string, returnTo?: string, turnstileToken?: string) => request<{ sent: boolean }>("POST", "/auth/email", { email, ...(returnTo ? { returnTo } : {}), ...(turnstileToken ? { turnstileToken } : {}) }),
   exchange: (code: string) => request<{ token: string; returnTo: string | null; me: Me }>("POST", "/auth/exchange", { code }),
   me: () => request<Me>("GET", "/auth/me"),
+  requestEmailChange: (email: string) => request<{ sent: boolean; email: string }>("POST", "/auth/me/email", { email }),
   logout: () => request<{ ok: boolean }>("POST", "/auth/logout", {}),
   switchOrganization: (organizationId: string) => request<Me>("POST", "/auth/switch", { organizationId }),
   createOrganization: (input: { kind: "company" | "individual"; name?: string; country: string; currency: string }) => request<Me>("POST", "/auth/organizations", input),
