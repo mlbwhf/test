@@ -20,6 +20,14 @@ export interface EmailMessage {
   attachments?: EmailAttachment[] | undefined;
   /** Correlation for audit and dedupe, e.g. `seat:${seatId}:confirmation`. */
   key: string;
+  /**
+   * "optional": the recipient can do without it (a survey, a badge notice, an invitation), so it
+   * carries an unsubscribe link and is not sent to people who opted out. Everything else is a
+   * service message about a registration or an account and is always sent.
+   */
+  category?: "service" | "optional" | undefined;
+  /** Extra mail headers, e.g. List-Unsubscribe. */
+  headers?: Record<string, string> | undefined;
 }
 export interface Notifier {
   readonly provider: string;
@@ -281,7 +289,7 @@ export function sequenceHooks(notifier: Notifier, opts: SequenceMailOptions): Co
       const join = event.meeting ? `Join link: ${event.meeting.joinUrl}${event.meeting.passcode ? ` (passcode ${event.meeting.passcode})` : ""}` : "The joining link will be sent before class.";
       const manage = opts.seatUrl ? `Manage your registration: ${opts.seatUrl(seat.id, seat.attendee.email)}` : "";
       const send = (subject: string, body: string[]) => notifier.send({
-        key: `seq:${step}:${seat.id}`, to: seat.attendee.email, replyTo: opts.replyTo, subject,
+        key: `seq:${step}:${seat.id}`, to: seat.attendee.email, replyTo: opts.replyTo, subject, ...(step === "survey" ? { category: "optional" as const } : {}),
         text: [hi, "", ...body, "", manage, "", sign].filter((l) => l !== undefined).join("\n"),
         html: `<p>${esc(hi)}</p>${body.map((l) => `<p>${esc(l)}</p>`).join("")}${manage ? `<p>${esc(manage)}</p>` : ""}<p>${esc(sign)}</p>`,
       });
@@ -318,7 +326,7 @@ export function sequenceHooks(notifier: Notifier, opts: SequenceMailOptions): Co
         ? `${award.badge.issuerName} now issues its badges on EnrollClass. Your "${award.badge.name}" badge (first issued ${award.issuedAt.toISOString().slice(0, 10)}) has moved from ${from}, with the same date.`
         : `${award.badge.issuerName} has issued you the "${award.badge.name}" badge.`;
       await notifier.send({
-        key: `badge:${award.id}`, to: award.recipientEmail, replyTo: opts.replyTo, subject,
+        key: `badge:${award.id}`, to: award.recipientEmail, replyTo: opts.replyTo, subject, category: "optional",
         text: `Hi ${award.recipientName},\n\n${intro}\n\nView it, download it (a signed Open Badges 3.0 credential anyone can check) or add it to LinkedIn: ${url}\n\nNo account needed. ${sign}`,
         html: `<p>Hi ${esc(award.recipientName)},</p><p>${esc(intro)}</p><p><a href="${esc(url)}" style="display:inline-block;background:#3fcb7e;color:#14213d;font-weight:800;padding:12px 22px;border-radius:999px;text-decoration:none">View my badge</a></p><p>Download it as a signed credential anyone can check, or add it to LinkedIn. No account needed.</p><p>${esc(sign)}</p>`,
       });

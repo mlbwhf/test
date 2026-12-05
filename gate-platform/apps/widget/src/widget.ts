@@ -199,6 +199,12 @@ function toAttendees(drafts: readonly Draft[]): Attendee[] {
 
 let seq = 0;
 
+
+/** Who the buyer deals with and under which terms, said next to the button. */
+function legalLine(lead: string): HTMLElement {
+  const link = (href: string, text: string) => h("a", { href, target: "_blank", rel: "noopener" }, text);
+  return h("p", { class: "gw-legal" }, `${lead} you confirm you are 18 or older and agree to EnrollClass's `, link("https://enrollclass.com/terms", "terms"), " and ", link("https://enrollclass.com/privacy", "privacy policy"), ".");
+}
 export class Widget {
   /** Resolves once the schedule (or its error state) has rendered. */
   readonly ready: Promise<void>;
@@ -402,6 +408,7 @@ export class Widget {
       h("div", { class: "gw-actions" },
         submitButton,
         h("button", { type: "button", class: "gw-btn", onclick: () => this.renderSchedule() }, "Back")),
+      legalLine("By joining the waitlist"),
     );
 
     this.setStatus("");
@@ -617,6 +624,7 @@ export class Widget {
       errors,
       ...(challengeBox ? [challengeBox] : []),
       submitButton,
+      legalLine("By registering"),
     );
 
     this.setStatus("");

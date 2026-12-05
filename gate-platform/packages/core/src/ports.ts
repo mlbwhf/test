@@ -232,6 +232,12 @@ export interface PromotionRepo {
   listActive(at: Date): Promise<Promotion[]>;
 }
 /** Remembers provider event ids so webhooks replay safely. */
+/** Addresses that asked not to get optional emails (surveys, badge notices, invitations). */
+export interface EmailOptOutRepo {
+  add(email: string, at: Date): Promise<void>;
+  has(email: string): Promise<boolean>;
+  remove(email: string): Promise<void>;
+}
 export interface ProcessedEventRepo {
   /** Returns true if newly recorded, false if already seen. */
   record(providerEventId: string): Promise<boolean>;
@@ -255,5 +261,6 @@ export interface Repos {
   payouts: PayoutRepo;
   refunds: RefundRepo;
   processedEvents: ProcessedEventRepo;
+  emailOptOuts: EmailOptOutRepo;
   promotions: PromotionRepo;
 }

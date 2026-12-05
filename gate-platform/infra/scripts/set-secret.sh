@@ -5,18 +5,24 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 name=${1:-}
-allowed="RESEND_API_KEY EMAIL_FROM STRIPE_SECRET_KEY STRIPE_PUBLISHABLE_KEY STRIPE_WEBHOOK_SECRET TURNSTILE_SECRET_KEY TURNSTILE_SITE_KEY ANTHROPIC_API_KEY GATE_ORG_API_KEY"
+allowed="RESEND_API_KEY EMAIL_FROM GATE_POSTAL_ADDRESS STRIPE_SECRET_KEY STRIPE_PUBLISHABLE_KEY STRIPE_WEBHOOK_SECRET TURNSTILE_SECRET_KEY TURNSTILE_SITE_KEY ANTHROPIC_API_KEY GATE_ORG_API_KEY"
 case " $allowed " in *" $name "*) ;; *) echo "Usage: sudo ./set-secret.sh NAME    where NAME is one of:" >&2; echo "  $allowed" >&2; exit 1;; esac
 [ -f .env ] || { echo "No .env file here. Run this in /opt/gate." >&2; exit 1; }
 [ -w .env ] || { echo "Run it with sudo:  sudo ./set-secret.sh $name" >&2; exit 1; }
 docker ps >/dev/null 2>&1 || { echo "Docker needs sudo here:  sudo ./set-secret.sh $name" >&2; exit 1; }
 
-read -r -s -p "Paste the value for $name, then press Enter (nothing will show): " value; echo
+case "$name" in
+  GATE_POSTAL_ADDRESS) read -r -p "Postal address on one line, e.g. 100 King St W, Suite 200, Toronto ON M5X 1A9, Canada: " value;;
+  *) read -r -s -p "Paste the value for $name, then press Enter (nothing will show): " value; echo;;
+esac
 value=$(printf '%s' "$value" | tr -d '\r' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')
 [ -n "$value" ] || { echo "Nothing entered; .env is unchanged." >&2; exit 1; }
-if [ "$name" != EMAIL_FROM ]; then
-  case "$value" in *[[:space:]]*|*'"'*|*"'"*) echo "That value has spaces or quotes in it, which a key never has. Copy it again; .env is unchanged." >&2; exit 1;; esac
-fi
+case "$name" in
+  EMAIL_FROM|GATE_POSTAL_ADDRESS)
+    case "$value" in *'#'*|*'"'*|*"'"*) echo "Leave out # and quotes (write Suite 200, not #200). Type it again; .env is unchanged." >&2; exit 1;; esac;;
+  *)
+    case "$value" in *[[:space:]]*|*'"'*|*"'"*) echo "That value has spaces or quotes in it, which a key never has. Copy it again; .env is unchanged." >&2; exit 1;; esac;;
+esac
 
 tmp=$(mktemp .env.XXXXXX)
 trap 'rm -f "$tmp"' EXIT

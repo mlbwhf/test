@@ -306,7 +306,7 @@ export function registerTeam(api: FastifyInstance, d: AuthDeps, ctxOf: (req: Fas
     if (d.mailer) {
       const roleText = { owner: "an owner", admin: "an admin", instructor: "an instructor", finance: "finance" }[invitation.role];
       await d.mailer.send({
-        key: `invite:${invitation.id}`, to: invitation.email, subject: `Join ${c.org.name} on EnrollClass`,
+        key: `invite:${invitation.id}`, to: invitation.email, category: "optional", subject: `Join ${c.org.name} on EnrollClass`,
         text: `You've been invited to join ${c.org.name} on EnrollClass as ${roleText}.\n\nAccept: ${acceptUrl}\n\nThe invitation expires in 14 days.`,
         html: shell(`Join ${esc(c.org.name)}`, `You've been invited to join <strong>${esc(c.org.name)}</strong> on EnrollClass as ${roleText}. Sign in with Google, Microsoft, LinkedIn or your email to accept.`, { href: acceptUrl, label: "Accept invitation" }, "The invitation expires in 14 days. If you weren't expecting it, you can ignore this email."),
       }).then(() => { emailed = true; }, () => { emailed = false; });

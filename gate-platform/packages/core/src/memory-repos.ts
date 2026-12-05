@@ -1,6 +1,6 @@
 import type { AuthSession, Identity, IdentityRepos, Invitation, Membership, OneTimeToken, TokenKind, User } from "./identity.js";
 import type {
-  BadgeAwardRepo, CertificateRepo, CorporateAccountRepo, CourseRepo, EventRepo, InvoiceRepo, MessageLogRepo, OrderRepo, OrganizationRepo, PartyRepo, PayoutRepo, ProcessedEventRepo, PromotionRepo, RefundRepo, Repos, SeatRepo, SeatTransferRepo, TicketTypeRepo, WaitlistRepo,
+  BadgeAwardRepo, CertificateRepo, CorporateAccountRepo, CourseRepo, EmailOptOutRepo, EventRepo, InvoiceRepo, MessageLogRepo, OrderRepo, OrganizationRepo, PartyRepo, PayoutRepo, ProcessedEventRepo, PromotionRepo, RefundRepo, Repos, SeatRepo, SeatTransferRepo, TicketTypeRepo, WaitlistRepo,
 } from "./ports.js";
 import type { BadgeAward, Certificate, CorporateAccount, Course, Event, Invoice, MessageLogEntry, Order, Organization, Party, Payout, Promotion, Refund, Seat, SeatTransfer, TicketType, WaitlistEntry } from "./types.js";
 
@@ -167,6 +167,12 @@ class MemPromotions implements PromotionRepo {
   async listByOrganization(orgId: string) { return [...this.byId.values()].filter((p) => p.organizationId === orgId).sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime()).map((p) => structuredClone(p)); }
   async listActive(at: Date) { return [...this.byId.values()].filter((p) => p.status === "active" && p.startsAt! <= at && at < p.endsAt!).sort((a, b) => a.startsAt!.getTime() - b.startsAt!.getTime()).map((p) => structuredClone(p)); }
 }
+class MemEmailOptOuts implements EmailOptOutRepo {
+  private readonly set = new Set<string>();
+  async add(email: string) { this.set.add(email.trim().toLowerCase()); }
+  async has(email: string) { return this.set.has(email.trim().toLowerCase()); }
+  async remove(email: string) { this.set.delete(email.trim().toLowerCase()); }
+}
 class MemProcessedEvents implements ProcessedEventRepo {
   private readonly seen = new Set<string>();
   async record(id: string) { if (this.seen.has(id)) return false; this.seen.add(id); return true; }
@@ -191,6 +197,7 @@ export function createInMemoryRepos(): Repos {
     payouts: new MemPayouts(),
     refunds: new MemRefunds(),
     processedEvents: new MemProcessedEvents(),
+    emailOptOuts: new MemEmailOptOuts(),
     promotions: new MemPromotions(),
   };
 }

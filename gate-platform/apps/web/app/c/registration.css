@@ -234,6 +234,8 @@
 .rx-payel { min-height: 120px; }
 .rx-actions { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .rx-actions .grow { flex: 1; }
+.rx-legal { margin: 0; font-size: 13px; line-height: 1.5; color: var(--rx-muted); text-align: right; }
+.rx-legal a { color: inherit; text-decoration: underline; }
 .rx-summary { flex: 1 1 340px; min-width: 0; }
 .rx-summary-in { padding: 24px; display: flex; flex-direction: column; gap: 16px; border-radius: 20px; position: sticky; top: 24px; }
 .rx-summary h2 { font-size: 20px; line-height: 1.2; }

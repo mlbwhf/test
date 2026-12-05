@@ -1,6 +1,6 @@
 import type { ApiKey, AuthSession, IdentityRepos, IntegrationRepos, WebhookDelivery, WebhookEndpoint, Invitation, Membership, Role, User } from "@gate/core";
 import type {
-  BadgeAward, BadgeAwardRepo, Certificate, CertificateRepo, CorporateAccount, CorporateAccountRepo, Course, CourseRepo, Event, EventRepo, Invoice, InvoiceRepo, MessageLogEntry, MessageLogRepo, Order, OrderRepo, Organization, OrganizationRepo, Party, PartyRepo, Payout, PayoutRepo, ProcessedEventRepo, Promotion, PromotionRepo, Refund, RefundRepo, Repos, Seat, SeatRepo, SeatTransfer, SeatTransferRepo, TicketType, TicketTypeRepo, WaitlistEntry, WaitlistRepo,
+  BadgeAward, BadgeAwardRepo, Certificate, CertificateRepo, CorporateAccount, CorporateAccountRepo, Course, CourseRepo, EmailOptOutRepo, Event, EventRepo, Invoice, InvoiceRepo, MessageLogEntry, MessageLogRepo, Order, OrderRepo, Organization, OrganizationRepo, Party, PartyRepo, Payout, PayoutRepo, ProcessedEventRepo, Promotion, PromotionRepo, Refund, RefundRepo, Repos, Seat, SeatRepo, SeatTransfer, SeatTransferRepo, TicketType, TicketTypeRepo, WaitlistEntry, WaitlistRepo,
 } from "@gate/core";
 import type { Pool } from "./pool.js";
 
@@ -369,6 +369,12 @@ class PgPromotions implements PromotionRepo {
   async listByOrganization(orgId: string) { const r = await this.pool.query(`SELECT * FROM promotions WHERE organization_id=$1 ORDER BY created_at DESC`, [orgId]); return r.rows.map(toPromotion); }
   async listActive(at: Date) { const r = await this.pool.query(`SELECT * FROM promotions WHERE status='active' AND starts_at <= $1 AND ends_at > $1 ORDER BY starts_at`, [at]); return r.rows.map(toPromotion); }
 }
+class PgEmailOptOuts implements EmailOptOutRepo {
+  constructor(private readonly pool: Pool) {}
+  async add(email: string, at: Date) { await this.pool.query(`INSERT INTO email_opt_outs (email, created_at) VALUES ($1, $2) ON CONFLICT DO NOTHING`, [email.trim().toLowerCase(), at]); }
+  async has(email: string) { const r = await this.pool.query(`SELECT 1 FROM email_opt_outs WHERE email=$1`, [email.trim().toLowerCase()]); return (r.rowCount ?? 0) > 0; }
+  async remove(email: string) { await this.pool.query(`DELETE FROM email_opt_outs WHERE email=$1`, [email.trim().toLowerCase()]); }
+}
 class PgProcessedEvents implements ProcessedEventRepo {
   constructor(private readonly pool: Pool) {}
   async record(id: string) {
@@ -396,6 +402,7 @@ export function createPgRepos(pool: Pool): Repos {
     payouts: new PgPayouts(pool),
     refunds: new PgRefunds(pool),
     processedEvents: new PgProcessedEvents(pool),
+    emailOptOuts: new PgEmailOptOuts(pool),
     promotions: new PgPromotions(pool),
   };
 }
