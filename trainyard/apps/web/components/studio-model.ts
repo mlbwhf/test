@@ -89,25 +89,41 @@ export function studioModel(c: StudioCtx): Record<string, any> {
   }
 
   if (c.kind === "check") {
-    const CC: Record<string, string> = { Y: "#2f8f5b", N: "#d93a2b", D: "#b27400" }, CT: Record<string, string> = { Y: "#cfe8d4", N: "#f6b9ae", D: "#ffd37a" };
+    // A class can bring its own list and answers (Implementing SAFe 11-3: ART and team activities); the default is the ART readiness checklist.
+    const LIST: string[][] = Array.isArray(cfg.items) ? cfg.items : CHECKS, N = LIST.length;
+    const OPTS: [string, string, string][] = Array.isArray(cfg.opts) ? cfg.opts : [["Y", "Yes", "Must be in place"], ["N", "No", "Not needed"], ["D", "Depends", "Depends on context"]];
+    const COL = [["#2f8f5b", "#cfe8d4"], ["#d93a2b", "#f6b9ae"], ["#b27400", "#ffd37a"], ["#06384a", "#cde0f2"]];
+    const CC: Record<string, string> = {}, CT: Record<string, string> = {};
+    OPTS.forEach((o, i) => { CC[o[0]] = COL[i % 4]![0]!; CT[o[0]] = COL[i % 4]![1]!; });
     const ans = (i: number) => str(`chk:${i}`) || undefined;
     const setAns = (i: number, val: string | null) => setStr(`chk:${i}`, ans(i) === val ? "" : (val ?? ""));
-    const tally = (k: string) => CHECKS.filter((_, i) => ans(i) === k).length, answered = tally("Y") + tally("N") + tally("D");
+    const tally = (k: string) => LIST.filter((_, i) => ans(i) === k).length, answered = OPTS.reduce((n, o) => n + tally(o[0]), 0);
+    const btns = (i: number) => OPTS.map((b) => ({ l: b[0], aria: b[1], col: CC[b[0]], bg: ans(i) === b[0] ? CC[b[0]] : "#fff", fg: ans(i) === b[0] ? "#fff" : CC[b[0]], go: () => setAns(i, b[0]) }));
     const cview = ui.cview || "board";
     const ck: Record<string, any> = {
-      cars: CHECKS.map((_, i) => ({ bg: ans(i) ? CT[ans(i)!] : "#fffaf0" })),
-      tally: [["Y", "Yes"], ["N", "No"], ["D", "Depends"]].map((p) => ({ label: p[1] + " " + tally(p[0]!), bg: CT[p[0]!] })).concat([{ label: "Open " + (15 - answered), bg: "#fffaf0" }]),
-      cards: CHECKS.map((cc, i) => ({ t: cc[0], d: cc[1], bg: ans(i) ? CT[ans(i)!] : "#fffaf0", btns: [["Y", "Yes"], ["N", "No"], ["D", "Depends"]].map((b) => ({ l: b[0], aria: b[1], col: CC[b[0]!], bg: ans(i) === b[0] ? CC[b[0]!] : "#fff", fg: ans(i) === b[0] ? "#fff" : CC[b[0]!], go: () => setAns(i, b[0]!) })) })),
+      cars: LIST.map((_, i) => ({ bg: ans(i) ? CT[ans(i)!] : "#fffaf0" })),
+      tally: OPTS.map((p) => ({ label: p[1] + " " + tally(p[0]), bg: CT[p[0]] })).concat([{ label: "Open " + (N - answered), bg: "#fffaf0" }]),
+      cards: LIST.map((cc, i) => ({ t: cc[0], d: cc[1], bg: ans(i) ? CT[ans(i)!] : "#fffaf0", btns: btns(i) })),
       views: [["board", "Sort board"], ["grid", "Cards"]].map((vv) => ({ label: vv[1], bg: cview === vv[0] ? "#ffb627" : "#fffaf0", go: () => setUi({ cview: vv[0] }) })),
       isBoard: cview === "board",
       isGrid: cview === "grid",
-      summary: answered < 15 ? `${answered} of 15 answered. ${15 - answered} cars still on the siding.` : `Ready to roll: ${tally("Y")} must-haves, ${tally("N")} not needed, ${tally("D")} depend on context. Be ready to explain every Depends.`,
+      legend: cfg.legend ?? (cfg.opts ? null : "(Y) Yes, must be in place · (N) No, doesn’t need to be · (D) Depends on context") ?? OPTS.map((o) => `(${o[0]}) ${o[2]}`).join(" · "),
+      head: cfg.head ?? "MUST BE IN PLACE?",
+      head1: cfg.head1 ?? "QUESTION",
+      opts: OPTS.map((o) => ({ k: o[0], l: o[2] })),
+      summary: answered < N
+        ? `${answered} of ${N} answered. ${N - answered} cars still on the siding.`
+        : cfg.pick
+          ? (tally(cfg.pick[0]) === cfg.pick[1] ? `Done: your top ${cfg.pick[1]} are picked. Be ready to say why each one matters for your engagement.` : `Pick exactly ${cfg.pick[1]} as "${OPTS.find((o) => o[0] === cfg.pick[0])?.[2]}": you have ${tally(cfg.pick[0])}.`)
+          : cfg.opts
+            ? `All ${N} sorted: ${OPTS.map((o) => `${tally(o[0])} ${o[2].toLowerCase()}`).join(", ")}.`
+            : `Ready to roll: ${tally("Y")} must-haves, ${tally("N")} not needed, ${tally("D")} depend on context. Be ready to explain every Depends.`,
     };
-    ck.rows = CHECKS.map((cc, i) => ({ n: i + 1, t: cc[0], d: cc[1], val: ans(i) || "", bg: ans(i) ? CT[ans(i)!] : "#fffaf0", col: ans(i) ? CC[ans(i)!] : "#0d1815", fg: ans(i) ? CC[ans(i)!] : "#0d1815", set: (e: React.ChangeEvent<HTMLSelectElement>) => setStr(`chk:${i}`, e.target.value) }));
-    const si = Math.min(ui.csel || 0, 14);
-    ck.sel = { t: CHECKS[si]![0], d: CHECKS[si]![1], btns: ck.cards[si].btns };
-    ck.lanes = ([[null, "On the siding", "#fffaf0", "#efe8d8"], ["Y", "Must be in place", CT.Y, "#fffaf0"], ["N", "Not needed", CT.N, "#fffaf0"], ["D", "Depends on context", CT.D, "#fffaf0"]] as [string | null, string, string, string][]).map((L) => {
-      const items = CHECKS.map((cc, i) => ({ t: cc[0], i })).filter((x) => (ans(x.i) || null) === L[0]);
+    ck.rows = LIST.map((cc, i) => ({ n: i + 1, t: cc[0], d: cc[1], val: ans(i) || "", bg: ans(i) ? CT[ans(i)!] : "#fffaf0", col: ans(i) ? CC[ans(i)!] : "#0d1815", fg: ans(i) ? CC[ans(i)!] : "#0d1815", set: (e: React.ChangeEvent<HTMLSelectElement>) => setStr(`chk:${i}`, e.target.value) }));
+    const si = Math.min(ui.csel || 0, N - 1);
+    ck.sel = { t: LIST[si]![0], d: LIST[si]![1], btns: ck.cards[si].btns };
+    ck.lanes = ([[null, "On the siding", "#fffaf0", "#efe8d8"] as [string | null, string, string, string]].concat(OPTS.map((o) => [o[0], o[2], CT[o[0]]!, "#fffaf0"]))).map((L) => {
+      const items = LIST.map((cc, i) => ({ t: cc[0], i })).filter((x) => (ans(x.i) || null) === L[0]);
       return {
         title: L[1], bg: L[2], tint: L[3], count: items.length,
         over: (e: React.DragEvent) => e.preventDefault(),

@@ -150,6 +150,140 @@ const lesson9: ActivitySpec[] = [
   },
 ];
 
+const lesson10: ActivitySpec[] = [
+  {
+    title: "ART readiness preparation",
+    kind: "Discussion",
+    prepare: 5,
+    shareLabel: "Duration",
+    steps:
+      "As a class, review the needed and desirable items in the ART Readiness Checklist on the previous slides and discuss the following question:\n- Looking at the needed and desirable items, what would you change in your context?",
+    side: [slide("10-18"), note("Duration 5 min, as a class. The checklist board is the RTE class's ART readiness checklist: sort each item by what you would keep or change in your context.")],
+    board: "check",
+    config: {
+      opts: [["K", "Keep", "Keep as is"], ["C", "Change", "Change in my context"], ["D", "Discuss", "Not sure, discuss"]],
+      head: "IN YOUR CONTEXT?",
+    },
+    ...BOARD,
+  },
+];
+
+/** The ART and team activities an SPC supports in the first PI (slide 11-3 and the slides after it). */
+const ENGAGEMENT: [string, string][] = [
+  ["Helping to build and maintain the Vision and Roadmap", "ART"],
+  ["Defining and managing the ART Kanban and ART Backlog", "ART"],
+  ["Coaching Product Managers, System Architects, and RTEs in their roles", "ART"],
+  ["Supporting frequent system-level integration, including the System Demo", "ART"],
+  ["Participating in Coach Sync, PO Sync, and ART Sync meetings", "ART"],
+  ["Helping to facilitate Inspect and Adapt and follow-up of backlog improvement items", "ART"],
+  ["Supporting the System Team and others in building development and deployment infrastructure and automation", "ART"],
+  ["Keeping a focus on the Architectural Runway", "ART"],
+  ["Supporting release management in the new way of working", "ART"],
+  ["Supporting or delivering additional training", "ART"],
+  ["Establishing communities of practice (CoPs)", "ART"],
+  ["Helping teams with Iteration Planning for the first Iterations", "Team"],
+  ["Helping teams execute for the first Iterations", "Team"],
+  ["Helping teams with Iteration Review for the first Iterations", "Team"],
+  ["Helping teams with Iteration Retrospectives for the first Iterations", "Team"],
+  ["Coaching new Scrum Masters/Team Coaches and Product Owners in their roles", "Team"],
+  ["Initiating and supporting Agile technical practices", "Team"],
+  ["Helping teams establish the infrastructure, practices, and culture needed for DevOps and the Continuous Delivery Pipeline", "Team"],
+];
+
+const lesson11: ActivitySpec[] = [
+  {
+    title: "Anticipating PI problems",
+    kind: "Discussion",
+    prepare: 5,
+    share: 3,
+    steps:
+      "Step 1: Considering the ART and team activities and events on the following slides, answer the following questions in your group:\n- Which ART activities or events are most critical for your engagement?\n- Which team activities or events are most critical for your engagement?\nStep 2: Identify the top five activities you would support\nStep 3: Be prepared to share with the class",
+    side: [slide("11-3"), note("Prepare 5 min, share 3 min. Each group sorts the ART and team activities, then picks exactly five it would support.")],
+    board: "check",
+    config: {
+      items: ENGAGEMENT.map(([t, lvl]) => [t, `${lvl} level`]),
+      opts: [["T", "Top five", "Top five I would support"], ["C", "Critical", "Critical for our engagement"], ["L", "Less", "Less critical"]],
+      head1: "AREA",
+      head: "FOR YOUR ENGAGEMENT?",
+      pick: ["T", 5],
+    },
+    ...BOARD,
+  },
+  // Slides 11-15 to 11-22: the RTE class's problem-solving workshop board, one shared board for the four steps, in this course's wording.
+  {
+    title: "Agree on the problem",
+    kind: "Activity",
+    prepare: 10,
+    shareLabel: "Duration",
+    steps:
+      "Step 1: Working in your groups, build this problem-solving board\nStep 2: Choose one person’s context to define the problem and create a clear problem statement\nStep 3: Capture the statement in the ‘Original problem statement’ section",
+    side: [slide("11-15"), note("Duration 10 min. The board's six boxes: 1. Original problem statement, 2. Root cause analysis, 3. Biggest root cause, 4. Restate problem, 5. Brainstorm solutions, 6. Identify improvement backlog items. The fishbone bones are People, Process, Tools, Work and Environment.")],
+    board: "rca",
+    config: { rstep: "agree", shared: "spc-problem-solving" },
+    ...BOARD,
+  },
+  {
+    title: "Root cause analysis",
+    kind: "Activity",
+    prepare: 15,
+    shareLabel: "Duration",
+    steps:
+      "Step 1: Brainstorm potential causes of the problem and write down the ‘root-cause analysis’ on the template problem-solving board\nStep 2: For each cause identified, use the ‘Five Whys’ technique to get to a potential root cause",
+    side: [slide("11-18"), { title: "Example", image: "/courses/rte/rca-example.webp" }, note("Duration 15 min.")],
+    board: "rca",
+    config: { rstep: "rca", shared: "spc-problem-solving" },
+    ...BOARD,
+  },
+  {
+    title: "Restate the new problem",
+    kind: "Activity",
+    prepare: 7,
+    shareLabel: "Duration",
+    steps:
+      "Step 1: Dot vote to identify the biggest root cause on your chart.\nStep 2: Use Pareto analysis to identify the biggest root cause. Write down the ‘biggest root cause’ on the problem-solving board.\nStep 3: Restate the problem to address the identified root cause and the economic impact of the problem under the 'restate problem' heading on the problem-solving board.",
+    side: [
+      slide("11-21"),
+      { title: "Example", text: "We did not have the ability to measure or test the full electrical load on vehicles in real operating conditions.\n\nImpact:\nWe had to upgrade the deployed power distribution system beyond what was specified. Major cost and schedule overrun." },
+      note("Duration 7 min."),
+    ],
+    board: "rca",
+    config: { rstep: "restate", shared: "spc-problem-solving" },
+    ...BOARD,
+  },
+  {
+    title: "Brainstorm solutions",
+    kind: "Activity",
+    prepare: 7,
+    share: 7,
+    steps:
+      "Step 1: Individually brainstorm and write ideas on sticky notes and put them up on the board\nStep 2: After all ideas are captured, discuss them as a team\nStep 3: Organize ideas into affinity groups\nStep 4: Dot vote to reveal the top contenders to add to ‘identify improvement backlog items’ on the problem-solving board\nStep 5: Be prepared to share your original problem, new problem statement, and backlog improvement item ideas with the class",
+    side: [slide("11-22"), note("Prepare 7 min, share 7 min.")],
+    board: "rca",
+    config: { rstep: "brainstorm", shared: "spc-problem-solving" },
+    ...BOARD,
+  },
+  {
+    title: "Identifying problems and solutions with AI",
+    kind: "Discussion",
+    prepare: 7,
+    shareLabel: "Duration",
+    steps:
+      "Step 1: As a class, consider the six steps of the problem-solving workshop\nStep 2: Discuss the following questions:\n- How could AI help reflect on finding potential root causes and writing problem statements?\n- What other steps in the problem-solving workshop could AI support?",
+    side: [
+      slide("11-23"),
+      { title: "The six steps", text: "Agree on the problem to solve\nApply root cause analysis and five whys\nIdentify the biggest root cause using Pareto analysis\nRestate the new problem for the biggest root cause\nBrainstorm solutions\nIdentify improvement backlog items" },
+      note("Duration 7 min, as a class."),
+    ],
+    board: "disc",
+    config: {
+      intro: "As a class, consider the six steps of the problem-solving workshop.",
+      tag: "AI and problem solving",
+      qs: ["How could AI help reflect on finding potential root causes and writing problem statements?", "What other steps in the problem-solving workshop could AI support?"],
+    },
+    ...BOARD,
+  },
+];
+
 /** A chapter still drawn from the class's canvas exercises until its slides are in. */
 const later = (title: string) => ({ title, activities: [] as ActivitySpec[], keep: true });
 
@@ -158,8 +292,8 @@ export const SPC_COURSE: { title: string; activities: ActivitySpec[]; keep?: boo
   later("Getting Certified and Starting Training (SAFe for Teams)"),
   { title: "Reaching the SAFe Tipping Point", activities: lesson8 },
   { title: "Designing the Implementation", activities: lesson9 },
-  later("Launching an Agile Release Train"),
-  later("Coaching ART Execution"),
+  { title: "Launching an Agile Release Train", activities: lesson10 },
+  { title: "Coaching ART Execution", activities: lesson11 },
   later("Enhancing the Portfolio"),
   later("Accelerating Business Agility"),
   later("Get Certified and Start Training"),

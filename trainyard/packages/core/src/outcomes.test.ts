@@ -84,12 +84,11 @@ describe("class boards", () => {
     expect(lsa.frames.filter((f) => f.activity?.config?.shared === "pi-planning").map((f) => f.activity!.board)).toEqual(["pib", "pcs", "ppr", "pbv", "prm"]);
     // The readiness checklist appears in SPC lesson 10 and RTE lesson 3, pointing at the live canvas.
     const rte = classBoard(CLASSES.find((c) => c.id === "rte")!);
-    // The chapters built from the tools carry the tools' own content, not links to them.
-    expect(spc.nodes.some((n) => n.text.startsWith("Planning scope and context"))).toBe(true);
+    // Implementing SAFe chapter 10 discusses the same readiness checklist on that board; chapter 11 picks from its own list.
+    expect(spc.frames.filter((f) => f.activity?.board === "check").map((f) => f.activity!.config?.items ? "list" : "readiness")).toEqual(["readiness", "list"]);
+    expect(spc.frames.filter((f) => f.activity?.config?.shared === "spc-problem-solving").map((f) => f.activity!.config!.rstep)).toEqual(["agree", "rca", "restate", "brainstorm"]);
     // RTE works through the readiness checklist on its Class Studio board.
     expect(rte.frames.some((f) => f.activity?.board === "check")).toBe(true);
-    expect(spc.frames.some((f) => f.title === "Processes")).toBe(true);
-    expect(spc.nodes.filter((n) => n.text.startsWith("Planning scope and context"))).toHaveLength(1);
     // The simulation runs on the Studio board, so no story cards sit on the canvas.
     expect(spc.nodes.filter((n) => typeof n.fields.storyPoints === "number")).toHaveLength(0);
     // Nothing overlaps its lesson frame: every node sits inside a frame of the board.

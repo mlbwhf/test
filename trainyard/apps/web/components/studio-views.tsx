@@ -40,15 +40,15 @@ export function CheckView({ v }: { v: any }) {
 </div>
 <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" } as any}>
 {(v.ck.tally || []).map((p: any, p_n: number) => (<Fragment key={p_n}><span style={{ padding: "5px 12px", borderRadius: "99px", border: "2px solid #0d1815", background: `${p.bg}`, font: "700 13px 'Helvetica Neue',Helvetica,Arial,sans-serif" } as any}>{p.label}</span></Fragment>))}
-<span style={{ font: "500 14px 'Helvetica Neue',Helvetica,Arial,sans-serif", color: "#35433b" } as any}>(Y) Yes, must be in place · (N) No, doesn’t need to be · (D) Depends on context</span>
+<span style={{ font: "500 14px 'Helvetica Neue',Helvetica,Arial,sans-serif", color: "#35433b" } as any}>{v.ck.legend}</span>
 </div>
 <div style={{ border: "2px solid #0d1815", borderRadius: "8px", overflow: "hidden", background: "#fffaf0", boxShadow: "3px 3px 0 #0d1815" } as any}>
-<div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 180px", gap: "12px", padding: "9px 14px", background: "#0d1815", color: "#f3ead3", font: "700 12px 'JetBrains Mono'", letterSpacing: ".08em" } as any}><span>#</span><span>QUESTION</span><span>MUST BE IN PLACE?</span></div>
+<div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 180px", gap: "12px", padding: "9px 14px", background: "#0d1815", color: "#f3ead3", font: "700 12px 'JetBrains Mono'", letterSpacing: ".08em" } as any}><span>#</span><span>{v.ck.head1}</span><span>{v.ck.head}</span></div>
 {(v.ck.rows || []).map((r: any, r_n: number) => (<Fragment key={r_n}>
 <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 180px", gap: "12px", padding: "11px 14px", alignItems: "center", borderTop: "1.5px solid #0d181833", background: `${r.bg}`, transition: "background .2s" } as any}>
 <span style={{ font: "700 13px 'JetBrains Mono'", color: "#4d5a52" } as any}>{r.n}</span>
 <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" } as any}><b style={{ font: "700 15px/1.25 'Helvetica Neue',Helvetica,Arial,sans-serif" } as any}>{r.t}</b><span style={{ font: "400 14px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif" } as any}>{r.d}</span></div>
-<select value={r.val} onChange={r.set} aria-label={r.t} style={{ cursor: "pointer", width: "100%", padding: "8px 10px", borderRadius: "8px", border: `2px solid ${r.col}`, background: "#fff", color: `${r.fg}`, font: "700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif" } as any}><option value="">Choose…</option><option value="Y">Yes, must be in place</option><option value="N">No, not needed</option><option value="D">Depends on context</option></select>
+<select value={r.val} onChange={r.set} aria-label={r.t} style={{ cursor: "pointer", width: "100%", padding: "8px 10px", borderRadius: "8px", border: `2px solid ${r.col}`, background: "#fff", color: `${r.fg}`, font: "700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif" } as any}><option value="">Choose…</option>{(v.ck.opts || []).map((o: any) => (<option key={o.k} value={o.k}>{o.l}</option>))}</select>
 </div></Fragment>))}</div>
 <div style={{ border: "2px dashed #0d1815", borderRadius: "8px", padding: "12px 16px", background: "#fff3d0", font: "500 15px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif" } as any}>{v.ck.summary}</div>
 </div>
