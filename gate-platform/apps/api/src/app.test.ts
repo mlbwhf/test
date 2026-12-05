@@ -63,6 +63,51 @@ describe("API", () => {
     expect((await app.inject({ method: "PATCH", url: `/v1/events/${a.ev.id}/ticket-types/${a.tt.id}`, headers: H(), payload: { priceMinor: -1 } })).statusCode).toBe(400);
   });
 
+  it("edits a class for one date, or for every upcoming date that still matches it", async () => {
+    const course = (await app.inject({ method: "POST", url: "/v1/courses", headers: H(), payload: { slug: "rte-edit", name: "RTE" } })).json();
+    // Two days, 9-5 Toronto (EST, UTC-5), unless other hours are given.
+    const mk = async (day1: string, day2: string, from = "09:00", to = "17:00", seats = 25) => {
+      const sessions = [day1, day2].map((d) => ({ startsAt: `${d}T${from}:00-05:00`, endsAt: `${d}T${to}:00-05:00` }));
+      const ev = (await app.inject({ method: "POST", url: "/v1/events", headers: H(), payload: { name: "RTE", courseId: course.id, timezone: "America/Toronto", sessions } })).json();
+      const tt = (await app.inject({ method: "POST", url: `/v1/events/${ev.id}/ticket-types`, headers: H(), payload: { name: "General Admission", priceMinor: 220_000, quantity: seats } })).json();
+      return { ev, tt };
+    };
+    const a = await mk("2099-01-12", "2099-01-13");
+    const b = await mk("2099-02-09", "2099-02-10");
+    const evening = await mk("2099-02-16", "2099-02-17", "18:00", "22:00");
+    const small = await mk("2099-02-23", "2099-02-24", "09:00", "17:00", 10);
+    const get = async (x: { ev: { id: string } }) => (await app.inject({ url: `/v1/events/${x.ev.id}`, headers: H() })).json();
+    const seats = async (x: { ev: { id: string } }) => (await app.inject({ url: `/v1/events/${x.ev.id}/ticket-types`, headers: H() })).json().items[0].quantity;
+    const patch = (x: { ev: { id: string } }, payload: object) => app.inject({ method: "PATCH", url: `/v1/events/${x.ev.id}`, headers: H(), payload });
+
+    // One date: move it a day later and rename it. Nothing else changes.
+    const one = await patch(a, { name: "RTE (January)", sessions: [{ startsAt: "2099-01-13T09:00:00-05:00", endsAt: "2099-01-13T17:00:00-05:00" }, { startsAt: "2099-01-14T09:00:00-05:00", endsAt: "2099-01-14T17:00:00-05:00" }] });
+    expect(one.statusCode).toBe(200);
+    expect(one.json().updated).toEqual([a.ev.id]);
+    expect(one.json().event).toMatchObject({ name: "RTE (January)", startsAt: "2099-01-13T14:00:00.000Z", endsAt: "2099-01-14T22:00:00.000Z" });
+    expect((await get(b)).name).toBe("RTE");
+
+    // Every upcoming date: 10-6 and 30 seats. The evening batch keeps its hours, the small room its seats.
+    const all = await patch(b, { sessions: [{ startsAt: "2099-02-09T10:00:00-05:00", endsAt: "2099-02-09T18:00:00-05:00" }, { startsAt: "2099-02-10T10:00:00-05:00", endsAt: "2099-02-10T18:00:00-05:00" }], seats: [{ ticketTypeId: b.tt.id, quantity: 30 }], upcomingDates: true });
+    expect(all.statusCode).toBe(200);
+    expect((await get(b)).startsAt).toBe("2099-02-09T15:00:00.000Z");
+    // The January date keeps its own days and gets the new hours.
+    expect((await get(a)).sessions).toEqual([{ startsAt: "2099-01-13T15:00:00.000Z", endsAt: "2099-01-13T23:00:00.000Z" }, { startsAt: "2099-01-14T15:00:00.000Z", endsAt: "2099-01-14T23:00:00.000Z" }]);
+    expect((await get(evening)).startsAt).toBe("2099-02-16T23:00:00.000Z");
+    expect((await get(small)).startsAt).toBe("2099-02-23T15:00:00.000Z");
+    expect([await seats(a), await seats(b), await seats(evening), await seats(small)]).toEqual([30, 30, 30, 10]);
+    expect(all.json().updated.sort()).toEqual([a.ev.id, b.ev.id, evening.ev.id, small.ev.id].sort());
+
+    // Seats can't drop below what is sold; a day must end after it starts; a cancelled class is closed.
+    const order = await app.inject({ method: "POST", url: "/v1/orders", headers: H(), payload: { ticketTypeId: small.tt.id, quantity: 3, buyerEmail: "a@b.co" } });
+    expect(order.statusCode).toBe(201);
+    const low = await patch(small, { seats: [{ ticketTypeId: small.tt.id, quantity: 2 }] });
+    expect(low.statusCode).toBe(400);
+    expect(low.json().error.message).toContain("3 seats are already sold");
+    expect((await patch(a, { sessions: [{ startsAt: "2099-01-13T17:00:00-05:00", endsAt: "2099-01-13T09:00:00-05:00" }] })).statusCode).toBe(400);
+    expect((await patch(a, { seats: [{ ticketTypeId: b.tt.id, quantity: 5 }] })).statusCode).toBe(404);
+  });
+
   it("runs the full flow: event -> ticket -> order -> payment -> balances -> refund", async () => {
     const ev = await app.inject({ method: "POST", url: "/v1/events", headers: H(), payload: { name: "Leading SAFe", startsAt: "2026-11-01T09:00:00Z" } });
     expect(ev.statusCode).toBe(201);

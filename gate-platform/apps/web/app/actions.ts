@@ -191,6 +191,62 @@ export async function createTicketTypeAction(_prev: ActionState, formData: FormD
   return { status: "ok", message: `Created ticket type "${result.data.name}".`, details };
 }
 
+/** Edit a class: name, days and hours, seats, instructors; for this date or every upcoming date of the course. */
+export async function editClassAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const eventId = field(formData, "eventId");
+  const timezone = field(formData, "timezone");
+  if (!eventId) return fail("Missing class.");
+  if (!isValidTimeZone(timezone)) return fail("This class has no valid time zone.");
+  const name = field(formData, "name");
+  if (!name) return fail("Enter the class name.");
+
+  const rows = Number(field(formData, "dayRows")) || 0;
+  const sessions: { startsAt: string; endsAt: string; title?: string }[] = [];
+  for (let i = 0; i < rows; i++) {
+    const date = field(formData, `day_${i}_date`);
+    const from = field(formData, `day_${i}_from`);
+    const to = field(formData, `day_${i}_to`);
+    if (!date) continue; // a cleared row removes that day
+    if (!from || !to) return fail(`Day ${sessions.length + 1}: enter a start and an end time.`);
+    const endDate = field(formData, `day_${i}_endDate`) || date;
+    const startsAt = zonedTimeToIso(date, from, timezone);
+    const endsAt = zonedTimeToIso(endDate, to, timezone);
+    if (!startsAt || !endsAt) return fail(`Day ${sessions.length + 1}: that date or time isn't valid.`);
+    if (endsAt <= startsAt) return fail(`Day ${sessions.length + 1}: the end time must be after the start time.`);
+    const title = field(formData, `day_${i}_title`);
+    sessions.push({ startsAt, endsAt, ...(title ? { title } : {}) });
+  }
+  if (sessions.length === 0) return fail("A class needs at least one day.");
+
+  const seats: { ticketTypeId: string; quantity: number }[] = [];
+  for (const [key, value] of formData.entries()) {
+    if (!key.startsWith("seats_")) continue;
+    const quantity = positiveInt(String(value).trim());
+    if (quantity === null) return fail("Seats must be a positive whole number.");
+    seats.push({ ticketTypeId: key.slice("seats_".length), quantity });
+  }
+  const upcomingDates = field(formData, "scope") === "upcoming";
+  const result = await api.updateEvent(eventId, {
+    name,
+    sessions,
+    ...(seats.length ? { seats } : {}),
+    ...(formData.get("hasInstructors") === "1" ? { instructorIds: fields(formData, "instructorIds") } : {}),
+    upcomingDates,
+  });
+  if (!result.ok) return fail(describeFailure(result.error));
+  revalidatePath(`/events/${eventId}`);
+  revalidatePath("/events");
+  revalidatePath("/dashboard");
+  const others = result.data.updated.length - 1;
+  const start = formatDateTimeInZone(result.data.event.startsAt, timezone);
+  return {
+    status: "ok",
+    message: upcomingDates
+      ? `Saved. This class starts ${start}. ${others > 0 ? `${others} other upcoming date${others === 1 ? "" : "s"} changed too` : "No other upcoming date needed the change"}; dates you had set differently keep their own.`
+      : `Saved. This class starts ${start}. Other dates are unchanged.`,
+  };
+}
+
 export async function changeTicketPriceAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const eventId = field(formData, "eventId");
   const ticketTypeId = field(formData, "ticketTypeId");

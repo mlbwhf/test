@@ -812,6 +812,9 @@ export const api = {
     request<{ items: TicketType[] }>("GET", `/v1/events/${enc(eventId)}/ticket-types`),
   createTicketType: (eventId: string, input: CreateTicketTypeInput) =>
     request<TicketType>("POST", `/v1/events/${enc(eventId)}/ticket-types`, input),
+  /** Edit a class; with upcomingDates the edit also goes to the course's other upcoming dates that still match it. */
+  updateEvent: (eventId: string, input: { name?: string; sessions?: Session[]; seats?: { ticketTypeId: string; quantity: number }[]; instructorIds?: string[]; upcomingDates?: boolean }) =>
+    request<{ event: Event; updated: string[] }>("PATCH", `/v1/events/${enc(eventId)}`, input),
   /** New price for the next booking; seats already sold keep what they paid. */
   updateTicketPrice: (eventId: string, ticketTypeId: string, input: { priceMinor: number; upcomingDates?: boolean }) =>
     request<{ ticketType: TicketType; updated: { eventId: string; ticketTypeId: string }[] }>("PATCH", `/v1/events/${enc(eventId)}/ticket-types/${enc(ticketTypeId)}`, input),

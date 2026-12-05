@@ -14,8 +14,8 @@ import {
   type RegionalPrices,
   type TicketType,
 } from "@/lib/api";
-import { formatDateTimeInZone, formatMoney, formatTimeInZone, humanize, minorUnitDigits } from "@/lib/format";
-import { MAX_ATTENDEES, MAX_INSTRUCTOR_FEES, REGIONAL_PRICE_ROWS } from "@/lib/forms";
+import { formatDateTimeInZone, formatMoney, formatTimeInZone, humanize, minorUnitDigits, zonedInputValues } from "@/lib/format";
+import { EXTRA_DAY_ROWS, MAX_ATTENDEES, MAX_INSTRUCTOR_FEES, REGIONAL_PRICE_ROWS } from "@/lib/forms";
 import { ActionForm } from "@/components/action-form";
 import { createInvoiceOrderAction } from "@/app/(organizer)/money/invoice-actions";
 import { RosterDownload } from "@/components/roster-download";
@@ -29,6 +29,7 @@ import {
   createMeetingAction,
   createTicketTypeAction,
   changeTicketPriceAction,
+  editClassAction,
   issueCertificatesAction,
   recordAttendanceAction,
   runSequencesAction,
@@ -234,6 +235,16 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
   const cheapest = [...ticketTypes].sort((a, b) => a.priceMinor - b.priceMinor)[0];
   const setup = [event.sessions.length > 0, ticketTypes.length > 0, meeting !== null || event.format === "in_person", event.status === "live", Boolean(course)];
   const ready = setup.filter(Boolean).length;
+  const canEdit = meRes.ok && meRes.data.permissions.includes("settings");
+  const instructorParties = parties.filter((p) => p.kind === "instructor");
+  // One row per day of the class, then empty rows for adding days.
+  const dayRows: { date: string; from: string; to: string; endDate: string; title: string; blank: boolean }[] = event.sessions.map((s) => {
+    const a = zonedInputValues(s.startsAt, timezone);
+    const b = zonedInputValues(s.endsAt, timezone);
+    return { date: a.date, from: a.time, to: b.time, endDate: b.date !== a.date ? b.date : "", title: s.title ?? "", blank: false };
+  });
+  const lastRow = dayRows[dayRows.length - 1];
+  for (let i = 0; i < EXTRA_DAY_ROWS; i++) dayRows.push({ date: "", from: lastRow?.from ?? "09:00", to: lastRow?.to ?? "17:00", endDate: "", title: "", blank: true });
 
   return (
     <div className="manage" id="manage">
@@ -341,6 +352,83 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
             </p>
           </>
         )}
+          {canEdit && !cancelled && (
+            <details className="inline-create">
+              <summary className="btn">Edit class</summary>
+              <div className="inline-create-body">
+                <ActionForm action={editClassAction} submitLabel="Save changes" pendingLabel="Saving…" wide>
+                  <input type="hidden" name="eventId" value={event.id} />
+                  <input type="hidden" name="timezone" value={timezone} />
+                  <input type="hidden" name="dayRows" value={dayRows.length} />
+                  <div className="fields">
+                    <label>
+                      Class name
+                      <input name="name" required maxLength={200} defaultValue={event.name} />
+                    </label>
+                    {ticketTypes.map((t) => (
+                      <label key={t.id}>
+                        Seats{ticketTypes.length > 1 ? ` · ${t.name}` : ""}
+                        <input name={`seats_${t.id}`} type="number" min={Math.max(1, t.sold)} step={1} required defaultValue={t.quantity} />
+                      </label>
+                    ))}
+                  </div>
+                  <fieldset>
+                    <legend>Days and hours ({timezone})</legend>
+                    {dayRows.map((r, i) => (
+                      <div className="fields" key={i}>
+                        {r.title && <input type="hidden" name={`day_${i}_title`} value={r.title} />}
+                        <label>
+                          {r.blank ? "Add a day" : `Day ${i + 1}`}
+                          <input name={`day_${i}_date`} type="date" defaultValue={r.date} />
+                        </label>
+                        <label>
+                          Starts
+                          <input name={`day_${i}_from`} type="time" defaultValue={r.from} />
+                        </label>
+                        {r.endDate && (
+                          <label>
+                            Ends on
+                            <input name={`day_${i}_endDate`} type="date" defaultValue={r.endDate} />
+                          </label>
+                        )}
+                        <label>
+                          Ends
+                          <input name={`day_${i}_to`} type="time" defaultValue={r.to} />
+                        </label>
+                      </div>
+                    ))}
+                    <p className="hint">Clear a day&apos;s date to remove that day. Changing the days here moves this date only.</p>
+                  </fieldset>
+                  {instructorParties.length > 0 && (
+                    <fieldset>
+                      <legend>Instructors</legend>
+                      <input type="hidden" name="hasInstructors" value="1" />
+                      {instructorParties.map((p) => (
+                        <label className="label-check" key={p.id}>
+                          <input type="checkbox" name="instructorIds" value={p.id} defaultChecked={event.instructorIds.includes(p.id)} /> {p.name}
+                        </label>
+                      ))}
+                    </fieldset>
+                  )}
+                  {course && (
+                    <fieldset>
+                      <legend>Apply to</legend>
+                      <label className="label-check">
+                        <input type="radio" name="scope" value="one" defaultChecked /> This date only
+                      </label>
+                      <label className="label-check">
+                        <input type="radio" name="scope" value="upcoming" /> All upcoming {course.name} dates
+                      </label>
+                      <p className="hint">
+                        For all dates, the name, daily hours, seats and instructors you change here also change on every upcoming date that had the same as this one. Dates you set differently, such as an evening batch, keep their own, and each date keeps its own days.
+                      </p>
+                    </fieldset>
+                  )}
+                  <p className="hint">People already registered aren&apos;t emailed about a change, so tell them yourself. Moving the first day also changes this date&apos;s page link. The description, page and badge are shared by all dates and are edited on the course.</p>
+                </ActionForm>
+              </div>
+            </details>
+          )}
         </AccSection>
 
         <AccSection

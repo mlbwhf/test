@@ -688,6 +688,22 @@ ${v.cohort ? `<p style="font-size:16px;color:#64748b;margin:0">${esc(v.cohort.na
       const t = await deps.core.createTicketType(org(req).id, req.params.id, { ...rest, earlyBird: earlyBird ? { until: new Date(earlyBird.until), priceMinor: earlyBird.priceMinor, ...(earlyBird.prices ? { prices: earlyBird.prices } : {}) } : undefined });
       return reply.code(201).send(S.toTicketType(t));
     });
+    // Edit a class; with upcomingDates the same edit goes to the course's other upcoming dates that still match it.
+    api.patch("/v1/events/:id", {
+      schema: {
+        tags: ["events"], params: z.object({ id: z.string() }),
+        body: z.object({
+          name: z.string().min(1).max(200).optional(), sessions: z.array(S.SessionInput).min(1).max(60).optional(),
+          seats: z.array(z.object({ ticketTypeId: z.string(), quantity: z.number().int().min(1) })).max(20).optional(),
+          instructorIds: z.array(z.string()).max(20).optional(), upcomingDates: z.boolean().optional(),
+        }),
+        response: { 200: z.object({ event: S.EventSchema, updated: z.array(z.string()) }), 400: S.ErrorSchema, 404: S.ErrorSchema, 409: S.ErrorSchema },
+      },
+    }, async (req) => {
+      const { sessions, ...rest } = req.body;
+      const r = await deps.core.updateEvent(org(req).id, req.params.id, { ...rest, ...(sessions ? { sessions: sessions.map((s) => ({ startsAt: new Date(s.startsAt), endsAt: new Date(s.endsAt), ...(s.title ? { title: s.title } : {}) })) } : {}) });
+      return { event: S.toEvent(r.event), updated: r.updated };
+    });
     api.patch("/v1/events/:id/ticket-types/:ticketTypeId", {
       schema: {
         tags: ["events"], params: z.object({ id: z.string(), ticketTypeId: z.string() }),

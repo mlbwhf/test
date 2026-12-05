@@ -146,6 +146,29 @@ async function emailLogin(app: Awaited<ReturnType<typeof setup>>["app"], mailer:
   return (await app.inject({ method: "POST", url: "/auth/exchange", payload: { code } })).json() as { token: string; me: { user: { id: string; email: string } } };
 }
 
+describe("testing email delivery (operator)", () => {
+  it("sends a test email, or says why the email service refused and what to do", async () => {
+    const { app, mailer } = await setup();
+    const J = { "content-type": "application/json" };
+    expect((await app.inject({ method: "POST", url: "/v1/email/test", headers: J, payload: { to: "me@agile-agilist.com" } })).statusCode).toBe(401);
+    const ok = await app.inject({ method: "POST", url: "/v1/email/test", headers: { ...J, "x-admin-key": "admin" }, payload: { to: "me@agile-agilist.com" } });
+    expect(ok.json()).toEqual({ sent: true });
+    expect(mailer.sent.at(-1)).toMatchObject({ to: "me@agile-agilist.com", subject: "EnrollClass email is working" });
+
+    mailer.send = async () => {
+      throw new Error('resend returned 403: {"statusCode":403,"message":"The enrollclass.com domain is not verified. Please, add and verify your domain"}');
+    };
+    const bad = (await app.inject({ method: "POST", url: "/v1/email/test", headers: { ...J, "x-admin-key": "admin" }, payload: { to: "me@agile-agilist.com" } })).json();
+    expect(bad.sent).toBe(false);
+    expect(bad.reason).toContain("not verified");
+    expect(bad.fix).toContain("sending domain is not verified");
+    mailer.send = async () => {
+      throw new Error('resend returned 401: {"message":"API key is invalid"}');
+    };
+    expect((await app.inject({ method: "POST", url: "/v1/email/test", headers: { ...J, "x-admin-key": "admin" }, payload: { to: "me@agile-agilist.com" } })).json().fix).toContain("set-secret.sh RESEND_API_KEY");
+  });
+});
+
 describe("changing the account email", () => {
   it("confirms by a link sent to the new address; the old address stops signing in", async () => {
     const { app, mailer } = await setup();

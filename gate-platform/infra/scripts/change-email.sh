@@ -8,6 +8,7 @@ from=${1:?current email on the account, e.g. your-email@example.com}
 to=${2:?new email, e.g. you@yourcompany.com}
 case "$to" in *"<"*|*">"*|*example.com) echo "Use your real email address, without < > around it." >&2; exit 1;; esac
 envfile=${GATE_ENV_FILE:-$(dirname "$0")/.env}
+[ -r "$envfile" ] || { echo "Can't read $envfile. Run it with sudo:  sudo ./change-email.sh $from $to" >&2; exit 1; }
 envval() { sed -nE "s/^$1=([^#]*).*/\\1/p" "$envfile" 2>/dev/null | head -n1 | sed -E 's/^[[:space:]]+|[[:space:]]+$//g'; }
 GATE_DOMAIN=${GATE_DOMAIN:-$(envval GATE_DOMAIN)}
 GATE_ADMIN_KEY=${GATE_ADMIN_KEY:-$(envval GATE_ADMIN_KEY)}

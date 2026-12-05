@@ -28,6 +28,18 @@ export function localDate(d: Date, tz: string): string {
   return `${p.y}-${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`;
 }
 
+/** Wall-clock time of day (minutes after midnight) of an instant in `tz`. */
+export function localMinutes(d: Date, tz: string): number {
+  const p = parts(d, tz);
+  return p.h * 60 + p.mi;
+}
+
+/** The same local calendar day in `tz`, at a new wall-clock time of day. */
+export function atLocalMinutes(d: Date, minutes: number, tz: string): Date {
+  const p = parts(d, tz);
+  return fromWallClock(p.y, p.m, p.d, Math.floor(minutes / 60), minutes % 60, 0, tz);
+}
+
 /** Whole calendar days from local date `a` to local date `b` (YYYY-MM-DD). */
 export function daysBetween(a: string, b: string): number {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY);

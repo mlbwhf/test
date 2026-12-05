@@ -16,6 +16,8 @@ infra/scripts/bootstrap-tenant.sh      create the first organization, print its 
 infra/scripts/rotate-api-key.sh        replace an organization's API key
 infra/scripts/grant-owner.sh           one-time owner sign-in link for an existing organization
 infra/scripts/change-email.sh          change the email on an account (no confirmation email needed)
+infra/scripts/set-secret.sh            put a key in .env (typed hidden) and restart on the running versions
+infra/scripts/test-email.sh            send a test email; says why and how to fix it if it fails
 .github/workflows/gate-deploy.yml      test, build, push images, roll the VPS over SSH
 ```
 

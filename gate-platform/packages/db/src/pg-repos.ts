@@ -222,6 +222,7 @@ class PgTicketTypes implements TicketTypeRepo {
   async create(t: TicketType) { await this.pool.query(`INSERT INTO ticket_types (id, event_id, organization_id, name, price_minor, prices, early_bird, quantity, sold) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`, [t.id, t.eventId, t.organizationId, t.name, t.priceMinor, t.prices ? JSON.stringify(t.prices) : null, earlyBirdJson(t), t.quantity, t.sold]); }
   async get(id: string) { const r = await this.pool.query(`SELECT * FROM ticket_types WHERE id=$1`, [id]); return r.rows[0] ? toTicketType(r.rows[0]) : undefined; }
   async listByEvent(eventId: string) { const r = await this.pool.query(`SELECT * FROM ticket_types WHERE event_id=$1 ORDER BY price_minor, name`, [eventId]); return r.rows.map(toTicketType); }
+  async updateQuantity(id: string, quantity: number) { await this.pool.query(`UPDATE ticket_types SET quantity=$2 WHERE id=$1`, [id, quantity]); }
   async updatePrice(id: string, priceMinor: number, prices: Record<string, number> | null) {
     await this.pool.query(`UPDATE ticket_types SET price_minor=$2, prices=$3 WHERE id=$1`, [id, priceMinor, prices ? JSON.stringify(prices) : null]);
   }

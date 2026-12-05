@@ -68,6 +68,18 @@ const shell = (title: string, body: string, cta: { href: string; label: string }
 <tr><td style="padding:26px"><div style="font-weight:800;font-size:24px;letter-spacing:-.03em;line-height:1.1">${title}</div><p style="font-size:15px;line-height:1.55;margin:12px 0 22px">${body}</p>
 ${cta ? `<a href="${cta.href}" style="display:inline-block;padding:13px 24px;border-radius:999px;background:#3fcb7e;color:#14213d;font-weight:600;font-size:15px;text-decoration:none">${cta.label}</a>` : ""}
 <p style="font-size:13px;color:#6b7280;line-height:1.5;margin:22px 0 0">${foot}</p></td></tr></table></td></tr></table></body></html>`;
+/** What to do about an email service refusal, in plain words. */
+export function emailFix(reason: string): string {
+  const r = reason.toLowerCase();
+  if (/\b401\b/.test(r) || r.includes("api key is invalid") || r.includes("missing api key")) return "The Resend API key is wrong or was deleted. Create a new key at resend.com (API Keys) and set it: sudo ./set-secret.sh RESEND_API_KEY";
+  if (r.includes("only send testing emails") || r.includes("verify a domain")) return "Resend is still in test mode: add and verify your sending domain at resend.com (Domains), then try again.";
+  if (r.includes("domain") && (r.includes("not verified") || r.includes("verify"))) return "The sending domain is not verified in Resend. Open resend.com (Domains), add the DNS records it lists, wait for Verified, then try again.";
+  if (/\b403\b/.test(r)) return "Resend refused this key for this sender. Check that the key has sending access and that the domain in EMAIL_FROM is verified at resend.com (Domains).";
+  if (/\b429\b/.test(r)) return "Resend's sending limit was reached. Wait a few minutes, or check your plan's daily limit at resend.com.";
+  if (/\b5\d\d\b/.test(r) || r.includes("fetch failed") || r.includes("timeout")) return "Resend could not be reached or had an outage. Try again in a few minutes.";
+  return "Check the key and the sending domain at resend.com, then try again.";
+}
+
 /** Reserved test domains (RFC 2606): never mail them, it only bounces. */
 const isReservedEmail = (e: string) => /@(?:[^@]+\.)?example\.(?:com|org|net)$|\.(?:test|invalid|example|localhost)$/i.test(e.trim());
 const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -237,6 +249,26 @@ export async function registerAuth(app: FastifyInstance, d: AuthDeps) {
       return { userId: user.id, email: user.email };
     });
 
+    // For the operator (scripts/test-email.sh): send a test email and report why the email service refused, if it did.
+    r.post("/v1/email/test", {
+      schema: { tags: ["organizations"], security: [{ adminKey: [] }], body: z.object({ to: z.string().email() }), response: { 200: z.object({ sent: z.boolean(), reason: z.string().optional(), fix: z.string().optional() }), 401: S.ErrorSchema } },
+    }, async (req) => {
+      if (!secretMatches(req.headers["x-admin-key"], d.adminKey)) throw new DomainError("UNAUTHORIZED", "x-admin-key required");
+      if (!d.mailer) return { sent: false, reason: "no email service is configured", fix: "Set RESEND_API_KEY on the server: sudo ./set-secret.sh RESEND_API_KEY" };
+      try {
+        await d.mailer.send({
+          key: `test:${Date.now()}`, to: req.body.to, subject: "EnrollClass email is working",
+          text: "This is a test from your EnrollClass server. Sign-in links and confirmations will now arrive.",
+          html: shell("Email is working", "This is a test from your EnrollClass server. Sign-in links and confirmations will now arrive.", null, ""),
+        });
+        return { sent: true };
+      } catch (err) {
+        const reason = err instanceof Error ? err.message : String(err);
+        req.log.error({ reason }, "test email not sent");
+        return { sent: false, reason, fix: emailFix(reason) };
+      }
+    });
+
     // Break-glass for the operator: a sign-in link for an address, plus an owner invitation,
     // printed by infra/scripts/grant-owner.sh. Works before OAuth or email are configured.
     r.post("/v1/organizations/:id/owner-link", {
@@ -317,6 +349,8 @@ export function permissionFor(method: string, url: string): Permission {
   if (/^\/v1\/copilot\/explain-order$/.test(path)) return "money:read";
   if (/^\/v1\/events\/[^/]+\/(release|release-early|cancel|instructor-fees)$/.test(path)) return write ? "money:write" : "money:read";
   if (/^\/v1\/events\/[^/]+\/(publish|instructors|schedule)$/.test(path) && write) return "settings";
+  // Editing a class on sale (its days, hours, seats) is for owners and admins.
+  if (/^\/v1\/events\/[^/]+$/.test(path) && method === "PATCH") return "settings";
   // Repricing a class someone may already be paying for is for owners and admins.
   if (/^\/v1\/events\/[^/]+\/ticket-types\/[^/]+$/.test(path) && write) return "settings";
   if (/^\/v1\/seats\/[^/]+\/cancel$/.test(path)) return "money:write";

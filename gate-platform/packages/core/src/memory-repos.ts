@@ -49,6 +49,10 @@ class MemTicketTypes implements TicketTypeRepo {
   async create(t: TicketType) { this.byId.set(t.id, structuredClone(t)); }
   async get(id: string) { const t = this.byId.get(id); return t && structuredClone(t); }
   async listByEvent(eventId: string) { return [...this.byId.values()].filter((t) => t.eventId === eventId).map((t) => structuredClone(t)); }
+  async updateQuantity(id: string, quantity: number) {
+    const t = this.byId.get(id);
+    if (t) t.quantity = quantity;
+  }
   async updatePrice(id: string, priceMinor: number, prices: Record<string, number> | null) {
     const t = this.byId.get(id);
     if (!t) return;

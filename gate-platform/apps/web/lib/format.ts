@@ -223,6 +223,19 @@ export function formatTimeInZone(iso: string, timeZone: string): string {
   }
 }
 
+/** The calendar date ("2027-01-08") and clock time ("18:00") of an instant in a zone, for date and time inputs. */
+export function zonedInputValues(iso: string, timeZone: string): { date: string; time: string } {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return { date: "", time: "" };
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(d);
+    const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+    return { date: `${get("year")}-${get("month")}-${get("day")}`, time: `${get("hour")}:${get("minute")}` };
+  } catch {
+    return { date: "", time: "" };
+  }
+}
+
 /** "live_virtual" -> "Live virtual", "tax_reserve" -> "Tax reserve". */
 export function humanize(value: string): string {
   const s = value.replace(/_/g, " ");

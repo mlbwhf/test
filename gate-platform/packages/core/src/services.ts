@@ -12,7 +12,7 @@ import { ROSTER_FORMATS, SEQUENCE_STEPS, attendanceFromMinutes, overlapMinutes, 
 import { NO_TAX } from "./tax.js";
 import { DEFAULT_CHANGE_POLICY, cancelTerms, substituteTerms, transferTerms, type ChangePolicy } from "./policy.js";
 import { DEFAULT_PRICING, convertMinor, validatePricingSettings, type FxRateSource, type PricingSettings } from "./fx.js";
-import { daysBetween, localDate, shiftDays } from "./zoned.js";
+import { atLocalMinutes, daysBetween, localDate, localMinutes, shiftDays } from "./zoned.js";
 import { badgeSnapshot, issuesVerifiedBadge } from "./credentials.js";
 import { parseEarners, type EarnerRow, type ParsedEarners } from "./badge-import.js";
 import { DEFAULT_INSTRUCTOR_ACCESS, type InstructorAccess } from "./types.js";
@@ -585,6 +585,115 @@ export class Core {
   }
 
   /** Who teaches a class (instructor parties). */
+  /**
+   * Edits a class: its name, its days and hours, its seats and who teaches it.
+   *
+   * With `upcomingDates`, the same edit goes to every upcoming, not-cancelled date of the
+   * course, but only where that date still had what this one had before the edit: the same
+   * name, the same daily hours, the same seat count, the same instructors. A date that was
+   * set differently on purpose (an evening batch, a smaller room) keeps its own. Each date
+   * keeps its own days; only this class's days move.
+   */
+  async updateEvent(
+    organizationId: string,
+    eventId: string,
+    input: {
+      name?: string | undefined;
+      sessions?: Session[] | undefined;
+      seats?: { ticketTypeId: string; quantity: number }[] | undefined;
+      instructorIds?: string[] | undefined;
+      upcomingDates?: boolean | undefined;
+    },
+  ): Promise<{ event: Event; updated: string[] }> {
+    const event = await this.getEvent(organizationId, eventId);
+    if (event.status === "cancelled") throw new DomainError("INVALID_STATE", "this class is cancelled and can't be edited", "duplicate it to run it again");
+    const tz = event.timezone;
+    const name = input.name?.trim();
+    if (input.name !== undefined && !name) throw new DomainError("VALIDATION", "name is required");
+
+    let sessions: Session[] | undefined;
+    if (input.sessions) {
+      sessions = [...input.sessions].sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+      if (!sessions.length) throw new DomainError("VALIDATION", "a class needs at least one day");
+      for (const s of sessions) {
+        if (Number.isNaN(s.startsAt.getTime()) || Number.isNaN(s.endsAt.getTime())) throw new DomainError("VALIDATION", "session dates must be valid");
+        if (s.endsAt <= s.startsAt) throw new DomainError("VALIDATION", "each day must end after it starts");
+      }
+    }
+    let instructorIds: string[] | undefined;
+    if (input.instructorIds) {
+      instructorIds = [...new Set(input.instructorIds)];
+      for (const id of instructorIds) {
+        const party = await this.repos.parties.get(id);
+        if (!party || party.organizationId !== organizationId || party.kind !== "instructor") throw new DomainError("VALIDATION", `unknown instructor ${id}`);
+      }
+    }
+    const tickets = await this.repos.ticketTypes.listByEvent(event.id);
+    const seatEdits: { ticket: TicketType; quantity: number }[] = [];
+    for (const s of input.seats ?? []) {
+      const ticket = tickets.find((t) => t.id === s.ticketTypeId);
+      if (!ticket) throw notFound("ticket type", s.ticketTypeId);
+      if (!Number.isSafeInteger(s.quantity) || s.quantity <= 0) throw new DomainError("VALIDATION", "seats must be a positive whole number");
+      if (s.quantity < ticket.sold) throw new DomainError("VALIDATION", `${ticket.name}: ${ticket.sold} seats are already sold, so seats can't go below ${ticket.sold}`);
+      if (s.quantity !== ticket.quantity) seatEdits.push({ ticket, quantity: s.quantity });
+    }
+
+    // Daily hours as wall-clock minutes, per day of the class; a later day without its own row uses the last one.
+    const hours = (list: Session[]) => list.map((s) => ({ start: localMinutes(s.startsAt, tz), end: localMinutes(s.endsAt, tz) }));
+    const at = <T>(list: T[], i: number) => list[Math.min(i, list.length - 1)]!;
+    const oldHours = hours(event.sessions);
+    const newHours = sessions ? hours(sessions) : oldHours;
+    const hoursChanged = sessions !== undefined && oldHours.length > 0 && JSON.stringify(oldHours) !== JSON.stringify(newHours);
+    const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+
+    const next: Event = { ...event };
+    if (name) next.name = name;
+    if (sessions) {
+      next.sessions = sessions;
+      next.startsAt = sessions[0]!.startsAt;
+      next.endsAt = sessions[sessions.length - 1]!.endsAt;
+    }
+    if (instructorIds) next.instructorIds = instructorIds;
+    await this.repos.events.update(next);
+    for (const s of seatEdits) await this.repos.ticketTypes.updateQuantity(s.ticket.id, s.quantity);
+    const updated = [event.id];
+
+    if (input.upcomingDates && event.courseId) {
+      const now = this.clock.now().getTime();
+      for (const other of await this.repos.events.listByCourse(event.courseId)) {
+        if (other.id === event.id || other.organizationId !== organizationId || other.status === "cancelled" || other.status === "ended" || other.startsAt.getTime() <= now) continue;
+        const o: Event = { ...other };
+        let changed = false;
+        if (name && name !== event.name && other.name === event.name) { o.name = name; changed = true; }
+        if (instructorIds && !sameSet(instructorIds, event.instructorIds) && sameSet(other.instructorIds, event.instructorIds)) { o.instructorIds = instructorIds; changed = true; }
+        if (hoursChanged && other.sessions.length > 0) {
+          const theirs = other.sessions.map((s) => ({ start: localMinutes(s.startsAt, other.timezone), end: localMinutes(s.endsAt, other.timezone) }));
+          if (theirs.every((h, i) => h.start === at(oldHours, i).start && h.end === at(oldHours, i).end)) {
+            const moved = other.sessions.map((s, i) => ({ ...s, startsAt: atLocalMinutes(s.startsAt, at(newHours, i).start, other.timezone), endsAt: atLocalMinutes(s.endsAt, at(newHours, i).end, other.timezone) }));
+            const differs = moved.some((s, i) => s.startsAt.getTime() !== other.sessions[i]!.startsAt.getTime() || s.endsAt.getTime() !== other.sessions[i]!.endsAt.getTime());
+            if (differs && moved.every((s) => s.endsAt > s.startsAt)) {
+              o.sessions = moved;
+              o.startsAt = moved[0]!.startsAt;
+              o.endsAt = moved[moved.length - 1]!.endsAt;
+              changed = true;
+            }
+          }
+        }
+        if (changed) await this.repos.events.update(o);
+        for (const s of seatEdits) {
+          for (const t of await this.repos.ticketTypes.listByEvent(other.id)) {
+            if (t.name === s.ticket.name && t.quantity === s.ticket.quantity && s.quantity >= t.sold) {
+              await this.repos.ticketTypes.updateQuantity(t.id, s.quantity);
+              changed = true;
+            }
+          }
+        }
+        if (changed) updated.push(other.id);
+      }
+    }
+    return { event: next, updated };
+  }
+
   async setEventInstructors(organizationId: string, eventId: string, instructorIds: string[]): Promise<Event> {
     const event = await this.getEvent(organizationId, eventId);
     const ids = [...new Set(instructorIds)];
