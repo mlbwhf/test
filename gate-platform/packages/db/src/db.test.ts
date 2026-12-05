@@ -14,7 +14,7 @@ describe.skipIf(!url)("Postgres integration", () => {
     pool = createPool(url!);
     await pool.query(`DROP SCHEMA public CASCADE; CREATE SCHEMA public;`);
     const ran = await migrate(pool);
-    expect(ran).toEqual(["0001_init.sql", "0002_training.sql", "0003_corporate.sql", "0004_selfservice.sql", "0005_delivery.sql", "0006_release.sql", "0007_cheque_payouts.sql", "0008_pricing.sql", "0009_course_images.sql", "0010_checkin.sql", "0011_identity.sql", "0012_payments_status.sql", "0013_instructor_access.sql", "0014_badges_certificates.sql", "0015_integrations.sql", "0016_payment_modes.sql", "0017_certificate_badges.sql", "0018_marketplace_flexible.sql", "0019_invoice_reminders.sql", "0020_categories_promotions.sql", "0021_organization_logos.sql", "0022_course_language.sql", "0023_class_page.sql", "0024_organizer_profiles.sql", "0025_organization_sales.sql", "0026_badge_awards.sql", "0027_email_change.sql"]);
+    expect(ran).toEqual(["0001_init.sql", "0002_training.sql", "0003_corporate.sql", "0004_selfservice.sql", "0005_delivery.sql", "0006_release.sql", "0007_cheque_payouts.sql", "0008_pricing.sql", "0009_course_images.sql", "0010_checkin.sql", "0011_identity.sql", "0012_payments_status.sql", "0013_instructor_access.sql", "0014_badges_certificates.sql", "0015_integrations.sql", "0016_payment_modes.sql", "0017_certificate_badges.sql", "0018_marketplace_flexible.sql", "0019_invoice_reminders.sql", "0020_categories_promotions.sql", "0021_organization_logos.sql", "0022_course_language.sql", "0023_class_page.sql", "0024_organizer_profiles.sql", "0025_organization_sales.sql", "0026_badge_awards.sql", "0027_email_change.sql", "0028_email_opt_outs.sql"]);
     expect(await migrate(pool)).toEqual([]);
   });
   afterAll(async () => { await pool?.end(); });
@@ -200,6 +200,11 @@ describe.skipIf(!url)("Postgres integration", () => {
     expect(reloaded.sessions[0]?.title).toBe("Day 1");
     expect((await repos.ticketTypes.get(tt.id))?.earlyBird?.priceMinor).toBe(90_000);
     await repos.ticketTypes.updatePrice(tt.id, 95_000, { USD: 75_000 });
+    await repos.emailOptOuts.add(" Ada@Example.org ", new Date());
+    await repos.emailOptOuts.add("ada@example.org", new Date());
+    expect([await repos.emailOptOuts.has("ADA@example.org"), await repos.emailOptOuts.has("bob@example.org")]).toEqual([true, false]);
+    await repos.emailOptOuts.remove("Ada@example.org");
+    expect(await repos.emailOptOuts.has("ada@example.org")).toBe(false);
     await repos.ticketTypes.updateQuantity(tt.id, 12);
     expect((await repos.ticketTypes.get(tt.id))?.quantity).toBe(12);
     expect(await repos.ticketTypes.get(tt.id)).toMatchObject({ priceMinor: 95_000, prices: { USD: 75_000 }, earlyBird: { priceMinor: 90_000 } });

@@ -77,7 +77,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       {providers.ok && list.length === 0 && !emailOn && <div className="notice notice-warn">No sign-in method is configured yet.</div>}
 
       <p className="auth-small">
-        By continuing you agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>.
+        By continuing you confirm you are 18 or older and agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>.
         {signup ? (
           <>
             {" "}

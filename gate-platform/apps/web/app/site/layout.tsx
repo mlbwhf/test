@@ -49,6 +49,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
           <Link href="/terms">Terms of service</Link>
           <Link href="/privacy">Privacy policy</Link>
           <Link href="/refunds">Refunds and cancellations</Link>
+          <Link href="/copyright">Copyright policy</Link>
           <a href="mailto:support@enrollclass.com">support@enrollclass.com</a>
         </nav>
         <p className="mono">© {new Date().getFullYear()} EnrollClass. Payments processed by Stripe.</p>

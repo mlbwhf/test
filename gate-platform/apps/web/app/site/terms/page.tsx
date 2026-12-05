@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { LegalPage, OPERATOR } from "../legal";
+import { LegalPage, OPERATOR, PostalLine } from "../legal";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: "Terms of service" };
 
@@ -44,8 +46,14 @@ export default function Terms() {
       <h2>11. Privacy</h2>
       <p>Our <a href="/privacy">privacy policy</a> explains what personal data we process and why. Providers are independent controllers of learner data they receive through the platform.</p>
 
-      <h2>12. Changes, law and contact</h2>
-      <p>We may update these terms; the current version is always at this address with its date. Material changes are announced to providers by email. These terms are governed by the laws of the Province of Ontario and the federal laws of Canada applicable there, without affecting mandatory consumer protections where a learner lives. Questions: <a href="mailto:support@enrollclass.com">support@enrollclass.com</a>.</p>
+      <h2>12. Who can use EnrollClass</h2>
+      <p>EnrollClass is for professional training. You must be at least 18, or the age of majority where you live, to create an account, publish a course or buy a registration. Someone under 18 may attend a course only when a parent, guardian or employer registers them and the provider accepts. EnrollClass is not directed to children under 13 and we do not knowingly collect their personal information. If you believe a child has given us information, write to <a href="mailto:privacy@enrollclass.com">privacy@enrollclass.com</a> and we will delete it.</p>
+
+      <h2>13. Your content and copyright</h2>
+      <p>Providers keep ownership of what they upload: course descriptions, images, logos and badge artwork. By uploading it you confirm you have the right to use it, and you allow EnrollClass to host and show it in order to run the service. We remove content that infringes someone else&apos;s rights and close the accounts of repeat infringers. To report content that copies your work, follow our <a href="/copyright">copyright policy</a>.</p>
+
+      <h2>14. Changes, law and contact</h2>
+      <p>We may update these terms; the current version is always at this address with its date. Material changes are announced to providers by email. These terms are governed by the laws of the Province of Ontario and the federal laws of Canada applicable there, without affecting mandatory consumer protections where a learner lives. Questions: <a href="mailto:support@enrollclass.com">support@enrollclass.com</a>.<PostalLine /></p>
     </LegalPage>
   );
 }

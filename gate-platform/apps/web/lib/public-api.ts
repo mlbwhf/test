@@ -241,6 +241,8 @@ export type Fee = { bps: number; fixedMinor: number; capMinor: number | null };
 export type FeeTable = { currencies: Record<string, { protected: Fee; direct: Fee; verifiedBadgeMinor: number; fxMarginBps: number; marketplaceBps: number; earlyRelease: { bps: number; minMinor: number }; flexible: { bps: number; platformShareBps: number }; promotion: { categoryWeekMinor: number; topWeekMinor: number } }> };
 
 export const publicApi = {
+  /** Who operates the service and where, for the legal pages. */
+  getOperator: () => request<{ name: string; postalAddress: string | null; copyrightAgentEmail: string }>("GET", "/public/v1/operator"),
   /** EnrollClass's published fees per currency (protected: all-in; direct: our share only). */
   getFees: () => request<FeeTable>("GET", "/public/v1/fees"),
   /** A corporate invoice by its signed link token. */

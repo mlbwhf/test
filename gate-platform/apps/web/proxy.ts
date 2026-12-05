@@ -7,7 +7,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // Legal pages, the FAQ, the class finder and the product pages (/terms, /privacy, /refunds, /faq,
 // /classes, /how-it-works, /pricing, /instructors) resolve on
 // every host so links from emails and the learner portal work wherever they are opened.
-const LEGAL = new Set(["/terms", "/privacy", "/refunds", "/faq", "/classes", "/classes/compare", "/how-it-works", "/pricing", "/instructors"]);
+const LEGAL = new Set(["/terms", "/privacy", "/refunds", "/copyright", "/faq", "/classes", "/classes/compare", "/how-it-works", "/pricing", "/instructors"]);
 
 function marketingHosts(): Set<string> {
   const domain = (process.env.GATE_DOMAIN ?? "enrollclass.com").toLowerCase();

@@ -61,6 +61,8 @@ color-scheme:light;font:15px/1.5 "Instrument Sans",system-ui,-apple-system,"Sego
 .gw-success .gw-subtitle{color:var(--gw-success)}
 .gw-seatlist li{padding:4px 0}
 .gw-note{margin:12px 0 0;color:var(--gw-muted)}
+.gw-legal{margin:10px 0 0;font-size:.82em;line-height:1.45;color:var(--gw-muted)}
+.gw-legal a{color:inherit;text-decoration:underline}
 .gw-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .gw-spinner{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid var(--gw-border);border-top-color:var(--gw-accent);border-radius:50%;animation:gw-spin .8s linear infinite}
 @keyframes gw-spin{to{transform:rotate(360deg)}}

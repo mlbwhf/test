@@ -13,6 +13,8 @@ import { randomId } from "./auth.js";
 import { configuredProviders } from "./oauth.js";
 import { LocalMediaStore } from "./media.js";
 import { TicketSigner, ticketUrl } from "./tickets.js";
+import { ComplianceNotifier } from "./notifiers/compliance.js";
+import { unsubscribeUrl } from "./email-prefs.js";
 
 async function main() {
   const env = (process.env.GATE_ENV as "development" | "test" | "production" | undefined) ?? "development";
@@ -62,10 +64,10 @@ async function main() {
   }
 
   // Notifications: Resend when configured, otherwise log to the console.
-  const notifier: Notifier = process.env.RESEND_API_KEY
+  const transport: Notifier = process.env.RESEND_API_KEY
     ? new ResendNotifier({ apiKey: process.env.RESEND_API_KEY, from: process.env.EMAIL_FROM ?? "EnrollClass <no-reply@enrollclass.com>" })
     : new ConsoleNotifier({ printBody: env !== "production" });
-  console.log(`[email] ${notifier.provider}`);
+  console.log(`[email] ${transport.provider}`);
   const webUrl = process.env.GATE_WEB_URL ?? "http://localhost:3000";
   // The organizer's own course page when configured, else EnrollClass's public course page.
   const coursePageUrl = (org: string, slug: string) => (process.env.GATE_COURSE_PAGE_URL ? process.env.GATE_COURSE_PAGE_URL.replace("{slug}", slug) : `${webUrl}/c/${encodeURIComponent(org)}/${encodeURIComponent(slug)}`);
@@ -73,6 +75,14 @@ async function main() {
   const ticketSecret = process.env.GATE_TICKET_SECRET || (process.env.GATE_ADMIN_KEY ? `admin:${process.env.GATE_ADMIN_KEY}` : env === "production" ? "" : "development-ticket-secret");
   if (!ticketSecret) throw new Error("set GATE_TICKET_SECRET (or GATE_ADMIN_KEY) in production");
   const signer = new TicketSigner(ticketSecret);
+  // Every email says who sent it and from where; optional ones carry an unsubscribe link.
+  const operator = { name: process.env.GATE_OPERATOR_NAME ?? "EnrollClass, operated by Agile Agilist", postalAddress: process.env.GATE_POSTAL_ADDRESS?.trim() || undefined };
+  if (!operator.postalAddress) console.warn("[email] GATE_POSTAL_ADDRESS is not set: emails and the legal pages show no postal address (sudo ./set-secret.sh GATE_POSTAL_ADDRESS)");
+  const notifier: Notifier = new ComplianceNotifier(transport, {
+    operator: operator.name, postalAddress: operator.postalAddress, optOuts: repos.emailOptOuts,
+    unsubscribeUrl: (email) => unsubscribeUrl(publicUrl, signer, email),
+    onSkip: (m) => console.log(`[email] not sent (recipient unsubscribed): ${m.key}`),
+  });
   const organizerEmail = process.env.GATE_ORGANIZER_EMAIL ?? process.env.EMAIL_REPLY_TO;
   const hooks: CoreHooks[] = [
     confirmationHook(notifier, {
@@ -203,6 +213,7 @@ async function main() {
     media: new LocalMediaStore(process.env.GATE_MEDIA_DIR ?? "./data/media"),
     webUrl,
     ticketSecret,
+    operator,
     identities: new Identities(identityRepos, core, { now: () => new Date() }, { next: randomId }),
     integrations,
     providers,

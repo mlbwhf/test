@@ -17,6 +17,7 @@ export class ResendNotifier implements Notifier {
         text: m.text,
         html: m.html,
         ...(m.replyTo ? { reply_to: m.replyTo } : {}),
+        ...(m.headers ? { headers: m.headers } : {}),
         ...(m.attachments?.length
           ? { attachments: m.attachments.map((a) => ({ filename: a.filename, content: a.encoding === "base64" ? a.content : Buffer.from(a.content, "utf8").toString("base64"), content_type: a.contentType })) }
           : {}),

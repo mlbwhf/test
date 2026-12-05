@@ -501,6 +501,17 @@ export function Checkout(p: Props) {
               </button>
             )}
           </div>
+          <p className="rx-legal">
+            By registering you confirm you are 18 or older and agree to EnrollClass&apos;s{" "}
+            <a href="/terms" target="_blank" rel="noopener">
+              terms
+            </a>{" "}
+            and{" "}
+            <a href="/privacy" target="_blank" rel="noopener">
+              privacy policy
+            </a>
+            .
+          </p>
         </div>
 
         <aside className="rx-summary" aria-label="Order summary">

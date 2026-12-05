@@ -21,6 +21,7 @@ import { DEFAULT_SCHEDULES } from "@gate/pricing";
 import { registerImports } from "./imports.js";
 import { InMemoryMediaStore, registerCourseImageRoutes, registerMediaRoutes, type MediaStore } from "./media.js";
 import { TicketSigner, registerCheckIns, registerPublicTickets, ticketUrl, withTicket } from "./tickets.js";
+import { registerEmailPrefsRoutes } from "./email-prefs.js";
 import { secretMatches } from "./secrets.js";
 import { presentedKey, registerIntegrationRoutes, registerMcpRoute } from "./integrations.js";
 import { registerCredentialRoutes } from "./credentials.js";
@@ -86,6 +87,8 @@ export interface AppDeps {
   fetchImpl?: typeof fetch;
   /** Where course images are kept; defaults to memory (tests, dev). */
   media?: MediaStore;
+  /** Who operates the service and where, shown on the legal pages and in every email footer. */
+  operator?: { name: string; postalAddress?: string | undefined };
   /** Signs ticket links and QR codes. Required in production. */
   ticketSecret?: string;
   /** Base URL of the web app (learner ticket pages, organizer check-in). */
@@ -262,6 +265,13 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
       const r = await deps.core.createInvoiceCardPayment(v.invoice.organizationId, v.invoice.id);
       return { clientSecret: r.clientSecret, paymentRef: r.paymentRef };
     });
+
+    // Who runs the service, for the legal pages (terms, privacy, copyright).
+    pub.get("/public/v1/operator", { schema: { tags: ["public"], security: [], response: { 200: z.object({ name: z.string(), postalAddress: z.string().nullable(), copyrightAgentEmail: z.string() }) } } }, async (_req, reply) => {
+      reply.header("cache-control", "public, max-age=300");
+      return { name: deps.operator?.name ?? "EnrollClass, operated by Agile Agilist", postalAddress: deps.operator?.postalAddress || null, copyrightAgentEmail: "support@enrollclass.com" };
+    });
+    registerEmailPrefsRoutes(pub, { core: deps.core, signer: tickets.signer });
 
     pub.get("/public/v1/fees", { schema: { tags: ["public"], security: [], description: "Per paid seat. protected: all-in (card processing included); direct: EnrollClass's application fee, the organizer's Stripe account pays processing. Free tickets never carry a fee.", response: { 200: z.object({ currencies: z.record(z.string(), z.object({ protected: FeeOut, direct: FeeOut, verifiedBadgeMinor: z.number().int(), ...Extras })) }) } } }, async (_req, reply) => {
       const fee = (c: { bps: number; fixedMinor: number; capMinor?: number }) => ({ bps: c.bps, fixedMinor: c.fixedMinor, capMinor: c.capMinor ?? null });
