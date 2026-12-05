@@ -284,6 +284,117 @@ const lesson11: ActivitySpec[] = [
   },
 ];
 
+const lesson13: ActivitySpec[] = [
+  {
+    title: "Identifying KPIs",
+    kind: "Activity",
+    prepare: 5,
+    share: 2,
+    steps:
+      "Step 1: Individually, in your workbook, consider which of the provided KPIs apply to the solution you identified in Lesson 2\nStep 2: Consider which additional KPIs would be required to measure and evaluate performance\nStep 3: Using an LLM tool, get feedback on your identified KPIs by considering:\n- Are these KPIs leading or lagging indicators?\n- What assumptions are these KPIs testing?\n- What areas might we be missing (customer behavior, flow, quality, risk)?\nStep 4: Be prepared to share with the class",
+    side: [slide("13-14"), note("Prepare 5 min, share 2 min. Step 1 on the board is choosing; the board assembles the LLM prompt from the solution and the chosen KPIs.")],
+    board: "spc-ai",
+    config: {
+      prompt: "Which KPIs would measure and evaluate the performance of the solution you identified in Lesson 2?",
+      context: { label: "The solution you identified in Lesson 2", placeholder: "For example: the consumer loan web application" },
+      picks: [
+        {
+          key: "kpi",
+          label: "Step 1 · The provided KPIs that apply",
+          hint: "Example KPIs by Operational Value Stream type. Pick any that apply to your solution, from any type.",
+          groups: [
+            ["Software product", "(Consumer facing web site example)", ["Acquisition", "Activation", "Revenue", "Retention", "Referrals"]],
+            ["Fulfillment", "(Consumer loan example)", ["Conversion funnel analytics", "Average time to decision", "Automated approval rate", "Net Promoter Score", "Default rate", "Customer lifetime value"]],
+            ["Supporting", "(Customer support example)", ["Tickets outstanding", "First response time", "Mean time to resolution", "Cost per ticket", "Customer experience score"]],
+            ["Manufacturing", "(USB streaming microphone example)", ["Units sold", "Cost of goods sold", "Supplier health", "Throughput", "Cycle time", "Inventory turns", "Cash-to-cash cycle time"]],
+          ],
+          add: "+ Step 2 · an additional KPI you would need, Enter",
+        },
+      ],
+      template:
+        "I work on this solution: {context}.\nThese are the KPIs we would use to measure and evaluate its performance: {pick:kpi}.\n\nGive me feedback on these KPIs:\n- Are these KPIs leading or lagging indicators?\n- What assumptions are these KPIs testing?\n- What areas might we be missing (customer behavior, flow, quality, risk)?",
+      tags: { pick: "kpi", label: "Leading or lagging indicator?", options: ["Leading", "Lagging", "Both"] },
+      lenses: [
+        ["Assumptions these KPIs test", "What assumptions are these KPIs testing?"],
+        ["Areas we might be missing", "Customer behavior, flow, quality, risk?"],
+        ["What we would change", "After the feedback, which KPIs would you add, drop or reword?"],
+      ],
+    },
+    ...BOARD,
+  },
+];
+
+const FLOW_METRICS = ["Flow distribution", "Flow velocity", "Flow time", "Flow load", "Flow efficiency", "Flow predictability"];
+const FLOW_ACCELERATORS = ["Visualize and limit WIP", "Address bottlenecks", "Minimize handoffs and dependencies", "Get faster feedback", "Work in smaller batches", "Reduce queue lengths", "Optimize time ‘in the zone’", "Remediate legacy policies and practices"];
+
+const lesson14: ActivitySpec[] = [
+  {
+    title: "Write OKRs using AI",
+    kind: "Activity",
+    prepare: 7,
+    share: 3,
+    steps:
+      "Step 1: Individually, identify a SAFe transformation outcome from your context and write two to three key results in your workbook\nStep 2: Use an LLM tool to review your OKRs and provide feedback to ensure the key results are value-based, measurable, and gradable\nStep 3: Be prepared to share with the class",
+    side: [slide("14-9"), note("Prepare 7 min, share 3 min.")],
+    board: "spc-ai",
+    config: {
+      prompt: "Identify a SAFe transformation outcome from your context and write two to three key results.",
+      steps: ["1 · Write the OKR", "2 · Ask the LLM", "3 · Review"],
+      fields: [
+        ["obj", "Objective", "A SAFe transformation outcome from your context", 2],
+        ["kr1", "Key result 1", "Value-based, measurable, gradable", 2],
+        ["kr2", "Key result 2", "Value-based, measurable, gradable", 2],
+        ["kr3", "Key result 3", "(optional)", 2],
+      ],
+      template:
+        "Review these OKRs for a SAFe transformation. Give feedback to ensure the key results are value-based, measurable, and gradable, and suggest an improved version of any key result that is not.\n\n{fields}",
+      grade: { rows: ["kr1", "kr2", "kr3"], cols: ["Value-based", "Measurable", "Gradable"] },
+      lenses: [
+        ["Feedback we accept", "What did the LLM point out that you agree with?"],
+        ["Our improved key results", "Rewrite the key results after the review."],
+      ],
+    },
+    ...BOARD,
+  },
+  {
+    title: "Explore the Business Agility Assessment",
+    kind: "Activity",
+    prepare: 10,
+    share: 5,
+    steps:
+      "Step 1: Individually, launch the Business Agility assessment\nStep 2: Complete the assessment and load your results\nStep 3: Be prepared to compare your results and review the growth recommendations with the class",
+    side: [slide("14-21"), note("Prepare 10 min, share 5 min. Load each score into the Comparative Agility Assessment radar to compare across the class.")],
+    board: "ba",
+    ...BOARD,
+  },
+  {
+    title: "Applying the flow accelerators using AI",
+    kind: "Activity",
+    prepare: 10,
+    share: 5,
+    steps:
+      "Step 1: Individually, review your current flow metrics and choose one that you’d like to improve.\nStep 2: Choose one flow accelerator to apply to improve that flow metric.\nStep 3: Using an LLM, enter a prompt using your context, metrics, and chosen flow accelerator.\n- Example: Given my context and metrics (attached), how could I apply the flow accelerator [name] to improve [flow metric]? What practical actions or small experiments could I try?\nStep 4: Review the ideas that the AI provides.\n- Which actions seem feasible? Which assumptions may not apply?\nStep 5: Be prepared to share with the class.",
+    side: [slide("14-34"), note("Prepare 10 min, share 5 min.")],
+    board: "spc-ai",
+    config: {
+      prompt: "Choose one flow metric you’d like to improve and one flow accelerator to apply to it.",
+      context: { label: "Your context and current flow metrics", placeholder: "Your ART or team, and the current values of its flow metrics" },
+      picks: [
+        { key: "metric", label: "Step 1 · The flow metric to improve", groups: [["Flow metrics", "", FLOW_METRICS]], single: true },
+        { key: "accel", label: "Step 2 · The flow accelerator to apply", groups: [["Flow accelerators", "", FLOW_ACCELERATORS]], single: true },
+      ],
+      template:
+        "Given my context and metrics (below), how could I apply the flow accelerator {pick:accel} to improve {pick:metric}? What practical actions or small experiments could I try?\n\nContext and metrics: {context}",
+      lenses: [
+        ["Actions that seem feasible", "Which actions seem feasible?"],
+        ["Assumptions that may not apply", "Which assumptions may not apply?"],
+        ["The experiment we would try first", "One small experiment, and how you would know it worked."],
+      ],
+    },
+    ...BOARD,
+  },
+];
+
 /** A chapter still drawn from the class's canvas exercises until its slides are in. */
 const later = (title: string) => ({ title, activities: [] as ActivitySpec[], keep: true });
 
@@ -295,6 +406,7 @@ export const SPC_COURSE: { title: string; activities: ActivitySpec[]; keep?: boo
   { title: "Launching an Agile Release Train", activities: lesson10 },
   { title: "Coaching ART Execution", activities: lesson11 },
   later("Enhancing the Portfolio"),
-  later("Accelerating Business Agility"),
+  { title: "Accelerating Business Agility", activities: lesson13 },
+  { title: "Measure and Grow", activities: lesson14 },
   later("Get Certified and Start Training"),
 ];

@@ -635,7 +635,7 @@ const RAW_CLASSES: ClassSpec[] = [
     welcome: ["Quick agenda", "Icebreaker"],
     course: SPC_COURSE,
     // Chapters with their slides in come from `course`; the others keep these canvas exercises until then.
-    lessons: SPC_COURSE.map((l, i) => (l.keep ? SPC_CANVAS[i]! : { title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),
+    lessons: SPC_COURSE.map((l) => (l.keep ? (SPC_CANVAS.find((c) => c.title === l.title) ?? { title: l.title, exercises: [] }) : { title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),
   },
   {
     id: "aspc",

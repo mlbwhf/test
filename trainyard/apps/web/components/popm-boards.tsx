@@ -536,6 +536,169 @@ export function PoAiBoard({ config, st, op, readOnly }: BoardProps) {
   );
 }
 
+// ---- Implementing SAFe · AI-assisted activities ---------------------------------------------------
+// One flow for the activities that end in an LLM: choose what you work with (chips grouped like the
+// slide's table, plus your own), write what the activity asks for, then copy the prompt the board
+// assembles from it, paste the answer back and review it. A tab shows ✓ once its step has content.
+
+type AiPick = { key: string; label: string; hint?: string; groups: [string, string, string[]][]; single?: boolean; add?: string };
+type AiField = [string, string, string, number?];
+
+export function SpcAiBoard({ config, st, op, readOnly }: BoardProps) {
+  const picks = (config.picks as AiPick[] | undefined) ?? [], fields = (config.fields as AiField[] | undefined) ?? [];
+  const lenses = (config.lenses as [string, string][] | undefined) ?? [], tags = config.tags as { pick: string; label: string; options: string[] } | undefined;
+  const grade = config.grade as { rows: string[]; cols: string[] } | undefined, steps = (config.steps as string[] | undefined) ?? ["1 · Choose", "2 · Ask the LLM", "3 · Review"];
+  const ctx = config.context as { label: string; placeholder?: string } | undefined;
+  const [tab, setTab] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const chosen = (k: string) => (Array.isArray(st[`pick:${k}`]) ? (st[`pick:${k}`] as string[]) : []);
+  const own = (k: string) => list(st, `own:${k}`);
+  const all = (k: string) => [...chosen(k), ...own(k).map((r) => str(r.text))];
+  const toggle = (pk: AiPick, item: string) => {
+    const cur = chosen(pk.key);
+    op({ key: `pick:${pk.key}`, op: "set", value: cur.includes(item) ? cur.filter((x) => x !== item) : pk.single ? [item] : [...cur, item] });
+  };
+  const fill = (t: string) =>
+    t.replace(/\{context\}/g, str(st.ctx) || "[context]")
+      .replace(/\{pick:([a-z0-9-]+)\}/gi, (_, k) => (picks.find((p) => p.key === k)?.single ? all(k).map((x) => `‘${x}’`) : all(k)).join(", ") || `[${picks.find((p) => p.key === k)?.label ?? k}]`)
+      .replace(/\{field:([a-z0-9-]+)\}/gi, (_, k) => str(st[`f:${k}`]) || `[${fields.find((f) => f[0] === k)?.[1] ?? k}]`)
+      .replace(/\{fields\}/g, fields.filter(([k]) => str(st[`f:${k}`])).map(([k, l]) => `${l}: ${str(st[`f:${k}`])}`).join("\n"));
+  const prompt = fill(str(config.template));
+  const ready = [Boolean(str(st.ctx) || picks.some((p) => all(p.key).length) || fields.some(([k]) => str(st[`f:${k}`]))), Boolean(str(st.resp)), list(st, "notes").length > 0 || (tags ? all(tags.pick).some((i) => str(st[`tag:${i}`])) : false)];
+  const copy = () => void navigator.clipboard?.writeText(prompt).then(() => (setCopied(true), window.setTimeout(() => setCopied(false), 1600)));
+  const notes = list(st, "notes"), starred = notes.filter((n) => n.star === true);
+  const firstPicks = picks.filter((p) => !p.single), choicePicks = picks.filter((p) => p.single);
+  const pickBlock = (pk: AiPick) => (
+    <section key={pk.key} className="po-panel">
+      <span className="ex-mono">{pk.label}{all(pk.key).length ? ` · ${all(pk.key).length} chosen` : ""}</span>
+      {pk.hint ? <p className="po-note">{pk.hint}</p> : null}
+      {pk.groups.map(([g, sub, items]) => (
+        <div key={g} className="spc-group">
+          <div><b>{g}</b>{sub ? <span className="po-note"> {sub}</span> : null}</div>
+          <div className="po-chips small">
+            {items.map((it) => (<button key={it} disabled={readOnly} aria-pressed={chosen(pk.key).includes(it)} onClick={() => toggle(pk, it)}>{it}</button>))}
+          </div>
+        </div>
+      ))}
+      {pk.add ? (
+        <div className="spc-own">
+          {own(pk.key).map((r) => (<span key={r.id} className="ex-chip">{str(r.text)}{!readOnly ? <button className="ex-x" aria-label={`Remove ${str(r.text)}`} onClick={() => op({ key: `own:${pk.key}`, op: "remove", id: r.id })}>×</button> : null}</span>))}
+          {!readOnly ? <AddLine label={pk.add} placeholder={pk.add} onAdd={(text) => op({ key: `own:${pk.key}`, op: "push", value: { text } })} /> : null}
+        </div>
+      ) : null}
+    </section>
+  );
+  return (
+    <div className="ex-board po spc-ai">
+      <div className="ex-intro">{str(config.prompt)}</div>
+      <div className="po-seg" role="tablist" aria-label="Step">
+        {steps.map((l, i) => (<button key={l} role="tab" aria-selected={tab === i} aria-pressed={tab === i} onClick={() => setTab(i)}>{ready[i] ? "✓ " : ""}{l}</button>))}
+      </div>
+      {tab === 0 ? (
+        <div className="spc-step" key="s0">
+          {ctx ? (
+            <label className="po-heading">
+              <span className="ex-mono">{ctx.label}</span>
+              <Field k="ctx" st={st} op={op} readOnly={readOnly} rows={2} placeholder={ctx.placeholder ?? ""} label={ctx.label} />
+            </label>
+          ) : null}
+          {firstPicks.map(pickBlock)}
+          {choicePicks.length ? <div className="po-two">{choicePicks.map(pickBlock)}</div> : null}
+          {fields.length ? (
+            <section className="po-panel">
+              {fields.map(([k, label, hint, rows]) => (
+                <label key={k} className={`po-part${str(st[`f:${k}`]) ? " on" : ""}`}>
+                  <span>{label}</span>
+                  <Field k={`f:${k}`} st={st} op={op} readOnly={readOnly} rows={rows ?? 2} placeholder={hint} label={label} />
+                </label>
+              ))}
+            </section>
+          ) : null}
+          <button className="po-btn" onClick={() => setTab(1)}>Next: build the prompt →</button>
+        </div>
+      ) : null}
+      {tab === 1 ? (
+        <div className="po-two wide" key="s1">
+          <section className="po-panel">
+            <span className="ex-mono">The prompt to paste into your LLM</span>
+            <pre className="po-prompt">{prompt}</pre>
+            <button className="po-btn" onClick={copy}>{copied ? "Copied" : "Copy the prompt"}</button>
+            <p className="po-note">Anything in [brackets] is still open on step 1. Edit the prompt freely in your LLM; never paste confidential data.</p>
+          </section>
+          <section className="po-panel">
+            <span className="ex-mono">What the LLM answered</span>
+            <Field k="resp" st={st} op={op} readOnly={readOnly} rows={12} placeholder="Paste the answer here, so the group can review it." label="The answer" />
+            <button className="po-btn plain" onClick={() => setTab(2)}>Next: review it →</button>
+          </section>
+        </div>
+      ) : null}
+      {tab === 2 ? (
+        <div className="spc-step" key="s2">
+          {str(st.resp) ? <details className="po-panel"><summary className="ex-mono">The LLM&apos;s answer</summary><p className="po-resp">{str(st.resp)}</p></details> : null}
+          {tags ? (
+            <section className="po-panel">
+              <span className="ex-mono">{tags.label}</span>
+              {all(tags.pick).length ? all(tags.pick).map((it) => (
+                <div key={it} className="spc-tagrow">
+                  <b>{it}</b>
+                  <div className="po-seg small" role="group" aria-label={it}>
+                    {tags.options.map((o) => (<button key={o} disabled={readOnly} aria-pressed={str(st[`tag:${it}`]) === o} onClick={() => op({ key: `tag:${it}`, op: "set", value: str(st[`tag:${it}`]) === o ? null : o })}>{o}</button>))}
+                  </div>
+                </div>
+              )) : <p className="po-note">Choose on step 1 first.</p>}
+              {all(tags.pick).length ? <p className="po-note">{tags.options.map((o) => `${o} ${all(tags.pick).filter((i) => str(st[`tag:${i}`]) === o).length}`).join(" · ")}</p> : null}
+            </section>
+          ) : null}
+          {grade ? (
+            <section className="po-panel">
+              <span className="ex-mono">Check each one</span>
+              <div className="spc-grade" style={{ ["--n" as string]: grade.cols.length }}>
+                <span />{grade.cols.map((c) => <b key={c}>{c}</b>)}
+                {grade.rows.filter((r) => str(st[`f:${r}`])).map((r) => (
+                  <div key={r} style={{ display: "contents" }}>
+                    <span>{str(st[`f:${r}`])}</span>
+                    {grade.cols.map((c) => {
+                      const on = st[`chk:${r}:${c}`] === true;
+                      return <button key={c} disabled={readOnly} aria-pressed={on} aria-label={`${c}: ${r}`} onClick={() => op({ key: `chk:${r}:${c}`, op: "set", value: on ? null : true })}>{on ? "✓" : ""}</button>;
+                    })}
+                  </div>
+                ))}
+              </div>
+              {!grade.rows.some((r) => str(st[`f:${r}`])) ? <p className="po-note">Write the key results on step 1 first.</p> : null}
+            </section>
+          ) : null}
+          {lenses.length ? (
+            <div className="po-cols" style={{ ["--n" as string]: lenses.length }}>
+              {lenses.map(([name, question], li) => (
+                <section key={name} className="po-col">
+                  <header><span className="po-n">{li + 1}</span><b>{name}</b></header>
+                  <p className="po-q">{question}</p>
+                  {notes.filter((n) => num(n.lens) === li).map((n) => (
+                    <div key={n.id} className={`po-sticky${n.star ? " star" : ""}`}>
+                      <span>{str(n.text)}</span>
+                      {!readOnly ? (
+                        <span className="po-acts">
+                          <button aria-pressed={n.star === true} aria-label={n.star ? "Do not share this one" : "Share this one with the class"} title="Share with the class" onClick={() => op({ key: "notes", op: "update", id: n.id, value: { star: !n.star } })}>★</button>
+                          <button className="ex-x" aria-label="Remove" onClick={() => op({ key: "notes", op: "remove", id: n.id })}>×</button>
+                        </span>
+                      ) : null}
+                    </div>
+                  ))}
+                  {!readOnly ? <AddLine label={name} placeholder="+ add, Enter" onAdd={(text) => op({ key: "notes", op: "push", value: { lens: li, text } })} /> : null}
+                </section>
+              ))}
+            </div>
+          ) : null}
+          <section className="po-share">
+            <span className="ex-mono">{str(config.shareLabel) || "What we share with the class"}</span>
+            {starred.length ? <ol>{starred.map((n) => (<li key={n.id}><b>{lenses[num(n.lens)]?.[0]}:</b> {str(n.text)}</li>))}</ol> : <p className="po-note">Mark a note with ★ and it lines up here for the share-out.</p>}
+          </section>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 // ---- 4. Develop your SAFe message --------------------------------------------------------------
 
 const PARTS = [
@@ -3069,8 +3232,8 @@ export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
   );
 }
 
-export const POPM_KINDS = new Set(["po-intro", "po-mind", "po-ai", "po-msg", "po-rhythm", "po-feat", "po-refine", "po-cap", "po-vision", "po-deps", "po-map", "po-iter", "po-check", "as-ppf", "as-balance", "as-cars", "as-hard", "as-roadmap", "as-canvas", "as-backlog", "as-themes", "as-epic", "as-roleplay", "as-mix", "as-guard", "as-gq", "as-blueprint", "as-lab", "as-hex", "as-story", "wb", "va-vmax", "va-council", "va-harbor", "va-bright", "va-align"]);
-const BOARDS: Record<string, (p: BoardProps) => ReactNode> = { "po-intro": PoIntroBoard, "po-mind": PoMindsetBoard, "po-ai": PoAiBoard, "po-msg": PoMessageBoard, "po-rhythm": PoRhythmBoard, "po-feat": PoFeatureBoard, "po-refine": PoRefineBoard, "po-cap": PoCapacityBoard, "po-vision": PoVisionBoard, "po-deps": PoDepsBoard, "po-map": PoStoryMapBoard, "po-iter": PoIterationBoard, "po-check": PoChecklistBoard, "as-ppf": AsTimelineBoard, "as-balance": AsBalanceBoard, "as-cars": AsCarsBoard, "as-hard": AsHardBoard, "as-roadmap": AsRoadmapBoard, "as-canvas": AsCanvasBoard, "as-backlog": AsBacklogBoard, "as-themes": AsThemesBoard, "as-epic": AsEpicBoard, "as-roleplay": AsRoleplayBoard, "as-mix": AsMixBoard, "as-guard": AsGuardrailBoard, "as-gq": AsGuardQuestionsBoard, "as-blueprint": AsBlueprintBoard, "as-lab": AsLabBoard, "as-hex": AsHexBoard, "as-story": AsStoryBoard, wb: WorkbookBoard, "va-vmax": (p: BoardProps) => <ValueMaxBoard config={p.config} st={p.st} op={p.op} readOnly={p.readOnly} />, "va-council": (p: BoardProps) => <CouncilChamber config={p.config} st={p.st} op={p.op} readOnly={p.readOnly} />, "va-harbor": (p: BoardProps) => <HarborStory config={p.config} st={p.st} op={p.op} readOnly={p.readOnly} />, "va-bright": (p: BoardProps) => <BrightsideBoard config={p.config} st={p.st} op={p.op} readOnly={p.readOnly} />, "va-align": (p: BoardProps) => <AlignBriefBoard st={p.st} op={p.op} readOnly={p.readOnly} /> };
+export const POPM_KINDS = new Set(["po-intro", "po-mind", "po-ai", "po-msg", "po-rhythm", "po-feat", "po-refine", "po-cap", "po-vision", "po-deps", "po-map", "po-iter", "po-check", "as-ppf", "as-balance", "as-cars", "as-hard", "as-roadmap", "as-canvas", "as-backlog", "as-themes", "as-epic", "as-roleplay", "as-mix", "as-guard", "as-gq", "as-blueprint", "as-lab", "as-hex", "as-story", "wb", "va-vmax", "va-council", "va-harbor", "va-bright", "va-align", "spc-ai"]);
+const BOARDS: Record<string, (p: BoardProps) => ReactNode> = { "po-intro": PoIntroBoard, "po-mind": PoMindsetBoard, "po-ai": PoAiBoard, "po-msg": PoMessageBoard, "po-rhythm": PoRhythmBoard, "po-feat": PoFeatureBoard, "po-refine": PoRefineBoard, "po-cap": PoCapacityBoard, "po-vision": PoVisionBoard, "po-deps": PoDepsBoard, "po-map": PoStoryMapBoard, "po-iter": PoIterationBoard, "po-check": PoChecklistBoard, "as-ppf": AsTimelineBoard, "as-balance": AsBalanceBoard, "as-cars": AsCarsBoard, "as-hard": AsHardBoard, "as-roadmap": AsRoadmapBoard, "as-canvas": AsCanvasBoard, "as-backlog": AsBacklogBoard, "as-themes": AsThemesBoard, "as-epic": AsEpicBoard, "as-roleplay": AsRoleplayBoard, "as-mix": AsMixBoard, "as-guard": AsGuardrailBoard, "as-gq": AsGuardQuestionsBoard, "as-blueprint": AsBlueprintBoard, "as-lab": AsLabBoard, "as-hex": AsHexBoard, "as-story": AsStoryBoard, wb: WorkbookBoard, "va-vmax": (p: BoardProps) => <ValueMaxBoard config={p.config} st={p.st} op={p.op} readOnly={p.readOnly} />, "va-council": (p: BoardProps) => <CouncilChamber config={p.config} st={p.st} op={p.op} readOnly={p.readOnly} />, "va-harbor": (p: BoardProps) => <HarborStory config={p.config} st={p.st} op={p.op} readOnly={p.readOnly} />, "va-bright": (p: BoardProps) => <BrightsideBoard config={p.config} st={p.st} op={p.op} readOnly={p.readOnly} />, "va-align": (p: BoardProps) => <AlignBriefBoard st={p.st} op={p.op} readOnly={p.readOnly} />, "spc-ai": SpcAiBoard };
 export function PopmBoard(props: BoardProps & { kind: string }) {
   const B = BOARDS[props.kind] ?? PoMessageBoard;
   return <B {...props} />;
