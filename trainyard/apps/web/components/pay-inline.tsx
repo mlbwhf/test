@@ -58,6 +58,7 @@ function PayForm({ sub, email, summary, onPaid, onBack }: { sub: Subscription; e
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState<"" | "paying" | "finishing">("");
   const [err, setErr] = useState<string | null>(null);
+  const [agree, setAgree] = useState(false);
   useEffect(() => setErr(null), [sub.clientSecret]);
 
   const pay = async (e: FormEvent) => {
@@ -108,7 +109,15 @@ function PayForm({ sub, email, summary, onPaid, onBack }: { sub: Subscription; e
           {err}
         </p>
       ) : null}
-      <button type="submit" disabled={!stripe || !ready || busy !== ""}>
+      {/* Automatic renewal, stated in full beside the button and agreed to with a box of its own. */}
+      <p className="ly-renew" id="renew-terms">
+        <b>Automatic renewal.</b> {sub.trialDays ? <>After the free trial ends{sub.trialEndsAt ? ` on ${new Date(sub.trialEndsAt).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}` : ""}, your</> : <>Your</>} subscription renews automatically every month and your card is charged {money(sub.recurringAmount ?? sub.amountDue, sub.currency)} plus any tax each month until you cancel. {sub.trialDays ? "We email you 7 days before the first charge. " : ""}Cancel online any time under Plan &amp; billing; cancelling stops the next renewal.
+      </p>
+      <label className="ly-check">
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required aria-describedby="renew-terms" />
+        <span>I agree to the automatic renewal terms above.</span>
+      </label>
+      <button type="submit" disabled={!stripe || !ready || busy !== "" || !agree}>
         {busy === "paying" ? "Confirming with your bank…" : busy === "finishing" ? "Creating your workspace…" : sub.trialDays ? `Start free trial · ${money(0, sub.currency)} today` : `Pay ${money(sub.amountDue, sub.currency)} and start`}
       </button>
       <p className="ly-fine">

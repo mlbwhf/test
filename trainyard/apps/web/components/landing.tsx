@@ -558,6 +558,7 @@ function SignupForm({ plan, setPlan, audience, yearly }: { plan: PlanId; setPlan
   const [seats, setSeats] = useState("");
   const [note, setNote] = useState("");
   const [hp, setHp] = useState("");
+  const [adult, setAdult] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [done, setDone] = useState<{ name: string; email: string; plan: PlanId; paying?: boolean; claim?: Claim } | null>(null);
@@ -590,6 +591,7 @@ function SignupForm({ plan, setPlan, audience, yearly }: { plan: PlanId; setPlan
         ...(note.trim() ? { note: note.trim() } : {}),
         ...(hp ? { website: hp } : {}),
         source: typeof window !== "undefined" ? window.location.pathname : "/",
+        ageConfirmed: adult,
       });
       if (created.verify === "code-sent") {
         // The address is confirmed first: nothing is created or charged until the code is in.
@@ -858,6 +860,10 @@ function SignupForm({ plan, setPlan, audience, yearly }: { plan: PlanId; setPlan
         <label className="hp" aria-hidden="true">
           Website
           <input tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} />
+        </label>
+        <label className="ly-check">
+          <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} required />
+          <span>I am 16 or older and agree to the <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</span>
         </label>
         {err ? <div className="err" role="alert">{err}</div> : null}
         <button type="submit" className="submit" disabled={busy}>
