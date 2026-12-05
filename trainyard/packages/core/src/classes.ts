@@ -15,6 +15,7 @@ import { emptyBoard, instantiate, type Board, type BoardNode, type Frame } from 
 import { addActivities, boardRevision, type ActivitySpec, type CoursePack } from "./activities.js";
 import { RTE_COURSE } from "./courses/rte.js";
 import { LEADING_SAFE_COURSE } from "./courses/leading-safe.js";
+import { SPC_COURSE } from "./courses/spc.js";
 import { POPM_COURSE } from "./courses/popm.js";
 import { ASPC_COURSE } from "./courses/aspc.js";
 import { AI_NATIVE_ARTS_COURSE } from "./courses/ai-native-arts.js";
@@ -595,25 +596,8 @@ const CARS_SCENARIO: Exercise[] = [
   { kind: "slide", title: "CARS: the problems to overcome", body: "Dysfunctional leadership with conflicting priorities and autocratic, risk-averse styles; little psychological safety among executives. A rigid financial structure: portfolio spend committed annually with no flexibility. A portfolio structure that creates silos: each senior vice president owns their own portfolio." },
 ];
 
-const RAW_CLASSES: ClassSpec[] = [
-  {
-    id: "leading-safe",
-    name: "Leading SAFe",
-    short: "LS",
-    blurb: "Two days, chapter by chapter: business agility, the mindset and principles, team and technical agility, Agile Product Delivery with the PI Planning simulation, Lean Portfolio Management, leading the change. Each exercise on its own Class Studio board with its timing and steps.",
-    days: 2,
-    welcome: ["Quick agenda", "Icebreaker"],
-    // The course's exercises, listed (the board itself is built from `course`).
-    lessons: LEADING_SAFE_COURSE.map((l) => ({ title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),
-    course: LEADING_SAFE_COURSE,
-  },
-  {
-    id: "spc",
-    name: "SAFe Practice Consultant (SPC)",
-    short: "SPC",
-    blurb: "Four days: the Leading SAFe lessons first (business agility, principles, team agility, Agile Product Delivery with the PI planning simulation, LPM), then designing the implementation, launching an ART with the readiness checklist, coaching ART execution, enhancing the portfolio and accelerating business agility.",
-    days: 4,
-    lessons: [
+/** The Implementing SAFe chapters as canvas exercises, used for the chapters whose slides are not in yet. */
+const SPC_CANVAS: Lesson[] = [
       { title: "Thriving in the Digital Age with Business Agility", exercises: [{ kind: "stickies", title: "What brought you here", lanes: ["What I want from the class", "A challenge I bring"], rows: 3 }] },
       LEADING_SAFE_LESSONS[2],
       { title: "Establishing Team and Technical Agility", exercises: [{ kind: "stickies", title: "Built-in quality in your teams", lanes: ["Practices we have", "Practices we lack", "First step"], rows: 2, color: COLORS.green }] },
@@ -628,7 +612,30 @@ const RAW_CLASSES: ClassSpec[] = [
       { title: "Enhancing the Portfolio", exercises: [WSJF_EXAMPLE, WSJF_EPIC_EXAMPLE, { kind: "link", title: "Portfolio Kanban, canvases and guardrails", body: "Portfolio Kanban with WIP limits, the Portfolio canvas, SWOT → TOWS → vision, epic hypothesis, Lean business case and budget guardrails are live in Trainyard.", href: "/portfolio" }] },
       { title: "Accelerating Business Agility", exercises: [{ kind: "stickies", title: "Measure and grow: where are we?", lanes: ["Strengths", "Growth areas", "Next three improvements"], rows: 2, color: COLORS.green }] },
       { title: "Get Certified and Start Training", exercises: [{ kind: "stickies", title: "Your first 90 days as an SPC", lanes: ["Month 1", "Month 2", "Month 3"], rows: 2 }] },
-    ],
+];
+
+const RAW_CLASSES: ClassSpec[] = [
+  {
+    id: "leading-safe",
+    name: "Leading SAFe",
+    short: "LS",
+    blurb: "Two days, chapter by chapter: business agility, the mindset and principles, team and technical agility, Agile Product Delivery with the PI Planning simulation, Lean Portfolio Management, leading the change. Each exercise on its own Class Studio board with its timing and steps.",
+    days: 2,
+    welcome: ["Quick agenda", "Icebreaker"],
+    // The course's exercises, listed (the board itself is built from `course`).
+    lessons: LEADING_SAFE_COURSE.map((l) => ({ title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),
+    course: LEADING_SAFE_COURSE,
+  },
+  {
+    id: "spc",
+    name: "Implementing SAFe (SPC)",
+    short: "SPC",
+    blurb: "Four days: the Leading SAFe chapters first (business agility, principles, team agility, Agile Product Delivery with the PI Planning simulation, LPM, leading the change), then reaching the tipping point, designing the implementation on the value stream identification workshop, launching an ART with the readiness checklist, coaching ART execution, enhancing the portfolio and accelerating business agility.",
+    days: 4,
+    welcome: ["Quick agenda", "Icebreaker"],
+    course: SPC_COURSE,
+    // Chapters with their slides in come from `course`; the others keep these canvas exercises until then.
+    lessons: SPC_COURSE.map((l, i) => (l.keep ? SPC_CANVAS[i]! : { title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),
   },
   {
     id: "aspc",
