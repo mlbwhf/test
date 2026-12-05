@@ -598,20 +598,9 @@ const CARS_SCENARIO: Exercise[] = [
 
 /** The Implementing SAFe chapters as canvas exercises, used for the chapters whose slides are not in yet. */
 const SPC_CANVAS: Lesson[] = [
-      { title: "Thriving in the Digital Age with Business Agility", exercises: [{ kind: "stickies", title: "What brought you here", lanes: ["What I want from the class", "A challenge I bring"], rows: 3 }] },
-      LEADING_SAFE_LESSONS[2],
-      { title: "Establishing Team and Technical Agility", exercises: [{ kind: "stickies", title: "Built-in quality in your teams", lanes: ["Practices we have", "Practices we lack", "First step"], rows: 2, color: COLORS.green }] },
-      { ...LEADING_SAFE_LESSONS[4], exercises: LEADING_SAFE_LESSONS[4].exercises.map((e) => (e.kind === "pi-planning" ? { ...e, teams: ["Team A · Vehicle control", "Team B · Mobile app", "Team C · Sensor management", "Team D · Test track"] } : e)) },
-      LEADING_SAFE_LESSONS[5],
-      { title: "Leading the Change", exercises: [{ kind: "stickies", title: "Who do we need? Guiding coalition", lanes: ["Sponsors", "Change agents", "Who might resist"], rows: 2 }] },
-      { title: "Getting Certified and Starting Training (SAFe for Teams)", exercises: [{ kind: "table", title: "Lesson links", columns: ["Lesson", "Resource"], rows: [["2", "Activity: experience a large batch size"], ["2", "Activity: experience a small batch size"], ["4", "Video: calculating WSJF"], ["4", "Video: the power of PI Planning"], ["7", "Video: SAFe certification benefits"], ["8", "Video: the 3-minute pitch"], ["10", "Video: PI Planning with distributed teams"], ["14", "Video: getting started as an SPC"]] }] },
-      { title: "Reaching the SAFe Tipping Point", exercises: [{ kind: "table", title: "Toward the tipping point", columns: ["Question", "Answer"], rows: [["Steps to create the burning platform or proactive case", ""], ["Impediments", ""], ["3–5 future SPCs to form a guiding coalition", ""]] }, { kind: "table", title: "The leader's call to action", columns: ["Part", "Your draft"], rows: [["Organisation leadership: what we need", ""], ["Business language: the issue", ""], ["Impacts", ""], ["Call to action", ""], ["End with an ask", ""]] }] },
-      { title: "Designing the Implementation", exercises: [{ kind: "slide", title: "Identify the value streams", body: "From an operational value stream (trigger, steps, value) to the systems behind it, the people who build them, the development value streams and the ARTs. Example: Old Age Security, a government benefit service for Canadian seniors, triggered by retirement; steps from 'learn about benefit' to 'terminate benefit'; systems: benefit marketing, application processing, benefit processing." }, { kind: "table", title: "Value stream canvas", columns: ["Field", "Answer"], rows: [["Name", ""], ["Type", ""], ["Description", ""], ["Customer(s)", ""], ["Triggers", ""], ["Value received by the enterprise", ""], ["Value received by the customer", ""]] }, { kind: "stickies", title: "Operational steps → systems → people → ARTs", lanes: ["Steps", "Systems", "People and locations", "Development value streams", "ARTs"], rows: 3, color: COLORS.blue }, { kind: "link", title: "Run it live", body: "The value stream identification workshop in Trainyard draws the chevrons, the systems under them, the people, the development value streams and the trains, and checks each train against 50–125 people.", href: "/value-streams" }] },
-      { title: "Launching an Agile Release Train", exercises: READINESS_CHECKLIST },
-      { title: "Coaching ART Execution", exercises: [{ kind: "zones", title: "Fishbone: why does the ART miss its PI objectives?", zones: ["People", "Process", "Tools", "Environment", "Measures"], color: COLORS.pink }, { kind: "stickies", title: "Coaching plan for the first PI", lanes: ["Before PI Planning", "During the PI", "At Inspect & Adapt"], rows: 2 }] },
-      { title: "Enhancing the Portfolio", exercises: [WSJF_EXAMPLE, WSJF_EPIC_EXAMPLE, { kind: "link", title: "Portfolio Kanban, canvases and guardrails", body: "Portfolio Kanban with WIP limits, the Portfolio canvas, SWOT → TOWS → vision, epic hypothesis, Lean business case and budget guardrails are live in Trainyard.", href: "/portfolio" }] },
-      { title: "Accelerating Business Agility", exercises: [{ kind: "stickies", title: "Measure and grow: where are we?", lanes: ["Strengths", "Growth areas", "Next three improvements"], rows: 2, color: COLORS.green }] },
-      { title: "Get Certified and Start Training", exercises: [{ kind: "stickies", title: "Your first 90 days as an SPC", lanes: ["Month 1", "Month 2", "Month 3"], rows: 2 }] },
+      { title: "Get Certified (Skipped)", exercises: [{ kind: "slide", title: "Lesson 7 is skipped", body: "Implementing SAFe moves straight from Leading the Change to Reaching the SAFe Tipping Point; certification is lesson 15." }] },
+      { title: "Large Solution Integration and Delivery", exercises: [{ kind: "slide", title: "Large Solution Integration and Delivery", body: "The activities for this lesson are added with its slides." }] },
+      { title: "Get Certified", exercises: [{ kind: "stickies", title: "Your first 90 days as an SPC", lanes: ["Month 1", "Month 2", "Month 3"], rows: 2 }] },
 ];
 
 const RAW_CLASSES: ClassSpec[] = [
@@ -630,7 +619,7 @@ const RAW_CLASSES: ClassSpec[] = [
     id: "spc",
     name: "Implementing SAFe (SPC)",
     short: "SPC",
-    blurb: "Four days: the Leading SAFe chapters first (business agility, principles, team agility, Agile Product Delivery with the PI Planning simulation, LPM, leading the change), then reaching the tipping point, designing the implementation on the value stream identification workshop, launching an ART with the readiness checklist, coaching ART execution, enhancing the portfolio and accelerating business agility.",
+    blurb: "Four days. Lessons 1 to 6 are Leading SAFe (adapting and thriving with SAFe, mindset, values and principles, team and technical agility, product development flow with the PI Planning simulation, Lean Portfolio Management, leading the change); lesson 7 is skipped. Then Implementing SAFe: reaching the tipping point, designing the implementation on the value stream identification workshop, launching an ART, coaching ART execution, large solution integration and delivery, enhancing the portfolio, accelerating business agility, and getting certified.",
     days: 4,
     welcome: ["Quick agenda", "Icebreaker"],
     course: SPC_COURSE,

@@ -398,15 +398,25 @@ const lesson14: ActivitySpec[] = [
 /** A chapter still drawn from the class's canvas exercises until its slides are in. */
 const later = (title: string) => ({ title, activities: [] as ActivitySpec[], keep: true });
 
+/** The official lesson titles of the Implementing SAFe course; lessons 1 to 6 are the Leading SAFe lessons. */
+const LEADING_TITLES = [
+  "Adapting and Thriving with SAFe",
+  "Building a Foundation with Mindset, Values, and Principles",
+  "Team and Technical Agility",
+  "Product Development Flow",
+  "Lean Portfolio Management",
+  "Leading the Change",
+];
+
 export const SPC_COURSE: { title: string; activities: ActivitySpec[]; keep?: boolean }[] = [
-  ...LEADING_SAFE_COURSE.slice(1),
-  later("Getting Certified and Starting Training (SAFe for Teams)"),
+  ...LEADING_SAFE_COURSE.slice(1).map((l, i) => ({ ...l, title: LEADING_TITLES[i] ?? l.title })),
+  later("Get Certified (Skipped)"),
   { title: "Reaching the SAFe Tipping Point", activities: lesson8 },
   { title: "Designing the Implementation", activities: lesson9 },
   { title: "Launching an Agile Release Train", activities: lesson10 },
   { title: "Coaching ART Execution", activities: lesson11 },
-  later("Enhancing the Portfolio"),
-  { title: "Accelerating Business Agility", activities: lesson13 },
-  { title: "Measure and Grow", activities: lesson14 },
-  later("Get Certified and Start Training"),
+  later("Large Solution Integration and Delivery"),
+  { title: "Enhancing the Portfolio", activities: lesson13 },
+  { title: "Accelerating Business Agility", activities: lesson14 },
+  later("Get Certified"),
 ];
