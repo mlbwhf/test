@@ -132,6 +132,7 @@ function toOrder(r: Row): Order {
     refundedMinor: num(r.refunded_minor),
     heldMinor: num(r.held_minor ?? 0), fundsStatus: (r.funds_status as Order["fundsStatus"]) ?? "none", ...(opt<Date>(r.released_at) ? { releasedAt: date(r.released_at) } : {}),
     ...(idem ? { idempotencyKey: idem } : {}),
+    ...(opt<Date>(r.terms_accepted_at) ? { termsAcceptedAt: date(r.terms_accepted_at) } : {}),
     createdAt: date(r.created_at),
     ...(paidAt ? { paidAt } : {}),
   };
@@ -236,9 +237,9 @@ class PgOrders implements OrderRepo {
   constructor(private readonly pool: Pool) {}
   async create(o: Order) {
     await this.pool.query(
-      `INSERT INTO orders (id, organization_id, event_id, ticket_type_id, quantity, buyer_email, attendees, currency, status, pricing, splits, payment_ref, transfer_refs, refunded_minor, idempotency_key, created_at, paid_at, payment_method, corporate_account_id, billing_address, held_minor, funds_status, released_at, settlement, charge_account_ref)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25)`,
-      [o.id, o.organizationId, o.eventId, o.ticketTypeId, o.quantity, o.buyerEmail, JSON.stringify(o.attendees), o.currency, o.status, JSON.stringify(o.pricing), JSON.stringify(o.splits), o.paymentRef ?? null, JSON.stringify(o.transferRefs), o.refundedMinor, o.idempotencyKey ?? null, o.createdAt, o.paidAt ?? null, o.paymentMethod, o.corporateAccountId ?? null, o.billingAddress ? JSON.stringify(o.billingAddress) : null, o.heldMinor, o.fundsStatus, o.releasedAt ?? null, o.settlement ?? null, o.chargeAccountRef ?? null],
+      `INSERT INTO orders (id, organization_id, event_id, ticket_type_id, quantity, buyer_email, attendees, currency, status, pricing, splits, payment_ref, transfer_refs, refunded_minor, idempotency_key, created_at, paid_at, payment_method, corporate_account_id, billing_address, held_minor, funds_status, released_at, settlement, charge_account_ref, terms_accepted_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26)`,
+      [o.id, o.organizationId, o.eventId, o.ticketTypeId, o.quantity, o.buyerEmail, JSON.stringify(o.attendees), o.currency, o.status, JSON.stringify(o.pricing), JSON.stringify(o.splits), o.paymentRef ?? null, JSON.stringify(o.transferRefs), o.refundedMinor, o.idempotencyKey ?? null, o.createdAt, o.paidAt ?? null, o.paymentMethod, o.corporateAccountId ?? null, o.billingAddress ? JSON.stringify(o.billingAddress) : null, o.heldMinor, o.fundsStatus, o.releasedAt ?? null, o.settlement ?? null, o.chargeAccountRef ?? null, o.termsAcceptedAt ?? null],
     );
   }
   async update(o: Order) {

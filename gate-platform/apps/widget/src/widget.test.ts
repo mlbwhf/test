@@ -85,9 +85,12 @@ function buttonByText(root: ParentNode, pattern: RegExp): HTMLButtonElement {
   if (!btn) throw new Error(`no button matching ${pattern}`);
   return btn;
 }
-function submitForm(root: ParentNode): void {
+/** Submits the checkout form; ticks the 18-or-older and terms box first unless told not to. */
+function submitForm(root: ParentNode, agree = true): void {
   const form = root.querySelector("form.gw-form");
   if (!form) throw new Error("no checkout form");
+  const box = form.querySelector<HTMLInputElement>(".gw-agree input");
+  if (box && agree) box.checked = true;
   form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
 }
 async function openCheckout(host: HTMLElement, ticketIndex: number, buyer: string): Promise<void> {
@@ -275,7 +278,7 @@ describe("checkout", () => {
     expect(real).toHaveLength(1);
     expect(real[0]!.body).toEqual({
       ticketTypeId: "tt_free", quantity: 1, currency: "CAD", buyerEmail: "lead@example.com",
-      attendees: [{ email: "lead@example.com" }], dryRun: false,
+      attendees: [{ email: "lead@example.com" }], dryRun: false, termsAccepted: true,
     });
     expect(real[0]!.key).toMatch(UUID_RE);
     const panel = text(host.querySelector(".gw-success"));
@@ -439,6 +442,30 @@ describe("errors", () => {
     expect(host.querySelector("form.gw-form")).toBeTruthy();
   });
 
+  it("asks for the 18-or-older and terms tick before placing the order, then records it", async () => {
+    const real: OrderRequest[] = [];
+    stubFetch((url, init, json) => {
+      if (courseRoute(url, init, json)) return { body: course };
+      if (json?.dryRun) return { status: 201, body: orderResponse(json) };
+      if (json) {
+        real.push(json);
+        return { status: 201, body: orderResponse(json) };
+      }
+      return undefined;
+    });
+    const widget = mount(host, { api: API, org: "org_1", course: "leading-safe" });
+    await widget.ready;
+    await openCheckout(host, 0, "buyer@example.com");
+    expect(text(host.querySelector(".gw-agree"))).toContain("I'm 18 or older and I agree to EnrollClass's terms and privacy policy.");
+    expect(Array.from(host.querySelectorAll<HTMLAnchorElement>(".gw-agree a")).map((a) => a.href)).toEqual(["https://enrollclass.com/terms", "https://enrollclass.com/privacy"]);
+    submitForm(host, false);
+    await vi.waitFor(() => expect(text(host.querySelector(".gw-errors"))).toContain("Tick the box"));
+    expect(real).toHaveLength(0);
+    submitForm(host);
+    await vi.waitFor(() => expect(real).toHaveLength(1));
+    expect(real[0]).toMatchObject({ termsAccepted: true });
+  });
+
   it("renders a generic message for non-JSON error bodies", async () => {
     stubFetch(() => ({ status: 503, body: undefined }));
     vi.mocked(fetch).mockImplementationOnce(async () => ({ ok: false, status: 503, json: async () => { throw new Error("not json"); } }) as unknown as Response);
@@ -558,7 +585,7 @@ describe("waitlist", () => {
     expect(real).toHaveLength(1);
     expect(real[0]).toEqual({
       ticketTypeId: "tt_3", quantity: 1, currency: "CAD", buyerEmail: "claim@example.com",
-      attendees: [{ email: "claim@example.com" }], dryRun: false, waitlistEntryId: "wl_1",
+      attendees: [{ email: "claim@example.com" }], dryRun: false, waitlistEntryId: "wl_1", termsAccepted: true,
     });
   });
 

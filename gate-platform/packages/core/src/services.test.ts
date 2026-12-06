@@ -121,6 +121,16 @@ describe("checkout -> payment -> ledger", () => {
   });
 });
 
+describe("terms acceptance", () => {
+  it("keeps when the buyer ticked the 18-or-older and terms box; orders without the tick have none", async () => {
+    const { org, ticket } = await setup();
+    const { order: ticked } = await core.createOrder(org.id, { ticketTypeId: ticket.id, quantity: 1, buyerEmail: "a@b.co", termsAccepted: true });
+    expect((await core.getOrder(org.id, ticked.id)).termsAcceptedAt).toEqual(ticked.createdAt);
+    const { order: plain } = await core.createOrder(org.id, { ticketTypeId: ticket.id, quantity: 1, buyerEmail: "a@b.co" });
+    expect((await core.getOrder(org.id, plain.id)).termsAcceptedAt).toBeUndefined();
+  });
+});
+
 describe("refunds", () => {
   it("partial refund reverses pro rata and keeps the ledger balanced", async () => {
     const { org, ticket, venueId } = await setup({ venueBps: 2_000 });

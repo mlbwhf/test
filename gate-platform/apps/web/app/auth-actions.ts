@@ -27,6 +27,7 @@ export async function createOrganizationAction(_prev: ActionState, data: FormDat
   const currency = f(data, "currency").toUpperCase();
   if (!/^[A-Z]{2}$/.test(country)) return fail("Choose a country.");
   if (!/^[A-Z]{3}$/.test(currency)) return fail("Choose a currency.");
+  if (f(data, "agree") !== "1") return fail("Tick the box to confirm you're 18 or older and agree to the terms.");
   const r = await api.createOrganization({ kind, ...(name ? { name } : {}), country, currency });
   if (!r.ok) return fail(describeFailure(r.error));
   // Continue where sign-up was headed (e.g. /badges from enrollclass.com/badges); otherwise the dashboard.

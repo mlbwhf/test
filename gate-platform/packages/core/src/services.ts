@@ -1103,6 +1103,8 @@ export class Core {
       source?: "marketplace" | undefined;
       /** The flexible-ticket upgrade, when the organizer offers it. */
       flexible?: boolean | undefined;
+      /** The buyer ticked the 18-or-older and terms box. */
+      termsAccepted?: boolean | undefined;
     },
   ): Promise<{ order: Order; clientSecret: string | null; created: boolean }> {
     const org = await this.getOrganization(organizationId);
@@ -1160,6 +1162,7 @@ export class Core {
       heldMinor: 0,
       fundsStatus: "none",
       ...(input.idempotencyKey ? { idempotencyKey: input.idempotencyKey } : {}),
+      ...(input.termsAccepted ? { termsAcceptedAt: this.clock.now() } : {}),
       createdAt: this.clock.now(),
     };
 
@@ -1711,6 +1714,7 @@ export class Core {
       dryRun?: boolean | undefined;
       /** Asked for by a learner at checkout (released if unpaid when due). */
       selfService?: boolean | undefined;
+      termsAccepted?: boolean | undefined;
     },
   ): Promise<{ order: Order; invoice: Invoice; created: boolean }> {
     const org = await this.getOrganization(organizationId);
@@ -1747,7 +1751,7 @@ export class Core {
       id: this.ids.next("ord"), organizationId, eventId: event.id, ticketTypeId: ticketType.id, quantity: input.quantity,
       buyerEmail: account.billingEmail, attendees, currency, status: "pending", paymentMethod: "invoice", corporateAccountId: account.id,
       billingAddress: account.address, pricing, splits, transferRefs: {}, refundedMinor: 0, heldMinor: 0, fundsStatus: "none",
-      ...(input.idempotencyKey ? { idempotencyKey: input.idempotencyKey } : {}), createdAt: now,
+      ...(input.idempotencyKey ? { idempotencyKey: input.idempotencyKey } : {}), ...(input.termsAccepted ? { termsAcceptedAt: now } : {}), createdAt: now,
     };
     const invoiceId = this.ids.next("inv");
     const invoice: Invoice = {
@@ -1786,7 +1790,7 @@ export class Core {
    */
   async requestCheckoutInvoice(
     organizationId: string,
-    input: { ticketTypeId: string; quantity: number; attendees: Attendee[]; company: string; billingEmail: string; poNumber?: string | undefined; country?: string | undefined; idempotencyKey?: string | undefined },
+    input: { ticketTypeId: string; quantity: number; attendees: Attendee[]; company: string; billingEmail: string; poNumber?: string | undefined; country?: string | undefined; idempotencyKey?: string | undefined; termsAccepted?: boolean | undefined },
   ): Promise<{ order: Order; invoice: Invoice; created: boolean }> {
     const org = await this.getOrganization(organizationId);
     if (org.checkoutInvoices === false) throw new DomainError("INVALID_STATE", `${org.name} takes card payment only`, "pay by card instead");
@@ -1812,6 +1816,7 @@ export class Core {
       ...(input.poNumber?.trim() ? { poNumber: input.poNumber.trim().slice(0, 60) } : {}),
       currency: event.currency, dueDays, selfService: true,
       ...(input.idempotencyKey ? { idempotencyKey: input.idempotencyKey } : {}),
+      ...(input.termsAccepted ? { termsAccepted: true } : {}),
     });
   }
 

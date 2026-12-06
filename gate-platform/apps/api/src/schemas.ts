@@ -175,7 +175,7 @@ export const OrderSchema = z.object({
   id: z.string(), organizationId: z.string(), eventId: z.string(), ticketTypeId: z.string(), quantity: z.number().int(), buyerEmail: z.string(),
   attendees: z.array(AttendeeSchema), currency: Currency, status: z.enum(["pending", "paid", "refunded", "partially_refunded", "failed", "cancelled"]), paymentMethod: z.enum(["card", "invoice"]), corporateAccountId: z.string().nullable(), billingAddress: BillingAddressSchema.nullable(), pricing: PricingSchema,
   splits: z.object({ organizerMinor: Minor, lines: z.array(z.object({ partyId: z.string(), amountMinor: Minor, label: z.string().optional() })) }),
-  paymentRef: z.string().nullable(), transferRefs: z.record(z.string(), z.string()), refundedMinor: Minor, heldMinor: Minor, fundsStatus: z.enum(["none", "held", "released"]), releasedAt: z.string().nullable(), createdAt: z.string(), paidAt: z.string().nullable(),
+  paymentRef: z.string().nullable(), transferRefs: z.record(z.string(), z.string()), refundedMinor: Minor, heldMinor: Minor, fundsStatus: z.enum(["none", "held", "released"]), releasedAt: z.string().nullable(), termsAcceptedAt: z.string().nullable(), createdAt: z.string(), paidAt: z.string().nullable(),
   /** "direct": paid to the organizer's own Stripe account (chargeAccountRef); null: collected by EnrollClass. */
   settlement: z.enum(["direct"]).nullable(), chargeAccountRef: z.string().nullable(),
 });
@@ -187,6 +187,8 @@ export const CreateOrderBody = z.object({
   flexible: z.boolean().optional(),
   /** Cloudflare Turnstile token from the checkout form; see turnstile.ts for when it is required. */
   turnstileToken: z.string().max(4096).optional(),
+  /** The buyer ticked "I'm 18 or older and agree to the terms"; the time is kept on the order. */
+  termsAccepted: z.boolean().optional(),
 });
 export const RefundSchema = z.object({ id: z.string(), orderId: z.string(), organizationId: z.string(), amountMinor: Minor, reason: z.string(), status: z.enum(["pending", "succeeded", "failed"]), paymentRefundRef: z.string().nullable(), createdAt: z.string() });
 export const CreateRefundBody = z.object({ orderId: z.string(), amountMinor: z.number().int().min(1).optional(), reason: z.string().min(1) });
@@ -216,7 +218,7 @@ export const toTransfer = (t: SeatTransfer) => ({ id: t.id, fromSeatId: t.fromSe
 export const toWaitlist = (e: WaitlistEntry) => ({ id: e.id, eventId: e.eventId, ticketTypeId: e.ticketTypeId, email: e.email, name: e.name ?? null, quantity: e.quantity, status: e.status, createdAt: e.createdAt.toISOString(), offeredAt: e.offeredAt?.toISOString() ?? null, offerExpiresAt: e.offerExpiresAt?.toISOString() ?? null });
 export const parseSessions = (sessions: Array<{ startsAt: string; endsAt: string; title?: string | undefined }> | undefined) =>
   sessions?.map((s) => ({ startsAt: new Date(s.startsAt), endsAt: new Date(s.endsAt), ...(s.title ? { title: s.title } : {}) }));
-export const toOrder = (o: Order) => ({ ...o, settlement: o.settlement ?? null, chargeAccountRef: o.chargeAccountRef ?? null, paymentRef: o.paymentRef ?? null, corporateAccountId: o.corporateAccountId ?? null, billingAddress: o.billingAddress ?? null, releasedAt: o.releasedAt?.toISOString() ?? null, createdAt: o.createdAt.toISOString(), paidAt: o.paidAt?.toISOString() ?? null });
+export const toOrder = (o: Order) => ({ ...o, settlement: o.settlement ?? null, chargeAccountRef: o.chargeAccountRef ?? null, paymentRef: o.paymentRef ?? null, corporateAccountId: o.corporateAccountId ?? null, billingAddress: o.billingAddress ?? null, releasedAt: o.releasedAt?.toISOString() ?? null, termsAcceptedAt: o.termsAcceptedAt?.toISOString() ?? null, createdAt: o.createdAt.toISOString(), paidAt: o.paidAt?.toISOString() ?? null });
 export const toCorporateAccount = (a: CorporateAccount) => ({ ...a, createdAt: a.createdAt.toISOString() });
 export const toInvoice = (i: Invoice) => ({ ...i, corporateAccountId: i.corporateAccountId ?? null, poNumber: i.poNumber ?? null, issuedAt: i.issuedAt.toISOString(), dueAt: i.dueAt.toISOString(), createdAt: i.createdAt.toISOString(), payments: i.payments.map((p) => ({ ...p, reference: p.reference ?? null, receivedAt: p.receivedAt.toISOString() })), cardPaymentRef: undefined });
 export const toRefund = (r: Refund) => ({ ...r, paymentRefundRef: r.paymentRefundRef ?? null, createdAt: r.createdAt.toISOString() });

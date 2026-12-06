@@ -76,6 +76,12 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
             </select>
           </label>
         </div>
+        <label className="check-row">
+          <input type="checkbox" name="agree" value="1" required />
+          <span>
+            I&apos;m 18 or older and I agree to the <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.
+          </span>
+        </label>
         <p className="hint">Next you'll connect Stripe to receive payouts, then publish your first cohort.</p>
       </ActionForm>
       {another && (

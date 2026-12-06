@@ -456,6 +456,8 @@ export interface Order {
   fundsStatus: "none" | "held" | "released";
   releasedAt?: Date;
   idempotencyKey?: string;
+  /** When the buyer ticked "18 or older and agree to the terms" at checkout. */
+  termsAcceptedAt?: Date;
   createdAt: Date;
   paidAt?: Date;
 }

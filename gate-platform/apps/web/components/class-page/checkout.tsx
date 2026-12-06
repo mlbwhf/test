@@ -55,6 +55,7 @@ type StripeLike = {
 type StripeFactory = (pk: string, o?: { stripeAccount?: string }) => StripeLike;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const AGREE_FIRST = "Tick the box to confirm you're 18 or older and agree to the terms.";
 const COUNTRIES: [string, string][] = [
   ["US", "United States"], ["CA", "Canada"], ["GB", "United Kingdom"], ["IE", "Ireland"], ["AU", "Australia"], ["NZ", "New Zealand"],
   ["DE", "Germany"], ["FR", "France"], ["NL", "Netherlands"], ["BE", "Belgium"], ["ES", "Spain"], ["IT", "Italy"], ["CH", "Switzerland"],
@@ -122,6 +123,7 @@ export function Checkout(p: Props) {
   const [pricing, setPricing] = useState<Pricing | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const [placed, setPlaced] = useState<{ orderId: string; buyerEmail: string; clientSecret: string | null; stripeAccount: string | null; paymentRef: string | null } | null>(null);
   const [payReady, setPayReady] = useState(false);
   const [challenge, setChallenge] = useState("");
@@ -225,7 +227,7 @@ export function Checkout(p: Props) {
     const r = await call<{ order: { id: string; status: string; paymentRef: string | null }; clientSecret: string | null; stripeAccount: string | null }>(`${p.api}/public/v1/organizations/${encodeURIComponent(p.orgId)}/orders`, {
       method: "POST",
       headers: { "idempotency-key": idem.current },
-      body: JSON.stringify({ ticketTypeId: ticket!.id, quantity: n, currency: p.currency, buyerEmail: buyer, attendees: attendees(), ...(flexible ? { flexible: true } : {}), ...(fromFinder ? { source: "marketplace" } : {}), ...(challenge ? { turnstileToken: challenge } : {}) }),
+      body: JSON.stringify({ ticketTypeId: ticket!.id, quantity: n, currency: p.currency, buyerEmail: buyer, attendees: attendees(), ...(flexible ? { flexible: true } : {}), ...(fromFinder ? { source: "marketplace" } : {}), termsAccepted: true, ...(challenge ? { turnstileToken: challenge } : {}) }),
     });
     freshChallenge();
     if (!r.ok) {
@@ -246,6 +248,7 @@ export function Checkout(p: Props) {
   const payNow = async () => {
     setError(null);
     if (!attendeesOk()) return;
+    if (!agreed) return setError({ message: AGREE_FIRST });
     setBusy(true);
     try {
       const sx = stripeRef.current;
@@ -276,6 +279,7 @@ export function Checkout(p: Props) {
   const requestInvoice = async () => {
     setError(null);
     if (!attendeesOk()) return;
+    if (!agreed) return setError({ message: AGREE_FIRST });
     if (inv.company.trim().length < 2) return setError({ message: "Enter the company's legal name." });
     if (!EMAIL_RE.test(inv.ap.trim())) return setError({ message: "Enter the accounts payable email the invoice goes to." });
     if (p.turnstileSiteKey && !challenge) return setError({ message: "Please wait for the browser check to finish, then try again." });
@@ -284,7 +288,7 @@ export function Checkout(p: Props) {
     const r = await call<{ orderId: string; buyerEmail: string }>(`${p.api}/public/v1/organizations/${encodeURIComponent(p.orgId)}/invoice-requests`, {
       method: "POST",
       headers: { "idempotency-key": idem.current },
-      body: JSON.stringify({ ticketTypeId: ticket!.id, quantity: n, attendees: attendees(), company: inv.company.trim(), billingEmail: inv.ap.trim(), ...(inv.po.trim() ? { poNumber: inv.po.trim() } : {}), country: inv.country, ...(challenge ? { turnstileToken: challenge } : {}) }),
+      body: JSON.stringify({ ticketTypeId: ticket!.id, quantity: n, attendees: attendees(), company: inv.company.trim(), billingEmail: inv.ap.trim(), ...(inv.po.trim() ? { poNumber: inv.po.trim() } : {}), country: inv.country, termsAccepted: true, ...(challenge ? { turnstileToken: challenge } : {}) }),
     });
     setBusy(false);
     freshChallenge();
@@ -482,6 +486,15 @@ export function Checkout(p: Props) {
               {p.turnstileSiteKey && !placed && <div ref={challengeBox} />}
             </section>
 
+          <label className="rx-flex-opt rx-agree">
+            <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+            <span>
+              I&apos;m 18 or older and I agree to EnrollClass&apos;s{" "}
+              <a href="/terms" target="_blank" rel="noopener">terms</a>{" "}and{" "}
+              <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.
+            </span>
+          </label>
+
           {error && (
             <p className="rx-error" role="alert">
               {error.message}
@@ -501,17 +514,6 @@ export function Checkout(p: Props) {
               </button>
             )}
           </div>
-          <p className="rx-legal">
-            By registering you confirm you are 18 or older and agree to EnrollClass&apos;s{" "}
-            <a href="/terms" target="_blank" rel="noopener">
-              terms
-            </a>{" "}
-            and{" "}
-            <a href="/privacy" target="_blank" rel="noopener">
-              privacy policy
-            </a>
-            .
-          </p>
         </div>
 
         <aside className="rx-summary" aria-label="Order summary">

@@ -201,9 +201,9 @@ let seq = 0;
 
 
 /** Who the buyer deals with and under which terms, said next to the button. */
+const legalLink = (path: string, text: string) => h("a", { href: `https://enrollclass.com/${path}`, target: "_blank", rel: "noopener" }, text);
 function legalLine(lead: string): HTMLElement {
-  const link = (href: string, text: string) => h("a", { href, target: "_blank", rel: "noopener" }, text);
-  return h("p", { class: "gw-legal" }, `${lead} you confirm you are 18 or older and agree to EnrollClass's `, link("https://enrollclass.com/terms", "terms"), " and ", link("https://enrollclass.com/privacy", "privacy policy"), ".");
+  return h("p", { class: "gw-legal" }, `${lead} you confirm you are 18 or older and agree to EnrollClass's `, legalLink("terms", "terms"), " and ", legalLink("privacy", "privacy policy"), ".");
 }
 export class Widget {
   /** Resolves once the schedule (or its error state) has rendered. */
@@ -540,6 +540,11 @@ export class Widget {
         })()
       : null;
 
+    // One tick covers both: the buyer is an adult and accepts the terms.
+    const agreeBox = h("input", { type: "checkbox", id: uid("agree") });
+    const agreeLabel = h("label", { class: "gw-check gw-agree", for: agreeBox.id }, agreeBox,
+      h("span", {}, "I'm 18 or older and I agree to EnrollClass's ", legalLink("terms", "terms"), " and ", legalLink("privacy", "privacy policy"), "."));
+
     const renderSummary = (p: Pricing, cur: string): void => {
       if (p.totalMinor === 0) {
         summary.replaceChildren(row(`Free seat × ${p.quantity}`, "No payment needed"), row("Total", "Free", true));
@@ -595,10 +600,16 @@ export class Widget {
         errors.append(h("div", { class: "gw-error", role: "alert" }, `Enter a valid email address for attendee ${bad + 1}.`));
         return;
       }
+      if (!agreeBox.checked) {
+        errors.append(h("div", { class: "gw-error", role: "alert" }, "Tick the box to confirm you're 18 or older and agree to the terms."));
+        agreeBox.focus();
+        return;
+      }
       submitButton.disabled = true;
       this.setStatus("Creating your order…");
       try {
         const body = this.orderBody(tt, currency, quantity, buyerEmail, drafts, false, flexible);
+        body.termsAccepted = true;
         if (challengeToken) body.turnstileToken = challengeToken;
         const res = await this.api.createOrder(body, idempotencyKey);
         await this.afterOrder(res, { cohort, ticket: tt, quantity, buyerEmail, attendees: toAttendees(drafts) });
@@ -621,10 +632,10 @@ export class Widget {
       attendeesBox,
       ...(flexibleBox ? [flexibleBox] : []),
       summary,
+      agreeLabel,
       errors,
       ...(challengeBox ? [challengeBox] : []),
       submitButton,
-      legalLine("By registering"),
     );
 
     this.setStatus("");

@@ -14,7 +14,7 @@ describe.skipIf(!url)("Postgres integration", () => {
     pool = createPool(url!);
     await pool.query(`DROP SCHEMA public CASCADE; CREATE SCHEMA public;`);
     const ran = await migrate(pool);
-    expect(ran).toEqual(["0001_init.sql", "0002_training.sql", "0003_corporate.sql", "0004_selfservice.sql", "0005_delivery.sql", "0006_release.sql", "0007_cheque_payouts.sql", "0008_pricing.sql", "0009_course_images.sql", "0010_checkin.sql", "0011_identity.sql", "0012_payments_status.sql", "0013_instructor_access.sql", "0014_badges_certificates.sql", "0015_integrations.sql", "0016_payment_modes.sql", "0017_certificate_badges.sql", "0018_marketplace_flexible.sql", "0019_invoice_reminders.sql", "0020_categories_promotions.sql", "0021_organization_logos.sql", "0022_course_language.sql", "0023_class_page.sql", "0024_organizer_profiles.sql", "0025_organization_sales.sql", "0026_badge_awards.sql", "0027_email_change.sql", "0028_email_opt_outs.sql"]);
+    expect(ran).toEqual(["0001_init.sql", "0002_training.sql", "0003_corporate.sql", "0004_selfservice.sql", "0005_delivery.sql", "0006_release.sql", "0007_cheque_payouts.sql", "0008_pricing.sql", "0009_course_images.sql", "0010_checkin.sql", "0011_identity.sql", "0012_payments_status.sql", "0013_instructor_access.sql", "0014_badges_certificates.sql", "0015_integrations.sql", "0016_payment_modes.sql", "0017_certificate_badges.sql", "0018_marketplace_flexible.sql", "0019_invoice_reminders.sql", "0020_categories_promotions.sql", "0021_organization_logos.sql", "0022_course_language.sql", "0023_class_page.sql", "0024_organizer_profiles.sql", "0025_organization_sales.sql", "0026_badge_awards.sql", "0027_email_change.sql", "0028_email_opt_outs.sql", "0029_order_terms.sql"]);
     expect(await migrate(pool)).toEqual([]);
   });
   afterAll(async () => { await pool?.end(); });
@@ -97,7 +97,8 @@ describe.skipIf(!url)("Postgres integration", () => {
     expect(stored.directStatus!.checkedAt).toBeInstanceOf(Date);
     const event = await core.createEvent(org.id, { name: "Direct class", startsAt: new Date("2026-12-01T10:00:00Z") });
     const tt = await core.createTicketType(org.id, event.id, { name: "Seat", priceMinor: 100_000, quantity: 5 });
-    const { order } = await core.createOrder(org.id, { ticketTypeId: tt.id, quantity: 1, buyerEmail: "d@test.io" });
+    const { order } = await core.createOrder(org.id, { ticketTypeId: tt.id, quantity: 1, buyerEmail: "d@test.io", termsAccepted: true });
+    expect((await core.getOrder(org.id, order.id)).termsAcceptedAt).toBeInstanceOf(Date);
     await core.handlePaymentEvent(payments.succeed(order.paymentRef!, order.pricing.totalMinor, "USD"));
     const paid = await core.getOrder(org.id, order.id);
     expect(paid).toMatchObject({ status: "paid", settlement: "direct", chargeAccountRef: `acct_fake_direct_${org.id}`, fundsStatus: "released", heldMinor: 0 });

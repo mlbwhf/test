@@ -30,6 +30,8 @@ export interface OrderRequest {
   source?: "marketplace";
   /** The flexible-ticket upgrade. */
   flexible?: boolean;
+  /** The buyer ticked the 18-or-older and terms box. */
+  termsAccepted?: boolean;
   /** Cloudflare Turnstile token, when the host page runs the browser check. */
   turnstileToken?: string;
 }

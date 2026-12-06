@@ -426,7 +426,7 @@ ${v.cohort ? `<p style="font-size:16px;color:#64748b;margin:0">${esc(v.cohort.na
         body: z.object({
           ticketTypeId: z.string(), quantity: z.number().int().min(1).max(20), attendees: z.array(S.AttendeeSchema).min(1).max(20),
           company: z.string().min(2).max(200), billingEmail: z.string().email(), poNumber: z.string().max(60).optional(), country: z.string().length(2).optional(),
-          turnstileToken: z.string().max(4096).optional(),
+          turnstileToken: z.string().max(4096).optional(), termsAccepted: z.boolean().optional(),
         }),
         response: { 201: CheckoutInvoiceCreated, 200: CheckoutInvoiceCreated, 409: S.ErrorSchema },
       },
