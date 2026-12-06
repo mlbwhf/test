@@ -24,7 +24,7 @@ export default function TermsPage() {
       <Prose>
         <h2>1. Who can use Trainyard</h2>
         <p>
-          You must be at least 16 and able to enter a contract; Trainyard is not for children, and sign-up asks you to confirm your age. If we learn that an account belongs to someone under 16, we close it and delete its information. If you sign up for a company or another organisation, you confirm you may bind it to these terms, and &quot;you&quot; means that organisation. The person who creates a workspace (the owner) is responsible for who they invite and how the workspace is used.
+          To create an account or a workspace, or to pay for a plan, you must be 18 or older and able to enter a contract; sign-up asks you to confirm this. People a trainer or workspace owner adds to a class or workspace must be at least 16, and the person who adds them is responsible for that. Trainyard is not for children: if we learn that someone under 16 is using it, we remove them and delete their information. If you sign up for a company or another organisation, you confirm you may bind it to these terms, and &quot;you&quot; means that organisation. The person who creates a workspace (the owner) is responsible for who they invite and how the workspace is used.
         </p>
 
         <h2>2. Your account</h2>

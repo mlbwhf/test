@@ -93,7 +93,7 @@ export default function PrivacyPage() {
         </p>
 
         <h2>Children</h2>
-        <p>Trainyard is a professional tool for teams and trainers. It is not meant for children under 16: sign-up asks people to confirm they are 16 or older, and we don&apos;t knowingly collect information from children. If you believe a child has given us personal information, write to <a href={`mailto:${email}`}>{email}</a> and we will delete it.</p>
+        <p>Trainyard is a professional tool for teams and trainers. Account holders must be 18 or older, and sign-up asks people to confirm it. Students and members added by a trainer or workspace owner must be at least 16. We don&apos;t knowingly collect information from children under 16. If you believe a child has given us personal information, write to <a href={`mailto:${email}`}>{email}</a> and we will delete it.</p>
 
         <h2>Emails we send</h2>
         <p>We send only service emails: sign-up codes, invitations, class links, billing and trial notices, and records of your classes. We don&apos;t send marketing from the product. Each email says who sent it, why you received it and how to reach us; if you were invited and don&apos;t want further invitations, reply and we will stop them.</p>

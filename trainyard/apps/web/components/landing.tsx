@@ -863,7 +863,7 @@ function SignupForm({ plan, setPlan, audience, yearly }: { plan: PlanId; setPlan
         </label>
         <label className="ly-check">
           <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} required />
-          <span>I am 16 or older and agree to the <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</span>
+          <span>I am 18 or older and agree to the <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</span>
         </label>
         {err ? <div className="err" role="alert">{err}</div> : null}
         <button type="submit" className="submit" disabled={busy}>
