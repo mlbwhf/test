@@ -772,16 +772,16 @@ describe("website sign-ups", () => {
       return new Response("{}", { status: 200 });
     }) as unknown as NonNullable<AppOptions["importFetch"]>;
     const { call, app } = await setup({ importFetch: fake, signupWebhook: "https://hooks.example/signup" } as Omit<AppOptions, "store">);
-    const first = await call("POST", "/v1/signups", { name: "Ada", email: "Ada@Example.io", plan: "trainer", audience: "trainer", source: "/" });
+    const first = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "Ada@Example.io", plan: "trainer", audience: "trainer", source: "/" });
     expect(first.status).toBe(201);
     expect(first.body.signup).toMatchObject({ email: "ada@example.io", plan: "trainer", status: "new" });
     expect(first.body.signup.audience).toBeUndefined();
-    const again = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "academy", seats: 6 });
+    const again = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "academy", seats: 6 });
     expect(again.status).toBe(200);
     expect(again.body.repeated).toBe(true);
     // Bots fill the hidden field; they get a quiet 202 and nothing is stored.
-    expect((await call("POST", "/v1/signups", { name: "x", email: "bot@bot.io", plan: "trainer", website: "http://spam" })).status).toBe(202);
-    expect((await call("POST", "/v1/signups", { name: "x", email: "nobody@example.com", plan: "trainer" })).body.error.code).toBe("BAD_EMAIL");
+    expect((await call("POST", "/v1/signups", { ageConfirmed: true, name: "x", email: "bot@bot.io", plan: "trainer", website: "http://spam" })).status).toBe(202);
+    expect((await call("POST", "/v1/signups", { ageConfirmed: true, name: "x", email: "nobody@example.com", plan: "trainer" })).body.error.code).toBe("BAD_EMAIL");
     await new Promise((r) => setTimeout(r, 10));
     expect(posted).toHaveLength(1);
     expect(JSON.parse(posted[0]!.body).signup.email).toBe("ada@example.io");
@@ -942,7 +942,7 @@ describe("billing", () => {
   it("reports billing off and refuses checkout without Stripe", async () => {
     const { call } = await setup();
     expect((await call("GET", "/v1/billing/config")).body).toMatchObject({ enabled: false });
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "trainer" });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "trainer" });
     const c = await call("POST", "/v1/billing/checkout", { signupId: s.body.signup.id, interval: "monthly", quantity: 1 });
     expect(c.status).toBe(409);
     expect(c.body.error.code).toBe("BILLING_OFF");
@@ -954,7 +954,7 @@ describe("billing", () => {
     const admin = await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
     expect(admin.status).toBe(201);
     expect((await call("GET", "/v1/boards")).status).toBe(401);
-    expect((await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "trainer" })).status).toBe(201);
+    expect((await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "trainer" })).status).toBe(201);
     expect((await call("GET", "/v1/billing/config")).status).toBe(200);
     expect((await call("POST", "/v1/billing/claim", { sessionId: "cs_none" })).status).toBe(404);
     expect((await call("POST", "/v1/webhooks/jira?token=nope")).status).toBe(401);
@@ -986,7 +986,7 @@ describe("billing", () => {
     }) as unknown as typeof fetch;
     const { call, store, app } = await setup({ billing: { secretKey: "sk_test", publishableKey: "pk_test", webhookSecret: "whsec_test", prices: { "trainer-monthly": "price_tm" }, webUrl: "https://agileagilist.com", portalConfiguration: "bpc_trainyard", fetch: fakeFetch } });
     expect((await call("GET", "/v1/billing/config")).body).toMatchObject({ enabled: true, inPage: true, publishableKey: "pk_test" });
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "trainer", seats: 2 });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "trainer", seats: 2 });
     const sub = await call("POST", "/v1/billing/subscribe", { signupId: s.body.signup.id, interval: "monthly", quantity: 2 });
     expect(sub.status).toBe(200);
     expect(sub.body).toMatchObject({ clientSecret: "pi_1_secret_x", mode: "payment", amountDue: 3800, currency: "usd", subscriptionId: "sub_1" });
@@ -1057,9 +1057,9 @@ describe("billing", () => {
     }) as unknown as typeof fetch;
     const { call, store, app } = await setup({ billing: { secretKey: "sk_test", webhookSecret: "whsec_test", prices: { "trainer-monthly": "price_tm", "academy-yearly": "price_ay" }, webUrl: "https://agileagilist.com/", fetch: fakeFetch } });
     expect((await call("GET", "/v1/billing/config")).body).toMatchObject({ enabled: true, plans: { "trainer-monthly": true, "academy-yearly": true } });
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "trainer", seats: 2 });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "trainer", seats: 2 });
     // Practice is free; a missing price is a configuration error, not a 500.
-    const free = await call("POST", "/v1/signups", { name: "Bo", email: "bo@example.io", plan: "practice" });
+    const free = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Bo", email: "bo@example.io", plan: "practice" });
     expect((await call("POST", "/v1/billing/checkout", { signupId: free.body.signup.id })).body.error.code).toBe("FREE_PLAN");
     expect((await call("POST", "/v1/billing/checkout", { signupId: s.body.signup.id, interval: "yearly" })).body.error.code).toBe("NO_PRICE");
     const c = await call("POST", "/v1/billing/checkout", { signupId: s.body.signup.id, interval: "monthly", quantity: 2 });
@@ -1102,11 +1102,11 @@ describe("workspaces", () => {
   it("gives a Practice sign-up its own workspace and key, isolated from the platform and from other customers", async () => {
     const { call, store } = await setup();
     const root = await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
-    const ada = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice", company: "Ada Co" });
+    const ada = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice", company: "Ada Co" });
     expect(ada.status).toBe(201);
     expect(ada.body.apiKey).toMatch(/^ty_/);
     expect(ada.body.workspace).toMatchObject({ name: "Ada Co", plan: "practice" });
-    const bo = await call("POST", "/v1/signups", { name: "Bo", email: "bo@example.io", plan: "practice" });
+    const bo = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Bo", email: "bo@example.io", plan: "practice" });
     expect(bo.body.workspace.name).toBe("Bo's workspace");
     // Each sees their own workspace; the platform admin sees the platform's.
     const adaMe = await call("GET", "/v1/me", undefined, ada.body.apiKey);
@@ -1123,20 +1123,20 @@ describe("workspaces", () => {
     expect((await call("GET", "/v1/users", undefined, ada.body.apiKey)).body.users.map((u: { email: string }) => u.email)).toEqual(["ada@example.io"]);
     expect((await call("GET", "/v1/users", undefined, root.body.apiKey)).body.users.map((u: { email: string }) => u.email)).toEqual(["root@example.io"]);
     // Same email again: told to sign in instead.
-    expect((await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice" })).body.error.code).toBe("EMAIL_TAKEN");
+    expect((await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice" })).body.error.code).toBe("EMAIL_TAKEN");
     expect(store.state.workspaces).toHaveLength(2);
   });
 
   it("never lets a sign-up, an export or an old key reach someone else's account", async () => {
     const { call } = await setup();
     const root = await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
-    const ada = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice", password: "ada's own password" });
+    const ada = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice", password: "ada's own password" });
     // A paid sign-up for an email that already signs in is refused, so checkout can never re-key it.
-    for (const plan of ["trainer", "academy", "insights"]) expect((await call("POST", "/v1/signups", { name: "Eve", email: "ADA@example.io", plan })).body.error.code).toBe("EMAIL_TAKEN");
+    for (const plan of ["trainer", "academy", "insights"]) expect((await call("POST", "/v1/signups", { ageConfirmed: true, name: "Eve", email: "ADA@example.io", plan })).body.error.code).toBe("EMAIL_TAKEN");
     expect((await call("GET", "/v1/me", undefined, ada.body.apiKey)).status).toBe(200);
     // Asking again with a pending email issues a new sign-up id; the first one stops working.
-    const first = await call("POST", "/v1/signups", { name: "Bo", email: "bo@example.io", plan: "trainer" });
-    const again = await call("POST", "/v1/signups", { name: "Bo", email: "bo@example.io", plan: "trainer" });
+    const first = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Bo", email: "bo@example.io", plan: "trainer" });
+    const again = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Bo", email: "bo@example.io", plan: "trainer" });
     expect(again.body.signup.id).not.toBe(first.body.signup.id);
     expect((await call("GET", "/v1/signups", undefined, root.body.apiKey)).body.signups.filter((x: { email: string }) => x.email === "bo@example.io").map((x: { id: string }) => x.id)).toEqual([again.body.signup.id]);
     // The workspace export carries no password hashes or sessions.
@@ -1158,7 +1158,7 @@ describe("workspaces", () => {
   it("enforces the Practice limits and points at Billing", async () => {
     const { call } = await setup();
     await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
-    const ada = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice" });
+    const ada = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice" });
     const key = ada.body.apiKey;
     // Five boards of their own on Practice.
     for (const n of ["One", "B2", "B3", "B4", "B5"]) expect((await call("POST", "/v1/templates/boards/tpl-builtin-class-leading-safe/create", { name: n }, key)).status).toBe(201);
@@ -1190,7 +1190,7 @@ describe("workspaces", () => {
     }) as unknown as typeof fetch;
     const { call, store } = await setup({ billing: { secretKey: "sk_test", publishableKey: "pk_test", prices: { "trainer-monthly": "price_tm" }, webUrl: "https://agileagilist.com", fetch: fakeFetch } });
     await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
-    const ada = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice" });
+    const ada = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice" });
     const key = ada.body.apiKey;
     // Upgrade from inside the workspace: no sign-up id, the signed-in owner pays.
     expect((await call("POST", "/v1/billing/subscribe", { plan: "trainer", interval: "monthly", quantity: 1 })).status).toBe(401);
@@ -1224,7 +1224,7 @@ describe("workspaces", () => {
     const { call, store } = await setup();
     const root = await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
     const rk = root.body.apiKey;
-    const ada = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice", company: "Ada Co" });
+    const ada = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice", company: "Ada Co" });
     const wsId = ada.body.workspace.id as string;
     await call("POST", "/v1/templates/boards/tpl-builtin-class-leading-safe/create", { name: "Ada's class" }, ada.body.apiKey);
     // Customers cannot use the console or enter other workspaces.
@@ -1285,7 +1285,7 @@ describe("trial, monthly start and the money-back guarantee", () => {
     }) as unknown as typeof fetch;
     const { call, store, app } = await setup({ billing: { secretKey: "sk_test", publishableKey: "pk_test", webhookSecret: "whsec_test", trialDays: 14, prices: { "trainer-monthly": "price_tm", "trainer-yearly": "price_ty" }, webUrl: "https://agileagilist.com", fetch: fakeFetch } });
     expect((await call("GET", "/v1/billing/config")).body).toMatchObject({ trialDays: 14, guaranteeDays: 30 });
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "trainer", seats: 2 });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "trainer", seats: 2 });
     // Yearly asked for: ignored, every plan starts monthly with the trial, nothing due today.
     const sub = await call("POST", "/v1/billing/subscribe", { signupId: s.body.signup.id, interval: "yearly", quantity: 2 });
     expect(sub.status).toBe(200);
@@ -1333,6 +1333,64 @@ describe("trial, monthly start and the money-back guarantee", () => {
     expect(calls.at(-1)!.body).not.toContain("trial_period_days");
     // The guarantee has a window.
     expect((await call("POST", "/v1/billing/refund", {}, key)).body.error.code).toBe("NO_SUBSCRIPTION");
+  });
+});
+
+describe("yearly renewal notice", () => {
+  it("emails 30 days before a yearly plan renews, once per year, and not after the customer cancels", async () => {
+    let clock = Date.parse("2027-01-10T12:00:00Z");
+    const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200, headers: { "content-type": "application/json" } });
+    const fakeFetch = (async (url: string | URL | Request, init?: RequestInit) => {
+      const u = String(url);
+      const method = init?.method ?? "GET";
+      if (u.endsWith("/customers")) return json({ id: "cus_y" });
+      if (u.endsWith("/subscriptions") && method === "POST") return json({ id: "sub_y", status: "incomplete", items: { data: [{ id: "si_y", price: { id: "price_tm", unit_amount: 1900, currency: "usd" } }] }, latest_invoice: { amount_due: 1900, currency: "usd", payment_intent: { client_secret: "pi_secret" } } });
+      if (u.endsWith("/subscriptions/sub_y") && method === "POST") return json({ id: "sub_y", status: "active" });
+      if (u.startsWith("https://api.stripe.com/v1/subscriptions/sub_y")) return json({ id: "sub_y", status: "active", default_payment_method: "pm_card", items: { data: [{ id: "si_y", price: { id: "price_tm" } }] } });
+      return new Response(JSON.stringify({ error: { message: `unexpected ${u}` } }), { status: 400 });
+    }) as unknown as typeof fetch;
+    const mailer = new MemoryMailer();
+    const { call, store, app } = await setup({ now: () => new Date(clock), billing: { secretKey: "sk_test", publishableKey: "pk_test", webhookSecret: "whsec_test", prices: { "trainer-monthly": "price_tm", "trainer-yearly": "price_ty" }, webUrl: "https://trainyard.app", fetch: fakeFetch, mailer } });
+    const root = (await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" })).body.apiKey as string;
+    const send = async (event: object) => {
+      const payload = JSON.stringify(event);
+      const t = Math.floor(clock / 1000);
+      const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${payload}`).digest("hex")}`;
+      return app.inject({ method: "POST", url: "/v1/webhooks/stripe", payload, headers: { "content-type": "application/json", "stripe-signature": sig } });
+    };
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Yan", email: "yan@example.io", plan: "trainer", seats: 1 });
+    const sub = await call("POST", "/v1/billing/subscribe", { signupId: s.body.signup.id, quantity: 1 });
+    const key = (await call("POST", "/v1/billing/claim", { purchaseId: sub.body.purchaseId })).body.apiKey as string;
+    await send({ type: "invoice.paid", data: { object: { id: "in_1", subscription: "sub_y", amount_paid: 1900, payment_intent: "pi_1" } } });
+    // A month later: switch to yearly; Stripe bills the year now and reports the yearly price.
+    clock += 31 * 86_400_000;
+    expect((await call("POST", "/v1/billing/interval", { interval: "yearly" }, key)).body).toEqual({ interval: "yearly" });
+    await send({ type: "invoice.paid", data: { object: { id: "in_2", subscription: "sub_y", amount_paid: 19000 } } });
+    await send({ type: "customer.subscription.updated", created: Math.floor(clock / 1000), data: { object: { id: "sub_y", status: "active", items: { data: [{ quantity: 1, price: { id: "price_ty", unit_amount: 19000, currency: "usd", recurring: { interval: "year" } } }] } } } });
+    const run = () => call("POST", "/v1/billing/trial-mail/run", {}, root);
+    const before = mailer.sent.length;
+    // 31 days before the renewal: too early.
+    clock += (365 - 31) * 86_400_000;
+    expect((await run()).body.renewals).toEqual([]);
+    // 30 days before: the notice, with the date, the yearly price, and how to cancel.
+    clock += 86_400_000;
+    expect((await run()).body.renewals).toEqual([sub.body.purchaseId]);
+    const notice = mailer.sent.at(-1)!;
+    expect(mailer.sent.length).toBe(before + 1);
+    expect(notice).toMatchObject({ to: "yan@example.io", from: "billing" });
+    expect(notice.subject).toBe("Your Trainyard subscription renews on Thursday, February 10, 2028");
+    expect(notice.text).toContain("$190.00 plus any tax for another year");
+    expect(notice.text).toContain("cancel online before Thursday, February 10, 2028");
+    expect(notice.text).toContain("https://trainyard.app/billing");
+    // Once per year.
+    clock += 86_400_000;
+    expect((await run()).body.renewals).toEqual([]);
+    // Renewed: next year's notice waits for next year; cancelling at period end stops it.
+    await send({ type: "invoice.paid", data: { object: { id: "in_3", subscription: "sub_y", amount_paid: 19000 } } });
+    await send({ type: "customer.subscription.updated", created: Math.floor(clock / 1000), data: { object: { id: "sub_y", status: "active", cancel_at_period_end: true, items: { data: [{ quantity: 1, price: { id: "price_ty", unit_amount: 19000, currency: "usd", recurring: { interval: "year" } } }] } } } });
+    clock += 340 * 86_400_000;
+    expect((await run()).body.renewals).toEqual([]);
+    expect(store.state.purchases!.find((p) => p.subscriptionId === "sub_y")!.cancelsAtPeriodEnd).toBe(true);
   });
 });
 
@@ -1509,7 +1567,7 @@ describe("trial emails", () => {
     const { call } = await setup({ now: () => new Date(clock), billing: { secretKey: "sk_test", publishableKey: "pk_test", webhookSecret: "whsec_test", trialDays: 30, prices: { "trainer-monthly": "price_tm" }, webUrl: "https://trainyard.app", fetch: fakeFetch, mailer } });
     const root = (await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" })).body.apiKey as string;
     expect((await call("GET", "/v1/billing/config")).body.trialDays).toBe(30);
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "trainer", seats: 2 });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "trainer", seats: 2 });
     const sub = await call("POST", "/v1/billing/subscribe", { signupId: s.body.signup.id, quantity: 2 });
     expect(sub.body).toMatchObject({ mode: "setup", trialDays: 30, recurringAmount: 3800 });
     expect((await call("POST", "/v1/billing/claim", { purchaseId: sub.body.purchaseId })).body.status).toBe("paid");
@@ -1546,7 +1604,7 @@ describe("trial emails", () => {
     expect(mailer.sent.at(-1)!.subject).toBe("Trainyard mail works");
     mailer.sent.pop();
     // Customers cannot trigger it.
-    const ada = await call("POST", "/v1/signups", { name: "Bo", email: "bo@example.io", plan: "practice" });
+    const ada = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Bo", email: "bo@example.io", plan: "practice" });
     expect((await call("POST", "/v1/billing/trial-mail/run", {}, ada.body.apiKey)).status).toBe(403);
   });
 
@@ -1619,7 +1677,7 @@ describe("trial emails", () => {
     expect((await call("GET", "/v1/me", undefined, tok)).status).toBe(401);
     expect((await call("GET", "/v1/me", undefined, rk)).status).toBe(200);
     // A sign-up chooses its password and signs in with it straight away.
-    const ada = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice", password: "ada's own password" });
+    const ada = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice", password: "ada's own password" });
     expect(ada.status).toBe(201);
     const adaLogin = await call("POST", "/v1/auth/login", { email: "ada@example.io", password: "ada's own password" });
     expect(adaLogin.status).toBe(200);
@@ -1641,7 +1699,7 @@ describe("trial emails", () => {
     const { call } = await setup();
     const root = await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
     // Practice gets two sources; the third is a plan limit pointing at Insights.
-    const ada = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice", password: "ada's own password" });
+    const ada = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice", password: "ada's own password" });
     const k = ada.body.apiKey;
     await call("POST", "/v1/insights/reset", { to: "empty" }, k);
     const csv = "month,n\n2026-01,1\n";
@@ -1910,7 +1968,7 @@ describe("email verification", () => {
     const mailer = new MemoryMailer();
     const { call, store } = await setup({ emailVerification: "required", billing: { mailer } });
     expect((await call("GET", "/v1/auth/providers")).body).toMatchObject({ password: true, emailVerification: "required", sso: [] });
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice", password: "ada's own password" });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice", password: "ada's own password" });
     expect(s.status).toBe(201);
     expect(s.body).toMatchObject({ verify: "code-sent" });
     expect(s.body.apiKey).toBeUndefined();
@@ -1931,7 +1989,7 @@ describe("email verification", () => {
   it("stops after five wrong codes, sends a new one on request, and keeps paid sign-ups from checkout until confirmed", async () => {
     const mailer = new MemoryMailer();
     const { call } = await setup({ emailVerification: "required", billing: { mailer, secretKey: "sk_test", prices: { "trainer-monthly": "price_tm" } } });
-    const s = await call("POST", "/v1/signups", { name: "Bo", email: "bo@example.io", plan: "trainer" });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Bo", email: "bo@example.io", plan: "trainer" });
     const id = s.body.signup.id as string;
     expect((await call("POST", "/v1/billing/subscribe", { signupId: id })).body.error.code).toBe("EMAIL_NOT_VERIFIED");
     const code = codeIn(mailer);
@@ -1950,7 +2008,7 @@ describe("closed server: sign-up confirmation and forgotten passwords", () => {
   it("lets a visitor confirm a sign-up code and ask for a new one once the server has sign-ins", async () => {
     const mailer = new MemoryMailer();
     const { call } = await setup({ bootstrapAdminKey: "boot", emailVerification: "required", billing: { mailer } });
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice", password: "ada's own password" });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice", password: "ada's own password" });
     expect(s.body).toMatchObject({ verify: "code-sent" });
     expect((await call("POST", `/v1/signups/${s.body.signup.id}/resend`)).status).toBe(200);
     const ok = await call("POST", `/v1/signups/${s.body.signup.id}/verify`, { code: codeIn(mailer) });
@@ -1961,7 +2019,7 @@ describe("closed server: sign-up confirmation and forgotten passwords", () => {
   it("resets a forgotten password with an emailed code and never tells which emails exist", async () => {
     const mailer = new MemoryMailer();
     const { call } = await setup({ bootstrapAdminKey: "boot", emailVerification: "required", billing: { mailer } });
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice", password: "first password here" });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice", password: "first password here" });
     await call("POST", `/v1/signups/${s.body.signup.id}/verify`, { code: codeIn(mailer) });
     const sent = mailer.sent.length;
     // Unknown email: the same answer, and nothing is sent.
@@ -1987,7 +2045,7 @@ describe("closed server: sign-up confirmation and forgotten passwords", () => {
   it("tells someone who never finished signing up how to carry on", async () => {
     const mailer = new MemoryMailer();
     const { call } = await setup({ bootstrapAdminKey: "boot", emailVerification: "required", billing: { mailer, webUrl: "https://trainyard.app" } });
-    await call("POST", "/v1/signups", { name: "Bo", email: "bo@example.io", plan: "trainer", password: "forgotten password" });
+    await call("POST", "/v1/signups", { ageConfirmed: true, name: "Bo", email: "bo@example.io", plan: "trainer", password: "forgotten password" });
     await call("POST", "/v1/auth/forgot", { email: "bo@example.io" });
     expect(mailer.sent.at(-1)).toMatchObject({ to: "bo@example.io", subject: "Finish signing up for Trainyard" });
     expect(mailer.sent.at(-1)!.text).toContain("https://trainyard.app/pricing");
@@ -2017,8 +2075,8 @@ describe("paid sign-up end to end on a closed server", () => {
     expect(config.body).toMatchObject({ enabled: true, inPage: true, publishableKey: "pk_test", trialDays: 30 });
     expect(config.body.plans["trainer-monthly"]).toBe(true);
     // First attempt, abandoned at the code; the second replaces it and carries on.
-    await call("POST", "/v1/signups", { name: "Ada", email: "ada@trainyard-test.io", plan: "trainer", audience: "trainer", password: "first forgotten password" });
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@trainyard-test.io", plan: "trainer", audience: "trainer", password: "the password to keep" });
+    await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@trainyard-test.io", plan: "trainer", audience: "trainer", password: "first forgotten password" });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@trainyard-test.io", plan: "trainer", audience: "trainer", password: "the password to keep" });
     expect(s.status).toBe(200);
     expect(s.body).toMatchObject({ verify: "code-sent", repeated: true });
     const id = s.body.signup.id as string;
@@ -2054,7 +2112,7 @@ describe("paid sign-up end to end on a closed server", () => {
     expect(me.body.principal.workspaceId).toBe(claim.body.workspace.id);
     expect(store.state.users.find((u) => u.email === "ada@trainyard-test.io")!.emailVerifiedAt).toBeTruthy();
     // A second sign-up for the same email is turned away to Sign in.
-    expect((await call("POST", "/v1/signups", { name: "Ada", email: "ada@trainyard-test.io", plan: "trainer", audience: "trainer" })).body.error.code).toBe("EMAIL_TAKEN");
+    expect((await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@trainyard-test.io", plan: "trainer", audience: "trainer" })).body.error.code).toBe("EMAIL_TAKEN");
   });
 });
 
@@ -2062,7 +2120,7 @@ describe("payment service refusals reach the page", () => {
   it("answers 503 with Stripe's reason when the key is wrong, so the proxy passes it through", async () => {
     const refuse = (async () => new Response(JSON.stringify({ error: { message: "Invalid API key provided: mk_1***. This looks like the ID of an API key rather than the key itself." } }), { status: 401 })) as unknown as typeof fetch;
     const { call } = await setup({ billing: { secretKey: "mk_1notakey", publishableKey: "pk_test", prices: { "trainer-monthly": "price_tm" }, fetch: refuse } });
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@trainyard-test.io", plan: "trainer", audience: "trainer" });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@trainyard-test.io", plan: "trainer", audience: "trainer" });
     const sub = await call("POST", "/v1/billing/subscribe", { signupId: s.body.signup.id });
     expect(sub.status).toBe(503);
     expect(sub.body.error).toMatchObject({ code: "STRIPE" });
@@ -2081,7 +2139,7 @@ describe("a trial is live only once the card is saved", () => {
       return new Response(JSON.stringify({ error: { message: `unexpected ${u}` } }), { status: 400 });
     }) as unknown as typeof fetch;
     const { call, store, app } = await setup({ billing: { secretKey: "sk_test", publishableKey: "pk_test", webhookSecret: "whsec_test", trialDays: 30, prices: { "trainer-monthly": "price_tm" }, webUrl: "https://trainyard.app", fetch: fakeFetch, mailer } });
-    const s = await call("POST", "/v1/signups", { name: "Ada", email: "ada@trainyard-test.io", plan: "trainer", audience: "trainer" });
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@trainyard-test.io", plan: "trainer", audience: "trainer" });
     const sub = await call("POST", "/v1/billing/subscribe", { signupId: s.body.signup.id });
     const t = Math.floor(store.now().getTime() / 1000);
     const send = async (event: object) => {
@@ -2209,7 +2267,7 @@ describe("rooms", () => {
   it("counts rooms against the plan and keeps private rooms to paid plans", async () => {
     const { call } = await setup();
     await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
-    const ada = await call("POST", "/v1/signups", { name: "Ada", email: "ada@example.io", plan: "practice" });
+    const ada = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice" });
     const key = ada.body.apiKey as string;
     expect((await call("POST", "/v1/rooms", { name: "Private", kind: "art", visibility: "private" }, key)).body.error.code).toBe("PLAN_LIMIT");
     expect((await call("POST", "/v1/rooms", { name: "ART", kind: "art" }, key)).status).toBe(201);
@@ -2624,8 +2682,8 @@ describe("platform admins by email", () => {
     const { call } = await setup({ platformAdminEmails: ["Owner@Example.io"] });
     const root = (await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" })).body.apiKey as string;
     const platformId = (await call("GET", "/v1/me", undefined, root)).body.principal.workspaceId as string;
-    const owner = (await call("POST", "/v1/signups", { name: "Owner", email: "owner@example.io", plan: "practice" })).body.apiKey as string;
-    const other = (await call("POST", "/v1/signups", { name: "Other", email: "other@example.io", plan: "practice" })).body.apiKey as string;
+    const owner = (await call("POST", "/v1/signups", { ageConfirmed: true, name: "Owner", email: "owner@example.io", plan: "practice" })).body.apiKey as string;
+    const other = (await call("POST", "/v1/signups", { ageConfirmed: true, name: "Other", email: "other@example.io", plan: "practice" })).body.apiKey as string;
     const me = (await call("GET", "/v1/me", undefined, owner)).body;
     expect(me.principal.platformAdmin).toBe(true);
     expect(me.principal.workspaceId).not.toBe(platformId);
@@ -2646,8 +2704,8 @@ describe("company accounts", () => {
   it("signs a company up, lets its admin build the instructor roster, assign classes and read progress", async () => {
     const { call, app } = await setup();
     await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
-    expect((await call("POST", "/v1/signups", { name: "Ana", email: "ana@acme.io", plan: "practice", account: "company" })).body.error.code).toBe("COMPANY_NAME");
-    const owner = (await call("POST", "/v1/signups", { name: "Ana", email: "ana@acme.io", plan: "practice", account: "company", company: "Acme Training" })).body.apiKey as string;
+    expect((await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ana", email: "ana@acme.io", plan: "practice", account: "company" })).body.error.code).toBe("COMPANY_NAME");
+    const owner = (await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ana", email: "ana@acme.io", plan: "practice", account: "company", company: "Acme Training" })).body.apiKey as string;
     expect((await call("GET", "/v1/me", undefined, owner)).body.workspace).toMatchObject({ name: "Acme Training", kind: "company" });
     // The roster: a trainer who teaches LPM, and a co-instructor who uses no seat.
     const bo = await call("POST", "/v1/instructors", { name: "Bo", email: "bo@acme.io", kind: "trainer", courses: ["lpm", "leading-safe"] }, owner);
@@ -2709,7 +2767,7 @@ describe("the free plan for a company", () => {
   it("runs five classes at a time, with every instructor it needs; archiving a class frees a slot", async () => {
     const { call } = await setup();
     await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
-    const owner = (await call("POST", "/v1/signups", { name: "Ana", email: "ana@acme.io", plan: "practice", account: "company", company: "Acme" })).body.apiKey as string;
+    const owner = (await call("POST", "/v1/signups", { ageConfirmed: true, name: "Ana", email: "ana@acme.io", plan: "practice", account: "company", company: "Acme" })).body.apiKey as string;
     // Far more than the free plan's ten people: a company adds every instructor it needs.
     for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) expect((await call("POST", "/v1/instructors", { name: `I${n}`, email: `i${n}@acme.io`, kind: n % 2 ? "trainer" : "co-instructor" }, owner)).status).toBe(201);
     const first = (await call("POST", "/v1/templates/boards/tpl-builtin-class-lpm/create", { name: "LPM · March" }, owner)).body.board.id as string;
@@ -2724,7 +2782,7 @@ describe("the free plan for a company", () => {
   it("keeps the ten-person limit for an individual on the free plan", async () => {
     const { call } = await setup();
     await call("POST", "/v1/users", { name: "Root", email: "root@example.io", role: "admin" });
-    const solo = (await call("POST", "/v1/signups", { name: "Sol", email: "sol@solo.io", plan: "practice" })).body.apiKey as string;
+    const solo = (await call("POST", "/v1/signups", { ageConfirmed: true, name: "Sol", email: "sol@solo.io", plan: "practice" })).body.apiKey as string;
     for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9]) expect((await call("POST", "/v1/instructors", { name: `P${n}`, email: `p${n}@solo.io` }, solo)).status).toBe(201);
     expect((await call("POST", "/v1/instructors", { name: "P10", email: "p10@solo.io" }, solo)).status).toBe(402);
   });

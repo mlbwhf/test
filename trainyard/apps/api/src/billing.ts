@@ -46,6 +46,8 @@ export interface BillingOptions {
 
 /** Days before the first charge that the reminder goes out (Visa asks for at least 7). */
 export const TRIAL_REMINDER_DAYS = 7;
+/** Days before a yearly renewal that the renewal notice goes out (California asks for 15 to 45). */
+export const YEARLY_NOTICE_DAYS = 30;
 
 export type PurchaseStatus = "open" | "paid" | "expired" | "past_due" | "cancelled" | "refunded";
 
@@ -77,6 +79,12 @@ export interface Purchase {
   /** The confirmation sent when the trial started, and the reminder before it ends. */
   trialStartEmailAt?: string;
   trialReminderSentAt?: string;
+  /** The yearly period (by the invoice that started it) whose renewal notice has gone out. */
+  renewalNoticeFor?: string;
+  /** Billing interval of amountCents, as Stripe last reported the price. */
+  amountInterval?: "month" | "year";
+  /** The customer cancelled; the subscription ends with the current period and does not renew. */
+  cancelsAtPeriodEnd?: boolean;
   /** Time of the newest subscription event applied, so an older one arriving late is ignored. */
   subscriptionEventAt?: number;
   /** The first paid invoice's PaymentIntent, refundable under the first-month guarantee. */
@@ -183,8 +191,27 @@ export async function registerBillingRoutes(app: App, tenants: Tenants, opts: Bi
   };
   let mailing = false;
   /** Sends every trial email that is due. Returns what was sent. */
-  async function sendTrialMail(): Promise<{ started: string[]; reminded: string[]; failed: string[] }> {
-    const out = { started: [] as string[], reminded: [] as string[], failed: [] as string[] };
+  const renewalMail = (p: Purchase, when: string) => {
+    const plan = `${PLAN_NAME[p.plan] ?? p.plan}${p.quantity > 1 ? ` × ${p.quantity}` : ""}`;
+    const manage = `${web()}/billing`;
+    const price = p.amountInterval === "year" ? amount(p) : null;
+    const text = [
+      `Your yearly Trainyard subscription (${plan}) renews automatically on ${when}.`,
+      "",
+      price
+        ? `On that day your card is charged ${price} plus any tax for another year. Your plan and price are on Plan & billing: ${manage}`
+        : `On that day your card is charged for another year at your plan's yearly price, plus any tax. The current price is shown on Plan & billing: ${manage}`,
+      "",
+      `To keep going, do nothing. To stop the renewal, cancel online before ${when} on the same page.`,
+      "",
+      `Terms and prices: ${web()}/pricing`,
+      "",
+      "Trainyard",
+    ].join("\n");
+    return { subject: `Your Trainyard subscription renews on ${when}`, text };
+  };
+  async function sendTrialMail(): Promise<{ started: string[]; reminded: string[]; renewals: string[]; failed: string[] }> {
+    const out = { started: [] as string[], reminded: [] as string[], renewals: [] as string[], failed: [] as string[] };
     if (mailing) return out;
     mailing = true;
     try {
@@ -216,7 +243,28 @@ export async function registerBillingRoutes(app: App, tenants: Tenants, opts: Bi
           }
         }
       }
-      if (changed) await store.commit(STRIPE_ACTOR, "billing.trial-mail", { started: out.started, reminded: out.reminded });
+      // Yearly plans: a notice before each automatic renewal.
+      for (const p of purchases()) {
+        if (p.interval !== "yearly" || p.status !== "paid" || !p.subscriptionId || p.cancelledAt || p.cancelsAtPeriodEnd) continue;
+        const anchor = p.lastInvoiceAt ?? p.firstPaidAt;
+        if (!anchor || p.renewalNoticeFor === anchor) continue;
+        const renews = new Date(anchor);
+        renews.setUTCFullYear(renews.getUTCFullYear() + 1);
+        const left = renews.getTime() - now;
+        if (!(left > 0) || left > YEARLY_NOTICE_DAYS * 86_400_000) continue;
+        const to = recipient(p);
+        if (!to) continue;
+        try {
+          await mailer.send({ to, from: "billing", ...renewalMail(p, day(renews.toISOString())) });
+          p.renewalNoticeFor = anchor;
+          out.renewals.push(p.id);
+          changed = true;
+        } catch (e) {
+          out.failed.push(p.id);
+          if (mailer.live) console.error(`[mail] renewal notice for ${p.id} failed: ${(e as Error).message}`);
+        }
+      }
+      if (changed) await store.commit(STRIPE_ACTOR, "billing.trial-mail", { started: out.started, reminded: out.reminded, renewals: out.renewals });
     } finally {
       mailing = false;
     }
@@ -614,7 +662,10 @@ export async function registerBillingRoutes(app: App, tenants: Tenants, opts: Bi
             if (subPrice?.unit_amount !== undefined) {
               p.amountCents = Number(subPrice.unit_amount) * Number(subItem?.quantity ?? p.quantity);
               p.currency = String(subPrice.currency ?? p.currency ?? "usd");
+              const every = (subPrice.recurring as StripeObject | undefined)?.interval;
+              if (every === "month" || every === "year") p.amountInterval = every;
             }
+            p.cancelsAtPeriodEnd = obj.cancel_at_period_end === true || typeof obj.cancel_at === "number";
             if (isLive(obj) && p.status === "open") await fulfil(p);
             else if (status === "trialing" && p.status === "open") {
               // Card not saved yet: nothing is created or sent until it is.

@@ -679,3 +679,8 @@ a, button, input, select, textarea, label, summary, [role="button"] { touch-acti
 .vs-train.split, .vs-train.merge { border-left-color: var(--signal); }
 .vs-train-tag { font: 700 0.62rem var(--font-mono); letter-spacing: 0.08em; color: #6b3fae; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vs-train { background: #2d2440; color: #ece6f7; } :root:not([data-theme="light"]) .vs-dvs-strip span { background: #2f4c50; } }
+
+/* Consent: age and automatic-renewal terms next to sign-up and payment. */
+.ly-check { display: flex !important; flex-direction: row !important; align-items: flex-start; gap: 10px; font-size: 14px !important; font-weight: 500 !important; line-height: 1.45; }
+.ly-check input { width: 20px !important; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--ink, #1b2a4a); padding: 0 !important; }
+.ly-renew { margin: 0; padding: 12px 14px; border: 2px solid var(--ink, #1b2a4a); border-radius: 14px; background: #fff7d1; color: #1b2a4a; font-size: 14px; line-height: 1.45; }
