@@ -708,3 +708,5 @@
 .faq-more { font-size: 16px; margin-top: 18px; }
 @media (max-width: 560px) { .rmd-miles b { font-size: 9.5px; } .rmd-bar { font-size: 9.5px; padding: 0 4px; } }
 @media (prefers-reduced-motion: reduce) { .rmd *, .rmd-now, .rise-in, .md-ring-v, .md-exec .obj .bar span, .faq-block details p { animation: none !important; } }
+
+/* Consent checkboxes on sign-up and checkout: the box sits beside the words it agrees to. */

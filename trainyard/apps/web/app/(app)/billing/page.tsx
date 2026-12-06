@@ -274,10 +274,11 @@ export default function BillingPage() {
               <div className="panel-body row">
                 {data.subscription.interval === "monthly" ? (
                   <>
-                    <button className="btn" disabled={busy || !data.subscription.firstPaidAt || !data.plans[`${ws.plan}-yearly`]} onClick={() => void switchInterval("yearly")}>
+                    <button className="btn" disabled={busy || !data.subscription.firstPaidAt || !data.plans[`${ws.plan}-yearly`]} onClick={() => void switchInterval("yearly")} aria-describedby="yearly-renew">
                       Switch to yearly
                     </button>
                     <span className="faint">{data.subscription.firstPaidAt ? `${money(price(ws.plan, "yearly") * ws.seats * 100, "usd")} a year instead of ${money(price(ws.plan, "monthly") * 12 * ws.seats * 100, "usd")}; the difference for the current period is settled now.` : "Available after your first paid month."}</span>
+                    <span id="yearly-renew" className="ly-renew" style={{ flexBasis: "100%", margin: 0 }}><b>Automatic renewal.</b> Yearly billing renews automatically every year at {money(price(ws.plan, "yearly") * ws.seats * 100, "usd")} plus any tax until you cancel. We email you 30 days before each yearly renewal. Cancel online here any time; cancelling stops the next renewal.</span>
                   </>
                 ) : (
                   <button className="btn ghost" disabled={busy} onClick={() => void switchInterval("monthly")}>

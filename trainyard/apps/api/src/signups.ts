@@ -73,6 +73,8 @@ const Body = z.object({
   seats: z.number().int().min(1).max(100_000).optional(),
   note: z.string().trim().max(1000).optional(),
   source: z.string().trim().max(120).optional(),
+  /** The person confirmed they are 16 or older (Trainyard is not for children; see the privacy policy). */
+  ageConfirmed: z.boolean().optional(),
   /** Honeypot: bots fill every field; people never see this one. */
   website: z.string().max(200).optional(),
   /** Chosen at sign-up; the person signs in with email and password from then on. */
@@ -130,8 +132,9 @@ export function registerSignupRoutes(app: App, tenants: Tenants, opts: SignupOpt
 
   // Public, and tighter than the global limit: ten a minute from one address is plenty for people.
   app.post("/v1/signups", { config: { rateLimit: { max: 10, timeWindow: "1 minute" } }, schema: { body: Body } }, async (req, reply) => {
-    const { website, ...body } = req.body;
+    const { website, ageConfirmed, ...body } = req.body;
     if (website) return reply.code(202).send({ ok: true });
+    if (ageConfirmed !== true) throw new ApiError(422, "AGE_NOT_CONFIRMED", "Trainyard is for people aged 16 and over. Confirm your age to sign up.");
     if (BLOCKED_DOMAINS.test(body.email)) throw new ApiError(422, "BAD_EMAIL", "Use the email address you read.");
     if (body.account === "company" && !body.company) throw new ApiError(422, "COMPANY_NAME", "Give the company's name.");
     const email = body.email.toLowerCase();

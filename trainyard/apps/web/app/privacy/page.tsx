@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         <h2>The short version</h2>
         <ul>
           <li>We collect what we need to run your workspace and bill you, and nothing for advertising.</li>
-          <li>There are no analytics or advertising trackers on trainyard.app and no tracking cookies.</li>
+          <li>There are no analytics, advertising trackers or session recording on trainyard.app, and no tracking cookies.</li>
           <li>Card details go straight to Stripe; we never see or store your card number.</li>
           <li>We don&apos;t sell or rent personal information.</li>
           <li>You can export your workspace at any time and ask us to delete it.</li>
@@ -46,6 +46,8 @@ export default function PrivacyPage() {
         <p>For paid plans: your plan, number of seats, billing interval and the status of your subscription and invoices. Stripe collects your card or bank details directly; we receive only a customer reference and the status of your payments.</p>
         <h3>Technical information</h3>
         <p>Our servers log each request with its time, address (URL) and the IP address it came from, to keep the service secure, limit abuse and fix problems. Your browser keeps your sign-in key and your current workspace in its local storage so you stay signed in; nothing else is stored on your device.</p>
+        <h3>What we don&apos;t collect</h3>
+        <p>We don&apos;t record your screen, mouse movements, clicks or keystrokes (no &quot;session replay&quot;), and we don&apos;t use analytics or advertising tools. Fonts are served from trainyard.app itself, so loading a page doesn&apos;t send your IP address to Google or any other font service. Stripe&apos;s payment script loads only on the page where you pay, not across the site.</p>
         <h3>Booking a session</h3>
         <p>If you book a demo, support or billing call, the booking is made in Google Calendar, which collects the name, email and any note you enter and sends the invitation.</p>
         <h3>Writing to us</h3>
@@ -91,7 +93,10 @@ export default function PrivacyPage() {
         </p>
 
         <h2>Children</h2>
-        <p>Trainyard is a professional tool for teams and trainers. It is not meant for children under 16, and we don&apos;t knowingly collect their information.</p>
+        <p>Trainyard is a professional tool for teams and trainers. It is not meant for children under 16: sign-up asks people to confirm they are 16 or older, and we don&apos;t knowingly collect information from children. If you believe a child has given us personal information, write to <a href={`mailto:${email}`}>{email}</a> and we will delete it.</p>
+
+        <h2>Emails we send</h2>
+        <p>We send only service emails: sign-up codes, invitations, class links, billing and trial notices, and records of your classes. We don&apos;t send marketing from the product. Each email says who sent it, why you received it and how to reach us; if you were invited and don&apos;t want further invitations, reply and we will stop them.</p>
 
         <h2>Changes</h2>
         <p>If we change this policy in a way that matters, we&apos;ll update the date at the top and tell workspace owners by email before the change takes effect.</p>

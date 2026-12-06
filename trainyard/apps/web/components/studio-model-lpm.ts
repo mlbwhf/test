@@ -467,11 +467,13 @@ export function lpmModel(c: StudioCtx): Record<string, any> {
 
   /* workshop: pitch */
   if (K === "pitch") {
-    const d = D("pitch"), txt = PITCH.map((p) => d[p[0]] || "").join(" "), words = txt.trim() ? txt.trim().split(/\s+/).length : 0, sec = Math.round((words / 130) * 60);
+    // A class can bring its own storyboard frames and audiences (Implementing SAFe: advocating SAFe).
+    const PF: [string, string, string][] = Array.isArray(cfg.frames) ? cfg.frames : PITCH, AUD: string[] = Array.isArray(cfg.auds) ? cfg.auds : ["Executive sponsor", "Finance", "Business Owners", "Value Stream leaders"];
+    const d = D("pitch"), txt = PF.map((p) => d[p[0]] || "").join(" "), words = txt.trim() ? txt.trim().split(/\s+/).length : 0, sec = Math.round((words / 130) * 60);
     T.pitch = { ctx: d.ctx, setCtx: val((v) => setD("pitch", { ctx: v })), aud: d.aud, setAud: val((v) => setD("pitch", { aud: v })),
-      frames: PITCH.map((p, i) => ({ n: i + 1, k: p[0], q: p[1], c: p[2], v: d[p[0]] || "", set: val((v) => setD("pitch", { [p[0]]: v })), wc: ((d[p[0]] || "").trim() ? (d[p[0]] || "").trim().split(/\s+/).length : 0) + " words" })),
+      frames: PF.map((p, i) => ({ n: i + 1, k: p[0], q: p[1], c: p[2], v: d[p[0]] || "", set: val((v) => setD("pitch", { [p[0]]: v })), wc: ((d[p[0]] || "").trim() ? (d[p[0]] || "").trim().split(/\s+/).length : 0) + " words" })),
       words, time: Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"), bar: Math.min(100, (sec / 180) * 100) + "%", barC: sec > 200 ? "#c8372d" : sec >= 150 ? "#1fb89a" : "#f2b01e", verdict: !words ? "Start writing: the meter estimates speaking time." : sec > 200 ? "Over three minutes: cut to the essentials." : sec >= 150 ? "Right on three minutes." : "Room for one more example or proof point.",
-      aud3: ["Executive sponsor", "Finance", "Business Owners", "Value Stream leaders"].map((a) => ({ a, go: () => setD("pitch", { aud: a }) })) };
+      aud3: AUD.map((a) => ({ a, go: () => setD("pitch", { aud: a }) })) };
   }
 
   /* workshop: portfolio scope */

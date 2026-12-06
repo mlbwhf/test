@@ -22,6 +22,16 @@ export function supportEmail(): string {
   return process.env.TRAINYARD_SUPPORT_EMAIL ?? "support@trainyard.app";
 }
 
+/** The business postal address, for the terms page (TRAINYARD_POSTAL_ADDRESS); empty when not set. */
+export function postalAddress(): string {
+  return process.env.TRAINYARD_POSTAL_ADDRESS?.trim() ?? "";
+}
+
+/** Where copyright (DMCA) notices go: the designated agent's registered email. */
+export function copyrightEmail(): string {
+  return process.env.TRAINYARD_COPYRIGHT_EMAIL?.trim() || supportEmail();
+}
+
 export const SECURITY_EMAIL = "support@trainyard.app";
 export const ISSUES_URL = "https://github.com/mlbwhf/test/issues";
 
@@ -37,5 +47,5 @@ export const LEGAL = {
   jurisdiction: "the Province of Ontario and the federal laws of Canada that apply there",
   courts: "the courts of Ontario, Canada",
   /** When the current versions took effect. */
-  effective: "October 27, 2026",
+  effective: "December 5, 2026",
 };
