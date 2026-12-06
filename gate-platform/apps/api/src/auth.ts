@@ -81,7 +81,7 @@ export function emailFix(reason: string): string {
 }
 
 /** Reserved test domains (RFC 2606): never mail them, it only bounces. */
-const isReservedEmail = (e: string) => /@(?:[^@]+\.)?example\.(?:com|org|net)$|\.(?:test|invalid|example|localhost)$/i.test(e.trim());
+export const isReservedEmail = (e: string) => /@(?:[^@]+\.)?example\.(?:com|org|net)$|\.(?:test|invalid|example|localhost)$/i.test(e.trim());
 const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // ---------- routes ----------

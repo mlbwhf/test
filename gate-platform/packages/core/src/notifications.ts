@@ -1,6 +1,6 @@
 import { buildIcs, buildInvite } from "./ics.js";
 import type { CoreHooks, InvoiceIssuedContext, OrderPaidContext } from "./hooks.js";
-import type { InvoiceReminderStep } from "./types.js";
+import type { Attendee, InvoiceReminderStep } from "./types.js";
 import { buildIcs as _buildIcsAlias } from "./ics.js";
 void _buildIcsAlias;
 
@@ -330,6 +330,61 @@ export function sequenceHooks(notifier: Notifier, opts: SequenceMailOptions): Co
         text: `Hi ${award.recipientName},\n\n${intro}\n\nView it, download it (a signed Open Badges 3.0 credential anyone can check) or add it to LinkedIn: ${url}\n\nNo account needed. ${sign}`,
         html: `<p>Hi ${esc(award.recipientName)},</p><p>${esc(intro)}</p><p><a href="${esc(url)}" style="display:inline-block;background:#3fcb7e;color:#14213d;font-weight:800;padding:12px 22px;border-radius:999px;text-decoration:none">View my badge</a></p><p>Download it as a signed credential anyone can check, or add it to LinkedIn. No account needed.</p><p>${esc(sign)}</p>`,
       });
+    },
+  };
+}
+
+/**
+ * Tells the organizer's team when someone registers: a confirmed order (card, free, or a paid
+ * invoice), and seats held on an invoice a learner asked for at checkout.
+ */
+export function organizerHooks(notifier: Notifier, opts: { fromName: string; recipients: (organizationId: string) => Promise<string[]>; eventUrl?: ((eventId: string) => string) | undefined }): CoreHooks {
+  const send = async (key: string, organizationId: string, eventId: string, subject: string, lines: string[]) => {
+    const url = opts.eventUrl?.(eventId);
+    const text = [...lines, ...(url ? ["", `Open the class: ${url}`] : []), "", `— ${opts.fromName}`].join("\n");
+    const html = `${lines.map((l) => (l === "" ? "" : l.startsWith("  - ") ? `<div style="padding:2px 0 2px 14px">${esc(l.slice(4))}</div>` : `<p style="margin:0 0 8px">${esc(l)}</p>`)).join("")}${url ? `<p style="margin:16px 0"><a href="${esc(url)}" style="display:inline-block;background:#3fcb7e;color:#14213d;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none">Open the class</a></p>` : ""}<p style="color:#5a627a">${esc(opts.fromName)}</p>`;
+    let failed: unknown;
+    for (const to of new Set((await opts.recipients(organizationId)).map((e) => e.trim().toLowerCase()).filter(Boolean))) {
+      // One bad address must not keep the notice from the rest of the team. A service message:
+      // unsubscribing from surveys must not silently stop an owner's registration notices.
+      try { await notifier.send({ key: `${key}:${to}`, to, subject, text, html }); } catch (err) { failed ??= err; }
+    }
+    if (failed) throw failed;
+  };
+  const person = (a: Attendee) => `  - ${a.name ? `${a.name} <${a.email}>` : a.email}${a.company ? `, ${a.company}` : ""}${a.jobTitle ? ` (${a.jobTitle})` : ""}`;
+  const plural = (n: number) => `${n} seat${n === 1 ? "" : "s"}`;
+  return {
+    orderPaid: async ({ organization, order, event, course, ticketType, seats }) => {
+      const title = course ? course.name : event.name;
+      const dates = formatRange(event.startsAt, event.endsAt ?? event.startsAt, event.timezone);
+      const total = money(order.pricing.totalMinor, order.currency);
+      const paid = order.pricing.totalMinor === 0 ? "Free registration, no payment." : order.paymentMethod === "invoice" ? `Paid by invoice: ${total}` : `Paid by card: ${total}`;
+      await send(`order:${order.id}:organizer`, organization.id, event.id, `New registration: ${title} (${plural(seats.length)})`, [
+        `${plural(seats.length)} registered for ${title}.`,
+        `When: ${dates} (${event.timezone})`,
+        `Buyer: ${order.buyerEmail}`,
+        `Attendees:`,
+        ...seats.map((s) => person(s.attendee)),
+        ``,
+        paid,
+        `Seats taken: ${ticketType.sold} of ${ticketType.quantity} (${ticketType.name})`,
+        `Order: ${order.id}`,
+      ]);
+    },
+    invoiceIssued: async ({ organization, order, invoice, account, event }) => {
+      // An invoice the organizer raised themselves needs no notice back to them.
+      if (!invoice.selfService) return;
+      const due = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: event.timezone }).format(invoice.dueAt);
+      await send(`invoice:${invoice.id}:organizer`, organization.id, event.id, `Invoice requested: ${event.name} (${plural(order.quantity)} held)`, [
+        `${account.name} asked to pay by invoice for ${plural(order.quantity)} on ${event.name}.`,
+        `When: ${formatRange(event.startsAt, event.endsAt ?? event.startsAt, event.timezone)} (${event.timezone})`,
+        `Invoice ${invoice.number}: ${money(invoice.totalMinor, invoice.currency)}, due ${due}`,
+        `Billing contact: ${account.billingEmail}`,
+        `Attendees:`,
+        ...order.attendees.map(person),
+        ``,
+        `The seats are held until the due date. Tickets go out when the invoice is paid; unpaid seats go back on sale after it.`,
+      ]);
     },
   };
 }

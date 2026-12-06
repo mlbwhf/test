@@ -197,3 +197,65 @@ describe("invoice collection", () => {
   });
 });
 
+describe("organizer notices", () => {
+  it("tells owners and admins about a card registration, an invoice a learner asked for, and its payment; not about invoices they raise themselves", async () => {
+    const { InMemoryNotifier, organizerHooks } = await import("./notifications.js");
+    const notifier = new InMemoryNotifier();
+    const asked: string[] = [];
+    core = new Core({ repos: createInMemoryRepos(), ledger, payments, tax: new FlatRateTax(), clock: { now: () => now }, hooks: [organizerHooks(notifier, {
+      fromName: "EnrollClass", eventUrl: (id) => `https://app.test/events/${id}`,
+      recipients: async (orgId) => { asked.push(orgId); return ["Owner@aa.test", "admin@aa.test", "owner@aa.test"]; },
+    })] });
+    const { org, cohort, tt, bank } = await setup();
+
+    // Card: nothing while the order is unpaid, one notice per person once it is.
+    const { order } = await core.createOrder(org.id, { ticketTypeId: tt.id, quantity: 2, buyerEmail: "buyer@acme.test", attendees: [{ email: "priya@acme.test", name: "Priya Raman", company: "Acme", jobTitle: "RTE" }, { email: "sam@acme.test" }] });
+    expect(notifier.sent).toHaveLength(0);
+    await core.handlePaymentEvent(payments.succeed(order.paymentRef!, order.pricing.totalMinor, "CAD"));
+    expect(notifier.sent.map((m) => [m.to, m.subject, m.category])).toEqual([
+      ["owner@aa.test", "New registration: Leading SAFe (2 seats)", undefined],
+      ["admin@aa.test", "New registration: Leading SAFe (2 seats)", undefined],
+    ]);
+    expect(asked).toEqual([org.id]);
+    const text = notifier.sent[0]!.text;
+    expect(text).toContain("Buyer: buyer@acme.test");
+    expect(text).toContain("  - Priya Raman <priya@acme.test>, Acme (RTE)");
+    expect(text).toContain("  - sam@acme.test");
+    expect(text).toContain("Paid by card: $2,000.00");
+    expect(text).toContain("Seats taken: 2 of 10 (Std)");
+    expect(text).toContain(`Open the class: https://app.test/events/${cohort.id}`);
+    expect(notifier.sent[0]!.html).toContain("Priya Raman &lt;priya@acme.test&gt;");
+    expect(new Set(notifier.sent.map((m) => m.key)).size).toBe(2);
+
+    // An invoice the organizer raises themselves: no notice back to them.
+    notifier.sent.length = 0;
+    await core.createInvoiceOrder(org.id, { ticketTypeId: tt.id, quantity: 1, corporateAccountId: bank.id, poNumber: "PO-1", attendees: [{ email: "a@bigbank.ca" }] });
+    expect(notifier.sent).toHaveLength(0);
+
+    // A learner asks for an invoice at checkout: seats held, then confirmed when it is paid.
+    const req = await core.requestCheckoutInvoice(org.id, { ticketTypeId: tt.id, quantity: 2, company: "Globex Ltd", billingEmail: "ap@globex.test", attendees: [{ email: "lee@globex.test", name: "Lee Wong" }, { email: "kim@globex.test" }] });
+    expect(notifier.sent.map((m) => m.subject)).toEqual(["Invoice requested: Nov (2 seats held)", "Invoice requested: Nov (2 seats held)"]);
+    expect(notifier.sent[0]!.text).toContain(`Invoice ${req.invoice.number}: `);
+    expect(notifier.sent[0]!.text).toContain("Billing contact: ap@globex.test");
+    expect(notifier.sent[0]!.text).toContain("  - Lee Wong <lee@globex.test>");
+    notifier.sent.length = 0;
+    await core.recordInvoicePayment(org.id, { invoiceId: req.invoice.id, amountMinor: req.invoice.totalMinor, method: "wire" });
+    expect(notifier.sent.map((m) => m.subject)).toEqual(["New registration: Leading SAFe (2 seats)", "New registration: Leading SAFe (2 seats)"]);
+    expect(notifier.sent[0]!.text).toContain("Paid by invoice: ");
+  });
+
+  it("still reaches the rest of the team when one address fails, and reports the failure", async () => {
+    const { organizerHooks } = await import("./notifications.js");
+    const got: string[] = [];
+    const failures: string[] = [];
+    core = new Core({ repos: createInMemoryRepos(), ledger, payments, tax: new FlatRateTax(), clock: { now: () => now }, onHookFailure: (f) => { failures.push(`${f.hook}: ${f.error}`); }, hooks: [organizerHooks({
+      provider: "test", send: async (m) => { if (m.to === "bad@aa.test") throw new Error("mailbox refused"); got.push(m.to); },
+    }, { fromName: "EnrollClass", recipients: async () => ["bad@aa.test", "ok@aa.test"] })] });
+    const { org, tt } = await setup();
+    const free = await core.createTicketType(org.id, tt.eventId, { name: "Free", priceMinor: 0, quantity: 5 });
+    await core.createOrder(org.id, { ticketTypeId: free.id, quantity: 1, buyerEmail: "a@b.co" });
+    expect(got).toEqual(["ok@aa.test"]);
+    expect(failures).toEqual(["orderPaid: mailbox refused"]);
+  });
+});
+

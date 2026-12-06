@@ -1,5 +1,5 @@
 import { InMemoryLedgerStore, Ledger } from "@gate/ledger";
-import { ConsoleNotifier, Core, Identities, invoiceHooks, Integrations, createInMemoryIdentityRepos, createInMemoryIntegrationRepos, type IdentityRepos, type IntegrationRepos, FakePaymentsAdapter, FlatRateTax, FrankfurterRates, cohortHooks, confirmationHook, selfServiceHooks, sequenceHooks, createInMemoryRepos, type CoreHooks, type Notifier, type PaymentsPort, type Repos } from "@gate/core";
+import { ConsoleNotifier, Core, Identities, invoiceHooks, Integrations, createInMemoryIdentityRepos, createInMemoryIntegrationRepos, type IdentityRepos, type IntegrationRepos, FakePaymentsAdapter, FlatRateTax, FrankfurterRates, cohortHooks, confirmationHook, isManager, organizerHooks, selfServiceHooks, sequenceHooks, createInMemoryRepos, type CoreHooks, type Notifier, type PaymentsPort, type Repos } from "@gate/core";
 import { ResendNotifier } from "./notifiers/resend.js";
 import { CrmSync, HubSpotCrm } from "@gate/integrations-hubspot";
 import { TeamsMeetings, ZoomMeetings } from "@gate/meetings";
@@ -9,7 +9,7 @@ import { StripePaymentsAdapter } from "@gate/payments-stripe";
 import { turnstileFromEnv } from "./turnstile.js";
 import { AiGateway, AnthropicProvider, DEFAULT_TENANT_DEFAULTS, EnvSecretResolver, InMemoryAuditSink, InMemoryBudgetStore, InMemoryTenantAiConfigStore, OpenAICompatibleProvider } from "@gate/ai-gateway";
 import { buildApp } from "./app.js";
-import { randomId } from "./auth.js";
+import { isReservedEmail, randomId } from "./auth.js";
 import { configuredProviders } from "./oauth.js";
 import { LocalMediaStore } from "./media.js";
 import { TicketSigner, ticketUrl } from "./tickets.js";
@@ -122,6 +122,20 @@ async function main() {
     organizerEmail: async () => process.env.EMAIL_REPLY_TO ?? process.env.GATE_ORGANIZER_EMAIL,
     seatUrl: (seatId, email) => `${webUrl}/my/seat/${seatId}?email=${encodeURIComponent(email)}`,
     listSeats: (eventId) => repos.seats.listByEvent(eventId),
+  }));
+  // New registrations go to the people who run the organization: its owners and admins, at their sign-in emails.
+  hooks.push(organizerHooks(notifier, {
+    fromName: process.env.EMAIL_FROM_NAME ?? "EnrollClass",
+    eventUrl: (eventId) => `${webUrl}/events/${encodeURIComponent(eventId)}`,
+    recipients: async (organizationId) => {
+      const out: string[] = [];
+      for (const m of await identityRepos.memberships.listByOrganization(organizationId)) {
+        if (!isManager(m.role)) continue;
+        const email = (await identityRepos.users.get(m.userId))?.email;
+        if (email && !isReservedEmail(email)) out.push(email);
+      }
+      return out;
+    },
   }));
   if (process.env.HUBSPOT_ACCESS_TOKEN) {
     const sync = new CrmSync(new HubSpotCrm({ accessToken: process.env.HUBSPOT_ACCESS_TOKEN }));
