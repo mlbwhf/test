@@ -637,6 +637,15 @@ export async function registerBillingRoutes(app: App, tenants: Tenants, opts: Bi
               await store.commit(STRIPE_ACTOR, "billing.renewed", { purchase: p.id });
               return reply.code(200).send({ ok: true, renewed: true });
             }
+            // A free trial opens with a $0 invoice that Stripe marks paid at once, card or not.
+            // Nothing was paid, so the workspace waits until Stripe holds a card for the subscription.
+            if (!(Number(obj.amount_paid ?? 0) > 0)) {
+              const sub = await stripe(`subscriptions/${encodeURIComponent(String(subId))}?expand[]=customer`);
+              if (!isLive(sub)) {
+                await store.commit(STRIPE_ACTOR, "billing.awaiting-card", { purchase: p.id });
+                return reply.code(200).send({ ok: true, awaitingCard: true });
+              }
+            }
             await fulfil(p, { lastInvoiceAt: store.now().toISOString(), ...(obj.customer ? { customerId: String(obj.customer) } : {}) });
             return reply.code(200).send({ ok: true });
           }

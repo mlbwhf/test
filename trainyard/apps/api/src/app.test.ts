@@ -1336,6 +1336,38 @@ describe("trial, monthly start and the money-back guarantee", () => {
   });
 });
 
+describe("free trial needs a card", () => {
+  it("does not open a workspace on the $0 trial invoice until Stripe holds a card", async () => {
+    let card: string | null = null;
+    const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200, headers: { "content-type": "application/json" } });
+    const fakeFetch = (async (url: string | URL | Request, init?: RequestInit) => {
+      const u = String(url);
+      const method = init?.method ?? "GET";
+      if (u.endsWith("/customers")) return json({ id: "cus_c" });
+      if (u.endsWith("/subscriptions") && method === "POST") return json({ id: "sub_c", status: "trialing", trial_end: 1_900_000_000, items: { data: [{ id: "si_c", price: { id: "price_tm", unit_amount: 1900, currency: "usd" } }] }, latest_invoice: { amount_due: 0, currency: "usd", payment_intent: null }, pending_setup_intent: { client_secret: "seti_secret" } });
+      if (u.startsWith("https://api.stripe.com/v1/subscriptions/sub_c")) return json({ id: "sub_c", status: "trialing", default_payment_method: card, customer: { id: "cus_c", invoice_settings: { default_payment_method: null } }, items: { data: [{ id: "si_c", price: { id: "price_tm" } }] } });
+      return new Response(JSON.stringify({ error: { message: `unexpected ${u}` } }), { status: 400 });
+    }) as unknown as typeof fetch;
+    const { call, store, app } = await setup({ billing: { secretKey: "sk_test", publishableKey: "pk_test", webhookSecret: "whsec_test", trialDays: 30, prices: { "trainer-monthly": "price_tm" }, webUrl: "https://trainyard.app", fetch: fakeFetch } });
+    const send = async (event: object) => {
+      const payload = JSON.stringify(event);
+      const t = Math.floor(store.now().getTime() / 1000);
+      const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${payload}`).digest("hex")}`;
+      return app.inject({ method: "POST", url: "/v1/webhooks/stripe", payload, headers: { "content-type": "application/json", "stripe-signature": sig } });
+    };
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Cy", email: "cy@example.io", plan: "trainer", seats: 1 });
+    const sub = await call("POST", "/v1/billing/subscribe", { signupId: s.body.signup.id, quantity: 1 });
+    // Stripe marks the trial's $0 invoice paid before any card is entered.
+    expect((await send({ type: "invoice.paid", data: { object: { id: "in_0", subscription: "sub_c", amount_paid: 0, customer: "cus_c" } } })).json()).toMatchObject({ awaitingCard: true });
+    expect((await call("POST", "/v1/billing/claim", { purchaseId: sub.body.purchaseId })).body).toEqual({ status: "open" });
+    expect((store.state.workspaces ?? []).some((w) => w.name.startsWith("Cy"))).toBe(false);
+    // The card is saved: now the trial starts.
+    card = "pm_card";
+    expect((await send({ type: "invoice.paid", data: { object: { id: "in_0", subscription: "sub_c", amount_paid: 0, customer: "cus_c" } } })).json()).toEqual({ ok: true });
+    expect((await call("POST", "/v1/billing/claim", { purchaseId: sub.body.purchaseId })).body.status).toBe("paid");
+  });
+});
+
 describe("yearly renewal notice", () => {
   it("emails 30 days before a yearly plan renews, once per year, and not after the customer cancels", async () => {
     let clock = Date.parse("2027-01-10T12:00:00Z");
