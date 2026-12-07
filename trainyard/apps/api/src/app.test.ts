@@ -2732,6 +2732,36 @@ describe("platform admins by email", () => {
   });
 });
 
+describe("platform admin accounts", () => {
+  it("gives a listed admin email without an account a login it can set a password for, and leaves existing accounts alone", async () => {
+    const persistence = new MemoryPersistence<StoreState>();
+    const mailer = new MemoryMailer();
+    const first = await setup({ persistence, bootstrapAdminKey: "boot", billing: { mailer } });
+    await first.call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice", password: "ada password here" });
+    // Restart with two admins listed: Ada already has an account, Boss has none.
+    const { call, store } = await setup({ persistence, bootstrapAdminKey: "boot", billing: { mailer }, platformAdminEmails: ["Boss@Example.io", "ada@example.io"] });
+    expect((await call("POST", "/v1/auth/login", { email: "ada@example.io", password: "ada password here" })).status).toBe(200);
+    expect(store.state.users.filter((u) => u.email === "ada@example.io")).toHaveLength(1);
+    const boss = store.state.users.find((u) => u.email === "boss@example.io")!;
+    expect(boss).toMatchObject({ role: "admin" });
+    expect(boss.workspaceId).toBeUndefined();
+    expect(boss.passwordHash).toBeUndefined();
+    // "Forgot your password?" now works for Boss.
+    await call("POST", "/v1/auth/forgot", { email: "boss@example.io" });
+    expect(mailer.sent.at(-1)!.to).toBe("boss@example.io");
+    const code = /\b(\d{6})\b/.exec(mailer.sent.at(-1)!.text)![1]!;
+    const done = await call("POST", "/v1/auth/reset", { email: "boss@example.io", code, password: "boss new password" });
+    expect(done.status).toBe(200);
+    const token = done.body.token as string;
+    expect((await call("GET", "/v1/me", undefined, token)).body.principal.platformAdmin).toBe(true);
+    expect((await call("GET", "/v1/admin/workspaces", undefined, token)).status).toBe(200);
+    // A second restart adds nothing.
+    const again = await setup({ persistence, bootstrapAdminKey: "boot", billing: { mailer }, platformAdminEmails: ["boss@example.io"] });
+    await again.call("GET", "/v1/billing/config");
+    expect(again.store.state.users.filter((u) => u.email === "boss@example.io")).toHaveLength(1);
+  });
+});
+
 describe("company accounts", () => {
   it("signs a company up, lets its admin build the instructor roster, assign classes and read progress", async () => {
     const { call, app } = await setup();

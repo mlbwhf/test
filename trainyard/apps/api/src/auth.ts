@@ -161,6 +161,21 @@ export function registerAuth(app: App, tenants: Tenants, opts: AuthOptions = {})
   const bootstrapHash = opts.bootstrapAdminKey ? hashKey(opts.bootstrapAdminKey) : undefined;
   const platformAdmins = new Set((opts.platformAdminEmails ?? []).map((e) => e.trim().toLowerCase()).filter(Boolean));
   const open = () => platform.state.users.length === 0 && !bootstrapHash;
+
+  // Every listed platform admin gets a login of their own: one without an account is added to
+  // the platform workspace (no password yet), so "Forgot your password?" works for that email.
+  // Existing accounts are never changed. Skipped on a brand-new server still in open mode.
+  app.addHook("onReady", async () => {
+    if (open()) return;
+    const missing = [...platformAdmins].filter((email) => !platform.state.users.some((u) => u.email.toLowerCase() === email));
+    if (!missing.length) return;
+    const at = platform.now();
+    for (const [i, email] of missing.entries()) {
+      platform.state.users.push({ id: `u-${at.getTime().toString(36)}-pa${i}`, name: email.split("@")[0]!, email, role: "admin", keyHash: hashKey(newKey()), createdAt: at.toISOString() });
+    }
+    const system: Principal = { userId: "system", name: "Trainyard", role: "admin", anonymous: false, workspaceId: tenants.platformId, platformAdmin: true };
+    await platform.commit(system, "user.platform-admin", { count: missing.length });
+  });
   const failures = new Map<string, { count: number; since: number }>();
   const failed = (ip: string) => {
     const now = Date.now();
