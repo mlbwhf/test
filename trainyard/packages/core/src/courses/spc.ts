@@ -8,6 +8,7 @@
 
 import type { ActivitySpec } from "../activities.js";
 import { LEADING_SAFE_COURSE } from "./leading-safe.js";
+import { KPI_GROUPS, KPI_REFS } from "./kpis.js";
 
 const BOARD = { width: 1200, height: 600 };
 
@@ -309,21 +310,8 @@ const lesson13: ActivitySpec[] = [
     side: [slide("13-14"), note("Prepare 5 min, share 2 min. The scorecard: step 1 picks the provided KPIs by type, step 2 adds and shapes each KPI (measure, target, data source, frequency, owner, leading or lagging, area) with a SMART check, step 3 copies the LLM prompt built from it. The gauge shows four to seven KPIs (SAFe guidance), the leading and lagging balance and the areas covered; the KPI guide and references sit at the bottom.")],
     board: "kpi",
     config: {
-      groups: [
-        ["Software product", "(Consumer facing web site example)", ["Acquisition", "Activation", "Revenue", "Retention", "Referrals"]],
-        ["Fulfillment", "(Consumer loan example)", ["Conversion funnel analytics", "Average time to decision", "Automated approval rate", "Net Promoter Score", "Default rate", "Customer lifetime value"]],
-        ["Supporting", "(Customer support example)", ["Tickets outstanding", "First response time", "Mean time to resolution", "Cost per ticket", "Customer experience score"]],
-        ["Manufacturing", "(USB streaming microphone example)", ["Units sold", "Cost of goods sold", "Supplier health", "Throughput", "Cycle time", "Inventory turns", "Cash-to-cash cycle time"]],
-      ],
-      refs: [
-        { t: "Value Stream KPIs", by: "SAFe Framework, Scaled Agile, Inc.: a value stream’s KPIs measure how it performs against its business objectives; four to seven make a good set", url: "https://framework.scaledagile.com/value-stream-kpis" },
-        { t: "Measure and Grow", by: "SAFe Framework, Scaled Agile, Inc.: outcomes, flow and competency", url: "https://framework.scaledagile.com/measure-and-grow" },
-        { t: "Key Performance Indicators: Developing, Implementing, and Using Winning KPIs", by: "David Parmenter, Wiley, 4th edition, 2019" },
-        { t: "There’s a S.M.A.R.T. Way to Write Management’s Goals and Objectives", by: "George T. Doran, Management Review 70(11), 1981, pp. 35–36" },
-        { t: "The Balanced Scorecard: Measures That Drive Performance", by: "Robert S. Kaplan and David P. Norton, Harvard Business Review, January–February 1992" },
-        { t: "‘Improving Ratings’: Audit in the British University System", by: "Marilyn Strathern, European Review 5(3), 1997, pp. 305–321 (the usual wording of Goodhart’s law: when a measure becomes a target, it ceases to be a good measure)" },
-        { t: "KPI whitepaper: the anatomy of a KPI", by: "OnStrategy: a measure, a target, a data source, a reporting frequency and an owner", url: "https://onstrategyhq.com/wp-content/uploads/2020/09/OnStrategy_KPiWhitepaper.pdf" },
-      ],
+      groups: KPI_GROUPS,
+      refs: KPI_REFS,
     },
     ...BOARD,
   },

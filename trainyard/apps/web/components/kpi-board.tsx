@@ -46,6 +46,8 @@ const smart = (k: Kpi): [string, boolean, string][] => [
 export function KpiBoard({ config, st, op, readOnly }: BoardProps) {
   const groups = (Array.isArray(config.groups) ? config.groups : []) as Group[];
   const refs = (Array.isArray(config.refs) ? config.refs : []) as Ref[];
+  const ctxLabel = typeof config.ctxLabel === "string" ? config.ctxLabel : "The solution you identified in Lesson 2";
+  const ctxHint = typeof config.ctxHint === "string" ? config.ctxHint : "describe the solution you identified in Lesson 2";
   const kpis = (Array.isArray(st.kpis) ? st.kpis : []) as Kpi[];
   const ctx = typeof st.ctx === "string" ? st.ctx : "";
   const [tab, setTab] = useState(0);
@@ -75,7 +77,7 @@ export function KpiBoard({ config, st, op, readOnly }: BoardProps) {
   const countNote = !count ? "Pick the KPIs that apply" : count < 4 ? `${count} KPI${count === 1 ? "" : "s"}: SAFe suggests four to seven per value stream` : count > 7 ? `${count} KPIs: too many distract. Keep the four to seven that matter most` : `${count} KPIs: a focused set`;
 
   const prompt =
-    `I work on this solution: ${ctx || "[describe the solution you identified in Lesson 2]"}.\n` +
+    `I work on this solution: ${ctx || `[${ctxHint}]`}.\n` +
     `These are the KPIs we would use to measure and evaluate its performance:\n` +
     (kpis.length
       ? kpis.map((k, i) => `${i + 1}. ${k.n}${k.ll ? ` (${k.ll.toLowerCase()})` : ""}${k.target ? `, target: ${k.target}` : ""}${k.source ? `, from ${k.source}` : ""}${k.freq ? `, reported ${k.freq}` : ""}${k.owner ? `, owner: ${k.owner}` : ""}`).join("\n")
@@ -95,7 +97,7 @@ export function KpiBoard({ config, st, op, readOnly }: BoardProps) {
           <span className="kpi-k">KPI SCORECARD</span>
           <h3>How will you know the solution is performing?</h3>
           <label className="kpi-ctx">
-            <span>The solution you identified in Lesson 2</span>
+            <span>{ctxLabel}</span>
             <input key={`ctx|${ctx}`} defaultValue={ctx} disabled={readOnly} placeholder="For example: the consumer loan web application" onBlur={(e) => e.target.value !== ctx && op({ key: "ctx", op: "set", value: e.target.value })} />
           </label>
         </div>

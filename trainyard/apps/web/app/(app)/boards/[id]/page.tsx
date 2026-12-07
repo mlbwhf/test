@@ -10,7 +10,7 @@ import { ClassBoard } from "@/components/class-board";
 import { KanbanBoard } from "@/components/kanban-board";
 import { TeamBoard } from "@/components/team-board";
 import { ReadinessBoard } from "@/components/readiness-board";
-import { AlignBriefCanvasBoard, HexagonCanvasBoard, TransformationCanvasBoard, ValueMaxCanvasBoard } from "@/components/transformation-canvas";
+import { AlignBriefCanvasBoard, HexagonCanvasBoard, KpiCanvasBoard, TransformationCanvasBoard, ValueMaxCanvasBoard } from "@/components/transformation-canvas";
 import dynamic from "next/dynamic";
 import { ErrorList, Loading, PageHead } from "@/components/ui";
 import { CLASS_LANGUAGES, useClassLanguage } from "@/lib/translate";
@@ -282,6 +282,8 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
             <AlignBriefCanvasBoard board={board} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} />
           ) : board.fields?.valueMax && board.frames[0] ? (
             <ValueMaxCanvasBoard board={board} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} />
+          ) : board.fields?.kpiBoard && board.frames[0] ? (
+            <KpiCanvasBoard board={board} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} />
           ) : board.fields?.hexCanvas && board.frames[0] ? (
             <HexagonCanvasBoard board={board} readOnly={board.isTemplate || demo} onChanged={() => void view.reload()} onError={setErr} />
           ) : readiness ? (

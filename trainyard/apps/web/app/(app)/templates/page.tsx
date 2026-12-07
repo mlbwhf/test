@@ -11,7 +11,7 @@ import { LaneBoard, type Lane } from "@/components/lane-board";
 import { KanbanBoard } from "@/components/kanban-board";
 import { TeamBoard } from "@/components/team-board";
 import { ReadinessBoard } from "@/components/readiness-board";
-import { AlignBriefCanvasBoard, HexagonCanvasBoard, TransformationCanvasBoard, ValueMaxCanvasBoard } from "@/components/transformation-canvas";
+import { AlignBriefCanvasBoard, HexagonCanvasBoard, KpiCanvasBoard, TransformationCanvasBoard, ValueMaxCanvasBoard } from "@/components/transformation-canvas";
 import { useTheme } from "@/components/workspace-shell";
 import { METHOD_DOT, THEMES, methodTheme, type ThemeId } from "@/lib/themes";
 import { ErrorList, Loading, PageHead } from "@/components/ui";
@@ -241,6 +241,8 @@ export default function TemplatesPage() {
                 <AlignBriefCanvasBoard board={preview.data.board} readOnly onChanged={() => undefined} onError={setErr} />
               ) : preview.data.board.fields?.valueMax ? (
                 <ValueMaxCanvasBoard board={preview.data.board} readOnly onChanged={() => undefined} onError={setErr} />
+              ) : preview.data.board.fields?.kpiBoard ? (
+                <KpiCanvasBoard board={preview.data.board} readOnly onChanged={() => undefined} onError={setErr} />
               ) : preview.data.board.fields?.hexCanvas ? (
                 <HexagonCanvasBoard board={preview.data.board} readOnly onChanged={() => undefined} onError={setErr} />
               ) : preview.data.board.fields?.readiness ? (

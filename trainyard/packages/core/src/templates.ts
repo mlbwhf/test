@@ -95,6 +95,7 @@ export const TEMPLATE_CATALOG: TemplateInfo[] = [
   { id: "kanban", name: "Team Kanban", blurb: "Stories, enabler stories and spikes from the team backlog to accepted, with WIP limits.", event: "Daily", method: "safe", tags: ["team", "flow"], zones: ["Team backlog", "Ready (WIP 5)", "In progress (WIP 3)", "In review (WIP 2)", "Integrated and tested (WIP 3)", "Accepted"], cardTypes: ["Story", "Enabler story", "Spike"], mapsTo: "Stories with state" },
   { id: "inspect-adapt", name: "Inspect & Adapt", blurb: "PI system demo, quantitative and qualitative measurement, and the problem-solving workshop: fishbone by SAFe's categories, five whys, improvement backlog.", event: "Inspect & Adapt", method: "safe", tags: ["safe", "team"], zones: ["PI system demo", "Measurement", "Problem statement", "Fishbone (people, processes, tools, program, environment)", "Five whys", "Improvement backlog"], cardTypes: ["Cause", "Improvement"], mapsTo: "Improvement items" },
   { id: "lean-business-case", name: "Epic / Lean business case", blurb: "Hypothesis, MVP, leading indicators, WSJF.", event: "Portfolio Sync", method: "safe", tags: ["portfolio"], zones: ["Hypothesis", "MVP", "Leading indicators", "WSJF"], cardTypes: ["Note"], mapsTo: "Portfolio epic" },
+  { id: "kpi-scorecard", name: "KPI scorecard", blurb: "Choose the KPIs that tell you a value stream or solution is performing: pick from the provided KPIs per type of operational value stream, shape each with a measure, target, data source, frequency and owner, and check it is SMART. A live gauge shows the four to seven KPIs SAFe suggests, the leading and lagging balance and the areas covered (customer behavior, flow, quality, risk), with a KPI guide, references and a prompt for LLM feedback.", event: "Value stream KPIs · Portfolio Sync", method: "safe", tags: ["safe", "portfolio"], zones: ["Pick the provided KPIs", "Shape each KPI: five elements and SMART", "Ask an LLM for feedback", "KPI guide and references"], cardTypes: ["KPI"], mapsTo: "Nothing (scorecard)" },
   { id: "okr-tree", name: "OKR tree", blurb: "Objectives with key results and owners.", event: "Quarterly", method: "general", tags: ["portfolio"], zones: ["Objective", "Key results", "Owner", "Metric link"], cardTypes: ["Row"], mapsTo: "OKRs" },
   { id: "dependency-map", name: "Dependency map", blurb: "Teams as nodes, dependencies as arrows.", event: "ART Sync", method: "general", tags: ["safe", "risk"], zones: ["Teams", "Arrows", "Legend"], cardTypes: ["Team node"], mapsTo: "Dependencies" },
   { id: "obeya", name: "Obeya wall", blurb: "Strategy, KPIs, projects, problems, actions in one room.", event: "Weekly", method: "lean", tags: ["lean"], zones: ["Strategy", "KPIs", "Projects", "Problems", "Actions", "Calendar"], cardTypes: ["Note", "KPI tile", "Action"], mapsTo: "Actions as items" },
@@ -163,6 +164,11 @@ export function builtinTemplates(teamNames: string[] = ["Team 1", "Team 2", "Tea
     template(info("value-maximization"), (b) => {
       b.fields = { valueMax: true };
       b.frames = [{ id: "worksheet", title: "Value Maximization Worksheet", x: 0, y: 0, width: 2400, height: 900 }];
+    }),
+    // The KPI scorecard (apps/web kpi-board.tsx): the board carries the marker, one frame holds the KPIs.
+    template(info("kpi-scorecard"), (b) => {
+      b.fields = { kpiBoard: true };
+      b.frames = [{ id: "kpis", title: "KPI scorecard", x: 0, y: 0, width: 2400, height: 900 }];
     }),
     // The hexagon canvas (apps/web popm-boards.tsx AsHexBoard): the board carries the marker, one frame holds the hexagons.
     template(info("hexagon-canvas"), (b) => {
