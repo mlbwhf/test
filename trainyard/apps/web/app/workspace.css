@@ -366,7 +366,7 @@ span.conn-type { cursor: default; }
 .train-progress.small span { background: var(--amber-2); }
 
 /* overview */
-.train-hero { background: var(--ink); color: var(--cream); padding: 28px clamp(16px, 4vw, 48px) 0; }
+.train-hero { background: var(--ink); color: var(--cream); padding: 28px clamp(16px, 4vw, 48px) 0; min-width: 0; }
 .train-hero h2 { font-size: clamp(28px, 4vw, 44px); margin-top: 8px; }
 .train-hero-top { display: flex; gap: 20px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 .train-cars { display: flex; gap: 14px; overflow-x: auto; padding: 24px 0 26px; position: relative; scrollbar-width: thin; }
@@ -380,7 +380,7 @@ span.conn-type { cursor: default; }
 .train-dots { display: flex; gap: 5px; }
 .train-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: var(--panel); }
 .train-dots i.on { background: var(--ok); }
-.train-sections { display: grid; gap: 18px; padding: 24px clamp(16px, 4vw, 48px) 32px; }
+.train-sections { min-width: 0; display: grid; gap: 18px; padding: 24px clamp(16px, 4vw, 48px) 32px; }
 .train-lesson { background: var(--panel); border: 2px solid var(--ink); border-radius: 16px 16px 6px 6px; box-shadow: 0 6px 0 var(--ink); overflow: hidden; }
 .train-lesson > header { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: var(--tint); border-bottom: 2px solid var(--ink); }
 .train-lesson-n { font: 800 22px Syne, var(--font-display); min-width: 28px; }
@@ -398,6 +398,49 @@ span.conn-type { cursor: default; }
 .train-check { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ink); background: var(--panel); font-size: 12px; font-weight: 800; }
 .train-check.big { width: 26px; height: 26px; }
 .train-check.done { background: #d9efe1; color: var(--ok); border-color: var(--ok); }
+
+/* Parts: a class taught as two courses (SPC = Leading SAFe, then Implementing SAFe). */
+.train-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 24px; }
+.train-part-tab { all: unset; cursor: pointer; box-sizing: border-box; display: grid; gap: 6px; padding: 12px 16px; border: 2px solid #f3ead355; border-radius: 14px; color: var(--cream); transition: background 0.15s, transform 0.15s; }
+.train-part-tab:hover { border-color: var(--cream); transform: translateY(-1px); }
+.train-part-tab:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.train-part-tab b { font: 800 20px Syne, var(--font-display); line-height: 1.1; }
+.train-part-tab.on { background: var(--amber); color: var(--ink); border-color: var(--amber); box-shadow: 0 4px 0 var(--amber-2); }
+.train-part-k { font: 700 11px "JetBrains Mono", var(--font-mono); letter-spacing: 0.12em; opacity: 0.85; }
+.train-part-bar { display: block; height: 6px; border-radius: 6px; background: #f3ead333; overflow: hidden; }
+.train-part-bar i { display: block; height: 100%; width: var(--pct, 0%); background: var(--ok); border-radius: 6px; transition: width 0.4s; }
+.train-part-tab.on .train-part-bar { background: #0d181522; }
+.train-sign { all: unset; cursor: pointer; flex: none; box-sizing: border-box; display: grid; align-content: center; gap: 2px; width: 196px; height: 92px; padding: 10px 14px; background: var(--ink); color: var(--amber); border: 2px dashed var(--amber); border-radius: 10px; }
+.train-sign b { font: 800 15px Syne, var(--font-display); color: var(--cream); line-height: 1.15; }
+.train-sign small { font: 700 11px "JetBrains Mono", var(--font-mono); color: var(--cream); opacity: 0.75; }
+.train-sign:hover { border-style: solid; }
+.train-car.skip { opacity: 0.6; background: repeating-linear-gradient(135deg, var(--tint) 0 10px, #fffaf0 10px 20px); }
+.train-part { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-top: 14px; padding: 22px 26px; background: var(--ink); color: var(--cream); border-radius: 18px; box-shadow: 0 6px 0 var(--amber); animation: train-part-in 0.35s ease-out both; }
+.train-part:first-child { margin-top: 0; }
+.train-part-num { display: grid; place-items: center; align-content: center; width: 96px; height: 96px; background: var(--amber); color: var(--ink); border-radius: 16px; border: 2px solid var(--cream); }
+.train-part-num span { font: 800 11px "JetBrains Mono", var(--font-mono); letter-spacing: 0.18em; }
+.train-part-num b { font: 800 50px/1 Syne, var(--font-display); }
+.train-part-body { display: grid; gap: 8px; min-width: 0; }
+.train-part-body h3 { margin: 0; font: 800 clamp(24px, 3vw, 34px)/1.1 Syne, var(--font-display); color: var(--cream); }
+.train-part-list { list-style: none; margin: 2px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.train-part-list b { font: 700 12px "JetBrains Mono", var(--font-mono); color: var(--amber); margin-right: 4px; }
+.train-part-list li.skip { opacity: 0.6; }
+.train-part-list em { font: 700 10px "JetBrains Mono", var(--font-mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; margin-left: 6px; padding: 1px 6px; border: 1px solid #f3ead377; border-radius: 4px; }
+.train-part-go { display: grid; gap: 10px; justify-items: end; }
+.train-part-go .train-mono { color: var(--cream); }
+.train-part-go .train-btn.primary { border-color: var(--cream); box-shadow: 3px 3px 0 var(--cream); }
+@keyframes train-part-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 760px) {
+  .train-part { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
+  .train-part-num { width: auto; height: auto; justify-self: start; align-self: start; grid-auto-flow: column; justify-content: start; gap: 10px; padding: 6px 12px; }
+  .train-part-num b { font-size: 28px; }
+  .train-part-go { justify-items: start; }
+}
+@media (prefers-reduced-motion: reduce) { .train-part { animation: none; } .train-part-bar i { transition: none; } }
+.studio-menu-part { padding: 12px 10px 6px; font: 800 11px "JetBrains Mono", var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: #0d1815; border-top: 2px solid #0d1815; background: #0d18150a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.studio-menu-part span { display: inline-block; padding: 1px 6px; margin-right: 4px; border-radius: 4px; background: #0d1815; color: #f3ead3; }
+.studio-menu-part.on span { background: #ffb627; color: #0d1815; }
+.studio-menu.shut .studio-menu-part { padding: 8px 0 4px; text-align: center; }
 
 /* exercise workspace */
 .train-work { display: grid; grid-template-columns: 260px minmax(0, 1fr) 320px; min-height: 70vh; }

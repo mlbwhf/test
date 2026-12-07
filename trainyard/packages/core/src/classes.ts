@@ -11,6 +11,7 @@
 // Scaled Agile, Inc.; course names identify the class the trainer runs, the exercises are the
 // trainer's.
 
+import { CLASS_PARTS } from "./class-parts.js";
 import { emptyBoard, instantiate, type Board, type BoardNode, type Frame } from "./boards.js";
 import { addActivities, boardRevision, type ActivitySpec, type CoursePack } from "./activities.js";
 import { RTE_COURSE } from "./courses/rte.js";
@@ -348,7 +349,7 @@ export function classBoard(spec0: ClassSpec, now = "2026-01-01T00:00:00.000Z"): 
   board.isTemplate = true;
   board.frames = b.frames;
   board.nodes = b.nodes;
-  board.fields = { class: spec.id, days: spec.days, lessons: spec.lessons.length };
+  board.fields = { class: spec.id, days: spec.days, lessons: spec.lessons.length, ...(CLASS_PARTS[spec.id] ? { parts: CLASS_PARTS[spec.id] } : {}) };
   if (spec.course) fillCourse(board, spec.course);
   return board;
 }

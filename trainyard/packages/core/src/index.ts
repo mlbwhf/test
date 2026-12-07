@@ -38,4 +38,5 @@ export { ASPC_INDICATORS, ASPC_ASPECTS } from "./courses/aspc-reference.js";
 export { ASPC_LAB, type LabChallenge, type LabInput } from "./courses/aspc-lab.js";
 export * from "./teams.js";
 export * from "./class-meta.js";
+export * from "./class-parts.js";
 export * from "./export.js";
