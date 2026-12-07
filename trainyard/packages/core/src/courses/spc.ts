@@ -23,7 +23,7 @@ const lesson8: ActivitySpec[] = [
     share: 10,
     steps:
       "Step 1: As a group, use the template to develop an outline for advocating the need to adopt SAFe. Consider the following:\n- Who is your target audience?\n- What are the current challenges that need addressing?\n- What recommendation/solution do you propose?\n- How will this address the challenges identified?\n- What is the specific ask from your audience?\nStep 2: Create a storyboard for a three-minute presentation.\nStep 3: Be prepared to present your storyboard to the class.",
-    side: [slide("8-8"), note("Prepare 15 min, share 10 min. The meter estimates speaking time at 130 words per minute: aim for three minutes.")],
+    side: [slide("8-8"), note("Prepare 15 min, share 10 min. The meter estimates speaking time at 130 words per minute: aim for three minutes. Under the storyboard, groups back each frame with evidence and its source, then press Present the story: a full-screen deck built from their storyboard (title, one slide per frame with its evidence, the ask last) with a three-minute clock.")],
     board: "lpm",
     config: {
       step: "pitch",
@@ -36,6 +36,7 @@ const lesson8: ActivitySpec[] = [
         ["ask", "What is the specific ask from your audience?", "#ffd37a"],
       ],
       auds: ["Executive sponsor", "Business leaders", "Development leaders", "Finance"],
+      story: true,
     },
     ...BOARD,
   },
@@ -73,8 +74,10 @@ const lesson9: ActivitySpec[] = [
       slide("9-12"),
       { title: "Example", text: "Type: Fulfilment Operational Value Stream\nName: Consumer Loans\nDescription: Provides customers with unsecured or secured loans\nCustomer(s): Existing retail customer\nTriggers: The customer wants to borrow money and approaches the bank through any of the existing channels\nValue received to enterprise: Repayment plus interest\nValue received to customer: Loan" },
       WORKSHOP,
-      note("Duration 10 min. Workshop step 1, Operational value stream: start one identification per group from the Fulfilment type; it opens on the Consumer Loans example."),
+      note("Duration 10 min. Workshop step 1, Operational value stream: each group first answers which of the four types (or another it names) its value stream is, then starts from its own context or the type's example (Fulfilment opens on Consumer Loans). The six exercises share the group's template, each opening on its own step."),
     ],
+    board: "ovs",
+    config: { stage: 1, shared: "spc-value-streams" },
     ...BOARD,
   },
   {
@@ -85,6 +88,8 @@ const lesson9: ActivitySpec[] = [
     steps:
       "Step 1: In your groups, use the template to write the trigger and the value received.\nStep 2: Use green sticky notes to identify the sequence of steps from trigger to value received.\nStep 3: Above each green sticky note, identify the people who are involved in each of the steps.",
     side: [slide("9-14"), WORKSHOP, note("Duration 10 min. Workshop step 1: the chevrons are the green stickies; who performs each step goes above it (Marketing, Sales; Loan agents).")],
+    board: "ovs",
+    config: { stage: 1, shared: "spc-value-streams" },
     ...BOARD,
   },
   {
@@ -95,6 +100,8 @@ const lesson9: ActivitySpec[] = [
     steps:
       "Step 1: As a group, use the yellow sticky notes in the template to identify:\n- Any solutions supporting the Operational Value Stream\n- Any solutions that the Operational Value Stream provides to customers\nStep 2: Draw the connections between the identified solutions and the steps of the Operational Value Stream they support.",
     side: [slide("9-16"), WORKSHOP, note("Duration 10 min. Workshop step 2, Solutions: each solution is linked to the steps it supports.")],
+    board: "ovs",
+    config: { stage: 2, shared: "spc-value-streams" },
     ...BOARD,
   },
   {
@@ -105,6 +112,8 @@ const lesson9: ActivitySpec[] = [
     steps:
       "Step 1: As a group, use the blue sticky notes in the template to identify the number of people who develop the solutions, and their locations.\nStep 2: Draw the connections to the solutions and the people who develop and support.",
     side: [slide("9-18"), WORKSHOP, note("Duration 10 min. Workshop step 3, People who develop and support: by group, with headcount and location, never by name.")],
+    board: "ovs",
+    config: { stage: 3, shared: "spc-value-streams" },
     ...BOARD,
   },
   {
@@ -115,6 +124,8 @@ const lesson9: ActivitySpec[] = [
     steps:
       "Step 1: As a group, consider the patterns in the previous slides and identify the Development Value Stream(s) by drawing lines around the people and solutions.\nStep 2: Using the blue sticky notes in the template, add the people needed to build the business solution.",
     side: [slide("9-25"), WORKSHOP, note("Duration 10 min. Workshop step 4, Development value streams.")],
+    board: "ovs",
+    config: { stage: 4, shared: "spc-value-streams" },
     ...BOARD,
   },
   {
@@ -125,6 +136,8 @@ const lesson9: ActivitySpec[] = [
     steps:
       "Step 1: As a group, apply the topologies by using orange sticky notes in the template to identify the ARTs (draw the ART) in each Development Value Stream.\nStep 2: Draw the connections between the people and the ARTs.",
     side: [slide("9-29"), WORKSHOP, note("Duration 10 min. Workshop step 5, ART design: the workshop checks each train against 50 to 125 people.")],
+    board: "ovs",
+    config: { stage: 5, shared: "spc-value-streams" },
     ...BOARD,
   },
   {
@@ -201,9 +214,10 @@ const lesson11: ActivitySpec[] = [
     side: [slide("11-3"), note("Prepare 5 min, share 3 min. Each group sorts the ART and team activities, then picks exactly five it would support.")],
     board: "check",
     config: {
-      items: ENGAGEMENT.map(([t, lvl]) => [t, `${lvl} level`]),
+      items: ENGAGEMENT.map(([t, lvl]) => [t, "", lvl]),
+      level: true,
       opts: [["T", "Top five", "Top five I would support"], ["C", "Critical", "Critical for our engagement"], ["L", "Less", "Less critical"]],
-      head1: "AREA",
+      head1: "ACTIVITY OR EVENT",
       head: "FOR YOUR ENGAGEMENT?",
       pick: ["T", 5],
     },
@@ -292,32 +306,23 @@ const lesson13: ActivitySpec[] = [
     share: 2,
     steps:
       "Step 1: Individually, in your workbook, consider which of the provided KPIs apply to the solution you identified in Lesson 2\nStep 2: Consider which additional KPIs would be required to measure and evaluate performance\nStep 3: Using an LLM tool, get feedback on your identified KPIs by considering:\n- Are these KPIs leading or lagging indicators?\n- What assumptions are these KPIs testing?\n- What areas might we be missing (customer behavior, flow, quality, risk)?\nStep 4: Be prepared to share with the class",
-    side: [slide("13-14"), note("Prepare 5 min, share 2 min. Step 1 on the board is choosing; the board assembles the LLM prompt from the solution and the chosen KPIs.")],
-    board: "spc-ai",
+    side: [slide("13-14"), note("Prepare 5 min, share 2 min. The scorecard: step 1 picks the provided KPIs by type, step 2 adds and shapes each KPI (measure, target, data source, frequency, owner, leading or lagging, area) with a SMART check, step 3 copies the LLM prompt built from it. The gauge shows four to seven KPIs (SAFe guidance), the leading and lagging balance and the areas covered; the KPI guide and references sit at the bottom.")],
+    board: "kpi",
     config: {
-      prompt: "Which KPIs would measure and evaluate the performance of the solution you identified in Lesson 2?",
-      context: { label: "The solution you identified in Lesson 2", placeholder: "For example: the consumer loan web application" },
-      picks: [
-        {
-          key: "kpi",
-          label: "Step 1 · The provided KPIs that apply",
-          hint: "Example KPIs by Operational Value Stream type. Pick any that apply to your solution, from any type.",
-          groups: [
-            ["Software product", "(Consumer facing web site example)", ["Acquisition", "Activation", "Revenue", "Retention", "Referrals"]],
-            ["Fulfillment", "(Consumer loan example)", ["Conversion funnel analytics", "Average time to decision", "Automated approval rate", "Net Promoter Score", "Default rate", "Customer lifetime value"]],
-            ["Supporting", "(Customer support example)", ["Tickets outstanding", "First response time", "Mean time to resolution", "Cost per ticket", "Customer experience score"]],
-            ["Manufacturing", "(USB streaming microphone example)", ["Units sold", "Cost of goods sold", "Supplier health", "Throughput", "Cycle time", "Inventory turns", "Cash-to-cash cycle time"]],
-          ],
-          add: "+ Step 2 · an additional KPI you would need, Enter",
-        },
+      groups: [
+        ["Software product", "(Consumer facing web site example)", ["Acquisition", "Activation", "Revenue", "Retention", "Referrals"]],
+        ["Fulfillment", "(Consumer loan example)", ["Conversion funnel analytics", "Average time to decision", "Automated approval rate", "Net Promoter Score", "Default rate", "Customer lifetime value"]],
+        ["Supporting", "(Customer support example)", ["Tickets outstanding", "First response time", "Mean time to resolution", "Cost per ticket", "Customer experience score"]],
+        ["Manufacturing", "(USB streaming microphone example)", ["Units sold", "Cost of goods sold", "Supplier health", "Throughput", "Cycle time", "Inventory turns", "Cash-to-cash cycle time"]],
       ],
-      template:
-        "I work on this solution: {context}.\nThese are the KPIs we would use to measure and evaluate its performance: {pick:kpi}.\n\nGive me feedback on these KPIs:\n- Are these KPIs leading or lagging indicators?\n- What assumptions are these KPIs testing?\n- What areas might we be missing (customer behavior, flow, quality, risk)?",
-      tags: { pick: "kpi", label: "Leading or lagging indicator?", options: ["Leading", "Lagging", "Both"] },
-      lenses: [
-        ["Assumptions these KPIs test", "What assumptions are these KPIs testing?"],
-        ["Areas we might be missing", "Customer behavior, flow, quality, risk?"],
-        ["What we would change", "After the feedback, which KPIs would you add, drop or reword?"],
+      refs: [
+        { t: "Value Stream KPIs", by: "SAFe Framework, Scaled Agile, Inc.: a value stream’s KPIs measure how it performs against its business objectives; four to seven make a good set", url: "https://framework.scaledagile.com/value-stream-kpis" },
+        { t: "Measure and Grow", by: "SAFe Framework, Scaled Agile, Inc.: outcomes, flow and competency", url: "https://framework.scaledagile.com/measure-and-grow" },
+        { t: "Key Performance Indicators: Developing, Implementing, and Using Winning KPIs", by: "David Parmenter, Wiley, 4th edition, 2019" },
+        { t: "There’s a S.M.A.R.T. Way to Write Management’s Goals and Objectives", by: "George T. Doran, Management Review 70(11), 1981, pp. 35–36" },
+        { t: "The Balanced Scorecard: Measures That Drive Performance", by: "Robert S. Kaplan and David P. Norton, Harvard Business Review, January–February 1992" },
+        { t: "‘Improving Ratings’: Audit in the British University System", by: "Marilyn Strathern, European Review 5(3), 1997, pp. 305–321 (the usual wording of Goodhart’s law: when a measure becomes a target, it ceases to be a good measure)" },
+        { t: "KPI whitepaper: the anatomy of a KPI", by: "OnStrategy: a measure, a target, a data source, a reporting frequency and an owner", url: "https://onstrategyhq.com/wp-content/uploads/2020/09/OnStrategy_KPiWhitepaper.pdf" },
       ],
     },
     ...BOARD,

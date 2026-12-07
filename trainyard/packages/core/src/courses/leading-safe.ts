@@ -576,13 +576,31 @@ const lesson5: ActivitySpec[] = [
     side: [
       {
         title: "Trainer note",
-        text: "From the Lesson 5 board.",
+        text: "Each theme is named, checked with VRIO (valuable and rare answers step 2: does it differentiate from business as usual?) and written in SAFe's OKR format with key results by quarter. The SAFe example loads into any theme.",
         instructorOnly: true,
       },
     ],
-    board: "talk",
+    board: "lpm",
     config: {
-      prompt: "Which three strategic themes would guide your portfolio?",
+      step: "sth",
+      id: "ls-5-themes",
+      // SAFe's OKR template example (Strategic Themes in OKR format), loadable into a theme.
+      example: {
+        o: "Achieve a dominant position within the autonomous delivery market",
+        krs: [
+          { t: "Increase serviceable market to 75% within 18 months", q: ["45%", "55%", "47%", "52%"] },
+          { t: "Increase Net Promoter score from 35 to 60", q: ["35", "49", "54", "57"] },
+          { t: "Improve repeat business rates from 60% to 80%", q: ["60%", "64%", "67%", "72%"] },
+          { t: "Acquire 15% new customers over the next 12 months", q: ["2%", "7%", "4%", "10%"] },
+        ],
+      },
+      refs: [
+        { t: "Strategic Themes", by: "SAFe Framework, Scaled Agile, Inc.", url: "https://framework.scaledagile.com/strategic-themes" },
+        { t: "OKRs", by: "SAFe Framework, Scaled Agile, Inc.: Strategic Themes are best written as OKRs", url: "https://framework.scaledagile.com/okrs" },
+        { t: "Firm Resources and Sustained Competitive Advantage", by: "Jay B. Barney, Journal of Management 17(1), 1991, pp. 99–120 (the resource-based view: valuable, rare, inimitable, non-substitutable)" },
+        { t: "Looking Inside for Competitive Advantage", by: "Jay B. Barney, Academy of Management Executive 9(4), 1995, pp. 49–61 (the VRIO questions: value, rarity, imitability, organization)" },
+        { t: "VRIO", by: "Overview of the framework and its outcomes", url: "https://en.wikipedia.org/wiki/VRIO" },
+      ],
     },
     ...BOARD,
   },
@@ -596,14 +614,12 @@ const lesson5: ActivitySpec[] = [
     side: [
       {
         title: "Trainer note",
-        text: "From the Lesson 5 board.",
+        text: "The Epic hypothesis statement template with all its sections: funnel entry date, Epic name and owner, the For / who / the / is a / that / unlike / our description (the elevator pitch writes itself), business outcomes, leading indicators and nonfunctional requirements.",
         instructorOnly: true,
       },
     ],
-    board: "talk",
-    config: {
-      prompt: "What is an Epic in your context, and what is its hypothesis?",
-    },
+    board: "lpm",
+    config: { step: "epic", id: "ls-5-epic" },
     ...BOARD,
   },
 ];

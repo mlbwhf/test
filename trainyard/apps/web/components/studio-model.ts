@@ -119,7 +119,14 @@ export function studioModel(c: StudioCtx): Record<string, any> {
             ? `All ${N} sorted: ${OPTS.map((o) => `${tally(o[0])} ${o[2].toLowerCase()}`).join(", ")}.`
             : `Ready to roll: ${tally("Y")} must-haves, ${tally("N")} not needed, ${tally("D")} depend on context. Be ready to explain every Depends.`,
     };
-    ck.rows = LIST.map((cc, i) => ({ n: i + 1, t: cc[0], d: cc[1], val: ans(i) || "", bg: ans(i) ? CT[ans(i)!] : "#fffaf0", col: ans(i) ? CC[ans(i)!] : "#0d1815", fg: ans(i) ? CC[ans(i)!] : "#0d1815", set: (e: React.ChangeEvent<HTMLSelectElement>) => setStr(`chk:${i}`, e.target.value) }));
+    // A list split by level (Implementing SAFe 11-3: ART or team): a LEVEL column, a band where each level starts, and each level's count.
+    const LV: Record<string, [string, string, string]> = { ART: ["#06384a", "#fff", "🚆"], Team: ["#ffb627", "#0d1815", "👥"] };
+    const lvOf = (i: number) => (cfg.level ? (LIST[i]?.[2] ?? "") : "");
+    ck.level = !!cfg.level;
+    ck.cols = cfg.level ? "44px 112px minmax(0,1fr) 180px" : "44px minmax(0,1fr) 180px";
+    ck.levels = cfg.level ? Object.keys(LV).map((k) => { const ids = LIST.map((_, i) => i).filter((i) => lvOf(i) === k); return { k, bg: LV[k]![0], fg: LV[k]![1], ic: LV[k]![2], n: ids.length, picked: cfg.pick ? ids.filter((i) => ans(i) === cfg.pick[0]).length : 0 }; }) : [];
+    ck.pickL = cfg.pick ? OPTS.find((o) => o[0] === cfg.pick[0])?.[1] ?? "" : "";
+    ck.rows = LIST.map((cc, i) => ({ n: i + 1, t: cc[0], d: cc[1], val: ans(i) || "", bg: ans(i) ? CT[ans(i)!] : "#fffaf0", col: ans(i) ? CC[ans(i)!] : "#0d1815", fg: ans(i) ? CC[ans(i)!] : "#0d1815", set: (e: React.ChangeEvent<HTMLSelectElement>) => setStr(`chk:${i}`, e.target.value), lvl: lvOf(i), lvBg: LV[lvOf(i)]?.[0] ?? "#fff", lvFg: LV[lvOf(i)]?.[1] ?? "#0d1815", lvIc: LV[lvOf(i)]?.[2] ?? "", band: cfg.level && lvOf(i) !== lvOf(i - 1) ? lvOf(i) : "", bandN: LIST.filter((_, j) => lvOf(j) === lvOf(i)).length, bandBg: LV[lvOf(i)]?.[0] ?? "#0d1815", bandFg: LV[lvOf(i)]?.[1] ?? "#fff" }));
     const si = Math.min(ui.csel || 0, N - 1);
     ck.sel = { t: LIST[si]![0], d: LIST[si]![1], btns: ck.cards[si].btns };
     ck.lanes = ([[null, "On the siding", "#fffaf0", "#efe8d8"] as [string | null, string, string, string]].concat(OPTS.map((o) => [o[0], o[2], CT[o[0]]!, "#fffaf0"]))).map((L) => {

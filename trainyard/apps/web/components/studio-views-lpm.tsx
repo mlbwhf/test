@@ -6,6 +6,8 @@
 import { Fragment } from "react";
 import { LpmHorizons } from "./studio-views-lpm-horizons";
 import { LpmBudgetResults, LpmBudgetSetup, LpmBudgetTable } from "./studio-views-lpm-budget";
+import { LpmThemes } from "./studio-views-lpm-themes";
+import { LpmStory } from "./studio-views-lpm-story";
 
 export function LpmView({ v }: { v: any }) {
   return (
@@ -58,6 +60,7 @@ export function LpmView({ v }: { v: any }) {
 {(v.flow.pains || []).map((p: any, p_n: number) => (<Fragment key={p_n}><div onClick={p.go} style={{ borderLeft: "5px solid #ef5b5b", background: "#fff1f0", borderRadius: "6px", padding: "6px 8px", cursor: "pointer" } as any}><b style={{ fontSize: "13px" } as any}>{p.t}</b><div style={{ fontSize: "12.5px", color: "#5b5b6e" } as any}>{p.note}</div></div></Fragment>))}
 </div></div></div></>) : null}
 
+{v.k_sth ? <LpmThemes v={v.sth} /> : null}
 {v.k_theme ? (<><div style={{ display: "flex", flexDirection: "column", gap: "14px" } as any}>
 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,230px),1fr))", gap: "12px" } as any}>
 {(v.theme.cards || []).map((c: any, c_n: number) => (<Fragment key={c_n}><button onClick={c.go} style={{ textAlign: "left", border: `3px solid ${c.bd}`, boxShadow: `${c.sh}`, borderRadius: "18px", background: `${c.c}`, padding: "14px 16px", cursor: "pointer", display: "flex", gap: "12px", alignItems: "center", fontFamily: "inherit" } as any}><span style={{ fontSize: "40px" } as any}>{c.ic}</span><span style={{ font: "800 18px/1.2 'Familjen Grotesk',sans-serif", color: "#14123a" } as any}>{c.t}</span></button></Fragment>))}
@@ -308,7 +311,7 @@ export function LpmView({ v }: { v: any }) {
 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap", borderBottom: "2px solid #3e5470", paddingBottom: "4px" } as any}><b style={{ font: "800 15px 'Instrument Sans'", color: "#3e5470" } as any}>Storyboard:</b><div style={{ display: "flex", gap: "8px", alignItems: "center", flex: "1 1 280px", maxWidth: "420px" } as any}><span style={{ font: "800 18px 'JetBrains Mono'" } as any}>⏱ {v.pitch.time}</span><div style={{ flex: "1", height: "12px", border: "2px solid #14123a", borderRadius: "8px", overflow: "hidden", background: "#fff", position: "relative" } as any}><i style={{ display: "block", height: "100%", width: `${v.pitch.bar}`, background: `${v.pitch.barC}`, transition: "width .3s" } as any}></i></div><span style={{ font: "700 11px 'JetBrains Mono'" } as any}>3:00</span></div></div>
 <div style={{ font: "600 12.5px 'Instrument Sans'", color: "#3a3858" } as any}>{v.pitch.words} words · {v.pitch.verdict}</div>
 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,230px),1fr))", gap: "10px" } as any}>{(v.pitch.frames || []).map((f: any, f_n: number) => (<Fragment key={f_n}><div style={{ background: "#fff", border: "2px solid #14123a", borderRadius: "10px", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "3px 3px 0 #14123a" } as any}><div style={{ background: `${f.c}`, padding: "6px 10px", display: "flex", gap: "8px", alignItems: "center", borderBottom: "2px solid #14123a" } as any}><b style={{ width: "24px", height: "24px", borderRadius: "50%", background: "#14123a", color: "#fff", display: "grid", placeItems: "center", fontSize: "12px" } as any}>{f.n}</b><b style={{ font: "800 13.5px/1.2 'Instrument Sans'" } as any}>{f.q}</b></div><textarea key={"f.v#52|" + String(f.v ?? "")} defaultValue={f.v} onBlur={f.set} rows={6} style={{ all: "unset", padding: "8px 10px", font: "500 14px/1.45 'Instrument Sans'", whiteSpace: "pre-wrap", minHeight: "130px" } as any}></textarea><span style={{ padding: "2px 10px 6px", font: "700 10.5px 'JetBrains Mono'", color: "#8a8a99", textAlign: "right" } as any}>{f.wc}</span></div></Fragment>))}</div>
-</div></div></>) : null}
+</div></div>{v.pitch.story ? <LpmStory v={v.pitch.story} time={v.pitch.time} /> : null}</>) : null}
 
 {v.k_scope ? (<><div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "flex-start" } as any}>
 <div style={{ flex: "0 1 280px", minWidth: "240px", display: "flex", flexDirection: "column", gap: "8px" } as any}><b style={{ font: "700 11px 'JetBrains Mono'", letterSpacing: ".1em", color: "#4d5a52" } as any}>SCOPE IDEAS</b><input onKeyDown={v.scope.add} placeholder="+ a possible portfolio scope, Enter" style={{ border: "2px solid #14123a", borderRadius: "10px", padding: "8px 10px", fontSize: "14px" } as any} />

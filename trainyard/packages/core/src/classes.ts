@@ -600,7 +600,7 @@ const CARS_SCENARIO: Exercise[] = [
 /** The Implementing SAFe chapters as canvas exercises, used for the chapters whose slides are not in yet. */
 const SPC_CANVAS: Lesson[] = [
       { title: "Get Certified (Skipped)", exercises: [{ kind: "slide", title: "Lesson 7 is skipped", body: "Implementing SAFe moves straight from Leading the Change to Reaching the SAFe Tipping Point; certification is lesson 15." }] },
-      { title: "Large Solution Integration and Delivery", exercises: [{ kind: "slide", title: "Large Solution Integration and Delivery", body: "The activities for this lesson are added with its slides." }] },
+      { title: "Large Solution Integration and Delivery", exercises: [{ kind: "slide", title: "Large Solution Integration and Delivery", body: "Your trainer leads this lesson from the course slides. Its class exercises are not on the board yet." }] },
       { title: "Get Certified", exercises: [{ kind: "stickies", title: "Your first 90 days as an SPC", lanes: ["Month 1", "Month 2", "Month 3"], rows: 2 }] },
 ];
 
