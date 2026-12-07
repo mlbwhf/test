@@ -38738,6 +38738,12 @@
  },
  "I am 16 or older and agree to the": {
   "fr": "",
+  "status": "stale",
+  "phase": "3",
+  "where": "apps/web/components/landing.tsx:866"
+ },
+ "I am 18 or older and agree to the": {
+  "fr": "",
   "status": "new",
   "phase": "3",
   "where": "apps/web/components/landing.tsx:866"
@@ -78659,6 +78665,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-views-lpm-budget.tsx:167"
  },
+ "To create an account or a workspace, or to pay for a plan, you must be 18 or older and able to enter a contract; sign-up asks you to confirm this. People a trainer or workspace owner adds to a class or workspace must be at least 16, and the person who adds them is responsible for that. Trainyard is not for children: if we learn that someone under 16 is using it, we remove them and delete their information. If you sign up for a company or another organisation, you confirm you may bind it to these terms, and &quot;you&quot; means that organisation. The person who creates a workspace (the owner) is responsible for who they invite and how the workspace is used.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/terms/page.tsx:27"
+ },
  "to decide": {
   "fr": "à décider",
   "status": "draft",
@@ -79369,6 +79381,12 @@
   "phase": "3",
   "where": "apps/web/app/insights/page.tsx:25"
  },
+ "Trainyard is a professional tool for teams and trainers. Account holders must be 18 or older, and sign-up asks people to confirm it. Students and members added by a trainer or workspace owner must be at least 16. We don&apos;t knowingly collect information from children under 16. If you believe a child has given us personal information, write to": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:96"
+ },
  "Trainyard is a professional tool for teams and trainers. It is not meant for children under 16, and we don&apos;t knowingly collect their information.": {
   "fr": "",
   "status": "stale",
@@ -79377,7 +79395,7 @@
  },
  "Trainyard is a professional tool for teams and trainers. It is not meant for children under 16: sign-up asks people to confirm they are 16 or older, and we don&apos;t knowingly collect information from children. If you believe a child has given us personal information, write to": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:96"
  },
@@ -88449,7 +88467,7 @@
  },
  "You must be at least 16 and able to enter a contract; Trainyard is not for children, and sign-up asks you to confirm your age. If we learn that an account belongs to someone under 16, we close it and delete its information. If you sign up for a company or another organisation, you confirm you may bind it to these terms, and &quot;you&quot; means that organisation. The person who creates a workspace (the owner) is responsible for who they invite and how the workspace is used.": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "3",
   "where": "apps/web/app/terms/page.tsx:27"
  },
