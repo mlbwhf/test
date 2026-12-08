@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { BoardOrigin } from "@trainyard/core";
+import { parseSprint, type BoardOrigin } from "@trainyard/core";
 import { ErrorList, Loading, PageHead } from "@/components/ui";
 import { api, useApi, type ApiFailure } from "@/lib/api";
 
@@ -44,7 +44,7 @@ const SOURCE_LABEL: Record<string, string> = { miro: "Miro", lucid: "Lucid", mur
 // Trello and monday.com are work-management tools whose boards still come over, and iObeya is
 // an enterprise obeya platform with a smaller, mostly SAFe user base. Spreadsheet and JSON
 // uploads cover everything else.
-type ToolId = "miro" | "lucid" | "mural" | "trello" | "monday" | "iobeya" | "csv" | "json";
+type ToolId = "miro" | "lucid" | "mural" | "trello" | "monday" | "iobeya" | "piplanning" | "csv" | "json";
 const TOOLS: { id: ToolId; label: string; how: string; connect?: string; upload?: "iobeya" | "miro" | "lucid" | "csv" | "json" }[] = [
   { id: "miro", label: "Miro", how: "connect, or upload its CSV", connect: "miro", upload: "miro" },
   { id: "lucid", label: "Lucid", how: "connect, or upload its shape CSV", connect: "lucid", upload: "lucid" },
@@ -52,6 +52,7 @@ const TOOLS: { id: ToolId; label: string; how: string; connect?: string; upload?
   { id: "trello", label: "Trello", how: "connect", connect: "trello" },
   { id: "monday", label: "monday.com", how: "connect", connect: "monday" },
   { id: "iobeya", label: "iObeya", how: "upload a board export", upload: "iobeya" },
+  { id: "piplanning", label: "PIPlanning.io", how: "through Jira, or send us an export" },
   { id: "csv", label: "Any spreadsheet", how: "Excel, Sheets, Airtable, Jira… as CSV", upload: "csv" },
   { id: "json", label: "Trainyard JSON", how: "from a script or another workspace", upload: "json" },
 ];
@@ -100,6 +101,7 @@ export default function ImportsPage() {
             ))}
           </div>
           {cur.connect && conns.data.sources[cur.connect] ? <ConnectForm key={cur.connect} sources={conns.data.sources} fixed={cur.connect} onConnected={(label) => after(`Connected ${label}. Pick a board under Connections below.`)} onError={fail} /> : null}
+          {tool === "piplanning" ? <PiPlanningGuide /> : null}
           {cur.upload ? (
             <div className="stack">
               {cur.connect ? <span className="eyebrow">Or upload an export</span> : null}
@@ -435,5 +437,36 @@ function UploadForms({ mode, onImported, onError }: { mode: "iobeya" | "miro" | 
         </button>
       </div>
     </form>
+  );
+}
+
+/** PIPlanning.io keeps its boards in step with Jira, so the plan comes across from Jira: sprints become
+ *  iterations, the team field the teams, parent links the feature a story belongs to. Its own export
+ *  format is not read yet: we ask for a sample instead of guessing at it. */
+function PiPlanningGuide() {
+  const [name, setName] = useState("Q4.26.S1");
+  const r = parseSprint(name);
+  return (
+    <div className="stack">
+      <p>PIPlanning.io keeps its boards in step with Jira, so the plan comes across from Jira. In a planning room choose <b>Your own backlog</b>, then <b>Pull from Jira</b>.</p>
+      <table className="table">
+        <thead><tr><th>In PIPlanning.io and Jira</th><th>In Trainyard</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Features and their child stories (parent link)</td><td>Features on the ART planning board, stories under them</td><td>Pulled today</td></tr>
+          <tr><td>Story points</td><td>Points against each iteration&apos;s capacity</td><td>Pulled today</td></tr>
+          <tr><td>Sprint <code>Q4.26.S1</code> … <code>Q4.26.S4</code>, <code>Q4.26.IP</code></td><td>Iterations 1–4 and the IP iteration of PI Q4.26</td><td>Name reading ready (try it below); placing stories on wagons comes with your sample</td></tr>
+          <tr><td>Team field</td><td>The team&apos;s train in the planning room</td><td>Next, once we see your field name</td></tr>
+          <tr><td>Dependency and risk issues linked to a feature</td><td>Strings on the ART planning board, risks to ROAM</td><td>Next, once we see your link types</td></tr>
+        </tbody>
+      </table>
+      <label className="field">
+        <span>Try one of your sprint names</span>
+        <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Q4.26.S2" />
+      </label>
+      <div className="notice" role="status">
+        {r ? <>PI <b>{r.pi}</b> · {r.ip ? <b>Innovation and Planning iteration</b> : <>iteration <b>{r.iter}</b></>}</> : "That name does not say which PI and iteration it is. Tell us how your sprints are named and we will map them."}
+      </div>
+      <p className="faint">Exporting straight from PIPlanning.io (boards, sticky notes, objectives, confidence votes)? Send us a sample export with made-up data and we will read that format too. We do not guess at a format we have not seen.</p>
+    </div>
   );
 }
