@@ -21,9 +21,9 @@ A1. Undo anything the spend-cut list already did: re-enable the generic AI keywo
     Face-to-Face (campaign and ad groups). If the "Spend exclusions" negative list was made, KEEP it.
 A2. In Certifications - English, pause these ad groups: Advanced Scrum Master,
     Agile Product Management, Business Owner, SAFe for Architects.
-A3. Pause these keywords (Certifications - English): [spc certification], "advanced safe practice
-    consultant", [aspc certification], "safe asm certification". Leave the ads in RTE Training,
-    SPC Certification, POPM and ASPC Certification as they are.
+A3. KEEP [spc certification], "advanced safe practice consultant" and [aspc certification]
+    running: SPC and ASPC were running before. If "safe asm certification" sits outside the
+    Advanced Scrum Master ad group, pause it.
 A4. Pause the campaign Innovation - English.
 A5. Budgets: AI-Native - Virtual -> CA$18/day. Check the others stay at: Certifications - English
     35, AI-Native - Face-to-Face 3, AgileAgilist Defense - English 4, Certifications - Français 5.
@@ -34,7 +34,7 @@ B. MICROSOFT ADS (the import doesn't copy pauses or budgets)
 B1. Same as A1 if anything was paused there.
 B2. Pause these ad groups wherever they exist: Advanced Scrum Master, Agile Product Management,
     Business Owner, SAFe for Architects.
-B3. Pause the A3 keywords wherever they exist. Also pause any BROAD version of: safe rte
+B3. Same as A3 (keep the SPC/ASPC keywords). Pause any BROAD version of: safe rte
     certification cost, scaled agile spc training, safe spc certification training, safe
     practice consultant.
 B4. Pause the campaign Innovation - English.
