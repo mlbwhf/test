@@ -203,6 +203,13 @@ export function lsaModel(c: StudioCtx): Record<string, any> {
       mid: [cell("see", "12px 22% 14px 14px", "10px", "210px"), cell("hear", "12px 14px 14px 22%", "10px", "210px"), cell("say", "12px 22% 14px 14px", "10px", "210px"), cell("does", "12px 14px 14px 22%", "10px", "210px")],
       think: [cell("think", "12px 16px", "50%", "150px")], bot: [cell("pain", "12px 14px", "10px", "110px"), cell("gain", "12px 14px", "10px", "110px")],
     };
+    // The Empathy Map Canvas layout (empathy-canvas.tsx): every zone by key, with remove.
+    const zone = (k: string) => {
+      const e = EK.find((x) => x[0] === k)!;
+      const items = list<Item>(`em:${k}`);
+      return { key: k, label: e[1], hint: e[2], list: items.map((x, j) => ({ t: x.text, del: () => set(`em:${k}`, items.filter((_, i) => i !== j)) })), add: push(`em:${k}`) };
+    };
+    v.em3 = { who: str("who"), saveWho: (e: Blur) => set("who", e.target.value || null), readOnly: !!c.readOnly, z: Object.fromEntries(EK.map(([k]) => [k, zone(k)])) };
   }
 
   // ---- features (feat) and their WSJF (wsjf): one shared board

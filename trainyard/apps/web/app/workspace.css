@@ -2321,3 +2321,64 @@ details.bs-signals > summary { cursor: pointer; display: flex; gap: 10px; align-
   .story-row .story-q { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .story-slide { animation: none; } .story-bar { transition: none; } }
+
+/* ---- Empathy Map Canvas (empathy-canvas.tsx): the head in the middle, Pains and Gains inside it ---- */
+.emc { display: flex; flex-direction: column; gap: 12px; --emc-ink: #0d1815; --emc-band: #ebe6d8; }
+.emc-steps { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 10px 14px; border: 2px solid var(--emc-ink); border-radius: 8px; background: #fffaf0; font: 500 14px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.emc-steps span { flex: 1 1 240px; }
+.emc-head-row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 18px; }
+.emc-head-row h3 { margin: 0; font: 800 26px/1.1 Syne, var(--font-display); color: var(--emc-ink); }
+.emc-head-row label { flex: 1 1 280px; display: grid; gap: 2px; border: 2px solid var(--emc-ink); border-radius: 8px; background: #fff; padding: 6px 12px; box-shadow: 3px 3px 0 var(--emc-ink); }
+.emc-head-row label span { font: 600 11px "JetBrains Mono", var(--font-mono); letter-spacing: 0.06em; color: #4d5a52; }
+.emc-head-row input { all: unset; font: 700 17px "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--emc-ink); }
+.emc-canvas { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 1.25fr) minmax(0, 1fr); grid-template-areas: "who goal need" "hear head see" "hear head say" "does does does"; gap: 14px 22px; padding: 20px 20px 26px; border: 3px solid var(--emc-ink); border-radius: 6px; background: #fff; box-shadow: 5px 5px 0 var(--emc-ink); overflow: hidden; color: var(--emc-ink); }
+.emc-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.emc-lines line { stroke: var(--emc-ink); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.emc-band { fill: var(--emc-band); }
+.emc-goal { grid-area: goal; position: relative; justify-self: center; align-self: start; padding: 4px 12px; background: var(--emc-band); font: 800 18px Syne, var(--font-display); letter-spacing: 0.04em; }
+.emc-zone { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 330px; padding: 10px 12px; border-radius: 10px; background: #ffffffe6; }
+.emc-zone h4, .emc-skull h4 { margin: 0; display: flex; align-items: center; gap: 8px; font: 700 17px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.emc-zone h4 i, .emc-skull h4 i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #9a9a9a; color: #fff; font: 700 13px "Helvetica Neue", Helvetica, Arial, sans-serif; font-style: normal; }
+.emc-q { margin: 0; padding: 0 0 0 32px; list-style: none; font: 400 12.5px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #3c4640; }
+.emc-zone .emc-stk, .emc-zone .emc-add { margin-left: 32px; }
+.emc-who { grid-area: who; justify-self: end; align-self: start; background: var(--emc-band); }
+.emc-need { grid-area: need; justify-self: start; align-self: start; background: var(--emc-band); }
+.emc-hear { grid-area: hear; align-self: center; justify-self: center; }
+.emc-see { grid-area: see; align-self: end; justify-self: center; }
+.emc-say { grid-area: say; align-self: start; justify-self: center; }
+.emc-does { grid-area: does; justify-self: center; max-width: 420px; }
+.emc-stk { display: flex; flex-wrap: wrap; gap: 6px; }
+.emc-note { position: relative; display: inline-flex; align-items: start; gap: 6px; max-width: 100%; padding: 6px 9px; border: 1.5px solid var(--emc-ink); border-radius: 3px; box-shadow: 2px 2px 0 var(--emc-ink); font: 600 13px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; overflow-wrap: anywhere; }
+.emc-note.y { background: #fff3a8; }
+.emc-note.b { background: #cde0f2; }
+.emc-note.g { background: #cfe8d4; }
+.emc-note.p { background: #f6c2b8; }
+.emc-note button { all: unset; cursor: pointer; opacity: 0.55; font-weight: 800; line-height: 1; }
+.emc-note button:hover, .emc-note button:focus-visible { opacity: 1; }
+.emc-add { all: unset; box-sizing: border-box; border: 1.5px dashed #0d181880; border-radius: 6px; padding: 6px 8px; font: 500 13px "Helvetica Neue", Helvetica, Arial, sans-serif; background: #ffffffcc; }
+.emc-add:focus-visible { border-style: solid; border-color: var(--amber, #ffb627); }
+.emc-headwrap { grid-area: head; position: relative; justify-self: center; align-self: center; width: min(100%, 500px); margin: 6px 52px 6px 34px; }
+.emc-skull { position: relative; aspect-ratio: 1; border: 3px solid var(--emc-ink); border-radius: 50%; background: #fff; padding: 13% 12% 15%; display: flex; flex-direction: column; gap: 8px; }
+.emc-skull h4 { justify-content: center; flex-wrap: wrap; text-align: center; padding: 0 10%; font-size: 16px; }
+.emc-pg { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.emc-half { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 2px 10px; }
+.emc-half > b { font: 800 14px "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.03em; }
+.emc-half > span, .emc-other > span { font: 400 12px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #3c4640; }
+.emc-pain > b { color: #b23a26; }
+.emc-gain > b { color: #2f7a46; }
+.emc-gain { border-left: 1.5px solid #9a9a9a; }
+.emc-other { border-top: 1.5px solid #9a9a9a; padding: 6px 6px 0; display: flex; flex-direction: column; gap: 5px; text-align: center; align-items: center; }
+.emc-eye { position: absolute; right: 7%; top: 33%; width: 14px; height: 30px; border-radius: 50%; background: var(--emc-ink); }
+.emc-ear { position: absolute; left: -22px; top: 41%; width: 34px; height: 64px; border: 3px solid var(--emc-ink); border-right: none; border-radius: 34px 0 0 34px; background: #fff; }
+.emc-ear::after { content: ""; position: absolute; left: 9px; top: 14px; width: 16px; height: 30px; border: 3px solid var(--emc-ink); border-right: none; border-radius: 16px 0 0 16px; }
+.emc-face { position: absolute; right: -50px; top: 44%; width: 60px; height: 104px; overflow: visible; }
+.emc-face path { fill: #fff; stroke: var(--emc-ink); stroke-width: 3; stroke-linejoin: round; }
+.emc-credit { margin: 0; font: 400 12px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #4d5a52; }
+@media (max-width: 900px) {
+  .emc-canvas { grid-template-columns: minmax(0, 1fr); grid-template-areas: "goal" "who" "need" "head" "see" "say" "hear" "does"; padding: 14px; }
+  .emc-lines, .emc-ear, .emc-face, .emc-eye { display: none; }
+  .emc-zone, .emc-does { max-width: none; justify-self: stretch; border: 2px solid #0d181833; }
+  .emc-headwrap { width: 100%; margin: 0; }
+  .emc-skull { aspect-ratio: auto; border-radius: 28px; padding: 16px 12px; }
+}
+@media (max-width: 520px) { .emc-pg { grid-template-columns: 1fr; } .emc-gain { border-left: none; border-top: 1.5px solid #9a9a9a; padding-top: 8px; } }
