@@ -22,7 +22,8 @@ Keep: "safe ai native", "scaled agile ai", "ai pi planning", and every AI-Native
 ## 2. Pause generic AI ad groups / campaigns (both accounts)
 - Ad groups **"AI Literacy for Business"** and **"Geo-Specific AI Training"** (AI-Native - Virtual).
 - Campaign **"AI-Native - Face-to-Face"**: generic in-person AI terms, and its delivery format was never
-  confirmed. That saves CA$3 + US$2/day.
+  confirmed. That saves CA$3 + US$2/day. **Guard:** if it holds the only AI-Native Foundations ad
+  group (it sold on 3 Dec), keep that ad group running and pause the rest.
 - Keep "Corporate AI Training" running, with its generic keywords paused (above). It's the team/corporate
   buyer; review it on 22 Dec.
 
