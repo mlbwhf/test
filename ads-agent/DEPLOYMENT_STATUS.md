@@ -117,3 +117,5 @@ groups (ASM, APM, Business Owner, Architects), the stage 2 keywords and Innovati
 accounts. All AI-Native stays as before (the spend-cut pauses are cancelled). AI-Native - Virtual gets
 Innovation's money back: Google CA$18, Microsoft US$15. French kept as a test. Broad stays phrase.
 Files: `proposals/2026-12-08_rollback.md`, `proposals/2026-12-08_chrome-work-order_rollback.md`.
+- **Update:** Innovation - English KEPT on its own budget (Google CA$5, Microsoft US$3.49); AI-Native - Virtual stays
+  13 / US$12; SPC/ASPC stage 2 keywords kept. No budget changes in the rollback.

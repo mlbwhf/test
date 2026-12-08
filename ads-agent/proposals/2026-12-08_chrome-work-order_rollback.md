@@ -24,9 +24,10 @@ A2. In Certifications - English, pause these ad groups: Advanced Scrum Master,
 A3. KEEP [spc certification], "advanced safe practice consultant" and [aspc certification]
     running: SPC and ASPC were running before. If "safe asm certification" sits outside the
     Advanced Scrum Master ad group, pause it.
-A4. Pause the campaign Innovation - English.
-A5. Budgets: AI-Native - Virtual -> CA$18/day. Check the others stay at: Certifications - English
-    35, AI-Native - Face-to-Face 3, AgileAgilist Defense - English 4, Certifications - Français 5.
+A4. KEEP Innovation - English running at CA$5/day (owner, 8 Dec).
+A5. Budgets: no changes. Check they are: Certifications - English 35, AI-Native - Virtual 13,
+    AI-Native - Face-to-Face 3, AgileAgilist Defense - English 4, Innovation - English 5,
+    Certifications - Français 5.
 A6. Don't touch: the 4 phrase-match keywords that replaced the broad ones (broad stays paused),
     Certifications - Français, and the stage 1 AI-Native keywords/ads.
 
@@ -37,9 +38,9 @@ B2. Pause these ad groups wherever they exist: Advanced Scrum Master, Agile Prod
 B3. Same as A3 (keep the SPC/ASPC keywords). Pause any BROAD version of: safe rte
     certification cost, scaled agile spc training, safe spc certification training, safe
     practice consultant.
-B4. Pause the campaign Innovation - English.
-B5. Budgets: AI-Native - Virtual -> US$15/day. Check the others: Certifications - English 24,
-    AI-Native - Face-to-Face 2, AgileAgilist Defense - English 2.
+B4. KEEP Innovation - English running at US$3.49/day.
+B5. Budgets: no changes. Check they are: Certifications - English 24, AI-Native - Virtual 12,
+    AI-Native - Face-to-Face 2, AgileAgilist Defense - English 2, Innovation - English 3.49.
 B6. Keep "SAFe Roles" paused. Keep Audience Network off.
 B7. At your 7:15 PM check of Certifications - Français: set language French and location Canada
     only, budget about US$3.60/day (not "Recommended"), and check that the 10 negatives and the
