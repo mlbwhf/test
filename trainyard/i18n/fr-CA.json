@@ -11082,7 +11082,7 @@
   "fr": "Ajoutez un post-it, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:112 apps/web/components/studio-views-lsa.tsx:138 apps/web/components/studio-views-lsa.tsx:138"
+  "where": "apps/web/components/empathy-canvas.tsx:47 apps/web/components/studio-model-lsa.ts:112 apps/web/components/studio-views-lsa.tsx:138"
  },
  "ADD A STORY": {
   "fr": "AJOUTER UN RÉCIT",
@@ -11406,7 +11406,7 @@
   "fr": "Ajoutez des participants à la formation (Participants, en haut à droite) et ils apparaîtront ici.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:318"
+  "where": "apps/web/components/studio-model-lsa.ts:325"
  },
  "ADD TECHNIQUES AS STICKIES · DRAG A CHIP ONTO A BOX, OR CLICK A BOX THEN CLICK CHIPS · ☆ STAR YOUR BEST ONE": {
   "fr": "AJOUTEZ DES TECHNIQUES SUR DES POST-IT · GLISSEZ UNE PASTILLE SUR UNE CASE, OU CLIQUEZ SUR UNE CASE PUIS SUR DES PASTILLES · ☆ MARQUEZ VOTRE MEILLEURE D’UNE ÉTOILE",
@@ -13198,7 +13198,7 @@
   "fr": "Les cinq affichées",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:267"
+  "where": "apps/web/components/studio-model-lsa.ts:274"
  },
  "All five stages described. Now compare: where does your ART skip a stage, or measure outputs instead of outcomes?": {
   "fr": "Les cinq étapes sont décrites. Comparez maintenant : où votre ART saute-t-il une étape, ou mesure-t-il des livrables plutôt que des résultats?",
@@ -16990,7 +16990,7 @@
   "fr": "Attribuées par vous",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:318",
+  "where": "apps/web/components/studio-model-lsa.ts:325",
   "note": "Gender agreement assumes \"équipes\"; check context."
  },
  "ASSIGNED TO · TAP A TEAM TO REASSIGN (STORIES MOVE WITH IT)": {
@@ -20544,7 +20544,7 @@
   "fr": "Capacité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:326 apps/web/components/studio-views-lsa.tsx:214 packages/core/src/templates.ts:112"
+  "where": "apps/web/components/studio-model-lsa.ts:333 apps/web/components/studio-views-lsa.tsx:214 packages/core/src/templates.ts:112"
  },
  "Capacity ·": {
   "fr": "",
@@ -23219,7 +23219,7 @@
   "fr": "Engager",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:329 packages/core/src/courses/foundations-companion.ts:879",
+  "where": "apps/web/components/studio-model-lsa.ts:336 packages/core/src/courses/foundations-companion.ts:879",
   "note": "check: may be a value (button to mark objective committed)."
  },
  "Commit to Curated Data strategy": {
@@ -27974,6 +27974,12 @@
   "phase": "3",
   "where": "apps/web/app/terms/page.tsx:75"
  },
+ "Designed for": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:87"
+ },
  "Designing the Implementation": {
   "fr": "Concevoir la mise en œuvre",
   "status": "draft",
@@ -28147,7 +28153,7 @@
   "fr": "Développeurs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:239"
+  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:246"
  },
  "Developing a Transformation Strategy": {
   "fr": "Élaborer une stratégie de transformation",
@@ -30891,6 +30897,12 @@
   "phase": "1",
   "where": "packages/core/src/classes.ts:487"
  },
+ "Empathy Map Canvas": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:85"
+ },
  "Empathy mapping": {
   "fr": "Carte d’empathie",
   "status": "draft",
@@ -31998,7 +32010,7 @@
   "fr": "Estimation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/boards/[id]/page.tsx:581 apps/web/components/studio-model-lsa.ts:326 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/app/(app)/boards/[id]/page.tsx:581 apps/web/components/studio-model-lsa.ts:333 apps/web/components/studio-views-lsa.tsx:214"
  },
  "Estimate · business value": {
   "fr": "",
@@ -33255,7 +33267,7 @@
   "fr": "Enabler d’exploration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:336 packages/core/src/cards.ts:38"
+  "where": "apps/web/components/studio-model-lsa.ts:343 packages/core/src/cards.ts:38"
  },
  "Exploration Enabler Prepare prototypes for an A/B test of two different modes of profile creation: a) multipage wizard for entering all data fields or b) a single page with all questions listed": {
   "fr": "Enabler d’exploration : préparer des prototypes pour un test A/B de deux modes de création de profil : a) un assistant sur plusieurs pages pour saisir tous les champs ou b) une seule page avec toutes les questions",
@@ -35143,7 +35155,7 @@
   "fr": "FOCUS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:253",
+  "where": "apps/web/components/studio-model-lsa.ts:260",
   "note": "Kept FOCUS (also French); alternative « CIBLE »."
  },
  "Focus group": {
@@ -36397,7 +36409,7 @@
   "fr": "GAINS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:35"
+  "where": "apps/web/components/empathy-canvas.tsx:24 apps/web/components/studio-model-lsa.ts:35"
  },
  "Gallery": {
   "fr": "",
@@ -36410,6 +36422,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model-rte.ts:40"
+ },
+ "gamestorming.com/empathy-map": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:142"
  },
  "Gaming the number: “when a measure becomes a target, it ceases to be a good measure” (Goodhart’s law)": {
   "fr": "",
@@ -36863,6 +36881,12 @@
   "status": "draft",
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:705 apps/web/components/popm-boards.tsx:1489"
+ },
+ "GOAL": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:103"
  },
  "Goal / target condition": {
   "fr": "",
@@ -42752,7 +42776,7 @@
   "fr": "Itération 1.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:325 apps/web/components/studio-model-lsa.ts:344"
+  "where": "apps/web/components/studio-model-lsa.ts:332 apps/web/components/studio-model-lsa.ts:351"
  },
  "Iteration 1.1": {
   "fr": "Itération 1.1",
@@ -44443,6 +44467,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/canvases/page.tsx:16"
  },
+ "Layout after the Empathy Map Canvas by Dave Gray, xplane.com (2017),": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:142"
+ },
  "Lead instructor": {
   "fr": "Formateur principal",
   "status": "draft",
@@ -44544,7 +44574,7 @@
   "fr": "LEADERSHIP",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:286"
+  "where": "apps/web/components/studio-model-lsa.ts:293"
  },
  "Leadership and Culture": {
   "fr": "Leadership et culture",
@@ -46523,7 +46553,7 @@
   "fr": "Maintenance",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:1100 apps/web/components/studio-model-lsa.ts:336 packages/core/src/cards.ts:37"
+  "where": "apps/web/components/popm-boards.tsx:1100 apps/web/components/studio-model-lsa.ts:343 packages/core/src/cards.ts:37"
  },
  "Maintenance: update proximity sensor firmware before field tests.": {
   "fr": "Maintenance : mettre à jour le micrologiciel des capteurs de proximité avant les essais sur le terrain.",
@@ -48580,7 +48610,7 @@
   "fr": "Déplacement de {0} : touchez une équipe pour l’y placer.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:318"
+  "where": "apps/web/components/studio-model-lsa.ts:325"
  },
  "Moving a card to an iteration or a team on the PI planning board is written back to Jira.": {
   "fr": "",
@@ -49772,7 +49802,7 @@
   "fr": "Discipline suivante",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:267"
+  "where": "apps/web/components/studio-model-lsa.ts:274"
  },
  "Next level:": {
   "fr": "",
@@ -51727,7 +51757,7 @@
   "fr": "Touchez maintenant un quadrant pour y placer le risque sélectionné.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:354"
+  "where": "apps/web/components/studio-model-lsa.ts:361"
  },
  "Now that you have discussed with your group, take another look at individual results.": {
   "fr": "Maintenant que vous avez discuté avec votre groupe, jetez un nouveau coup d’œil aux résultats individuels.",
@@ -51937,7 +51967,7 @@
   "fr": "Objectifs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:69 apps/web/components/okrs.tsx:112 apps/web/components/studio-model-lsa.ts:326"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:69 apps/web/components/okrs.tsx:112 apps/web/components/studio-model-lsa.ts:333"
  },
  "OBJECTIVES": {
   "fr": "OBJECTIFS",
@@ -53882,13 +53912,13 @@
   "fr": "OPTION A",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:321"
+  "where": "apps/web/components/studio-model-lsa.ts:328"
  },
  "OPTION B": {
   "fr": "OPTION B",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:321"
+  "where": "apps/web/components/studio-model-lsa.ts:328"
  },
  "Optional time for distributed planning": {
   "fr": "",
@@ -55045,7 +55075,7 @@
   "fr": "Capacité dépassée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:344"
+  "where": "apps/web/components/studio-model-lsa.ts:351"
  },
  "Over three minutes: cut to the essentials.": {
   "fr": "Plus de trois minutes : allez à l’essentiel.",
@@ -55364,7 +55394,7 @@
   "fr": "DOULEURS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:35",
+  "where": "apps/web/components/empathy-canvas.tsx:23 apps/web/components/studio-model-lsa.ts:35",
   "note": "Empathy map: « DOULEURS » / « GAINS »; alternative « FRUSTRATIONS »."
  },
  "Pair discussion about \"AI-Native\" phrase. First thoughts and feelings. No wrong answers": {
@@ -56994,7 +57024,7 @@
   "fr": "Choisissez une carte dans la pioche, puis cliquez sur un animal.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:231"
+  "where": "apps/web/components/studio-model-lsa.ts:238"
  },
  "Pick a class to teach": {
   "fr": "Choisissez une formation à animer",
@@ -57261,7 +57291,7 @@
   "fr": "Choisissez un ou deux attributs sur lesquels vous concentrer.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:255"
+  "where": "apps/web/components/studio-model-lsa.ts:262"
  },
  "Pick One Tool": {
   "fr": "",
@@ -59180,7 +59210,7 @@
   "fr": "PRÉSENTATION EN COURS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:342",
+  "where": "apps/web/components/studio-model-lsa.ts:349",
   "note": "Status label; « EN PRÉSENTATION » shorter alternative."
  },
  "Presenting our team & challenge": {
@@ -59987,7 +60017,7 @@
   "fr": "Product Owner",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:239 packages/core/src/classes.ts:801"
+  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:246 packages/core/src/classes.ts:801"
  },
  "Product Owner (PO)": {
   "fr": "Product Owner (PO)",
@@ -66059,7 +66089,7 @@
   "fr": "Scrum Master / Team Coach",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:239 packages/core/src/frameworks.ts:90"
+  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:246 packages/core/src/frameworks.ts:90"
  },
  "Scrum Master/Team Coach (SM/TC)": {
   "fr": "Scrum Master/Team Coach (SM/TC)",
@@ -66630,7 +66660,7 @@
   "fr": "SÉLECTIONNÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:321",
+  "where": "apps/web/components/studio-model-lsa.ts:328",
   "note": "Gender unknown (masc. assumed)."
  },
  "Selected card": {
@@ -67996,7 +68026,7 @@
   "fr": "Mélangées",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:318",
+  "where": "apps/web/components/studio-model-lsa.ts:325",
   "note": "Gender agreement assumes \"équipes\"; check context."
  },
  "Side by side": {
@@ -69322,7 +69352,7 @@
   "fr": "Spike : évaluer les options",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:365"
+  "where": "apps/web/components/studio-model-lsa.ts:372"
  },
  "Spike: reduce GPS signal loss by 25%": {
   "fr": "Spike : réduire de 25 % la perte de signal GPS",
@@ -69962,7 +69992,7 @@
   "fr": "Début : première discipline",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:267"
+  "where": "apps/web/components/studio-model-lsa.ts:274"
  },
  "Started": {
   "fr": "",
@@ -74432,13 +74462,13 @@
   "fr": "Touchez un risque, puis un quadrant. Ou faites-le glisser.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:354"
+  "where": "apps/web/components/studio-model-lsa.ts:361"
  },
  "Tap a student, then tap a team to move them.": {
   "fr": "Touchez un participant, puis touchez une équipe pour l’y déplacer.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:318"
+  "where": "apps/web/components/studio-model-lsa.ts:325"
  },
  "Tap pills to mark what the OKR meets. Then talk: would this make it obvious what to prioritize? Which Key Result could a dashboard show automatically? See the": {
   "fr": "Touchez les pastilles pour indiquer les critères que remplit l’OKR. Puis discutez : cela rendrait-il évident ce qu’il faut prioriser? Quel résultat clé un tableau de bord pourrait-il afficher automatiquement? Voir le",
@@ -74457,7 +74487,7 @@
   "fr": "Touchez le principe que vous souhaitez le plus appliquer au travail.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:272"
+  "where": "apps/web/components/studio-model-lsa.ts:279"
  },
  "Tarantulas": {
   "fr": "Tarentules",
@@ -74769,7 +74799,7 @@
   "fr": "Carnet de l’équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:1466 apps/web/components/studio-model-lsa.ts:325 apps/web/components/team-board.tsx:177"
+  "where": "apps/web/components/popm-boards.tsx:1466 apps/web/components/studio-model-lsa.ts:332 apps/web/components/team-board.tsx:177"
  },
  "Team backlog · not planned yet": {
   "fr": "",
@@ -74956,7 +74986,7 @@
   "fr": "Membre de l’équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:977 apps/web/components/planning-pages.tsx:991 apps/web/components/studio-model-lsa.ts:246"
+  "where": "apps/web/components/planning-pages.tsx:977 apps/web/components/planning-pages.tsx:991 apps/web/components/studio-model-lsa.ts:253"
  },
  "Team member X is a bottleneck. They are the only one who can handle critical parts of the implementation for an important Feature that is scheduled for delivery in the Iteration.": {
   "fr": "Le membre d’équipe X est un goulot d’étranglement. Il est le seul à pouvoir gérer des parties critiques de la mise en œuvre d’une fonctionnalité importante prévue pour livraison dans l’itération.",
@@ -75649,7 +75679,7 @@
   "fr": "Testeurs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:239"
+  "where": "apps/web/components/planning-pages.tsx:324 apps/web/components/studio-model-lsa.ts:246"
  },
  "Testing with guardrails": {
   "fr": "Tester avec les garde-fous",
@@ -76514,6 +76544,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/vs-identify.tsx:259"
+ },
+ "The customer or user you chose": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:88"
  },
  "The customer pays for return shipping.": {
   "fr": "",
@@ -81398,7 +81434,7 @@
   "fr": "Non affecté",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/readiness/page.tsx:53 apps/web/components/studio-model-lsa.ts:328",
+  "where": "apps/web/app/(app)/readiness/page.tsx:53 apps/web/components/studio-model-lsa.ts:335",
   "note": "check: may be a value"
  },
  "Unblocker": {
@@ -81417,7 +81453,7 @@
   "fr": "Désengager",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:329",
+  "where": "apps/web/components/studio-model-lsa.ts:336",
   "note": "check: may be a value; alternative « Non engagé »."
  },
  "Uncommitted": {
@@ -81901,7 +81937,7 @@
   "fr": "Mettre à niveau le pipeline de build",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:365"
+  "where": "apps/web/components/studio-model-lsa.ts:372"
  },
  "Upgrade eclipse": {
   "fr": "Mettre à jour Eclipse",
@@ -82497,7 +82533,7 @@
   "fr": "Récit utilisateur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:734 apps/web/components/studio-model-lsa.ts:336 packages/core/src/cards.ts:36"
+  "where": "apps/web/components/planning-pages.tsx:734 apps/web/components/studio-model-lsa.ts:343 packages/core/src/cards.ts:36"
  },
  "User Story": {
   "fr": "",
@@ -85025,6 +85061,18 @@
   "phase": "1",
   "where": "packages/core/src/classes.ts:495"
  },
+ "What do they DO?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:20"
+ },
+ "What do they HEAR?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:21"
+ },
  "What do they know?": {
   "fr": "",
   "status": "new",
@@ -85047,7 +85095,7 @@
   "fr": "Que doit-elle FAIRE?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:35"
+  "where": "apps/web/components/empathy-canvas.tsx:17 apps/web/components/studio-model-lsa.ts:35"
  },
  "What do they own?": {
   "fr": "",
@@ -85055,11 +85103,29 @@
   "phase": "2",
   "where": "apps/web/components/bright.tsx:203"
  },
+ "What do they SAY?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:19"
+ },
  "What do they see in the marketplace and in their immediate environment? What do they see others saying and doing? What are they watching and reading?": {
   "fr": "Que voit-elle sur le marché et dans son environnement immédiat? Que voit-elle les autres dire et faire? Que regarde-t-elle et que lit-elle?",
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model-lsa.ts:35"
+ },
+ "What do they SEE?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:18"
+ },
+ "What do they THINK and FEEL?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/empathy-canvas.tsx:22"
  },
  "What do you imagine it might be able to do five years from now?": {
   "fr": "",
@@ -87609,7 +87675,7 @@
   "fr": "AVEC QUI faisons-nous preuve d’empathie?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:35"
+  "where": "apps/web/components/empathy-canvas.tsx:16 apps/web/components/studio-model-lsa.ts:35"
  },
  "Who are we empathizing with? (customer or user)": {
   "fr": "Avec qui faisons-nous preuve d’empathie? (client ou utilisateur)",
@@ -88469,7 +88535,7 @@
   "fr": "Dans la capacité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:344"
+  "where": "apps/web/components/studio-model-lsa.ts:351"
  },
  "Within Jira": {
   "fr": "",
@@ -89173,7 +89239,7 @@
   "fr": "Décrivez l’impact potentiel de chaque attribut ciblé dans votre contexte.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:255"
+  "where": "apps/web/components/studio-model-lsa.ts:262"
  },
  "Write the rule for the next version.": {
   "fr": "",
@@ -90320,7 +90386,7 @@
   "fr": "Votre choix : principe n° {0}. Touchez-en un autre pour le changer.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:272"
+  "where": "apps/web/components/studio-model-lsa.ts:279"
  },
  "your plan": {
   "fr": "",
