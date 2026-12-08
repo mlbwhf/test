@@ -367,7 +367,7 @@ export const SCN: Record<string, Scenario> = {
 const STORY_T: [string, number][] = [["Model the data for ", 3], ["Build the screen for ", 5], ["Expose the API for ", 5], ["Test end to end: ", 8]];
 type Room = Required<Pick<WorkDoc, "scn" | "cal">> & WorkDoc & { msEdit: number | null; msText: string; depFor: string | null; depText: string; depFrom: string; depIter: string; pfEpic: string; pbPaths: any[]; pbW: number; pbH: number; strAll: boolean; lkOpen: string | null; lkAdd: string; artObjs: ArtObj[]; piHist: PiHist[]; epm: Record<string, Record<string, string>>; stg: Record<string, number>; artText: string; tObjText: Record<string, string>; tkOpen: Record<string, boolean>; calOpen: boolean; capOpen: boolean; busy: string; note: string; full: boolean; coll: string | null; collText: string; collEn: boolean; en: boolean; draft: number; view: string; sel: string | null; kind: TType; newText: string; parentSel: string; q: string; ghost: { x: number; y: number; id: string } | null; flash: string | null };
 
-function seedRoom(n: number, scn: string, epics: string[], kn: { n: number }, own?: BacklogFeature[]): Ticket[] {
+function seedRoom(n: number, scn: string, _epics: string[], kn: { n: number }, own?: BacklogFeature[]): Ticket[] {
   const S = SCN[scn], t: Ticket[] = [];
   if (!S) return t;
   const features = S.own ? (own ?? []) : S.features;
@@ -377,7 +377,8 @@ function seedRoom(n: number, scn: string, epics: string[], kn: { n: number }, ow
   for (let k = 1; k <= n; k++) {
     const fids: string[] = [], fs: string[] = [];
     // Three features per team, each team starting three further along the list, so teams get different work.
-    for (let j = 0; j < Math.min(3, titles.length); j++) { const id = key(), title = titles[((k - 1) * 3 + j) % titles.length]!; fids.push(id); fs.push(title); t.push({ id, type: "feature", title, parent: epics[(k + j * 2) % epics.length], team: k, iter: features ? null : j < 2 ? j + 1 : null, pts: 0, ...(!features && j === 2 ? { en: true } : {}) }); }
+    // No epic is guessed: the trainer picks each feature's epic in Setup (Assign features to teams).
+    for (let j = 0; j < Math.min(3, titles.length); j++) { const id = key(), title = titles[((k - 1) * 3 + j) % titles.length]!; fids.push(id); fs.push(title); t.push({ id, type: "feature", title, team: k, iter: features ? null : j < 2 ? j + 1 : null, pts: 0, ...(!features && j === 2 ? { en: true } : {}) }); }
     if (features) {
       // The handout's stories, as written and sized (0 = the team sizes it), all in the freight yard to plan.
       fs.forEach((title, j) => { const f = features.find((x) => x.title === title); f?.stories.forEach((st) => t.push({ id: key(), type: "story", title: st.title, ...(st.enabler ? { en: true } : {}), text: [st.text, st.note ? `Note: ${st.note}` : ""].filter(Boolean).join(" "), parent: fids[j], team: k, iter: null, pts: st.pts })); });
@@ -1025,6 +1026,11 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
                 <div key={f.id} style={{ display: "flex", gap: "6px 12px", alignItems: "center", flexWrap: "wrap", borderTop: "1px dashed #14123a22", padding: "7px 0" }}>
                   <span style={{ font: "700 11px ui-monospace,Menlo,monospace", color: "#5b5b6e", minWidth: 52 }}>{f.id}</span>
                   <span style={{ flex: "1 1 220px", minWidth: 0, fontWeight: 700, fontSize: 14 }}>{f.en ? "⚙ " : ""}{f.title}<span style={{ fontWeight: 500, fontSize: 12, color: "#5b5b6e" }}> · {nOf(f)} stories · {ptsOf(f)} pts</span></span>
+                  <select value={f.parent ?? ""} onChange={(e) => upd(f.id, { parent: e.target.value || undefined })} aria-label={`Epic of ${f.title}`} style={{ maxWidth: 190, border: "2px solid #14123a", borderRadius: 99, padding: "5px 10px", font: "600 12.5px 'Instrument Sans',sans-serif", background: f.parent ? "#fff" : "#fff4c2", color: "#14123a" }}>
+                    <option value="">Epic: none yet</option>
+                    {[...epicS, ...epicT].map((o) => <option key={o.id} value={o.id}>{o.t}</option>)}
+                    {f.parent && ![...epicS, ...epicT].some((o) => o.id === f.parent) ? <option value={f.parent}>{by[f.parent]?.title ?? f.parent}</option> : null}
+                  </select>
                   <div style={{ display: "flex", gap: 3, background: "#f4f1ea", border: "2px solid #14123a", borderRadius: 99, padding: 3, flexWrap: "wrap" }}>
                     {[0, ...teamsN].map((n) => { const on = f.team === n, c = n ? teamOf(n).color : "#8a8a99"; return (
                       <button key={n} onClick={() => moveTeam(f.id, n, true)} title={n ? teamOf(n).name : "ART backlog"} style={{ border: 0, borderRadius: 99, padding: "4px 11px", font: "700 12.5px 'Instrument Sans',sans-serif", cursor: "pointer", background: on ? c : "transparent", color: on ? ink(c) : "#14123a" }}>{n ? teamOf(n).name.replace(/^Team /, "T") : "Backlog"}</button>); })}
