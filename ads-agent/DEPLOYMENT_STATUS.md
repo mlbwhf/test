@@ -119,3 +119,13 @@ Innovation's money back: Google CA$18, Microsoft US$15. French kept as a test. B
 Files: `proposals/2026-12-08_rollback.md`, `proposals/2026-12-08_chrome-work-order_rollback.md`.
 - **Update:** Innovation - English KEPT on its own budget (Google CA$5, Microsoft US$3.49); AI-Native - Virtual stays
   13 / US$12; SPC/ASPC stage 2 keywords kept. No budget changes in the rollback.
+- **Rollback applied (8 Dec, Chrome, screenshots checked):** 4 ad groups paused in both accounts (ASM, APM, Business
+  Owner, Architects); Microsoft's 4 broad keywords paused; Innovation kept; SPC/ASPC keywords kept. No spend-cut
+  changes had been made, so nothing to undo. "Geo-Specific AI Training" (Google) was already paused more than 30 days
+  ago, so it was pre-expansion: leave it paused.
+  - **Mismatch:** Chrome used the first list's budgets, so AI-Native - Virtual is Google CA$18 / Microsoft US$15 (totals
+    CA$70 / US$46.49 + French). The final plan was 13 / 12. Follow-up: set it back.
+  - **Found:** Google's "SAFe Roles" (Dynamic Search Ads) is still Eligible in Certifications - English (0 impressions).
+    It's paused in Microsoft; pause it in Google too (no-broad rule).
+  - Google shows 3 "conversions" (6,585 value) on Certifications - English over 30 days. These are the old
+    Eventbrite/Corsizio goals, not website purchases.
