@@ -40,12 +40,12 @@ export const inlineJson = (x: unknown): string => JSON.stringify(x).replace(/</g
 
 /** Who runs trainyard.app, for the privacy policy and terms. */
 export const LEGAL = {
-  operator: "Agile Agilist Inc.",
-  /** Where the operator is registered. */
-  registered: "Canada, the United States and the United Arab Emirates",
+  operator: "Agile Agilist LLC",
+  /** Where the operator is registered (its Canadian company is Agile Agilist Inc.). */
+  registered: "Wyoming, United States; its Canadian affiliate is Agile Agilist Inc.",
   /** Whose laws govern the terms, and whose courts hear disputes. */
   jurisdiction: "the Province of Ontario and the federal laws of Canada that apply there",
   courts: "the courts of Ontario, Canada",
   /** When the current versions took effect. */
-  effective: "December 5, 2026",
+  effective: "December 8, 2026",
 };
