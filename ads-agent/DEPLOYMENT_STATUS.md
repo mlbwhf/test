@@ -92,6 +92,11 @@ network: **ALL PASS**. The installer runs it on the VPS before the timers can be
   "Certificaciones - Spanish" stays paused.
 - **8 Dec review:** `proposals/2026-12-08_weekly-review.md`. Broad match found live (4 keywords, 44% of Google
   spend), to be changed to phrase.
+- **Done 8 Dec (Chrome):** the 4 broad keywords re-added as phrase ("Under review"), broad originals paused.
+  Auto-apply: all 20 types already off. Innovation - English: Eligible, 39 impressions, 0 clicks.
+  Innovation Facilitator has both keywords at "Low search volume", so it costs nothing; leave it.
+- **Spend cuts approved 8 Dec** (`proposals/2026-12-08_spend-cuts.md`; work order
+  `proposals/2026-12-08_chrome-work-order_spend-cuts.md`): no micro-credential or generic/free AI spend.
 
 ## Waiting on you
 | # | Item | File |
