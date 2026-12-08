@@ -337,6 +337,8 @@ const POKER: (string | number)[] = ["?", 1, 2, 3, 5, 8, 13, 21, 40, 100, "∞"];
 const ROAM: [string, string, string][] = [["R", "Resolved", "#5ff0e0"], ["O", "Owned", "#ffe14d"], ["A", "Accepted", "#b8e07a"], ["M", "Mitigated", "#ff9fc6"]];
 const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dAdd = (st: string, d: number) => { const x = new Date(`${st}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + d); return x; };
+/** The last day of iteration `k` (1-based): the day before the next one starts, or the Friday before when that falls on a weekend. */
+const iEnd = (cal: Cal, k: number) => { const x = dAdd(cal.start, k * cal.weeks * 7 - 1), w = x.getUTCDay(); if (w === 6 || w === 0) x.setUTCDate(x.getUTCDate() - (w === 6 ? 1 : 2)); return x; };
 const dFmt = (x: Date) => `${MO[x.getUTCMonth()]} ${x.getUTCDate()}`;
 const dSpan = (a: Date, b: Date) => `${dFmt(a)} – ${a.getUTCMonth() === b.getUTCMonth() ? b.getUTCDate() : dFmt(b)}`;
 const CAL0: Cal = { start: "2026-03-09", weeks: 2, n: 5 };
@@ -523,7 +525,7 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     return [...d, A("note", "NOTES", "Anything else the team should know", 3)];
   };
   const flashIt = (id: string) => { set(() => ({ flash: id })); setTimeout(() => set(() => ({ flash: null })), 2200); };
-  const start = () => { const n = s.draft; const kn = { n: s.kn }; const tickets = s.teams ? s.tickets.filter((t) => t.team <= n) : seedRoom(n, s.scn, epics, kn, s.backlog); if (!tickets.length && SCN[s.scn]?.own) { set(() => ({ note: "Upload a backlog or pull one from a tracker first." })); return; } set(() => ({ teams: n, tickets, kn: kn.n, view: "yard", sel: null, note: "" })); };
+  const start = () => { const n = s.draft; const kn = { n: s.kn }; const tickets = s.teams ? s.tickets.filter((t) => t.team <= n) : seedRoom(n, s.scn, epics, kn, s.backlog); if (!tickets.length && SCN[s.scn]?.own) { set(() => ({ note: "Upload a backlog or pull one from a tracker first." })); return; } set((t) => ({ teams: n, tickets, kn: kn.n, view: t.teams ? "yard" : "setup", sel: null, note: t.teams ? "" : "Now hand out the features: pick a team for each one, then go to the planning room." })); };
   // The trainer's own backlog: spreadsheets or CSV parsed by the API, or a tracker's features and stories.
   const storyCount = (fs: BacklogFeature[]) => fs.reduce((a, f) => a + f.stories.length, 0);
   const upload = async (files: FileList | null) => {
@@ -550,7 +552,7 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   // The PI calendar: iteration i runs from start + (i-1) weeks to the Friday of its last week; the last iteration is IP.
   const cal = s.cal, iters = Array.from({ length: cal.n }, (_, k) => k + 1);
   const iName = (i: number) => (i === cal.n ? "IP iteration" : `Iteration ${i}`);
-  const iDates = (i: number) => dSpan(dAdd(cal.start, (i - 1) * cal.weeks * 7), dAdd(cal.start, i * cal.weeks * 7 - 3));
+  const iDates = (i: number) => dSpan(dAdd(cal.start, (i - 1) * cal.weeks * 7), iEnd(cal, i));
   const defCap = (i: number) => (i === cal.n ? 16 : (CAP0[i - 1] ?? 16));
   const setCal = (p: Partial<Cal>) => set((t) => { const c = { ...t.cal, ...p }; c.n = Math.max(3, Math.min(7, c.n)); return { cal: c, tickets: t.tickets.map((x) => (x.iter && x.iter > c.n ? { ...x, iter: null } : x)) }; });
   const drag = (e: React.PointerEvent, id: string) => {
@@ -668,18 +670,18 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   };
   const short = (x: string, n = 90) => (x.length > n ? `${x.slice(0, n - 1).trimEnd()}…` : x);
   // Hands a ticket to another team with everything under it; it lands in that team's freight yard.
-  const moveTeam = (id: string, to: number) => {
+  const moveTeam = (id: string, to: number, stay = false) => {
     const root = by[id];
     if (!root || !Number.isFinite(to) || to === root.team) return;
     const under = new Set<string>([id]);
     let grew = true;
     while (grew) {
       grew = false;
-      for (const x of s.tickets) if (x.parent && under.has(x.parent) && !under.has(x.id)) (under.add(x.id), (grew = true));
+      for (const x of s.tickets) if (x.type !== "dep" && x.parent && under.has(x.parent) && !under.has(x.id)) (under.add(x.id), (grew = true));
     }
-    set((t) => ({ tickets: t.tickets.map((x) => (under.has(x.id) ? { ...x, team: to, iter: null } : x)), view: to ? String(to) : "yard", sel: id, flash: id }));
+    set((t) => ({ tickets: t.tickets.map((x) => (under.has(x.id) ? { ...x, team: to, iter: null } : x)), ...(stay ? {} : { view: to ? String(to) : "yard", sel: id, flash: id }) }));
   };
-  const teamPick = (t: Ticket) => ({ teamOpts: [{ id: "0", t: "ART backlog · no team" }, ...Array.from({ length: N }, (_, k) => ({ id: String(k + 1), t: teamOf(k + 1).name }))], teamVal: String(t.team), setTeam: (e: React.ChangeEvent<HTMLSelectElement>) => moveTeam(t.id, Number(e.target.value)), canTeam: t.type !== "story" && t.type !== "pio" });
+  const teamPick = (t: Ticket) => ({ teamOpts: [{ id: "0", t: "ART backlog · no team" }, ...Array.from({ length: N }, (_, k) => ({ id: String(k + 1), t: teamOf(k + 1).name }))], teamVal: String(t.team), setTeam: (e: React.ChangeEvent<HTMLSelectElement>) => moveTeam(t.id, Number(e.target.value)), canTeam: t.type !== "story" && t.type !== "pio" && t.team === 0 });
   const mkCard = (t: Ticket) => { const c = col(t), n = kidsN(t.id), pv = preview(t); return { key: t.id, t: t.title, color: c, bg: c, fg: ink(c), img: t.en ? HATCH : "none", en: t.en ? "⚙ " : "", hasKids: n > 0, n, sub: short(pv), hint: `${t.id} · ${t.title}${pv ? `\n${pv}` : ""}`, ...teamPick(t), open: () => set(() => ({ coll: t.id })), stop: (e: React.SyntheticEvent) => e.stopPropagation(), down: (e: React.PointerEvent) => drag(e, t.id), ...out(t) }; };
   const mkStory = (t: Ticket) => { const pv = preview(t); return { key: t.id, t: t.title, pts: sz(t), w: t.pts >= 8 ? 100 : t.pts >= 3 ? 66 : 50, fc: fcOf(t), bg: col(t), fg: ink(col(t)), img: t.en ? HATCH : CRATE, sub: short(pv, 70), hint: `${t.id} · ${t.title}${pv ? `\n${pv}` : ""}`, down: (e: React.PointerEvent) => drag(e, t.id), ...out(t) }; };
   const wagons = iters.map((i) => {
@@ -854,7 +856,7 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
         opts: [{ id: "", t: "Not rolled up", sel: !on }, ...AO.map((a, j) => ({ id: a.id, t: `↑ ART ${j + 1} · ${a.title}`, sel: p.art === a.id }))], linkVal: on ? p.art : "", link: (e: React.ChangeEvent<HTMLSelectElement>) => upd(p.id, { art: e.target.value }),
         promote: () => set((x) => { const id = `AO-${x.kn + 1}`; return { artObjs: [...x.artObjs, { id, title: p.title, commit: !!p.commit }], kn: x.kn + 1, tickets: x.tickets.map((t) => (t.id === p.id ? { ...t, art: id } : t)) }; }) }; };
     const pBV = C.reduce((z, p) => z + (p.bv ?? 0), 0), uBV = U.reduce((z, p) => z + (p.bv ?? 0), 0), any = P.some(hasA), aBV = P.reduce((z, p) => z + abvOf(p), 0);
-    return { range: dSpan(dAdd(s.cal.start, 0), dAdd(s.cal.start, s.cal.n * s.cal.weeks * 7 - 3)), name: tmn.name, color: tmn.color, rot: [-0.8, 0.6, -0.4, 0.9][(n - 1) % 4], committed: C.map((p, i) => row(p, i, true)), uncommitted: U.map((p, i) => row(p, i, false)), hasU: U.length > 0, empty: !P.length,
+    return { range: dSpan(dAdd(s.cal.start, 0), iEnd(s.cal, s.cal.n)), name: tmn.name, color: tmn.color, rot: [-0.8, 0.6, -0.4, 0.9][(n - 1) % 4], committed: C.map((p, i) => row(p, i, true)), uncommitted: U.map((p, i) => row(p, i, false)), hasU: U.length > 0, empty: !P.length,
       pBV, uBV, aBV: any ? aBV : "—", abvFoot: any ? "#7fe08a" : "#c8f5c833", ...predOf(pBV, aBV, any), statA: `Uncommitted BV ${uBV} · excluded from plan, counts toward actual`, statB: wl ? `${lk} of ${P.length} rolled up to the ART` : isClass ? "Business owners set BV 1–10 for each objective" : "ABV is scored with business owners at the System Demo",
       newText: s.tObjText[n] ?? "", setNew: (e: React.ChangeEvent<HTMLInputElement>) => { const vv = e.target.value; set((x) => ({ tObjText: { ...x.tObjText, [n]: vv } })); }, add: () => addTO(n), kd: (e: React.KeyboardEvent) => { if (e.key === "Enter") addTO(n); } };
   };
@@ -925,7 +927,7 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     const slot = st.length ? (last || f.iter || null) : (f.iter || null), fd = DEPS.filter((d) => { const ff = featOfT(d.parent); return !!ff && ff.id === f.id; });
     const late = fd.filter((d) => d.type === "dep" && (!d.iter || (slot && d.iter > slot))).length, ep = epicOfF(f); fSlot[f.id] = slot; if (un || late || !slot) pbAtRisk++;
     const fp = st.reduce((a, x) => a + x.pts, 0), nLk = pioOf(f.id).length + st.reduce((a, x) => a + pioOf(x.id).length, 0);
-    fCard[f.id] = { id: f.id, pb: `f:${f.id}`, key: f.id, pts: `${fp} pt`, hasLk: nLk > 0, lk: `🔗 ${nLk}`, lkT: [...new Set([...pioOf(f.id), ...st.flatMap((x) => pioOf(x.id))].map((p) => p.title))].join("\n"), nStr: fd.length, strT: `${fd.length} string${fd.length === 1 ? "" : "s"}`, t: `${f.en ? "⚙ " : ""}${f.title}`, epic: ep || "No epic", ec: ep ? epCol(ep) : "#8a8a99", when: slot ? `Done ${dFmt(dAdd(cal.start, slot * cal.weeks * 7 - 3))}` : "Next PI", meta: st.length ? `${pl.length}/${st.length} stories on wagons` : "No stories yet",
+    fCard[f.id] = { id: f.id, pb: `f:${f.id}`, key: f.id, pts: `${fp} pt`, hasLk: nLk > 0, lk: `🔗 ${nLk}`, lkT: [...new Set([...pioOf(f.id), ...st.flatMap((x) => pioOf(x.id))].map((p) => p.title))].join("\n"), nStr: fd.length, strT: `${fd.length} string${fd.length === 1 ? "" : "s"}`, t: `${f.en ? "⚙ " : ""}${f.title}`, epic: ep || "No epic", ec: ep ? epCol(ep) : "#8a8a99", when: slot ? `Done ${dFmt(iEnd(cal, slot))}` : "Next PI", meta: st.length ? `${pl.length}/${st.length} stories on wagons` : "No stories yet",
       warn: un ? `⚠ ${un} stor${un > 1 ? "ies" : "y"} unplanned` : late ? `⚠ ${late} dependenc${late > 1 ? "ies land" : "y lands"} late` : "", hasWarn: !!(un || late), op: pfE && ep !== pfE ? 0.2 : 1, bd: un || late ? "#c8372d" : "#14123a", out: s.sel === f.id ? "3px solid #ff3d8f" : "none", anim: s.flash === f.id ? "glow .7s 3" : "none",
       go: () => set(() => ({ sel: f.id })), open: (e: React.SyntheticEvent) => { e.stopPropagation(); set(() => ({ view: String(f.team), sel: f.id })); flashIt(f.id); }, addDep: (e: React.SyntheticEvent) => { e.stopPropagation(); set(() => ({ depFor: f.id, depText: "", depFrom: "", depIter: String(slot || 1) })); } };
   });
@@ -984,12 +986,60 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   const v = {
     needSetup: !s.teams || s.view === "setup", inRoom: !!s.teams && s.view !== "setup", draft: s.draft, draftChips: Array.from({ length: s.draft }, (_, k) => teamOf(k + 1)),
     draftUp: () => set((t) => ({ draft: Math.min(8, t.draft + 1) })), draftDown: () => set((t) => ({ draft: Math.max(2, t.draft - 1) })),
+    assignPanel: s.teams ? (() => {
+      // Hand out features: each feature (with its stories, risks and dependencies) goes to one team in one
+      // click, with every team's share of points against its capacity in view.
+      const FT = s.tickets.filter((t) => t.type === "feature"), ptsOf = (f: Ticket) => s.tickets.filter((x) => x.type === "story" && x.parent === f.id).reduce((a, x) => a + x.pts, 0);
+      const nOf = (f: Ticket) => s.tickets.filter((x) => x.type === "story" && x.parent === f.id).length;
+      const teamsN = Array.from({ length: N }, (_, k) => k + 1), capT = (n: number) => iters.reduce((a, i) => a + tgtOf(n, i), 0);
+      const share = (n: number) => FT.filter((f) => f.team === n).reduce((a, f) => a + ptsOf(f), 0);
+      const balance = () => { const load: Record<number, number> = Object.fromEntries(teamsN.map((n) => [n, 0])), plan: Record<string, number> = {};
+        [...FT].sort((a, b) => ptsOf(b) - ptsOf(a) || nOf(b) - nOf(a)).forEach((f) => { const n = teamsN.reduce((best, m) => ((load[m]! + 1) / (capT(m) || 1) < (load[best]! + 1) / (capT(best) || 1) ? m : best), 1); plan[f.id] = n; load[n]! += ptsOf(f) || 1; });
+        set((t) => { const top = (x: Ticket): string | null => { let c: Ticket | undefined = x; for (let g = 0; g < 6 && c; g++) { if (plan[c.id]) return c.id; c = c.parent ? t.tickets.find((y) => y.id === c!.parent) : undefined; } return null; };
+          return { tickets: t.tickets.map((x) => { const f = x.type === "dep" ? null : top(x); return f ? { ...x, team: plan[f]!, iter: null } : x; }) }; }); };
+      const lab = { font: "700 12px ui-monospace,Menlo,monospace", color: "#5b5b6e", letterSpacing: ".1em" } as const;
+      const un = FT.filter((f) => !f.team).length;
+      return (
+        <div id="assign" style={{ marginTop: 30 }}>
+          <div style={{ ...lab, margin: "0 0 10px" }}>ASSIGN FEATURES TO TEAMS</div>
+          <div style={{ background: "#fff", border: "2px solid #14123a", borderRadius: 20, boxShadow: "5px 5px 0 #14123a", padding: "14px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "stretch" }}>
+              {teamsN.map((n) => { const tm = teamOf(n), l = share(n), c = capT(n), over = l > c; return (
+                <div key={n} style={{ flex: "1 1 150px", border: "2px solid #14123a", borderRadius: 14, padding: "6px 10px", background: "#fbf9f4" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, font: "800 15px 'Familjen Grotesk',sans-serif" }}><i style={{ width: 14, height: 14, borderRadius: "50%", background: tm.color, border: "2px solid #14123a" }} />{tm.name}<span style={{ marginLeft: "auto", font: "700 11px ui-monospace,Menlo,monospace", color: over ? "#c8372d" : "#5b5b6e" }}>{l}/{c} pts</span></div>
+                  <div style={{ height: 6, borderRadius: 99, background: "#14123a14", overflow: "hidden", marginTop: 5 }}><i style={{ display: "block", height: "100%", width: `${Math.min(100, c ? (l / c) * 100 : 0)}%`, background: over ? "#c8372d" : tm.color }} /></div>
+                  <div style={{ fontSize: 12, color: "#5b5b6e", marginTop: 3 }}>{FT.filter((f) => f.team === n).length} features</div>
+                </div>); })}
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+              <button onClick={balance} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "6px 14px", fontWeight: 700, fontSize: 13, cursor: "pointer", background: "#ffe14d" }}>Balance by points</button>
+              <button onClick={() => FT.forEach((f) => f.team && moveTeam(f.id, 0, true))} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "6px 14px", fontWeight: 700, fontSize: 13, cursor: "pointer", background: "#fff" }}>All back to the ART backlog</button>
+              <span style={{ fontSize: 13, color: "#5b5b6e" }}>{un ? `${un} feature${un === 1 ? "" : "s"} not assigned yet.` : "Every feature has a team."} A feature takes its stories and risks with it; a dependency stays with the team that owes it. Capacity is the planned target{lf < 1 ? ` at ${Math.round(lf * 100)}% load` : ""}.</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              {FT.map((f) => (
+                <div key={f.id} style={{ display: "flex", gap: "6px 12px", alignItems: "center", flexWrap: "wrap", borderTop: "1px dashed #14123a22", padding: "7px 0" }}>
+                  <span style={{ font: "700 11px ui-monospace,Menlo,monospace", color: "#5b5b6e", minWidth: 52 }}>{f.id}</span>
+                  <span style={{ flex: "1 1 220px", minWidth: 0, fontWeight: 700, fontSize: 14 }}>{f.en ? "⚙ " : ""}{f.title}<span style={{ fontWeight: 500, fontSize: 12, color: "#5b5b6e" }}> · {nOf(f)} stories · {ptsOf(f)} pts</span></span>
+                  <div style={{ display: "flex", gap: 3, background: "#f4f1ea", border: "2px solid #14123a", borderRadius: 99, padding: 3, flexWrap: "wrap" }}>
+                    {[0, ...teamsN].map((n) => { const on = f.team === n, c = n ? teamOf(n).color : "#8a8a99"; return (
+                      <button key={n} onClick={() => moveTeam(f.id, n, true)} title={n ? teamOf(n).name : "ART backlog"} style={{ border: 0, borderRadius: 99, padding: "4px 11px", font: "700 12.5px 'Instrument Sans',sans-serif", cursor: "pointer", background: on ? c : "transparent", color: on ? ink(c) : "#14123a" }}>{n ? teamOf(n).name.replace(/^Team /, "T") : "Backlog"}</button>); })}
+                  </div>
+                </div>
+              ))}
+              {!FT.length ? <span style={{ fontSize: 13, color: "#8a8a99" }}>No features yet. Choose a simulation or load your own backlog, then press Start planning.</span> : null}
+            </div>
+          </div>
+        </div>
+      );
+    })() : null,
+    startLabel: s.teams ? "Go to the planning room" : "Start planning",
     startRoom: start, resize: () => set(() => ({ view: "setup" })), teamCount: N, showNav: false,
     nIter: cal.n, calN: cal.n, calStart: cal.start, calOpen: s.calOpen, toggleCal: () => set((t) => ({ calOpen: !t.calOpen })), calBtnBg: s.calOpen ? "#ffe14d" : "#fff",
     setStart: (e: React.ChangeEvent<HTMLInputElement>) => { if (e.target.value) setCal({ start: e.target.value }); }, nUp: () => setCal({ n: cal.n + 1 }), nDown: () => setCal({ n: cal.n - 1 }),
     calWeeks: ([1, 2, 3] as const).map((w) => ({ n: `${w} ${w === 1 ? "week" : "weeks"}`, bg: cal.weeks === w ? "#14123a" : "transparent", fg: cal.weeks === w ? "#fff" : "#14123a", go: () => setCal({ weeks: w }) })),
     calPreview: iters.map((i) => ({ name: iName(i), dates: iDates(i), bg: i === cal.n ? "#ffe14d" : "#fbf9f4" })),
-    piRange: dSpan(dAdd(cal.start, 0), dAdd(cal.start, cal.n * cal.weeks * 7 - 3)), scnName: SCN[s.scn]!.name,
+    piRange: dSpan(dAdd(cal.start, 0), iEnd(cal, cal.n)), scnName: SCN[s.scn]!.name,
     // Whether this page hears changes the moment they happen, and whose room it is.
     liveText: live ? "LIVE" : "REFRESHING EVERY 3 S", liveBg: live ? "#5ff0e0" : "#ffe14d", liveTitle: live ? "Connected: other teams' changes show the moment they are saved." : "No live stream from the server right now: the page checks for changes every few seconds.",
     roomText: docKey === "planning-room" ? "WORKSPACE ROOM · NOT WHAT STUDENT LINKS SEE" : "CLASS ROOM", roomTitle: docKey === "planning-room" ? "This is the workspace's planning room under Plan. A class's students work in the class's own room: open it from the class exercise." : "The planning room of this class: students' links work here.",
