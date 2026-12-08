@@ -374,17 +374,26 @@ function seedRoom(n: number, scn: string, _epics: string[], kn: { n: number }, o
   const titles = features ? features.map((f) => f.title) : S.feats;
   if (!titles.length) return t;
   const key = () => `TY-${++kn.n}`;
+  if (features) {
+    // A handout or uploaded backlog: every feature once, by its own name, with its stories and enablers as
+    // written and sized (0 = the team sizes it), all in the freight yard. Features are dealt to the teams in
+    // turn; the trainer moves them in Setup. No epic is guessed.
+    const fid: string[] = [];
+    features.forEach((f, j) => { const id = key(), team = (j % n) + 1; fid.push(id); t.push({ id, type: "feature", title: f.title, team, iter: null, pts: 0 });
+      f.stories.forEach((st) => t.push({ id: key(), type: "story", title: st.title, ...(st.enabler ? { en: true } : {}), text: [st.text, st.note ? `Note: ${st.note}` : ""].filter(Boolean).join(" "), parent: id, team, iter: null, pts: st.pts })); });
+    // Each risk once, on the feature whose stories talk about it most (bandwidth → the feature with the bandwidth spike).
+    const words = (x: string) => new Set(x.toLowerCase().match(/[a-z]{4,}/g) ?? []);
+    S.risks.forEach((r, i) => { const rw = words(r); let best = i % features.length, hit = 0;
+      features.forEach((f, j) => { const fw = words([f.title, ...f.stories.map((st) => `${st.title} ${st.text ?? ""}`)].join(" ")); const c = [...rw].filter((w) => fw.has(w)).length; if (c > hit) { hit = c; best = j; } });
+      t.push({ id: key(), type: "risk", title: r, parent: fid[best], team: (best % n) + 1, iter: null, pts: 0, roam: null }); });
+    for (let k = 1; k <= n; k++) S.pios.forEach(([title, bv, c]) => t.push({ id: key(), type: "pio", title, team: k, bv: k % 2 && c ? bv : 0, commit: c, pts: 0, iter: null }));
+    return t;
+  }
   for (let k = 1; k <= n; k++) {
     const fids: string[] = [], fs: string[] = [];
     // Three features per team, each team starting three further along the list, so teams get different work.
-    // No epic is guessed: the trainer picks each feature's epic in Setup (Assign features to teams).
-    for (let j = 0; j < Math.min(3, titles.length); j++) { const id = key(), title = titles[((k - 1) * 3 + j) % titles.length]!; fids.push(id); fs.push(title); t.push({ id, type: "feature", title, team: k, iter: features ? null : j < 2 ? j + 1 : null, pts: 0, ...(!features && j === 2 ? { en: true } : {}) }); }
-    if (features) {
-      // The handout's stories, as written and sized (0 = the team sizes it), all in the freight yard to plan.
-      fs.forEach((title, j) => { const f = features.find((x) => x.title === title); f?.stories.forEach((st) => t.push({ id: key(), type: "story", title: st.title, ...(st.enabler ? { en: true } : {}), text: [st.text, st.note ? `Note: ${st.note}` : ""].filter(Boolean).join(" "), parent: fids[j], team: k, iter: null, pts: st.pts })); });
-    } else {
-      for (let j = 0; j < 4; j++) { const [pre, pts] = STORY_T[j]!; t.push({ id: key(), type: "story", title: pre + fs[j % 3]!, parent: fids[j % 3], team: k, iter: j < 2 ? 1 + (j % 2) : j === 2 ? 3 : null, pts: j === 3 ? 0 : pts, ...(j === 2 ? { en: true } : {}) }); }
-    }
+    for (let j = 0; j < Math.min(3, titles.length); j++) { const id = key(), title = titles[((k - 1) * 3 + j) % titles.length]!; fids.push(id); fs.push(title); t.push({ id, type: "feature", title, team: k, iter: j < 2 ? j + 1 : null, pts: 0, ...(j === 2 ? { en: true } : {}) }); }
+    for (let j = 0; j < 4; j++) { const [pre, pts] = STORY_T[j]!; t.push({ id: key(), type: "story", title: pre + fs[j % 3]!, parent: fids[j % 3], team: k, iter: j < 2 ? 1 + (j % 2) : j === 2 ? 3 : null, pts: j === 3 ? 0 : pts, ...(j === 2 ? { en: true } : {}) }); }
     if (S.risks.length) t.push({ id: key(), type: "risk", title: S.risks[k % S.risks.length]!, parent: fids[1], team: k, iter: null, pts: 0, roam: null });
     S.pios.forEach(([title, bv, c]) => t.push({ id: key(), type: "pio", title, team: k, bv: k % 2 && c ? bv : 0, commit: c, pts: 0, iter: null }));
   }
