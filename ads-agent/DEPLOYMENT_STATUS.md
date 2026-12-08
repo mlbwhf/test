@@ -129,3 +129,7 @@ Files: `proposals/2026-12-08_rollback.md`, `proposals/2026-12-08_chrome-work-ord
     It's paused in Microsoft; pause it in Google too (no-broad rule).
   - Google shows 3 "conversions" (6,585 value) on Certifications - English over 30 days. These are the old
     Eventbrite/Corsizio goals, not website purchases.
+- **Owner rule (8 Dec): new campaigns get ADDED budget, never taken from other classes; start new ones small.**
+  So Google AI-Native - Virtual CA$18 is correct (keep it). Microsoft Virtual goes back to US$12, since Innovation was
+  added on top there. Innovation stays small (CA$5 / US$3.49). Follow-up for Chrome: Microsoft Virtual 15 -> 12;
+  pause Google SAFe Roles (DSA); check that the 4 phrase keywords arrived in Microsoft.

@@ -159,6 +159,10 @@ owner_directives:
     retire_conversion_actions:        # must not count as conversions in any ad account
     - Eventbrite Click - Register
     - Corsizio Registration - AI-Native
+  budget_policy:                    # owner 2026-12-08
+    new_campaigns_get_added_budget: true   # a new campaign/course gets NEW money; never cut another class's budget to fund it
+    start_new_small: true                  # start small, judge on clicks + website registrations, then scale
+    innovation_tracking_note: "Innovation is bookable only on agile-agilist.com, so every sale is a website Stripe payment once purchase tracking (Task 7) is live"
   spending_exclusions:              # owner 2026-12-08: "nothing worth spending on micro-credentials or free AI" (negatives kept after rollback)
     no_micro_credentials: true      # no keywords/ads for micro-credentials; negatives block those searches
     no_generic_ai_training: false   # 8 Dec later: owner rolled back to the pre-expansion setup, "all AI native" kept as it was

@@ -10,11 +10,11 @@ audit data hasn't arrived, so it rests on what is known on 27 Nov:
 | Account | Campaign | CA$/day | Why |
 |---|---|---|---|
 | **Google** | Certifications - English | **35** | Highest-intent SAFe searches; new stage 2 + 4 ad groups land here |
-| | AI-Native - Virtual | **13** | AI-Native content no competitor teaches live (was 18; 5 moved to Innovation on 1 Dec) |
-| | **Innovation - English (new, 1 Dec)** | **5** | Creator / Facilitator / Leader, now bookable; a new campaign, so start small |
+| | AI-Native - Virtual | **18** | Back to 18 on 8 Dec (owner rule: a new campaign gets added budget, not money taken from another class). Was 13 from 1-8 Dec |
+| | **Innovation - English (new, 1 Dec)** | **5** (added budget) | Start small; website-only booking, so easy to track once Task 7 is live |
 | | AI-Native - Face-to-Face | **3** | Hold low until the delivery format is confirmed |
 | | Any other (brand / Spanish) | **4** | Keep at today's level |
-| | **Google total** | **60** | |
+| | **Google total** | **70** (65 + French 5 from 7 Dec) | |
 | **Microsoft (billed in US$!)** | Certifications - English | **24** (US$) | Owner, 2 Dec (final): **keep US$24** (about CA$33) |
 | | AI-Native - Virtual | **12** (US$) | Owner (final): **keep US$12** |
 | | AgileAgilist Defense - English | **2** (US$) | Owner (final): **keep US$2** |
@@ -30,3 +30,8 @@ audit data hasn't arrived, so it rests on what is known on 27 Nov:
 - **15 Dec:** re-split using the Google audit data, budget-limited impression share and search terms.
 - Never more than 130% of the band in a day (the agent's tripwire).
 - No device, hour or region cuts before conversions are measured (May 2026 lesson).
+
+## 8 Dec: owner budget rule
+**A new campaign gets added budget; it never takes money from another class.** Google AI-Native - Virtual
+goes back to CA$18. In Microsoft, Innovation (US$3.49) was always added on top, so AI-Native - Virtual
+stays at the owner's US$12. Totals: Google CA$70/day, Microsoft about US$47/day (with French).
