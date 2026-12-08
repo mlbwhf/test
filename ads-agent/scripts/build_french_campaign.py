@@ -20,12 +20,11 @@ from asset_generator import validate_asset, validate_final_url  # noqa: E402
 CAMPAIGN = "Certifications - Français"
 FR = "https://agile-agilist.com/fr/"
 PP, EXAM = "Partenaire SAFe Platinum", "Examen inclus"
-# Owner, 4 Dec: many classes are taught in French. Ads must match the PAGES (4 Dec check): only SPC shows
-# a dated French session; the other five say English, French on request. Upgrade a course's copy
-# to LANG_H/SESS_H as soon as its /fr/ page shows dated French sessions.
-LANG_H, SESS_H = "Sessions en français", "En français ou en anglais"          # SPC only
-REQ_H, ENG_H = "Session française sur demande", "En direct en ligne, en anglais"  # the other five
-DATES_REQ = "Session en français sur demande. Consultez les dates et inscrivez-vous."
+# Owner, 8 Dec: ONLY RTE and ASPC are delivered in French (and English). Every other course is
+# English-only: its French-language ad says so and promises no French session.
+LANG_H, SESS_H = "Sessions en français", "En français ou en anglais"          # RTE, ASPC
+REQ_H, ENG_H = "Cours donné en anglais", "En direct en ligne, en anglais"     # all others
+DATES_REQ = "Cours en anglais. Partenaire SAFe Platinum. Consultez les dates."
 PREP = "Examen inclus, avec préparation à l'examen et accompagnement."
 DATES = "Sessions en français et en anglais. Consultez les dates et inscrivez-vous."
 
@@ -59,24 +58,33 @@ GROUPS = {
         [("certification popm", "phrase"), ("formation product owner safe", "phrase")]),
     "RTE": (FR + "rte/", "Formation", "RTE",
         ["Certification SAFe RTE", "Release Train Engineer SAFe", "3 jours en direct en ligne",
-         "Facilitez le PI Planning", "Coach de l'Agile Release Train", EXAM, PP, ENG_H, REQ_H],
+         "Facilitez le PI Planning", "Coach de l'Agile Release Train", EXAM, PP, LANG_H, SESS_H],
         ["Devenez le leader-serviteur et le coach de l'ART : facilitez le PI Planning.",
-         "Trois jours en direct en ligne avec un instructeur SAFe autorisé. Examen inclus.",
+         "Trois jours en direct en ligne, en français ou en anglais. Examen inclus.",
          "Préparation à l'examen et accompagnement inclus. Partenaire SAFe Platinum.",
-         DATES_REQ],
-        [("formation release train engineer", "phrase"), ("certification rte safe", "phrase")]),
-    "SPC": (FR + "spc/", "Formation", "SPC",
-        ["Certification SPC", "Implementing SAFe (SPC)", "SAFe Practice Consultant",
-         "4 jours en direct en ligne", "Dirigez une transformation", EXAM, PP, LANG_H, SESS_H],
-        ["Implementing SAFe avec certification SPC : 4 jours en direct en ligne.",
-         "Dirigez une transformation Lean-Agile et formez vos équipes à SAFe.",
+         DATES],
+        [("formation release train engineer", "phrase"), ("certification rte safe", "phrase"),
+         ("formation rte en français", "phrase")]),
+        "ASPC": (FR + "aspc/", "Formation", "ASPC",
+        ["Certification ASPC", "Advanced SAFe (ASPC)", "Formation ASPC", "Pour les SPC certifiés",
+         "4 jours en direct en ligne", "La voie vers SPCT", EXAM, PP, LANG_H, SESS_H],
+        ["Advanced SAFe Practice Consultant : l'étape suivante pour les SPC.",
+         "Quatre jours en direct en ligne, en français ou en anglais. Requiert un SPC actif.",
          PREP,
          DATES],
+        [("certification aspc", "phrase"), ("formation aspc safe", "phrase")]),
+"SPC": (FR + "spc/", "Formation", "SPC",
+        ["Certification SPC", "Implementing SAFe (SPC)", "SAFe Practice Consultant",
+         "4 jours en direct en ligne", "Dirigez une transformation", EXAM, PP, ENG_H, REQ_H],
+        ["Implementing SAFe avec certification SPC : 4 jours en direct en ligne, en anglais.",
+         "Dirigez une transformation Lean-Agile et formez vos équipes à SAFe.",
+         PREP,
+         DATES_REQ],
         [("certification spc safe", "phrase"), ("formation implementing safe", "phrase"),
-         ("formation spc en français", "phrase")]),
+        ]),
     "AI-Native Foundations": (FR + "ai-native-foundations/", "Formation", "AI-Native",
         ["Certification AI-Native", "AI-Native Foundations", "Maîtrisez l'IA au travail",
-         "Devenez productif avec l'IA", "Premier titre AI-Native", REQ_H,
+         "Devenez productif avec l'IA", "Premier titre AI-Native", REQ_H, ENG_H,
          EXAM, PP],
         ["Devenez réellement productif avec les outils d'IA dans votre propre travail.",
          "Le premier titre du parcours AI-Native, prérequis de Value Architect.",
@@ -143,18 +151,17 @@ def main() -> int:
 
     md = f"""# French campaign "{CAMPAIGN}": APPROVED 2 Dec (replaces Spanish)
 
-**Language (owner, 4 Dec):** many classes **are taught in French**, others in English. The ads follow
-what each page shows today. **SPC** has a dated French session, so its ad says "Sessions en français".
-The other five say "En direct en ligne, en anglais" + "Session française sur demande". Each one
-upgrades once its page shows dated French sessions.
+**Language (owner, 8 Dec):** only **RTE and ASPC** are delivered in French (and in English). Their ads
+say "Sessions en français" / "En français ou en anglais". Every other course is **English-only**: its
+French-language ad says "Cours donné en anglais" and promises no French session.
+**Locations (owner, 8 Dec): Canada only.**
 **The /fr/ pages must show which dates are French-taught.** Today they say "en anglais, également
 dispensé en français", which undersells the French sessions.
 
 **Owner decisions (2 Dec):** French **replaces** Spanish. "Certificaciones - Spanish" was already paused
 in Google and isn't live in Microsoft; it stays paused (not removed, to keep its history). Budget
 CA$5/day (the suggested start). Classes
-are taught in French or English (see "Language" above). Show in **Canada,
-France, Belgium and Switzerland**.
+are taught in French or English (see "Language" above). Show in **Canada only** (owner, 8 Dec).
 
 **What's in it:** {len(GROUPS)} ad groups, {len(GROUPS)} ads ({n} strings), {n_kw} keywords (phrase/exact
 only), {len(NEGATIVES)} negatives. **Nothing is applied yet.**
@@ -178,15 +185,18 @@ yes, remove it). "gratuit", "emploi" and "salaire" stop job and free-course sear
 |---|---|
 | Name | {CAMPAIGN} |
 | Type / networks | Search, Google Search only (no partners, no Display, AI Max off) |
-| Locations | Canada, France, Belgium, Switzerland. "Presence: people in or regularly in" |
+| Locations | **Canada only** (owner, 8 Dec). "Presence: people in or regularly in" |
 | Language | **French** (in Microsoft too; check it isn't "All") |
 | Bidding | Maximize Clicks |
 | Budget | **Your decision.** Suggestion: CA$5/day to start. The Microsoft copy arrives converted to US$. |
 
 ## Before it runs (web team)
-1. **Show the French-taught dates** on each /fr/ page (e.g. a "FR" label on French cohorts), and put a
-   line near the top: "Sessions en français et en anglais". Today the page says classes are in English
-   with French on request, which contradicts the ads.
+1. **Make the /fr/ pages match the owner (8 Dec): only RTE and ASPC are delivered in French.**
+   - On those two pages, show the French-taught dates.
+   - On the other French course pages, change "Également dispensé en espagnol, français et arabe" so
+     it no longer promises French.
+   - **Check the SPC listing "SPC – En Français", Monday 14 Dec, 09:00.** It contradicts the owner;
+     remove it, or confirm it's real.
 2. **AI-Native Foundations, French page** says "En présentiel" (in person); the English page says live
    online. Same open question as before.
 3. **Time zones:** regular classes run 9:00-17:00 Eastern, which is 15:00-23:00 in Paris. Show Paris

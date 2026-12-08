@@ -188,6 +188,7 @@ owner_directives:
       scrum_master: https://agile-agilist.com/fr/scrum-master/
       popm: https://agile-agilist.com/fr/popm/
       rte: https://agile-agilist.com/fr/rte/
+      aspc: https://agile-agilist.com/fr/aspc/
       spc: https://agile-agilist.com/fr/spc/
       ai_native_foundations: https://agile-agilist.com/fr/ai-native-foundations/
     safe_prefixes:                    # stable course pages live under these
