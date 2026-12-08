@@ -159,9 +159,9 @@ owner_directives:
     retire_conversion_actions:        # must not count as conversions in any ad account
     - Eventbrite Click - Register
     - Corsizio Registration - AI-Native
-  spending_exclusions:              # owner 2026-12-08: "nothing worth spending on micro-credentials or free AI"
+  spending_exclusions:              # owner 2026-12-08: "nothing worth spending on micro-credentials or free AI" (negatives kept after rollback)
     no_micro_credentials: true      # no keywords/ads for micro-credentials; negatives block those searches
-    no_generic_ai_training: true    # only AI-Native SAFe-specific terms; no generic/"free" AI training terms
+    no_generic_ai_training: false   # 8 Dec later: owner rolled back to the pre-expansion setup, "all AI native" kept as it was
     negatives: [micro credential, micro-credential, microcredential, free ai, ai for beginners, chatgpt course]
   approved_final_urls:
     assessments:

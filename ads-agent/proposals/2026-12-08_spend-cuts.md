@@ -1,3 +1,6 @@
+> **SUPERSEDED later on 8 Dec by `2026-12-08_rollback.md`.** The owner chose to roll back to the
+> pre-expansion setup with all AI-Native kept. Only the 6 negatives (section 4) still apply.
+
 # Spend cuts, 8 Dec 2026 (owner: "nothing worth spending on micro-credentials or free AI")
 
 **Rule added** (`config/rules.yaml` → `spending_exclusions`): no ads for micro-credentials, and no

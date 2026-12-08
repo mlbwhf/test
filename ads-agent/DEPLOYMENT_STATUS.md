@@ -110,3 +110,10 @@ network: **ALL PASS**. The installer runs it on the VPS before the timers can be
 | 6 | Install on the VPS (above), then set up Claude Code there | `deploy/install.sh`, `deploy/CLAUDE-CODE-ON-VPS.md` |
 | 7 | Finish the Airtable baseline: re-upload the sales CSV, or run the importer with `--replace` | `scripts/airtable_import_baseline.py` |
 | 8 | Fix the account settings the Google export showed: **Search Partners on**, **"Display Select"** on Certifications - English, **smart bidding without verified registrations** | Google Ads UI |
+
+## 8 Dec, later: ROLLBACK to the pre-expansion setup (owner)
+"Probably the mistake is we distributed the budget on all of those courses." Pause the stage 2/4 new ad
+groups (ASM, APM, Business Owner, Architects), the stage 2 keywords and Innovation - English in both
+accounts. All AI-Native stays as before (the spend-cut pauses are cancelled). AI-Native - Virtual gets
+Innovation's money back: Google CA$18, Microsoft US$15. French kept as a test. Broad stays phrase.
+Files: `proposals/2026-12-08_rollback.md`, `proposals/2026-12-08_chrome-work-order_rollback.md`.
