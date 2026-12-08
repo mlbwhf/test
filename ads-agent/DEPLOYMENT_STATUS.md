@@ -86,6 +86,13 @@ network: **ALL PASS**. The installer runs it on the VPS before the timers can be
   purchases. Postponed until purchase tracking (Task 7) is live.
 - **Pending:** Microsoft December budgets (24/12/2/2) and pausing "SAFe Roles".
 
+- **French campaign live (7 Dec):** "Certifications - Français", Google, Search only, Canada only, CA$5/day,
+  7 ad groups / 7 ads / 17 keywords / 10 negatives + Competitors list. Google has no language setting
+  for this campaign type. The Microsoft copy arrives via the daily import (then set French + Canada).
+  "Certificaciones - Spanish" stays paused.
+- **8 Dec review:** `proposals/2026-12-08_weekly-review.md`. Broad match found live (4 keywords, 44% of Google
+  spend), to be changed to phrase.
+
 ## Waiting on you
 | # | Item | File |
 |---|---|---|
