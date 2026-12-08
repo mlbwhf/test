@@ -30,8 +30,8 @@ export function docRevision(doc: unknown): string {
 }
 
 /** The part of a planning room one team writes: its tickets (and the ART backlog, team 0), its capacity cells (`team:iter`), its capacity sheet, and the id counter. */
-type Slice = { tickets?: unknown[]; caps?: Record<string, unknown>; teamCap?: unknown; kn?: number };
-const TeamSlice = z.object({ tickets: z.array(z.record(z.string(), z.unknown())).max(2000).optional(), caps: z.record(z.string(), z.unknown()).optional(), teamCap: z.unknown().optional(), kn: z.number().int().min(0).optional() });
+type Slice = { tickets?: unknown[]; caps?: Record<string, unknown>; teamCap?: unknown; kn?: number; adds?: unknown[] };
+const TeamSlice = z.object({ tickets: z.array(z.record(z.string(), z.unknown())).max(2000).optional(), caps: z.record(z.string(), z.unknown()).optional(), teamCap: z.unknown().optional(), kn: z.number().int().min(0).optional(), adds: z.array(z.record(z.string(), z.unknown())).max(50).optional() });
 
 /**
  * Merges one team's slice into the room: only that team's tickets and capacity change, the rest of
@@ -46,6 +46,9 @@ export function mergeTeamSlice(room: Record<string, unknown> | null, team: numbe
   const arriving = new Set((slice.tickets ?? []).filter(mine).map((t) => (t as { id?: unknown }).id));
   const others = (Array.isArray(base.tickets) ? (base.tickets as unknown[]) : []).filter((t) => !mine(t) && !arriving.has((t as { id?: unknown }).id));
   if (slice.tickets) base.tickets = [...others, ...slice.tickets.filter(mine)];
+  // New tickets this team made for another team (a dependency it needs from them): added once, by id,
+  // without touching anything else of that team.
+  if (slice.adds?.length) { const ids = new Set((base.tickets as unknown[] | undefined ?? []).map((t) => (t as { id?: unknown }).id)); base.tickets = [...((base.tickets as unknown[] | undefined) ?? []), ...slice.adds.filter((t) => !ids.has((t as { id?: unknown }).id))]; }
   if (slice.caps) {
     const caps = { ...((base.caps as Record<string, unknown> | undefined) ?? {}) };
     for (const k of Object.keys(caps)) if (k.startsWith(`${team}:`)) delete caps[k];

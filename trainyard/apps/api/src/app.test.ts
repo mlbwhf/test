@@ -2233,6 +2233,10 @@ describe("planning documents", () => {
     await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2"), t("TY-101", 2, "A1 now ours")] } }, ana);
     expect((await call("GET", `/v1/docs/${key}`, undefined, root)).body.doc.tickets.map((x: { id: string; team: number }) => `${x.id}:${x.team}`).sort()).toEqual(["TY-101:2", "TY-102:2", "TY-103:2"]);
     await call("PUT", `/v1/docs/${key}`, { team: 1, slice: { tickets: [t("TY-101", 1, "A1")] } }, root);
+    // Team 2 asks team 1 for a dependency: it rides as an addition, and team 1's own tickets stay as they are.
+    await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2")], adds: [t("TY-500", 1, "Author index for team 2")] } }, ana);
+    expect((await call("GET", `/v1/docs/${key}`, undefined, root)).body.doc.tickets.map((x: { id: string; team: number }) => `${x.id}:${x.team}`).sort()).toEqual(["TY-101:1", "TY-102:2", "TY-103:2", "TY-500:1"]);
+    await call("PUT", `/v1/docs/${key}`, { team: 1, slice: { tickets: [t("TY-101", 1, "A1")] } }, root);
     // The ART backlog (team 0) travels with any team's slice: team 1 releases a feature to it, team 2's next save keeps it there.
     await call("PUT", `/v1/docs/${key}`, { team: 1, slice: { tickets: [t("TY-101", 0, "A1 back in the ART backlog")] } }, root);
     await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2"), t("TY-101", 0, "A1 back in the ART backlog")] } }, ana);

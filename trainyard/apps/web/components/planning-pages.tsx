@@ -365,7 +365,7 @@ export const SCN: Record<string, Scenario> = {
 };
 // Story titles are built from the feature until the handouts bring real stories.
 const STORY_T: [string, number][] = [["Model the data for ", 3], ["Build the screen for ", 5], ["Expose the API for ", 5], ["Test end to end: ", 8]];
-type Room = Required<Pick<WorkDoc, "scn" | "cal">> & WorkDoc & { msEdit: number | null; msText: string; depFor: string | null; depText: string; depFrom: string; depIter: string; pfEpic: string; pbPaths: any[]; pbW: number; pbH: number; strAll: boolean; lkOpen: string | null; lkAdd: string; artObjs: ArtObj[]; piHist: PiHist[]; epm: Record<string, Record<string, string>>; stg: Record<string, number>; artText: string; tObjText: Record<string, string>; tkOpen: Record<string, boolean>; calOpen: boolean; capOpen: boolean; busy: string; note: string; full: boolean; coll: string | null; collText: string; collEn: boolean; en: boolean; draft: number; view: string; sel: string | null; kind: TType; newText: string; parentSel: string; q: string; ghost: { x: number; y: number; id: string } | null; flash: string | null };
+type Room = Required<Pick<WorkDoc, "scn" | "cal">> & WorkDoc & { msEdit: number | null; msText: string; depFor: string | null; depText: string; depFrom: string; depIter: string; pfEpic: string; pbPaths: any[]; pbW: number; pbH: number; strAll: boolean; lkOpen: string | null; lkAdd: string; rkText: string; reseed: boolean; artObjs: ArtObj[]; piHist: PiHist[]; epm: Record<string, Record<string, string>>; stg: Record<string, number>; artText: string; tObjText: Record<string, string>; tkOpen: Record<string, boolean>; calOpen: boolean; capOpen: boolean; busy: string; note: string; full: boolean; coll: string | null; collText: string; collEn: boolean; en: boolean; draft: number; view: string; sel: string | null; kind: TType; newText: string; parentSel: string; q: string; ghost: { x: number; y: number; id: string } | null; flash: string | null };
 
 function seedRoom(n: number, scn: string, _epics: string[], kn: { n: number }, own?: BacklogFeature[]): Ticket[] {
   const S = SCN[scn], t: Ticket[] = [];
@@ -460,7 +460,7 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     return () => window.removeEventListener("keydown", kd);
   }, []);
   useEffect(() => {
-    if (loaded && road !== undefined && okr !== undefined && !s) setS({ scn: doc?.scn && SCN[doc.scn] ? doc.scn : "geek", cal: doc?.cal ?? CAL0, backlog: doc?.backlog, teamCap: doc?.teamCap, colors: doc?.colors ?? {}, calOpen: false, capOpen: false, busy: "", note: "", full: false, coll: null, collText: "", collEn: false, en: false, teams: doc?.teams ?? 0, tickets: doc?.tickets ?? [], caps: doc?.caps ?? {}, kn: doc?.kn ?? 100, draft: doc?.teams || 4, view: "yard", sel: null, kind: "story", newText: "", parentSel: "", q: "", ghost: null, flash: null, artObjs: doc?.artObjs ?? [], piHist: doc?.piHist ?? [], epm: doc?.epm ?? {}, stg: doc?.stg ?? {}, artText: "", tObjText: {}, tkOpen: {}, ...(doc?.miles ? { miles: doc.miles } : {}), msEdit: null, msText: "", depFor: null, depText: "", depFrom: "", depIter: "1", pfEpic: "", pbPaths: [], pbW: 0, pbH: 0, strAll: false, lkOpen: null, lkAdd: "", ...(doc?.lf ? { lf: doc.lf } : {}) });
+    if (loaded && road !== undefined && okr !== undefined && !s) setS({ scn: doc?.scn && SCN[doc.scn] ? doc.scn : "geek", cal: doc?.cal ?? CAL0, backlog: doc?.backlog, teamCap: doc?.teamCap, colors: doc?.colors ?? {}, calOpen: false, capOpen: false, busy: "", note: "", full: false, coll: null, collText: "", collEn: false, en: false, teams: doc?.teams ?? 0, tickets: doc?.tickets ?? [], caps: doc?.caps ?? {}, kn: doc?.kn ?? 100, draft: doc?.teams || 4, view: "yard", sel: null, kind: "story", newText: "", parentSel: "", q: "", ghost: null, flash: null, artObjs: doc?.artObjs ?? [], piHist: doc?.piHist ?? [], epm: doc?.epm ?? {}, stg: doc?.stg ?? {}, artText: "", tObjText: {}, tkOpen: {}, ...(doc?.miles ? { miles: doc.miles } : {}), msEdit: null, msText: "", depFor: null, depText: "", depFrom: "", depIter: "1", pfEpic: "", pbPaths: [], pbW: 0, pbH: 0, strAll: false, lkOpen: null, lkAdd: "", rkText: "", reseed: false, ...(doc?.lf ? { lf: doc.lf } : {}) });
   }, [loaded, doc, road, okr, s]);
   // Saving, light and safe for many people at once: inside a team, only that team's tickets, capacity
   // cells and capacity sheet go out (a few kilobytes, merged on the server); the whole room goes out
@@ -490,10 +490,13 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     for (const k of Object.keys(doc?.caps ?? {})) if (!(k in s.caps)) touched.add(Number(k.split(":")[0]));
     for (const k of Object.keys(s.teamCap ?? {})) if (JSON.stringify(s.teamCap?.[k]) !== JSON.stringify(doc?.teamCap?.[k])) touched.add(Number(k));
     const slice = (team: number) => ({ tickets: s.tickets.filter((t) => t.team === team || t.team === 0), caps: Object.fromEntries(Object.entries(s.caps).filter(([k]) => k.startsWith(`${team}:`))), ...(s.teamCap?.[String(team)] ? { teamCap: s.teamCap[String(team)] } : {}), kn: s.kn });
+    // A ticket made here for another team (a dependency this team needs from them) rides with this team's slice as an addition.
+    const adds = inTeam ? s.tickets.filter((t) => !was.has(t.id) && t.team !== inTeam && t.team !== 0) : [];
+    if (adds.length) { touched.add(inTeam!); adds.forEach((t) => touched.delete(t.team)); }
     const teams = [...touched].filter((n) => Number.isFinite(n) && n >= 0);
     if (!teams.length) return;
     // The backlog alone (team 0) rides with any team; with nothing else touched it goes as its own slice.
-    for (const n of teams.includes(0) && teams.length > 1 ? teams.filter((n) => n !== 0) : teams) saveSlice(n, slice(n));
+    for (const n of teams.includes(0) && teams.length > 1 ? teams.filter((n) => n !== 0) : teams) saveSlice(n, n === inTeam && adds.length ? { ...slice(n), adds } : slice(n));
   }, [s, save, saveSlice, guest, doc, remote]);
   // Someone else's change arrived (another team, the trainer): take the room as the server has it,
   // keeping what is only on this screen (the view, the selection, open panels).
@@ -701,6 +704,14 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     return { key: `w:${i}`, name: iName(i), dates: iDates(i), load: l, cap: lf < 1 ? `${c} · plan ${g}` : c, fill: Math.min(100, (l / (c || 1)) * 100), tgtX: lf < 1 && c ? `${Math.min(100, (g / c) * 100)}%` : "", gauge: over ? "#ef4b4b" : lf < 1 ? (l > g ? "#ffb020" : "#5fb83a") : l / (c || 1) > 0.85 ? "#ffb020" : "#5fb83a", numColor: over ? "#c8372d" : "#14123a", bg: over ? "#fde0dc" : "#fbf9f4",
       capUp: () => set((t) => ({ caps: { ...t.caps, [`${ct}:${i}`]: c + 1 } })), capDown: () => set((t) => ({ caps: { ...t.caps, [`${ct}:${i}`]: Math.max(0, c - 1) } })),
       flags: here.filter(isCard).map(mkCard), crates: here.filter((t) => t.type === "story").map(mkStory),
+      depNode: (() => {
+        // Dependencies on this team's wagon: what we deliver to another team, and what we wait for from one.
+        const fTeam = (d: Ticket) => { let c = d.parent ? by[d.parent] : undefined; if (c?.type === "story" && c.parent) c = by[c.parent]; return c; };
+        const D = s.tickets.filter((d) => d.type === "dep" && d.iter === i), owe = D.filter((d) => d.team === ct && !d.svc), need = D.filter((d) => fTeam(d)?.team === ct);
+        if (!owe.length && !need.length) return null;
+        const box = (d: Ticket, txt: string) => <div key={d.id} onClick={(e) => { e.stopPropagation(); set(() => ({ sel: d.id })); }} title={d.title} style={{ background: "#c8102e", color: "#fff", border: "2px solid #14123a", borderRadius: 4, padding: "3px 7px", font: "700 11.5px/1.25 'Instrument Sans',sans-serif", cursor: "pointer", outline: s.sel === d.id ? "3px solid #ffe14d" : "none" }}><div style={{ font: "800 9px ui-monospace,Menlo,monospace", opacity: 0.85 }}>{txt}</div>{d.title}</div>;
+        return <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>{owe.map((d) => box(d, `WE DELIVER → ${teamOf(fTeam(d)?.team ?? 0).name.toUpperCase()}`))}{need.map((d) => box(d, `WE NEED ← ${d.svc === "ux" ? "UX" : d.svc === "arch" ? "SYS ARCH" : teamOf(d.team).name.toUpperCase()}`))}</div>;
+      })(),
       hazards: here.filter((t) => t.type === "risk").map((t) => ({ t: t.title, roam: t.roam || "?", bg: t.roam ? "#fff" : "#f8a08a", down: (e: React.PointerEvent) => drag(e, t.id), outline: out(t).outline })) };
   });
   const yt = T.filter((t) => !t.iter && t.type !== "pio" && t.type !== "risk" && t.type !== "dep").map((t) => ({ ...mkCard(t), pts: t.type === "story" ? ` · ${sz(t)}` : "" }));
@@ -974,6 +985,48 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   const pbTot = iters.map((i) => { const l = Array.from({ length: N }, (_, k) => loadOf(k + 1, i)).reduce((a, b) => a + b, 0), c = Array.from({ length: N }, (_, k) => capOf(k + 1, i)).reduce((a, b) => a + b, 0), nf = FEAT.filter((f) => fSlot[f.id] === i).length; return { t: `${nf} feature${nf === 1 ? "" : "s"} done`, l: `${l} / ${c} pts`, c: l > c ? "#c8372d" : "#14123a" }; });
   const df = s.depFor ? by[s.depFor] : undefined, depFromOpts = [{ id: "", t: "Pick a team…" }, ...Array.from({ length: N }, (_, k) => k + 1).filter((n) => !df || n !== df.team).map((n) => ({ id: String(n), t: `Team ${n}` })), ...SVC.map(([k, nm]) => ({ id: k, t: nm }))].map((o) => ({ ...o, sel: o.id === s.depFrom }));
   const addDep = () => { const title = s.depText.trim(), from = s.depFrom; if (!df || !title || !from) return; const t: Ticket = { id: key(), type: "dep", title, parent: df.id, team: /^\d+$/.test(from) ? +from : 0, ...(/^\d+$/.test(from) ? {} : { svc: from as "ux" | "arch" }), iter: +s.depIter || null, pts: 0 }; set((y) => ({ tickets: [...y.tickets, t], kn: y.kn + 1, depFor: null, depText: "" })); flashIt(t.id); };
+  // On a team board: add a dependency or a risk to the selected feature or story, without leaving the board.
+  const teamAdd = (() => {
+    if (!cur || !selT || virt || (selT.type !== "feature" && selT.type !== "story")) return null;
+    const f = selT.type === "feature" ? selT : selT.parent ? by[selT.parent] : undefined;
+    const lab = { font: "700 11px ui-monospace,Menlo,monospace", color: "#5b5b6e", letterSpacing: ".1em" } as const;
+    const inp = { flex: "1 1 160px", minWidth: 0, border: "2px solid #14123a", borderRadius: 99, padding: "6px 12px", font: "500 13px 'Instrument Sans',sans-serif" } as const;
+    const selS = { border: "2px solid #14123a", borderRadius: 99, padding: "5px 8px", font: "600 12.5px 'Instrument Sans',sans-serif", background: "#fff", maxWidth: 150 } as const;
+    const btn = (bg: string, fg: string) => ({ border: "2px solid #14123a", borderRadius: 99, padding: "5px 12px", font: "800 12.5px 'Instrument Sans',sans-serif", cursor: "pointer", background: bg, color: fg }) as const;
+    const addD = () => { const title = s.depText.trim(), from = s.depFrom; if (!f || !title || !from) return; const t: Ticket = { id: key(), type: "dep", title, parent: f.id, team: /^\d+$/.test(from) ? +from : 0, ...(/^\d+$/.test(from) ? {} : { svc: from as "ux" | "arch" }), iter: +s.depIter || null, pts: 0 }; set((y) => ({ tickets: [...y.tickets, t], kn: y.kn + 1, depText: "" })); flashIt(t.id); };
+    const addR = () => { const title = s.rkText.trim(); if (!title) return; const t: Ticket = { id: key(), type: "risk", title, parent: selT.id, team: selT.team, iter: selT.iter ?? null, pts: 0, roam: null }; set((y) => ({ tickets: [...y.tickets, t], kn: y.kn + 1, rkText: "" })); flashIt(t.id); };
+    const its = s.tickets.filter((d) => (d.type === "dep" || d.type === "risk") && d.parent && (d.parent === selT.id || (f && d.parent === f.id)));
+    return (
+      <div style={{ padding: "4px 16px 14px", display: "flex", flexDirection: "column", gap: 10 }}>
+        <div style={lab}>ADD TO THE BOARD</div>
+        {f ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, background: "#fde0dc", border: "2px solid #14123a", borderRadius: 14, padding: "8px 10px" }}>
+            <b style={{ fontSize: 13 }}>Dependency · {f.title} needs</b>
+            <input value={s.depText} onChange={(e) => set(() => ({ depText: e.target.value }))} onKeyDown={(e) => { if (e.key === "Enter") addD(); }} placeholder="what, e.g. Payment API ready" style={{ ...inp, flex: "none", width: "100%", boxSizing: "border-box" }} />
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+              <select value={s.depFrom} onChange={(e) => set(() => ({ depFrom: e.target.value }))} style={selS}>
+                <option value="">from which team…</option>
+                {Array.from({ length: N }, (_, k) => k + 1).filter((n) => n !== f.team).map((n) => <option key={n} value={String(n)}>{teamOf(n).name}</option>)}
+                <option value="ux">UX</option><option value="arch">System Architecture</option>
+              </select>
+              <select value={s.depIter} onChange={(e) => set(() => ({ depIter: e.target.value }))} style={selS}>
+                {iters.map((i) => <option key={i} value={String(i)}>by {iName(i)}</option>)}<option value="">Next PI</option>
+              </select>
+              <button onClick={addD} disabled={!s.depText.trim() || !s.depFrom} style={btn("#c8102e", "#fff")}>+ Dependency</button>
+            </div>
+          </div>
+        ) : null}
+        <div style={{ display: "flex", flexDirection: "column", gap: 6, background: "#ffe3ef", border: "2px solid #14123a", borderRadius: 14, padding: "8px 10px" }}>
+          <b style={{ fontSize: 13 }}>Risk on this {selT.type}</b>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <input value={s.rkText} onChange={(e) => set(() => ({ rkText: e.target.value }))} onKeyDown={(e) => { if (e.key === "Enter") addR(); }} placeholder="what could stop it" style={inp} />
+            <button onClick={addR} disabled={!s.rkText.trim()} style={btn("#ff9fc6", "#14123a")}>+ Risk</button>
+          </div>
+        </div>
+        {its.length ? <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>{its.map((d) => <div key={d.id} onClick={() => set(() => ({ sel: d.id }))} style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 12.5, fontWeight: 600, cursor: "pointer", background: d.type === "dep" ? "#c8102e" : "#ff9fc6", color: d.type === "dep" ? "#fff" : "#14123a", borderRadius: 8, padding: "4px 8px" }}><span style={{ font: "800 9.5px ui-monospace,Menlo,monospace" }}>{d.type === "dep" ? `DEP · ${d.svc === "ux" ? "UX" : d.svc === "arch" ? "SYS ARCH" : teamOf(d.team).name} · ${d.iter ? iName(d.iter) : "Next PI"}` : `RISK · ${d.roam || "not ROAMed"}`}</span>{d.title}</div>)}</div> : null}
+      </div>
+    );
+  })();
   const nDep = s.tickets.filter((t) => t.type === "dep").length, nOpenR = s.tickets.filter((t) => t.type === "risk" && !t.roam).length;
   const artVotes = [1, 2, 3, 4, 5].map((f) => Array.from({ length: N }, (_, k) => votes(k + 1)[f - 1]!).reduce((a, b) => a + b, 0)), artConf = voteAvg(artVotes);
   const nStrAll = DEPS.filter((d) => featOfT(d.parent)).length;
@@ -994,7 +1047,7 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     pbStats: ([[FEAT.length, "features on the board"], [FEAT.length - pbAtRisk, "on track"], [pbAtRisk, "at risk or unplanned"], [nDep, "dependencies"], [nOpenR, "open risks"], [miles.length, "milestones"]] as [number, string][]).map(([val, l], k) => ({ v: val, l, bg: k === 2 && val ? "#ffd6cf" : k === 4 && val ? "#ff9fc6" : "#fff" })),
     pbEpics: [{ t: "All epics", c: "#14123a", bg: !pfE ? "#14123a" : "#fff", fg: !pfE ? "#fff" : "#14123a", meta: `${FEAT.length} features`, go: () => set(() => ({ pfEpic: "" })) }, ...shared.map((e) => ({ t: e.title, c: epCol(e.title), bg: pfE === e.title ? epCol(e.title) : "#fff", fg: pfE === e.title ? ink(epCol(e.title)) : "#14123a", meta: `${e.teams.length} team${e.teams.length === 1 ? "" : "s"} · ${e.pts} pts${e.obj && e.obj !== "No objective linked" ? ` · ${e.obj}` : ""}`, go: () => set(() => ({ pfEpic: pfE === e.title ? "" : e.title })) }))],
     depOn: !!df, depTitle: df ? `${df.id} · ${df.title} (Team ${df.team})` : "", depFromOpts, depFromVal: s.depFrom, setDepFrom: (e: React.ChangeEvent<HTMLSelectElement>) => set(() => ({ depFrom: e.target.value })), depIterOpts: [...iters.map((i) => ({ id: String(i), t: `${iName(i)} · ${iDates(i)}` })), { id: "", t: "Next PI" }].map((o) => ({ ...o, sel: o.id === s.depIter })), depIterVal: s.depIter, setDepIter: (e: React.ChangeEvent<HTMLSelectElement>) => set(() => ({ depIter: e.target.value })),
-    depText: s.depText, setDepText: (e: React.ChangeEvent<HTMLInputElement>) => set(() => ({ depText: e.target.value })), depKd: (e: React.KeyboardEvent) => { if (e.key === "Enter") addDep(); }, addDep, cancelDep: () => set(() => ({ depFor: null })),
+    teamAdd, depText: s.depText, setDepText: (e: React.ChangeEvent<HTMLInputElement>) => set(() => ({ depText: e.target.value })), depKd: (e: React.KeyboardEvent) => { if (e.key === "Enter") addDep(); }, addDep, cancelDep: () => set(() => ({ depFor: null })),
   };
   const hint: Record<string, string> = { "?": "Not enough information", "∞": "Too big, split it", 100: "Huge", 40: "Very large" };
   const v = {
@@ -1028,6 +1081,11 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
               <button onClick={balance} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "6px 14px", fontWeight: 700, fontSize: 13, cursor: "pointer", background: "#ffe14d" }}>Balance by points</button>
               <button onClick={() => FT.forEach((f) => f.team && moveTeam(f.id, 0, true))} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "6px 14px", fontWeight: 700, fontSize: 13, cursor: "pointer", background: "#fff" }}>All back to the ART backlog</button>
+              {SCN[s.scn]?.features || (SCN[s.scn]?.own && s.backlog?.length) ? (s.reseed ? (
+                <span style={{ display: "flex", gap: 6, alignItems: "center", background: "#ffd6cf", border: "2px solid #14123a", borderRadius: 99, padding: "3px 6px 3px 12px", fontSize: 13, fontWeight: 600 }}>Replace every feature, story, risk and dependency with the {SCN[s.scn]!.name} backlog? Team PI objectives stay.
+                  <button onClick={() => { const kn = { n: s.kn }, fresh = seedRoom(N, s.scn, epics, kn, s.backlog).filter((t) => t.type !== "pio"); set((t) => ({ tickets: [...t.tickets.filter((x) => x.type === "pio"), ...fresh], kn: kn.n, reseed: false, sel: null })); }} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "4px 12px", fontWeight: 800, fontSize: 12.5, cursor: "pointer", background: "#c8372d", color: "#fff" }}>Yes, reload</button>
+                  <button onClick={() => set(() => ({ reseed: false }))} style={{ border: 0, background: "none", cursor: "pointer", fontWeight: 700, fontSize: 12.5 }}>Cancel</button></span>
+              ) : <button onClick={() => set(() => ({ reseed: true }))} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "6px 14px", fontWeight: 700, fontSize: 13, cursor: "pointer", background: "#fff" }}>Reload features from the {SCN[s.scn]!.own ? "uploaded backlog" : "handout"}</button>) : null}
               <span style={{ fontSize: 13, color: "#5b5b6e" }}>{un ? `${un} feature${un === 1 ? "" : "s"} not assigned yet.` : "Every feature has a team."} A feature takes its stories and risks with it; a dependency stays with the team that owes it. Capacity is the planned target{lf < 1 ? ` at ${Math.round(lf * 100)}% load` : ""}.</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
