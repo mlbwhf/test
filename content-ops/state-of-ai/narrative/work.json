@@ -22,12 +22,12 @@
    ],
    "exhibits": [
     {
-     "title": "AI-attributed US job cuts in January–October 2026 were already more than twice the full-year 2025 total",
-     "subtitle": "US announced job cuts for which employers cited artificial intelligence, by calendar year; 2026 is January–October",
+     "title": "AI-attributed US job cuts in January–November 2026 were more than two and a half times the full-year 2025 total",
+     "subtitle": "US announced job cuts for which employers cited artificial intelligence, by calendar year; 2026 is January–November",
      "type": "bar",
      "unit": "job cuts",
      "source": "Source: Challenger, Gray & Christmas monthly job-cut reports (via secondary reporting); Report AI analysis",
-     "notes": "2024 (12,742) is from a single secondary summary, MEDIUM; consistent with Challenger's cumulative 71,825 since 2023. 2025 (54,836) and 2026 (121,401, to 31 Oct, reported 5 Nov 2026) MEDIUM. 2026 is a partial year. Share of all announced cuts (DERIVED): 1.7%, 4.5%, 19.7%.",
+     "notes": "2024 (12,742) is from a single secondary summary, MEDIUM; consistent with Challenger's cumulative 71,825 since 2023. 2025 (54,836) and 2026 (142,393, to 30 Nov, reported 3 Dec 2026) MEDIUM. 2026 is a partial year. Share of all announced cuts (DERIVED): 1.7%, 4.5%, 20.6% (142,393 ÷ 692,510). Updated 9 Dec 2026: 2026 bar was 121,401 (Jan–Oct, reported 5 Nov 2026).",
      "confidence": "MEDIUM",
      "series": [
       {
@@ -42,8 +42,8 @@
          54836
         ],
         [
-         "2026 (Jan–Oct)",
-         121401
+         "2026 (Jan–Nov)",
+         142393
         ]
        ]
       }
@@ -845,11 +845,11 @@
    ]
   },
   "2026": {
-   "action_title": "In 2026 to date, AI-attributed cuts more than doubled to 121,401 and then fell sharply, while rehiring, AI use and AI demand all rose",
+   "action_title": "In 2026 to date, AI-attributed cuts reached 142,393, more than two and a half times 2025, with an autumn lull and a November rebound, while rehiring, AI use and AI demand all rose",
    "paras": [
-    "AI-attributed US job cuts rose to 121,401 in January–October 2026, more than twice the 2025 total and about 19.7% of the 617,189 cuts announced in the period, by Report AI's division of Challenger's figures. AI became the most-cited reason for US cuts in March, at 25% of that month's total, and May alone accounted for about 38,600 AI-attributed cuts by Report AI's subtraction. The count then fell each month to 1,265 in October, the lowest of the year, and by Challenger's 5 November report 'market/economic conditions' had overtaken AI as the leading reason year to date. Total announced cuts were down 44% on 2025, and October's 43,994 was 71% below October 2025.",
+    "Challenger, Gray & Christmas counted 142,393 US job cuts attributed to AI in January–November 2026, more than two and a half times the 54,836 of 2025 and about 20.6% of the 692,510 cuts announced in the period, by Report AI's division of Challenger's figures. AI became the most-cited reason for US cuts in March, at 25% of that month's total, and May alone accounted for about 38,600 AI-attributed cuts by Report AI's subtraction. The count then fell each month to 1,265 in October, the lowest of the year, before rebounding to 20,992 in November, the most since May, according to Challenger's report of 3 December 2026. 'Market/economic conditions' remained the leading reason year to date, at 155,638 cuts. Total announced cuts in January–November 2026 were 41% below the same period of 2025.",
     "Reversals became measurable. Robert Half found that 32% of US hiring managers who cut a role primarily because of AI later rehired for it, typically at 20–35% higher pay, and Forrester reported that 55% of employers regret AI-related layoffs. Meta cancelled the second wave of its Project OT cuts after AI-assisted code changes rose 220% and major incidents 40%. Young workers in exposed jobs fell further behind: Stanford's August 2026 update put their employment 19% below the path of less-exposed peers. US software-development postings recovered to 81.6 on 30 October 2026, 18.4% below February 2020, with senior roles leading the gain. Forrester's forecast that half of AI-attributed layoffs would be reversed by year-end resolves in January 2027.",
-    "Use of AI at work passed half of US employees. Gallup found in May 2026 that 52% used AI at least a few times a year, 30% a few times a week and 15% daily. The share of US Indeed postings mentioning AI reached 7.34% on 30 September 2026, and PwC's June 2026 Barometer reported a 62% advertised premium for AI skills. Aggregate effects remained small: in NBER's February 2026 study, 89% of executives reported no effect of AI on labour productivity over the previous three years, and the St. Louis Fed's series put time saved at about 2.2% of US work hours in the first quarter. These are 2026 figures to date."
+    "Use of AI at work passed half of US employees. Gallup found in August 2026 that 53% used AI at least a few times a year, 32% a few times a week and 16% daily. The share of US Indeed postings mentioning AI reached 7.34% on 30 September 2026, and PwC's June 2026 Barometer reported a 62% advertised premium for AI skills. Aggregate effects remained small: in NBER's February 2026 study, 89% of executives reported no effect of AI on labour productivity over the previous three years, and the St. Louis Fed's series put time saved at about 2.2% of US work hours in the first quarter. These are 2026 figures to date."
    ]
   }
  }

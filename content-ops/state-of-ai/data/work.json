@@ -31,13 +31,13 @@
      "site_page": 3441
     },
     "2026": {
-     "value": "121,401 (Jan–Oct, to date)",
-     "num": 121401,
-     "as_of": "5 Nov 2026 (Jan–Oct 2026)",
-     "source": "Challenger, Gray & Christmas, October 2026 report",
-     "url": "https://www.hcamag.com/us/specialization/transformation/ai-blamed-for-121401-job-cuts-but-the-labor-data-isnt-buying-it/594129",
+     "value": "142,393 (Jan–Nov, to date)",
+     "num": 142393,
+     "as_of": "3 Dec 2026 (Jan–Nov 2026)",
+     "source": "Challenger, Gray & Christmas, November 2026 report",
+     "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
      "confidence": "MEDIUM",
-     "note": "To date. October 2026: 1,265 (lowest month of the year); September: 3,961; Jan–Sep: 120,136 (120,136 + 1,265 = 121,401 checks). 'Market/economic conditions' (130,531) overtook AI as the top year-to-date reason in this report. Earlier 2026 checkpoints: 49,135 Jan–Apr; ~101,743 H1 (page 88); 112,713 Jan–Jul.",
+     "note": "To date. November 2026: 20,992 (28% of November's 75,321 cuts; most since May); October: 1,265 (lowest month of the year); Jan–Oct: 121,401 (121,401 + 20,992 = 142,393 checks). Jan–Nov 2025: 54,694 (+160%). 'Market/economic conditions' (155,638) remained the top year-to-date reason, 13,245 ahead of AI. Reported consistently by Bloomberg, CFO Dive, HCAMag and others; Challenger's own page not opened (MEDIUM). Earlier 2026 checkpoints: 49,135 Jan–Apr; ~101,743 H1 (page 88); 112,713 Jan–Jul. Previous value (draft of 11–16 Nov 2026): 121,401 (Jan–Oct, as of 5 Nov 2026). Superseded by the November report.",
      "site_page": 3441
     }
    }
@@ -109,13 +109,13 @@
      "site_page": null
     },
     "2026": {
-     "value": "19.7% (Jan–Oct, to date)",
-     "num": 19.7,
-     "as_of": "5 Nov 2026 (Jan–Oct 2026)",
+     "value": "20.6% (Jan–Nov, to date)",
+     "num": 20.6,
+     "as_of": "3 Dec 2026 (Jan–Nov 2026)",
      "source": "Report AI, from Challenger figures",
-     "url": "https://www.hcamag.com/us/specialization/transformation/ai-blamed-for-121401-job-cuts-but-the-labor-data-isnt-buying-it/594129",
+     "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
      "confidence": "DERIVED",
-     "note": "121,401 ÷ 617,189 = 19.67%. Challenger's own monthly peak: AI was 25% of March 2026 cuts and the #1 stated reason that month (page 2300); ~21% of Jan–Sep cuts.",
+     "note": "142,393 ÷ 692,510 = 20.56% (Challenger states about 21%). November alone: 20,992 ÷ 75,321 = 27.9%. Challenger's own monthly peak: AI was 25% of March 2026 cuts and the #1 stated reason that month (page 2300). Previous value (draft of 11–16 Nov 2026): 19.7% (Jan–Oct; 121,401 ÷ 617,189). Recomputed from the November report.",
      "site_page": 2300
     }
    }
@@ -148,13 +148,13 @@
      "site_page": null
     },
     "2026": {
-     "value": "193,226 (to date)",
-     "num": 193226,
-     "as_of": "5 Nov 2026 (through Oct 2026)",
+     "value": "214,218 (to date)",
+     "num": 214218,
+     "as_of": "3 Dec 2026 (through Nov 2026)",
      "source": "Report AI, from Challenger figures",
-     "url": "https://www.hcamag.com/us/specialization/transformation/ai-blamed-for-121401-job-cuts-but-the-labor-data-isnt-buying-it/594129",
+     "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
      "confidence": "DERIVED",
-     "note": "71,825 + 121,401 = 193,226. Cross-check: secondary reporting gave 184,538 through July 2026 = 71,825 + 112,713 (Jan–Jul 2026).",
+     "note": "71,825 + 142,393 = 214,218. Cross-check: secondary reporting gave 184,538 through July 2026 = 71,825 + 112,713 (Jan–Jul 2026). Previous value (draft of 11–16 Nov 2026): 193,226 (through Oct 2026). Recomputed from the November report.",
      "site_page": null
     }
    }
@@ -496,13 +496,13 @@
      "site_page": null
     },
     "2026": {
-     "value": "15% (to date)",
-     "num": 15,
-     "as_of": "May 2026 (Q2)",
+     "value": "16% (to date)",
+     "num": 16,
+     "as_of": "Aug 2026 (Q3; fielded 5–19 Aug, n=2,648)",
      "source": "Gallup, AI indicator",
-     "url": "https://www.gallup.com/699797/indicator-artificial-intelligence.aspx",
+     "url": "https://www.gallup.com/workplace/716585/ai-changing-employees-spend-time-work.aspx",
      "confidence": "MEDIUM",
-     "note": "Q1 2026 (fielded 4–19 Feb, n=23,717): 13%. Gallup's page labels are inconsistent about the quarter.",
+     "note": "Q3 2026: 53% use AI at least a few times a year, 32% a few times a week or more, 16% daily. Q2 (May 2026): 52%, 30%, 15%. Q1 2026 (fielded 4–19 Feb, n=23,717): 50%, 28%, 13% (page 433). Read from Gallup's indicator page and Q3 article as summarised by search; page not opened (MEDIUM). Previous value (draft of 11–16 Nov 2026): 15% (May 2026, Q2). Superseded by the Q3 2026 reading.",
      "site_page": 433
     }
    }
@@ -526,13 +526,13 @@
      "site_page": null
     },
     "2026": {
-     "value": "52% (to date)",
-     "num": 52,
-     "as_of": "May 2026 (Q2)",
+     "value": "53% (to date)",
+     "num": 53,
+     "as_of": "Aug 2026 (Q3; fielded 5–19 Aug, n=2,648)",
      "source": "Gallup, AI indicator",
-     "url": "https://www.gallup.com/699797/indicator-artificial-intelligence.aspx",
+     "url": "https://www.gallup.com/workplace/716585/ai-changing-employees-spend-time-work.aspx",
      "confidence": "MEDIUM",
-     "note": "Q1 2026: 50% (page 433). In May 2026, 30% used AI a few times a week or more (Q1 2026: 28%).",
+     "note": "Q3 2026: 53% use AI at least a few times a year, 32% a few times a week or more, 16% daily. Q2 (May 2026): 52%, 30%, 15%. Q1 2026 (fielded 4–19 Feb, n=23,717): 50%, 28%, 13% (page 433). Read from Gallup's indicator page and Q3 article as summarised by search; page not opened (MEDIUM). Previous value (draft of 11–16 Nov 2026): 52% (May 2026, Q2). Superseded by the Q3 2026 reading.",
      "site_page": 433
     }
    }
@@ -848,8 +848,8 @@
    "Indeed Hiring Lab data show that 4.44% of US job postings mentioned AI-related terms on 31 December 2025, while US software-development postings remained 32.7% below their February 2020 level."
   ],
   "2026": [
-   "Challenger, Gray & Christmas counted 121,401 US job cuts attributed to AI from January to October 2026, more than twice the 2025 total, but only 1,265 of them came in October, the lowest month of the year.",
-   "Gallup found in May 2026 that 52% of US employees used AI at work at least a few times a year and 15% used it daily.",
+   "Challenger, Gray & Christmas counted 142,393 US job cuts attributed to AI from January to November 2026, more than two and a half times the 2025 total of 54,836, after AI-attributed cuts rebounded from 1,265 in October to 20,992 in November, according to its report of 3 December 2026.",
+   "Gallup found in August 2026 that 53% of US employees used AI at work at least a few times a year and 16% used it daily.",
    "Indeed Hiring Lab data show that 7.34% of US job postings mentioned AI-related terms on 30 September 2026, up from 4.44% at the end of 2025.",
    "Stanford Digital Economy Lab's August 2026 update found that employment of 22-to-25-year-olds in AI-exposed US occupations was 19% below where it would have been had it kept pace with less-exposed peers, using payroll data through June 2026.",
    "Robert Half found in 2026 that 32% of US hiring managers who eliminated a role primarily because of AI had later rehired for it, typically in hybrid roles paying 20–35% more."

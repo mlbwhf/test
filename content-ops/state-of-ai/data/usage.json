@@ -168,7 +168,7 @@
       "values": {
         "2024": {"value": "27%", "num": 27, "as_of": "Q2 2024", "source": "Gallup, via Axios", "url": "https://www.axios.com/2025/12/15/ai-chatgpt-jobs", "confidence": "MEDIUM", "note": "Axios corrected its baseline to Q2 2024. Q2 2023 was 21%.", "site_page": null},
         "2025": {"value": "46%", "num": 46, "as_of": "Q4 2025", "source": "Gallup quarterly workforce survey", "url": "https://www.gallup.com/workplace/699689/ai-use-at-work-rises.aspx", "confidence": "MEDIUM", "note": "40% (Q2 2025), 45% (Q3 2025, 23,068 workers, 5–19 Aug), 46% (Q4 2025).", "site_page": null},
-        "2026": {"value": "52%", "num": 52, "as_of": "May 2026 (to date)", "source": "Gallup AI indicator", "url": "https://www.gallup.com/699797/indicator-artificial-intelligence.aspx", "confidence": "MEDIUM", "note": "50% in Q1 2026 (23,717 workers, 4–19 Feb). Post 107 on the site reports the Q1 50%.", "site_page": null}
+        "2026": {"value": "53%", "num": 53, "as_of": "Aug 2026 (Q3; to date)", "source": "Gallup AI indicator", "url": "https://www.gallup.com/workplace/716585/ai-changing-employees-spend-time-work.aspx", "confidence": "MEDIUM", "note": "Q3 2026 (fielded 5–19 Aug, n=2,648): 53% any use, 32% a few times a week or more, 16% daily. Q2 (May 2026): 52%, 30%, 15%. Q1 2026 (4–19 Feb, 23,717 workers): 50%, 28%, 13%; post 107 reports the Q1 50%. Page not opened; read via search summaries of Gallup's own pages (MEDIUM). Previous value (draft of 11–16 Nov 2026): 52% (May 2026). Superseded by the Q3 2026 reading.", "site_page": null}
       }
     },
     {
@@ -180,7 +180,7 @@
       "values": {
         "2024": {"value": "12%", "num": 12, "as_of": "2024", "source": "Gallup, via Axios", "url": "https://www.axios.com/2025/12/15/ai-chatgpt-jobs", "confidence": "MEDIUM", "note": "Axios reports weekly-or-more use of 23% 'from 12% last year'; the exact 2024 quarter is not stated. 11% in Q2 2023.", "site_page": null},
         "2025": {"value": "23%", "num": 23, "as_of": "Q3 2025", "source": "Gallup", "url": "https://www.gallup.com/workplace/699689/ai-use-at-work-rises.aspx", "confidence": "MEDIUM", "note": "19% in Q2 2025. Daily use ~10% in Q3 2025.", "site_page": null},
-        "2026": {"value": "30%", "num": 30, "as_of": "May 2026 (to date)", "source": "Gallup AI indicator", "url": "https://www.gallup.com/699797/indicator-artificial-intelligence.aspx", "confidence": "MEDIUM", "note": "28% in Q1 2026. Daily use 15% (May 2026), 13% (Q1 2026).", "site_page": null}
+        "2026": {"value": "32%", "num": 32, "as_of": "Aug 2026 (Q3; to date)", "source": "Gallup AI indicator", "url": "https://www.gallup.com/workplace/716585/ai-changing-employees-spend-time-work.aspx", "confidence": "MEDIUM", "note": "Q3 2026 (fielded 5–19 Aug, n=2,648): 53% any use, 32% a few times a week or more, 16% daily. Q2 (May 2026): 52%, 30%, 15%. Q1 2026 (4–19 Feb, 23,717 workers): 50%, 28%, 13%; post 107 reports the Q1 50%. Page not opened; read via search summaries of Gallup's own pages (MEDIUM). Previous value (draft of 11–16 Nov 2026): 30% (May 2026). Superseded by the Q3 2026 reading.", "site_page": null}
       }
     },
     {
@@ -323,7 +323,7 @@
       "OpenAI said ChatGPT had more than 1 billion weekly active users on 31 August 2026, up from more than 900 million in February 2026.",
       "Alphabet said the Gemini app had more than 1 billion monthly users on 28 October 2026, up from 750 million at the end of 2025.",
       "QuestMobile counted 546 million monthly users of China's AI-native apps in September 2026, up 82.1% year on year, led by ByteDance's Doubao at 419 million.",
-      "Gallup found that 52% of US employees used AI at work at least a few times a year in May 2026, but only 15% used it daily.",
+      "Gallup found that 53% of US employees used AI at work at least a few times a year in August 2026, but only 16% used it daily.",
       "McKinsey's 2026 State of AI survey, fielded in May and June 2026, found that 89% of organisations regularly used AI in at least one business function, against 88% in 2025."
     ]
   },

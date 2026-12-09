@@ -382,13 +382,13 @@
           "site_page": 73
         },
         "2026": {
-          "value": "$965B (to date)",
-          "num": 965000000000,
-          "as_of": "Late May 2026 (Series H)",
-          "source": "Fortune; Anthropic",
-          "url": "https://www.investmentnews.com/equities/anthropic-files-for-ipo-as-ai-giant-nears-1t-valuation/266819",
+          "value": "~$1.5T at IPO (fully diluted; to date)",
+          "num": 1500000000000,
+          "as_of": "IPO priced 18 Nov 2026",
+          "source": "AP (PitchBook data); Bloomberg, as reported",
+          "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/18/anthropic-prices-its-ipo-at-83-per-share-valuing-the-artificial-intelligence-giant-at-15-trillion",
           "confidence": "MEDIUM",
-          "note": "$65B Series H. Earlier in 2026: $30B Series G at $380B (12 Feb 2026, Anthropic). IPO price range blank in the 26 Oct S-1; reported IPO valuation talk ~$1.5T (down from ~$2T pre-IPO market pricing in Sep). Not a priced figure.",
+          "note": "Valuation at the $83 IPO price on a fully diluted basis, per PitchBook data cited by AP; about $1.1T non-diluted (JPost). Market value after trading began was higher (reports of ~$1.75T at the first-day close and ~$2.1T at the intraday peak); those are market prices, not the offering valuation. Earlier in 2026: $65B Series H at $965B (May), $30B Series G at $380B (12 Feb). Previous value (draft of 11–16 Nov 2026): $965B (Series H, late May 2026). IPO priced after the draft.",
           "site_page": 572
         }
       }
@@ -655,13 +655,13 @@
           "site_page": 968
         },
         "2026": {
-          "value": "$164.2B (H1 FY2027, to date)",
-          "num": 164200000000,
-          "as_of": "Feb–Jul 2026 (Q2 FY27 reported 26-27 Aug 2026)",
-          "source": "Nvidia Q1 and Q2 FY27 results, as reported",
-          "url": "https://www.verdict.co.uk/nvidia-q2-fy27-results/",
+          "value": "$271.8B (Q1–Q3 FY2027, to date)",
+          "num": 271800000000,
+          "as_of": "Feb–Oct 2026 (Q3 FY27 reported 17 Nov 2026)",
+          "source": "Nvidia Q1, Q2 and Q3 FY27 results, as reported",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
           "confidence": "DERIVED",
-          "note": "Formula: Q1 FY27 $75.2B (+92% y/y) + Q2 FY27 $89.0B (+117% y/y). Two quarters only. Q3 FY27 total-revenue guidance $108B (excludes China data-centre compute); results due late Nov 2026.",
+          "note": "Formula: Q1 FY27 $75.2B (+92% y/y) + Q2 FY27 $89.0B (+117% y/y) + Q3 FY27 $107.6B (+110% y/y) = $271.8B. Three quarters only. Q4 FY27 total-revenue guidance $130.0B ±3% (extra week; no China data-centre compute assumed). Previous value (draft of 11–16 Nov 2026): $164.2B (H1 FY2027). Q3 FY2027 results added.",
           "site_page": null
         }
       }
@@ -889,13 +889,13 @@
           "site_page": null
         },
         "2026": {
-          "value": "SpaceX $75B at $1.77T (includes xAI)",
-          "num": 75000000000,
-          "as_of": "Priced 11 Jun 2026; Nasdaq: SPCX",
-          "source": "NPR; TechRepublic; IPOScoop",
-          "url": "https://www.npr.org/2026/06/11/nx-s1-5853199/spacex-is-poised-for-blastoff-with-an-ipo-likely-to-break-records",
+          "value": "Anthropic ~$81.3B at $83/share",
+          "num": 81300000000,
+          "as_of": "Priced 18 Nov 2026; Nasdaq: ANT, trading from 19 Nov",
+          "source": "AP; Bloomberg; TechCrunch, as reported",
+          "url": "https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range",
           "confidence": "MEDIUM",
-          "note": "Largest pure-play AI IPO: Cerebras $5.55B at $185 (May 2026), up 68% on day one. Anthropic filed a public S-1 on 26 Oct 2026 (Nasdaq: ANT; 22 banks); price range and date not set as of 10 Nov 2026.",
+          "note": "Priced above the $70–$78 range; base offering about $81.3B, the largest IPO on record (SpaceX ~$75B, Jun 2026). Totals reported differ by what is counted: up to ~$93.5B with the over-allotment option; ~$107.3B including a ~$26B concurrent private placement; the company had not confirmed a final size in the reports we saw. Opened at $111.50 and closed at $97.17 (+17%) on 19 Nov. Largest pure-play AI IPO before it: Cerebras $5.55B (May 2026). Previous value (draft of 11–16 Nov 2026): SpaceX $75B at $1.77T (includes xAI), priced 11 Jun 2026. Anthropic IPO priced after the draft.",
           "site_page": 3441
         }
       }
@@ -958,7 +958,7 @@
     "2026": [
       "Crunchbase recorded $679 billion of global venture funding in the first nine months of 2026, a record for that period, with AI companies taking about 80% in the first quarter, more than 70% in the second and 64% in the third.",
       "OpenAI closed a $122 billion round at an $852 billion post-money valuation on 31 March 2026, the largest private round on record, and on 6 November 2026 closed a first tranche of about $11 billion at a reported $1.25 trillion valuation.",
-      "Anthropic's public S-1, filed on 26 October 2026, reports revenue of $16.3 billion for the first half of 2026, up from about $1.2 billion a year earlier, and an operating profit of $974 million in the second quarter.",
+      "Anthropic priced its Nasdaq IPO at $83 a share on 18 November 2026, raising about $81.3 billion in the largest IPO on record, after its S-1 of 26 October 2026 reported revenue of $16.3 billion for the first half of 2026 and an operating profit of $974 million in the second quarter.",
       "OpenAI told investors its annualised revenue was almost $50 billion at the end of September 2026, according to the Financial Times, CNBC and Reuters.",
       "Amazon, Alphabet, Microsoft and Meta reported about $207 billion of combined capital expenditure for July–September 2026, and between 26 October and 5 November 2026 Meta, Oracle and Alphabet raised more than $70 billion of new equity and debt, by Report AI's count."
     ]
