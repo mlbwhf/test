@@ -66,4 +66,14 @@ A January release is a normal fallback for a "2026 in numbers" report. It also l
     - Write the posts from the live page on release day; the queue in `content-ops/social/calendar-q4-2026.md` has the slots.
 
 ## Status
-- 9 Dec 2026: plan written. Migration status not yet confirmed. Page 3847 is still a draft.
+- 9 Dec 2026: plan written.
+- 9 Dec 2026: the owner confirmed the migration is complete. Post-migration checks:
+  - MCP ping OK.
+  - Home page 200, and the nav v6 header renders.
+  - The new rev20261209 CSV returns 200; sitemap.xml returns 200.
+  - Redirects #82/#83 are recording hits.
+  - Jetpack is connected and healthy (last contact 09:25 UTC, 9 Dec).
+- **Release date fixed: Tue 15 Dec 2026, 09:00 ET. Data freeze Fri 11 Dec.**
+- Refresh and QA under way; record in `annual-2026-release-prep.md`.
+- Page 3847 stays a draft until QA passes. The main session then schedules publication for 15 Dec 09:00 ET. Hub links,
+  social launch and search submission follow on release day.
