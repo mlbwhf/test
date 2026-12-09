@@ -5,7 +5,7 @@
 // Each step of the activity's walk turns on the next layer. AgentFlow: the agent the class builds
 // in Flowise, its parts lighting up as the walk reaches them.
 import { useState } from "react";
-import type { StateOp } from "@trainyard/core";
+import { scenarioTemplate, type ScenarioTemplate, type StateOp } from "@trainyard/core";
 
 type St = Record<string, unknown>;
 type WfStep = { id: string; t: string; min?: number; pain?: boolean; ai?: boolean; how?: string; amin?: number; first?: boolean };
@@ -27,6 +27,12 @@ function Num({ value, onSave, label, disabled }: { value: number; onSave: (v: nu
 function Txt({ value, onSave, label, placeholder, disabled }: { value: string; onSave: (v: string) => void; label: string; placeholder: string; disabled?: boolean }) {
   const [v, setV] = useState(value);
   return <textarea className="wf-txt" rows={1} aria-label={label} placeholder={placeholder} value={v} disabled={disabled} onChange={(e) => setV(e.target.value.replace(/\n/g, " "))} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), e.currentTarget.blur())} onBlur={() => v.trim() !== value && onSave(v.trim())} />;
+}
+
+/** Puts a scenario template's starter workflow on the map, in place of what is there. */
+function loadSteps(op: (o: StateOp) => void, have: WfStep[], t: ScenarioTemplate) {
+  have.forEach((x) => op({ key: "wf:steps", op: "remove", id: x.id }));
+  t.workflow.forEach((w) => op({ key: "wf:steps", op: "push", value: { t: w.t, min: w.min, ...(w.pain ? { pain: true } : {}), ...(w.ai ? { ai: true } : {}), ...(w.how ? { how: w.how } : {}) } }));
 }
 
 export function WorkflowStudio({ k, st, op, readOnly, stage }: { k: string; st: St; op: (o: StateOp) => void; readOnly?: boolean; stage: number }) {
@@ -86,6 +92,13 @@ export function WorkflowStudio({ k, st, op, readOnly, stage }: { k: string; st: 
           {stage >= 2 && ais.length ? <span>✨ <b>{ais.length}</b></span> : null}
         </div>
       </header>
+      {!readOnly && !steps.length && k === "wf:steps" && scenarioTemplate(String(st["thread:scenario"] ?? "")) ? (
+        <div className="wf-start">
+          <span>{scenarioTemplate(String(st["thread:scenario"]))!.icon} Your Lesson 3 scenario has a starter workflow: <b>{String(st["thread:scenario"])}</b></span>
+          <button className="po-btn" onClick={() => loadSteps(op, steps, scenarioTemplate(String(st["thread:scenario"]))!)}>Start from it</button>
+          <small>or map your own below</small>
+        </div>
+      ) : null}
       <p className="wf-tip">{readOnly && !steps.length ? "Each learner maps their own workflow here: steps, minutes, pain points and AI enhancements, then sees it redrawn with AI." : STAGE[Math.min(stage, STAGE.length - 1)]}</p>
       {lane(false)}
       {stage >= 3 && steps.length ? (
@@ -195,10 +208,21 @@ export function SimulationBoard({ items, intro, st, op, readOnly }: { items: Ite
   const scenario = s(st["thread:scenario"]), chosen = Array.isArray(st["thread:factors"]) ? (st["thread:factors"] as string[]) : [];
   const [own, setOwn] = useState(scenario && !scenes.includes(scenario) ? scenario : "");
   const [copied, setCopied] = useState(false);
-  const setScene = (v: string) => op({ key: "thread:scenario", op: "set", value: v || null });
+  const brief = s(st["thread:brief"]), tpl = scenarioTemplate(scenario);
+  const wf = Array.isArray(st["wf:steps"]) ? (st["wf:steps"] as WfStep[]) : [];
+  const [sure, setSure] = useState(false);
+  // Picking a scenario brings its template's brief, unless the group already wrote its own.
+  const setScene = (v: string) => {
+    op({ key: "thread:scenario", op: "set", value: v || null });
+    const was = scenarioTemplate(scenario), next = scenarioTemplate(v);
+    if (!brief || brief === was?.brief) op({ key: "thread:brief", op: "set", value: next?.brief ?? null });
+    setSure(false);
+  };
+  const useFactors = (t: ScenarioTemplate) => op({ key: "thread:factors", op: "set", value: t.factors.filter((f) => factors.some((x) => x.name === f)) });
+  const loadWorkflow = (t: ScenarioTemplate) => { loadSteps(op, wf, t); setSure(false); };
   const toggle = (name: string) => op({ key: "thread:factors", op: "set", value: chosen.includes(name) ? chosen.filter((x) => x !== name) : chosen.length >= 3 ? chosen : [...chosen, name] });
   const fkey = (name: string, qi: number) => `thread:f:${name}:${qi}`;
-  const prompt = `Our scenario: ${scenario || "…"}\n\nAI-Native Success Factors we picked:\n${chosen.map((c) => { const f = factors.find((x) => x.name === c); return `- ${c}${f ? ` — ${f.desc}` : ""}`; }).join("\n") || "- …"}\n\nHelp us answer these questions:\n${qs.map((q) => `- ${q}`).join("\n")}`;
+  const prompt = `Our scenario: ${scenario || "…"}${brief ? `\n${brief}` : ""}${s(st["thread:data"]) ? `\nOur own data: ${s(st["thread:data"])}` : ""}\n\nAI-Native Success Factors we picked:\n${chosen.map((c) => { const f = factors.find((x) => x.name === c); return `- ${c}${f ? ` — ${f.desc}` : ""}`; }).join("\n") || "- …"}\n\nHelp us answer these questions:\n${qs.map((q) => `- ${q}`).join("\n")}`;
   const total = 2 + chosen.length * qs.length, done = (scenario ? 1 : 0) + (chosen.length === 3 ? 1 : 0) + chosen.reduce((a, c) => a + qs.filter((_, qi) => s(st[fkey(c, qi)])).length, 0);
   const copy = () => navigator.clipboard.writeText(prompt).then(() => (setCopied(true), window.setTimeout(() => setCopied(false), 1800))).catch(() => undefined);
   return (
@@ -208,12 +232,52 @@ export function SimulationBoard({ items, intro, st, op, readOnly }: { items: Ite
       <section className="po-panel wb-step">
         <header><i>1</i><b>{pick?.title ?? "Step 1"}</b></header>
         <div className="sim-scenes">
-          {scenes.map((x, i) => (
-            <button key={x} className={scenario === x ? "on" : ""} aria-pressed={scenario === x} disabled={readOnly} onClick={() => { setOwn(""); setScene(scenario === x ? "" : x); }}>
-              <i aria-hidden>{SCENE_ICON[i] ?? "•"}</i><span>{x}</span>
-            </button>
-          ))}
+          {scenes.map((x, i) => {
+            const t = scenarioTemplate(x);
+            return (
+              <button key={x} className={scenario === x ? "on" : ""} aria-pressed={scenario === x} disabled={readOnly} onClick={() => { setOwn(""); setScene(scenario === x ? "" : x); }} style={{ animationDelay: `${i * 60}ms` }}>
+                <i aria-hidden>{t?.icon ?? SCENE_ICON[i] ?? "•"}</i>
+                <span>{x}</span>
+                {t ? <><em>{t.facts[0]?.stat}</em><small>{t.hook}</small></> : null}
+              </button>
+            );
+          })}
         </div>
+        {tpl ? (
+          <div className="sim-tpl" key={tpl.scenario}>
+            <header><span className="ex-mono">{tpl.icon} Scenario template · from published research · yours to change</span></header>
+            <label className="sim-brief"><b>The situation</b>
+              <Area k="thread:brief" st={st} op={op} readOnly={readOnly} placeholder="Describe the situation in your own words" label="The situation" />
+              {!readOnly && brief !== tpl.brief ? <button className="sim-link" onClick={() => op({ key: "thread:brief", op: "set", value: tpl.brief })}>↺ Back to the template text</button> : null}
+            </label>
+            <div className="sim-facts">
+              {tpl.facts.map((f) => (
+                <div key={f.stat + f.source} className="sim-fact">
+                  <b>{f.stat}</b><p>{f.text}</p>
+                  <a href={f.url} target="_blank" rel="noreferrer noopener">{f.source}, {f.year} ↗</a>
+                </div>
+              ))}
+            </div>
+            <label className="sim-brief"><b>Our own data</b>
+              <Area k="thread:data" st={st} op={op} readOnly={readOnly} rows={2} placeholder="Add your organization's numbers: volumes, costs, times, scores…" label="Our own data" />
+            </label>
+            <div className="sim-sugg">
+              <div><b>Suggested factors</b><span>{tpl.factors.join(" · ")}</span><small>{tpl.why}</small></div>
+              {!readOnly ? <button className="po-btn" disabled={tpl.factors.every((f) => chosen.includes(f)) && chosen.length === 3} onClick={() => useFactors(tpl)}>{tpl.factors.every((f) => chosen.includes(f)) && chosen.length === 3 ? "In use ✓" : "Use these 3"}</button> : null}
+            </div>
+            <div className="sim-sugg">
+              <div>
+                <b>Starter workflow for Lesson 4</b>
+                <ol className="sim-chain">{tpl.workflow.map((w, i) => (<li key={i} className={`${w.pain ? "pain" : ""}${w.ai ? " ai" : ""}`}>{w.pain ? "🔥 " : ""}{w.ai ? "✨ " : ""}{w.t}</li>))}</ol>
+                <small>Minutes are illustrative: replace them with your own in Lesson 4.</small>
+              </div>
+              {!readOnly ? (wf.length && !sure ? <button className="po-btn plain" onClick={() => setSure(true)}>Replace my workflow…</button>
+                : sure ? <span className="sim-sure">Replace your {wf.length} steps? <button className="po-btn" onClick={() => loadWorkflow(tpl)}>Yes, replace</button><button className="po-btn plain" onClick={() => setSure(false)}>Keep mine</button></span>
+                : <button className="po-btn" onClick={() => loadWorkflow(tpl)}>Start Lesson 4 with it</button>) : null}
+              {wf.length && !sure ? <small className="sim-in">✓ Your Lesson 4 map has {wf.length} steps</small> : null}
+            </div>
+          </div>
+        ) : null}
         <input className="ex-add" value={own} disabled={readOnly} aria-label="Our own scenario" placeholder="…or our own scenario, Enter" onChange={(e) => setOwn(e.target.value)} onKeyDown={(e) => e.key === "Enter" && own.trim() && setScene(own.trim())} onBlur={() => own.trim() && own.trim() !== scenario && setScene(own.trim())} />
       </section>
       <section className="po-panel wb-step">

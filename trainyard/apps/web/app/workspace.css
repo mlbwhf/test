@@ -2473,3 +2473,23 @@ details.bs-signals > summary { cursor: pointer; display: flex; gap: 10px; align-
 .sim-answer { display: grid; gap: 8px; align-content: start; background: #fff; border: 2px solid #0d1815; border-radius: 12px; padding: 10px 12px; animation: po-rise 0.3s both; }
 .sim-answer > b { display: flex; gap: 6px; align-items: center; font-size: 15px; } .sim-answer > b i { font-style: normal; }
 .sim-answer .wb-q > span { font-size: 14px; font-weight: 700; }
+
+/* Lesson 3 scenario templates: research-backed starting points the group can change. */
+.sim-scenes button { flex-direction: column; align-items: flex-start; gap: 4px; animation: po-rise 0.3s both; }
+.sim-scenes button em { font-style: normal; font: 800 22px "Familjen Grotesk", var(--font-display, sans-serif); color: #c2412d; line-height: 1.1; }
+.sim-scenes button small { font-size: 12.5px; color: #4d5a52; line-height: 1.35; }
+.sim-scenes button.on em { color: #0d1815; }
+.sim-tpl { display: grid; gap: 10px; background: #fbfaf5; border: 2px solid #0d1815; border-radius: 14px; padding: 12px 14px; box-shadow: 3px 3px 0 #0d1815; animation: po-rise 0.35s both; }
+.sim-brief { display: grid; gap: 5px; } .sim-brief > b { font-size: 14.5px; }
+.sim-link { justify-self: start; font: inherit; font-size: 12.5px; border: 0; background: none; color: #0b7f9b; cursor: pointer; padding: 0; text-decoration: underline; }
+.sim-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+.sim-fact { display: grid; gap: 4px; align-content: start; background: #fff; border: 1.5px solid #0d181840; border-left: 5px solid #c2412d; border-radius: 10px; padding: 8px 12px; }
+.sim-fact b { font: 800 24px "Familjen Grotesk", var(--font-display, sans-serif); line-height: 1; } .sim-fact p { margin: 0; font-size: 13.5px; line-height: 1.4; }
+.sim-fact a { font-size: 12px; color: #0b7f9b; }
+.sim-sugg { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; background: #fff; border: 1.5px dashed #0d181840; border-radius: 10px; padding: 8px 12px; }
+.sim-sugg > div { display: grid; gap: 3px; min-width: 0; flex: 1 1 320px; } .sim-sugg b { font-size: 14px; } .sim-sugg span { font-size: 13.5px; font-weight: 700; color: #6e5bc4; } .sim-sugg small { font-size: 12.5px; color: #4d5a52; }
+.sim-chain { list-style: none; margin: 2px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.sim-chain li { font-size: 12.5px; background: #f3f7f6; border: 1.5px solid #0d181830; border-radius: 99px; padding: 2px 9px; } .sim-chain li + li::before { content: "→ "; color: #0d181860; }
+.sim-chain li.pain { border-color: #c2412d80; } .sim-chain li.ai { background: #efeaff; }
+.sim-sure { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; font-weight: 700; } .sim-in { color: #2e8b57; font-weight: 700; }
+.wf-start { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; background: #fff7df; border: 2px solid #0d1815; border-radius: 12px; padding: 8px 12px; } .wf-start span { font-size: 14px; } .wf-start small { font-size: 12.5px; color: #4d5a52; }
