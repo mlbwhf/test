@@ -8,6 +8,7 @@ import { ValueMaxBoard } from "@/components/value-max";
 import { CouncilChamber } from "@/components/council";
 import { HarborStory } from "@/components/harbor-story";
 import { AlignBriefBoard, BrightsideBoard } from "@/components/bright";
+import { AgentFlow, WorkflowStudio } from "@/components/workflow-studio";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LabChallenge } from "@trainyard/core";
 import type { BoardProps } from "@/components/exercise-boards";
@@ -3177,6 +3178,12 @@ export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
   const qs = wbQs(items, ns), answered = qs.filter((k) => str(st[k])).length;
   const stepDone = (it: WbItem, i: number) => { const k = wbQs(it.items ?? [], `${ns}${i}.`); return k.length > 0 && k.every((x) => str(st[x])); };
   const flow = config.flowise as { title?: string; hint?: string; url?: string } | undefined;
+  // A walk about a workflow draws it: the redesign method gets the learner's own map; the agent
+  // built in Flowise gets its parts, lit as the walk reaches them.
+  const wfRedesign = walk && steps.some(([it]) => /workflow/i.test(it.title ?? ""));
+  const wfAgent = walk && !wfRedesign && /flowise/i.test(JSON.stringify(items)) && /agent/i.test(JSON.stringify(items));
+  const minsOf = (t?: string) => /\((\d+)\s*min\)/i.exec(t ?? "")?.[1];
+  const allDone = qs.length > 0 && answered === qs.length;
   // The group's own agent once pasted; until then, the class's ready-made one.
   const url = str(st["flow:url"]) || str(flow?.url), ok = /^https:\/\/[^\s]+$/.test(url);
   const body = (
@@ -3185,14 +3192,16 @@ export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
       {walk ? (
         <>
           <WbItems items={items.slice(0, steps[0]![1])} path={ns} st={st} op={op} readOnly={readOnly} />
+          {wfAgent ? <AgentFlow stage={at} /> : null}
           <ol className="wb-rail" aria-label="Steps">
-            {steps.map(([it, i], n) => (<li key={i}><button className={`${n === at ? "on" : ""}${stepDone(it, i) ? " done" : ""}`} aria-current={n === at ? "step" : undefined} onClick={() => setAt(n)}><i>{stepDone(it, i) ? "✓" : n + 1}</i><span>{it.title}</span></button></li>))}
+            {steps.map(([it, i], n) => (<li key={i}><button className={`${n === at ? "on" : n < at ? "past" : ""}${stepDone(it, i) ? " done" : ""}`} aria-current={n === at ? "step" : undefined} onClick={() => setAt(n)}><i>{stepDone(it, i) ? "✓" : n + 1}</i><span>{it.title?.replace(/\s*\(\d+\s*min\)\s*$/i, "")}</span></button></li>))}
           </ol>
           {steps[at] ? (
             <section className="po-panel wb-step" key={at}>
-              <header><i>{at + 1}</i><b>{steps[at][0].title}</b></header>
+              <header><i>{at + 1}</i><b>{steps[at][0].title?.replace(/\s*\(\d+\s*min\)\s*$/i, "")}</b>{minsOf(steps[at][0].title) ? <span className="wb-mins">⏱ {minsOf(steps[at][0].title)} min</span> : null}</header>
               {steps[at][0].text ? <WbText text={steps[at][0].text!} /> : null}
               <WbItems items={steps[at][0].items ?? []} path={`${ns}${steps[at][1]}.`} st={st} op={op} readOnly={readOnly} />
+              {wfRedesign ? <WorkflowStudio k={`${ns}wf:steps`} st={st} op={op} readOnly={readOnly} stage={at} /> : null}
               <div className="po-acts-row">
                 <button className="po-btn plain" disabled={at === 0} onClick={() => setAt(at - 1)}>← Back</button>
                 {at < steps.length - 1 ? <button className="po-btn" onClick={() => setAt(at + 1)}>{steps[at + 1]![0].title} →</button> : <span className="po-note">Last step.</span>}
@@ -3210,7 +3219,7 @@ export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
   );
   return (
     <div className="ex-board po wb">
-      {qs.length ? <div className="wb-progress" role="img" aria-label={`${answered} of ${qs.length} answered`}><i style={{ width: `${(answered / qs.length) * 100}%` }} /><span>{answered} of {qs.length} answered</span></div> : null}
+      {qs.length ? <div className={`wb-progress${allDone ? " done" : ""}`} role="img" aria-label={`${answered} of ${qs.length} answered`}><i style={{ width: `${(answered / qs.length) * 100}%` }} /><span>{allDone ? "All answered · nicely done ✓" : `${answered} of ${qs.length} answered`}</span></div> : null}
       {flow ? (
         <div className="wb-split">
           {body}

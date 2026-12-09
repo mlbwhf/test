@@ -13,6 +13,7 @@ import { OkrBoardView, PlanningRoomView, RoadmapView } from "@/components/planni
 import { useDoc, useDocOnce, type DocKey } from "@/lib/doc";
 import { ALICE_FEATURES, GEEKBOOKS_FEATURES, type BacklogFeature } from "@/components/handout-scenarios";
 import { api, ApiFailure, useMe } from "@/lib/api";
+import { PokerTable } from "./planning-poker";
 
 const page = (bg: string) => ({ margin: "-16px", padding: "0 0 60px", background: bg, minHeight: "100vh", fontFamily: "'Instrument Sans', sans-serif", color: "#14123a" }) as React.CSSProperties;
 const Note = ({ text }: { text: string | null }) => (text ? <div style={{ margin: "0 5vw", padding: "10px 16px", background: "#fff4c2", border: "2px solid #14123a", borderRadius: 12, fontWeight: 600 }}>{text}</div> : null);
@@ -1267,6 +1268,7 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     isYard: s.view === "yard", isTeam: !!cur, yard, shared, team: tm, wagons, yardTickets: yt, yardEmpty: !yt.length, risks: rks, noRisks: !rks.length, pios, cBV, reliab: aBV ? `${Math.round((cBV / aBV) * 100)}% reliability` : "no BV yet",
     addPio: () => set((x) => ({ tickets: [...x.tickets, { id: `TY-${x.kn + 1}`, type: "pio", title: "New objective", team: ct, bv: 0, commit: true, pts: 0, iter: null }], kn: x.kn + 1 })),
     pokerA: POKER.slice(0, 6).map((val, k) => mkPk(val, k, 2.5)), pokerB: POKER.slice(6).map((val, k) => mkPk(val, k, 2)),
+    poker: <PokerTable story={pk ? { id: pk.id, title: pk.title, pts: pk.pts, ...(pk.est ? { est: pk.est } : {}) } : null} stories={s.tickets.filter((t) => t.type === "story" && t.team === ct).map((t) => ({ id: t.id, title: t.title, pts: t.pts, ...(t.est ? { est: t.est } : {}) }))} cards={POKER} hint={hint} onSet={(val) => pk && upd(pk.id, typeof val === "number" ? { pts: val, est: "" } : { pts: 0, est: String(val) })} onPick={(id) => set(() => ({ sel: id }))} />,
     pokerFor: pk ? `Sizing: ${pk.title}${pk.est ? ` · ${hint[pk.est]}` : pk.pts >= 40 ? ` · ${hint[pk.pts]}` : ""}` : "Click a story, then a card.",
     checks: ck.map(([t, ok]) => ({ t, fg: ok ? "#fff" : "#a9a7d6", bg: ok ? "#5ff0e0" : "transparent", mark: ok ? "✓" : "" })), doneCount: ck.filter((x) => x[1]).length,
     hasSel: !!selT, sel, chain, down, noDown: !down.length, closeSel: () => set(() => ({ sel: null })),

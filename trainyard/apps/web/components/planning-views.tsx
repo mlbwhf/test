@@ -606,9 +606,7 @@ export function PlanningRoomView({ v }: { v: any }) {
 {v.noRisks ? (<><div style={{ color: "#8a8a99", fontSize: "14px", padding: "18px 0", textAlign: "center" } as any}>Clear track. Suspicious. Add a risk.</div></>) : null}
 </div>
 <div style={{ background: "#fff", border: "2px solid #14123a", borderRadius: "20px", padding: "12px 14px", minHeight: "190px" } as any}>
-<div style={{ font: "700 12px ui-monospace,Menlo,monospace", color: "#5b5b6e", letterSpacing: ".1em" } as any}>PLANNING POKER</div>
-<div style={{ fontSize: "13px", color: "#5b5b6e", minHeight: "34px", margin: "6px 0 10px", lineHeight: "1.3" } as any}>{v.pokerFor}</div>
-<div style={{ display: "flex", flexDirection: "column", paddingTop: "8px" } as any}><div style={{ display: "flex", justifyContent: "center", padding: "0 0 4px" } as any}>{(v.pokerA || []).map((p: any, p_n: number) => (<Fragment key={p_n}><button onClick={p.go} style={{ width: "40px", height: "58px", margin: "0 -3px", border: "2px solid #14123a", borderRadius: "8px", background: `${p.bg}`, font: "800 17px 'Familjen Grotesk',sans-serif", cursor: "pointer", color: "#14123a", transform: `rotate(${p.rot}deg) translateY(${p.dy}px)`, transformOrigin: "50% 130%", transition: "transform .15s" } as any}>{p.v}</button></Fragment>))}</div><div style={{ marginTop: "-6px" } as any}><div style={{ display: "flex", justifyContent: "center", padding: "0 0 4px" } as any}>{(v.pokerB || []).map((p: any, p_n: number) => (<Fragment key={p_n}><button onClick={p.go} style={{ width: "40px", height: "58px", margin: "0 -3px", border: "2px solid #14123a", borderRadius: "8px", background: `${p.bg}`, font: "800 17px 'Familjen Grotesk',sans-serif", cursor: "pointer", color: "#14123a", transform: `rotate(${p.rot}deg) translateY(${p.dy}px)`, transformOrigin: "50% 130%", transition: "transform .15s" } as any}>{p.v}</button></Fragment>))}</div></div></div>
+{v.poker}
 </div>
 </div>
 <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", maxWidth: "760px", width: "100%", padding: "6px 4px 4px" } as any}>
