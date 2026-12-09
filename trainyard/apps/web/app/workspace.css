@@ -2387,7 +2387,7 @@ details.bs-signals > summary { cursor: pointer; display: flex; gap: 10px; align-
 
 /* Class workbook: a livelier walk. The rail reads as a journey, the step shows its minutes, and
    a finished activity says so. */
-.wb-rail { position: relative; }
+.wb-rail { position: relative; } .wb-rail button { max-width: 320px; }
 .wb-rail li { position: relative; }
 .wb-rail li + li::before { content: ""; position: absolute; left: -7px; top: 50%; width: 8px; height: 2px; background: #0d181830; }
 .wb-rail button.past { border-color: #0d181880; background: #f3f7f6; }
@@ -2444,3 +2444,32 @@ details.bs-signals > summary { cursor: pointer; display: flex; gap: 10px; align-
 .wf-agent li.lit { opacity: 1; border-color: #8accce; } .wf-agent li.lit + li.lit::before { background: linear-gradient(90deg, #8accce, #ffd37a); background-size: 200% 100%; animation: wb-shine 1.2s linear infinite; }
 .wf-agent li.now { border-color: #ffd37a; transform: translateY(-3px); box-shadow: 0 0 0 4px #ffd37a33; }
 @media (max-width: 600px) { .wf-node { width: 100%; } .wf-node + .wf-node::before, .wf-node + .wf-node::after, .wf-agent li + li::before { display: none; } }
+
+/* The workflow thread: the stops of one workflow across the class, like stations on a line. */
+.th-line { display: grid; gap: 8px; background: #06384a; color: #f3f7f6; border-radius: 14px; padding: 10px 14px 12px; min-width: 0; }
+.th-line > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; color: #8accce; } .th-line > header .ex-mono { color: #8accce; } .th-note { font-size: 12.5px; color: #cfe6e8; }
+.th-line ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; position: relative; }
+.th-line li { position: relative; display: grid; gap: 2px; align-content: start; padding: 8px 8px 8px 34px; border-radius: 10px; background: #ffffff10; border: 1.5px solid #ffffff22; min-width: 0; }
+.th-line li i { position: absolute; left: 8px; top: 8px; font-style: normal; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 800 11px "JetBrains Mono", var(--font-mono); background: #ffffff30; }
+.th-line li.has i { background: #8accce; color: #06384a; }
+.th-line li.now { background: #ffd37a; color: #0d1815; border-color: #ffd37a; animation: wb-pulse 2.4s ease-in-out infinite; } .th-line li.now i { background: #0d1815; color: #fff; }
+.th-l { font: 700 11px "JetBrains Mono", var(--font-mono); text-transform: uppercase; letter-spacing: 0.03em; }
+.th-v { font-size: 12.5px; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; opacity: 0.85; } .th-line li:not(.has) .th-v { font-style: italic; opacity: 0.6; } .th-line li.now .th-v { opacity: 1; }
+.th-refine { border: 2px dashed #0d181840; border-radius: 14px; padding: 8px 12px; } .th-refine > summary { cursor: pointer; font-weight: 800; font-size: 14.5px; } .th-refine[open] > summary { margin-bottom: 10px; }
+
+/* Lesson 3 simulation: scenario tiles, factor cards, answers per factor. */
+.sim-scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.sim-scenes button, .sim-factors button { font: inherit; color: #0d1815; text-align: left; display: flex; gap: 8px; align-items: center; background: #fff; border: 2px solid #0d181840; border-radius: 12px; padding: 10px; cursor: pointer; transition: transform 0.15s, border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+.sim-scenes button:hover:not(:disabled), .sim-factors button:hover:not(:disabled) { transform: translateY(-2px); border-color: #0d1815; }
+.sim-scenes button i { font-style: normal; font-size: 22px; } .sim-scenes button span { font-weight: 700; font-size: 14.5px; }
+.sim-scenes button.on, .sim-factors button.on { background: #ffd37a; border-color: #0d1815; box-shadow: 3px 3px 0 #0d1815; }
+.sim-factors { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.sim-factors button { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 2px 8px; }
+.sim-factors button i { font-style: normal; grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #eef6f7; font-size: 15px; }
+.sim-factors button.on i { background: #0d1815; color: #fff; }
+.sim-factors button b { font-size: 14px; } .sim-factors button small { font-size: 12.5px; color: #4d5a52; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sim-factors button.full { opacity: 0.45; cursor: default; }
+.sim-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.sim-answer { display: grid; gap: 8px; align-content: start; background: #fff; border: 2px solid #0d1815; border-radius: 12px; padding: 10px 12px; animation: po-rise 0.3s both; }
+.sim-answer > b { display: flex; gap: 6px; align-items: center; font-size: 15px; } .sim-answer > b i { font-style: normal; }
+.sim-answer .wb-q > span { font-size: 14px; font-weight: 700; }

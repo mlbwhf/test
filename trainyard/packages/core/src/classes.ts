@@ -30,6 +30,21 @@ import { FOUNDATIONS_COMPANION } from "./courses/foundations-companion.js";
 const AI_NATIVE_VALUE_ARCHITECT_COURSE = companionCourse(VALUE_ARCHITECT_COMPANION);
 const AI_NATIVE_FOUNDATIONS_COURSE = companionCourse(FOUNDATIONS_COMPANION, (sub, title) =>
   sub === "2.6" && /meal/i.test(title) ? { title: "Meal Recommendation Agent", hint: "The class's own agent is ready below. Step 4 makes yours public: paste its link here and everyone at the table can try it, cost breakdown included, without leaving the class.", url: "https://flowise.trainyard.app/chatbot/2bedf694-94e6-43d4-a7f4-7403d3461908" } : undefined,
+  // One workflow carried through the class: a scenario in Lesson 3, the workflow mapped and
+  // redesigned in Lesson 4, refined through the three buckets in Lesson 5, planned in Lesson 6.
+  (sub, title) => {
+    const at: [string, RegExp, string, ("scenario" | "workflow")?][] = [
+      ["3.1", /^Success Factor Simulation$/, "Scenario", "scenario"],
+      ["4.1", /^The Workflow Redesign Method$/, "Workflow", "workflow"],
+      ["4.1", /^Share Your Plan$/, "Commit"],
+      ["5.1", /^Bucket A/, "Reframed problem"],
+      ["5.1", /^Bucket B/, "Experiment"],
+      ["5.1", /^Bucket C/, "Risk · mitigation · metric"],
+      ["6.1", /^Draft Your Personal Roadmap$/, "Roadmap"],
+    ];
+    const m = at.find(([s, re]) => s === sub && re.test(title));
+    return m ? { id: "ainf-workflow", label: m[2], ...(m[3] ? { kind: m[3] } : {}) } : undefined;
+  },
 );
 import { LPM_COURSE, LPM_WORKSHOP_COURSE } from "./courses/lpm.js";
 import { TWO_CHASMS_LESSONS, INNOVATION_CREATOR_LESSONS, INNOVATION_FACILITATOR_LESSONS, INNOVATION_LEADER_LESSONS } from "./courses/two-chasms.js";

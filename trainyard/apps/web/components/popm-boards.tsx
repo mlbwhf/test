@@ -8,7 +8,7 @@ import { ValueMaxBoard } from "@/components/value-max";
 import { CouncilChamber } from "@/components/council";
 import { HarborStory } from "@/components/harbor-story";
 import { AlignBriefBoard, BrightsideBoard } from "@/components/bright";
-import { AgentFlow, WorkflowStudio } from "@/components/workflow-studio";
+import { AgentFlow, SimulationBoard, ThreadLine, WorkflowStudio, type Thread } from "@/components/workflow-studio";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LabChallenge } from "@trainyard/core";
 import type { BoardProps } from "@/components/exercise-boards";
@@ -3182,13 +3182,28 @@ export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
   // built in Flowise gets its parts, lit as the walk reaches them.
   const wfRedesign = walk && steps.some(([it]) => /workflow/i.test(it.title ?? ""));
   const wfAgent = walk && !wfRedesign && /flowise/i.test(JSON.stringify(items)) && /agent/i.test(JSON.stringify(items));
+  const thread = config.thread as Thread | undefined;
+  const wfKey = thread ? "wf:steps" : `${ns}wf:steps`;
+  const noMin = (t?: string) => (t ?? "").replace(/\s*\(\d+\s*min\)\s*$/i, "");
   const minsOf = (t?: string) => /\((\d+)\s*min\)/i.exec(t ?? "")?.[1];
   const allDone = qs.length > 0 && answered === qs.length;
   // The group's own agent once pasted; until then, the class's ready-made one.
   const url = str(st["flow:url"]) || str(flow?.url), ok = /^https:\/\/[^\s]+$/.test(url);
-  const body = (
+  const body = thread?.kind === "scenario" ? (
     <div className="wb-main">
+      <ThreadLine thread={thread} st={st} />
+      <SimulationBoard items={items} intro={intro} st={st} op={op} readOnly={readOnly} />
+    </div>
+  ) : (
+    <div className="wb-main">
+      {thread ? <ThreadLine thread={thread} st={st} /> : null}
       {intro ? <WbText text={intro} className="wb-intro" /> : null}
+      {thread && !thread.kind ? (
+        <details className="th-refine" open={thread.stops.findIndex((x) => x.label === thread.label) > thread.stops.findIndex((x) => x.kind === "workflow") + 1}>
+          <summary>Your workflow from Lesson 4: refine it as you go</summary>
+          <WorkflowStudio k="wf:steps" st={st} op={op} readOnly={readOnly} stage={4} />
+        </details>
+      ) : null}
       {walk ? (
         <>
           <WbItems items={items.slice(0, steps[0]![1])} path={ns} st={st} op={op} readOnly={readOnly} />
@@ -3201,10 +3216,10 @@ export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
               <header><i>{at + 1}</i><b>{steps[at][0].title?.replace(/\s*\(\d+\s*min\)\s*$/i, "")}</b>{minsOf(steps[at][0].title) ? <span className="wb-mins">⏱ {minsOf(steps[at][0].title)} min</span> : null}</header>
               {steps[at][0].text ? <WbText text={steps[at][0].text!} /> : null}
               <WbItems items={steps[at][0].items ?? []} path={`${ns}${steps[at][1]}.`} st={st} op={op} readOnly={readOnly} />
-              {wfRedesign ? <WorkflowStudio k={`${ns}wf:steps`} st={st} op={op} readOnly={readOnly} stage={at} /> : null}
+              {wfRedesign ? <WorkflowStudio k={wfKey} st={st} op={op} readOnly={readOnly} stage={at} /> : null}
               <div className="po-acts-row">
                 <button className="po-btn plain" disabled={at === 0} onClick={() => setAt(at - 1)}>← Back</button>
-                {at < steps.length - 1 ? <button className="po-btn" onClick={() => setAt(at + 1)}>{steps[at + 1]![0].title} →</button> : <span className="po-note">Last step.</span>}
+                {at < steps.length - 1 ? <button className="po-btn" onClick={() => setAt(at + 1)}>{noMin(steps[at + 1]![0].title)} →</button> : <span className="po-note">Last step.</span>}
               </div>
             </section>
           ) : null}
@@ -3219,7 +3234,7 @@ export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
   );
   return (
     <div className="ex-board po wb">
-      {qs.length ? <div className={`wb-progress${allDone ? " done" : ""}`} role="img" aria-label={`${answered} of ${qs.length} answered`}><i style={{ width: `${(answered / qs.length) * 100}%` }} /><span>{allDone ? "All answered · nicely done ✓" : `${answered} of ${qs.length} answered`}</span></div> : null}
+      {qs.length && thread?.kind !== "scenario" ? <div className={`wb-progress${allDone ? " done" : ""}`} role="img" aria-label={`${answered} of ${qs.length} answered`}><i style={{ width: `${(answered / qs.length) * 100}%` }} /><span>{allDone ? "All answered · nicely done ✓" : `${answered} of ${qs.length} answered`}</span></div> : null}
       {flow ? (
         <div className="wb-split">
           {body}

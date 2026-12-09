@@ -747,8 +747,17 @@ export const FOUNDATIONS_COMPANION: CompanionDoc = {
         {
          "t": "step",
          "title": "Step 2: Apply Success Factors",
-         "text": "In your group, pick 3 of the 7 AI-Native Success Factors, and explore how they apply to your scenario",
-         "items": []
+         "text": "In your group, pick 3 of the 7 AI-Native Success Factors, and use your LLM to help you answer these questions:",
+         "items": [
+          {
+           "t": "q",
+           "text": "How does each factor apply to this scenario?"
+          },
+          {
+           "t": "q",
+           "text": "What concrete steps would we take in the first 30 days?"
+          }
+         ]
         }
        ]
       },
@@ -798,11 +807,11 @@ export const FOUNDATIONS_COMPANION: CompanionDoc = {
        "title": "The Workflow Redesign Method",
        "kind": "Activity",
        "time": "63 min total",
-       "intro": "A Hands-On Process with AI as Your Collaborator (63 min total)",
+       "intro": "A hands-on process with AI as your collaborator:",
        "items": [
         {
          "t": "step",
-         "title": "Step 1: Capture Your Current Workflow (12 min)",
+         "title": "Step 1: Capture your current workflow (12 min)",
          "text": "Map your actual current process step-by-step\n\nTo improve a process, you first have to see it clearly. You'll now use an AI assistant to quickly map out one of your current workflows, step-by-step.\n\nUse the prompt to start a conversation with the AI. Be ready to describe the specific steps, tools, and time involved in your workflow. (Tip: Free-form your process first, then paste it into the LLM.)",
          "items": [
           {
@@ -818,31 +827,31 @@ export const FOUNDATIONS_COMPANION: CompanionDoc = {
         },
         {
          "t": "step",
-         "title": "Step 2: Find The Pain Points (8 min)",
+         "title": "Step 2: Find the pain points (8 min)",
          "text": "Identify the most frustrating parts of your process\n\nNow the AI will act as your analyst. Based on the workflow you provided, it will highlight potential pain points and suggest the best opportunities for AI enhancement.\n\nYour task is to compare the AI's suggestions with your own experience. Does its analysis match your reality? Tell the AI what it got right, what it missed, and if it spotted something new.",
          "items": []
         },
         {
          "t": "step",
-         "title": "Step 3: Imagine AI Enhancements (8 min)",
+         "title": "Step 3: Imagine AI enhancements (8 min)",
          "text": "Choose the best AI suggestion to start with\n\nWith the best opportunities identified, it's time to brainstorm solutions. The AI will now propose several specific AI enhancements for your workflow.\n\nReview the AI's suggestions. Your task is to choose the single best option to focus on. Select the one that feels both highly impactful and realistic enough to be a successful first initiative.",
          "items": []
         },
         {
          "t": "step",
-         "title": "Step 4: Redesign the Workflow (12 min)",
+         "title": "Step 4: Redesign the workflow (12 min)",
          "text": "Generate and analyze the new, AI-enhanced version of your workflow\n\nNow for the exciting part. The AI will now generate a new, enhanced version of your workflow, showing you a clear 'before and after' comparison. This is where you get to see the full potential of the changes.\n\nYour job is to analyze this new, AI-enhanced workflow. Pay close attention to the specific changes, what your new role would be, and the estimated time savings.",
          "items": []
         },
         {
          "t": "step",
-         "title": "Step 5: Find Your First Move (8 min)",
+         "title": "Step 5: Find your first move (8 min)",
          "text": "Pinpoint the core value and a concrete next step\n\nAn idea is only as good as the action it inspires. For our final step, we'll boil down your redesigned workflow into two key things: its single biggest benefit, and the very first step you can take to try it out.\n\nUse this final prompt to ask the AI for the biggest benefit and your first action. Be ready to share your key takeaway and this concrete next step with the class.",
          "items": []
         },
         {
          "t": "step",
-         "title": "Step 6: Draft Your Business Brief (15 min)",
+         "title": "Step 6: Draft your business brief (15 min)",
          "text": "Turn your redesign into a one-page pitch. You have a validated redesign. Now create the document that gets it funded. The AI will help you structure a Business Brief: The Problem — What's broken and what's it costing? The Solution — What AI enhancement fixes it? The Impact — What's the expected benefit?",
          "items": []
         }

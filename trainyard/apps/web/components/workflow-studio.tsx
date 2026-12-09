@@ -131,3 +131,120 @@ export function AgentFlow({ stage }: { stage: number }) {
     </section>
   );
 }
+
+// ---- The workflow thread: one piece of work carried from Lesson 3 to Lesson 6 -----------------
+export type ThreadStop = { label: string; lesson: number; title: string; kind?: "scenario" | "workflow"; key?: string };
+export type Thread = { id: string; label: string; kind?: "scenario" | "workflow"; stops: ThreadStop[] };
+const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+
+/** What the thread holds at one stop, in a line or two. */
+function stopValue(stop: ThreadStop, st: St): string {
+  if (stop.kind === "scenario") {
+    const f = Array.isArray(st["thread:factors"]) ? (st["thread:factors"] as string[]) : [];
+    return [s(st["thread:scenario"]), f.length ? `Factors: ${f.join(", ")}` : ""].filter(Boolean).join(" · ");
+  }
+  if (stop.kind === "workflow") {
+    const w = Array.isArray(st["wf:steps"]) ? (st["wf:steps"] as WfStep[]) : [];
+    if (!w.length) return "";
+    const b = w.reduce((a, x) => a + n(x.min), 0), a = w.reduce((t, x) => t + (x.ai ? (x.amin !== undefined ? n(x.amin) : n(x.min)) : n(x.min)), 0);
+    const first = w.find((x) => x.first);
+    return `${w.map((x) => x.t).join(" → ")}${b ? ` · ${b} → ${a} min` : ""}${first ? ` · first move: ${first.t}` : ""}`;
+  }
+  return stop.key ? s(st[stop.key]) : "";
+}
+
+export function ThreadLine({ thread, st }: { thread: Thread; st: St }) {
+  const here = thread.stops.findIndex((x) => x.label === thread.label);
+  return (
+    <section className="th-line" aria-label="Your workflow thread">
+      <header><span className="ex-mono">Your workflow thread · Lesson {thread.stops[0]?.lesson} → {thread.stops[thread.stops.length - 1]?.lesson}</span><span className="th-note">One workflow, refined all class long</span></header>
+      <ol>
+        {thread.stops.map((x, i) => {
+          const val = stopValue(x, st);
+          return (
+            <li key={x.label} className={`${val ? "has" : ""}${i === here ? " now" : ""}${i < here ? " past" : ""}`} title={val || undefined}>
+              <i>{val ? "✓" : i + 1}</i>
+              <span className="th-l">L{x.lesson} · {x.label}</span>
+              <span className="th-v">{val || (i === here ? "You are here" : i < here ? "Not captured yet" : "Later")}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+function Area({ k, st, op, readOnly, placeholder, label, rows = 3 }: { k: string; st: St; op: (o: StateOp) => void; readOnly?: boolean; placeholder: string; label: string; rows?: number }) {
+  const saved = s(st[k]);
+  const [v, setV] = useState(saved);
+  const [was, setWas] = useState(saved);
+  if (saved !== was) { setWas(saved); setV(saved); }
+  return <textarea className="po-text" aria-label={label} rows={rows} value={v} placeholder={placeholder} disabled={readOnly} onChange={(e) => setV(e.target.value)} onBlur={() => v.trim() !== saved && op({ key: k, op: "set", value: v.trim() || null })} />;
+}
+
+type Item = { t: string; title?: string; text?: string; items?: Item[] };
+const SCENE_ICON = ["🚀", "💰", "🤝", "💬", "🎓"];
+const FACTOR_ICON = ["🎯", "📚", "🌱", "⚡", "🧭", "🔁", "🛡️"];
+
+/** Lesson 3, Success Factor Simulation: pick a scenario, pick 3 of the 7 factors, answer per factor with a prompt for the LLM. */
+export function SimulationBoard({ items, intro, st, op, readOnly }: { items: Item[]; intro: string; st: St; op: (o: StateOp) => void; readOnly?: boolean }) {
+  const ref = items.find((x) => x.t === "text"), pick = items.find((x) => x.t === "q"), apply = items.find((x) => x.t === "step");
+  const factors = (ref?.text ?? "").split(/\n{2,}/).map((p) => /^\s*\d+\.\s*(.+?)\s+—\s+(.+)$/s.exec(p.trim())).filter(Boolean).map((m) => ({ name: m![1]!.trim(), desc: m![2]!.trim() }));
+  const scenes = (pick?.text ?? "").split("\n").map((l) => l.replace(/^\s*[-•]\s+/, "").trim()).filter(Boolean);
+  const qs = (apply?.items ?? []).filter((x) => x.t === "q").map((x) => x.text ?? "");
+  const scenario = s(st["thread:scenario"]), chosen = Array.isArray(st["thread:factors"]) ? (st["thread:factors"] as string[]) : [];
+  const [own, setOwn] = useState(scenario && !scenes.includes(scenario) ? scenario : "");
+  const [copied, setCopied] = useState(false);
+  const setScene = (v: string) => op({ key: "thread:scenario", op: "set", value: v || null });
+  const toggle = (name: string) => op({ key: "thread:factors", op: "set", value: chosen.includes(name) ? chosen.filter((x) => x !== name) : chosen.length >= 3 ? chosen : [...chosen, name] });
+  const fkey = (name: string, qi: number) => `thread:f:${name}:${qi}`;
+  const prompt = `Our scenario: ${scenario || "…"}\n\nAI-Native Success Factors we picked:\n${chosen.map((c) => { const f = factors.find((x) => x.name === c); return `- ${c}${f ? ` — ${f.desc}` : ""}`; }).join("\n") || "- …"}\n\nHelp us answer these questions:\n${qs.map((q) => `- ${q}`).join("\n")}`;
+  const total = 2 + chosen.length * qs.length, done = (scenario ? 1 : 0) + (chosen.length === 3 ? 1 : 0) + chosen.reduce((a, c) => a + qs.filter((_, qi) => s(st[fkey(c, qi)])).length, 0);
+  const copy = () => navigator.clipboard.writeText(prompt).then(() => (setCopied(true), window.setTimeout(() => setCopied(false), 1800))).catch(() => undefined);
+  return (
+    <div className="wb-main sim">
+      <div className={`wb-progress${done === total && chosen.length === 3 ? " done" : ""}`} role="img" aria-label={`${done} of ${total} done`}><i style={{ width: `${(done / total) * 100}%` }} /><span>{done === total && chosen.length === 3 ? "Scenario set · on to Lesson 4 ✓" : `${done} of ${total} done`}</span></div>
+      {intro ? <div className="wb-text wb-intro"><p>{intro}</p></div> : null}
+      <section className="po-panel wb-step">
+        <header><i>1</i><b>{pick?.title ?? "Step 1"}</b></header>
+        <div className="sim-scenes">
+          {scenes.map((x, i) => (
+            <button key={x} className={scenario === x ? "on" : ""} aria-pressed={scenario === x} disabled={readOnly} onClick={() => { setOwn(""); setScene(scenario === x ? "" : x); }}>
+              <i aria-hidden>{SCENE_ICON[i] ?? "•"}</i><span>{x}</span>
+            </button>
+          ))}
+        </div>
+        <input className="ex-add" value={own} disabled={readOnly} aria-label="Our own scenario" placeholder="…or our own scenario, Enter" onChange={(e) => setOwn(e.target.value)} onKeyDown={(e) => e.key === "Enter" && own.trim() && setScene(own.trim())} onBlur={() => own.trim() && own.trim() !== scenario && setScene(own.trim())} />
+      </section>
+      <section className="po-panel wb-step">
+        <header><i>2</i><b>{apply?.title ?? "Step 2"}</b><span className="wb-mins">{chosen.length} of 3 picked</span></header>
+        {apply?.text ? <div className="wb-text"><p>{apply.text}</p></div> : null}
+        <div className="sim-factors">
+          {factors.map((f, i) => {
+            const on = chosen.includes(f.name), full = !on && chosen.length >= 3;
+            return (
+              <button key={f.name} className={`${on ? "on" : ""}${full ? " full" : ""}`} aria-pressed={on} disabled={readOnly || full} onClick={() => toggle(f.name)} title={f.desc}>
+                <i aria-hidden>{on ? "✓" : FACTOR_ICON[i]}</i><b>{i + 1}. {f.name}</b><small>{f.desc}</small>
+              </button>
+            );
+          })}
+        </div>
+        {chosen.length ? (
+          <>
+            <div className="wf-brief"><header><span className="ex-mono">Prompt for your LLM</span><button onClick={copy}>{copied ? "Copied ✓" : "Copy"}</button></header><pre>{prompt}</pre></div>
+            <div className="sim-answers">
+              {chosen.map((c, ci) => (
+                <div key={c} className="sim-answer" style={{ animationDelay: `${ci * 80}ms` }}>
+                  <b><i aria-hidden>{FACTOR_ICON[factors.findIndex((f) => f.name === c)] ?? "•"}</i>{c}</b>
+                  {qs.map((q, qi) => (
+                    <label key={qi} className={`wb-q${s(st[fkey(c, qi)]) ? " has" : ""}`}><span>{q}</span><Area k={fkey(c, qi)} st={st} op={op} readOnly={readOnly} placeholder="Your answer" label={`${c}: ${q}`} /></label>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </>
+        ) : <p className="po-note" style={{ margin: 0 }}>Pick 3 factors to get the prompt and the questions for each.</p>}
+      </section>
+    </div>
+  );
+}
