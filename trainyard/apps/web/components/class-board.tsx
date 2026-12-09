@@ -133,6 +133,7 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
   const [now, setNow] = useState(() => Date.now());
   const rev = useRef<string | null>(null);
   const busy = useRef(false);
+  const fromPoll = useRef(false);
   useEffect(() => {
     let live = true;
     const poll = async () => {
@@ -143,7 +144,11 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
         setTimer(r.timer ? { t: r.timer, offset: Date.parse(r.now) - Date.now() } : null);
         // Someone changed the board: fetch it, unless this person is in the middle of something.
         const typing = document.activeElement instanceof HTMLTextAreaElement || document.activeElement instanceof HTMLInputElement;
-        if (rev.current && r.rev !== rev.current && !busy.current && !typing) onChanged();
+        if (rev.current && r.rev !== rev.current && !busy.current && !typing) {
+          // The board that comes back is this revision: keep it, so a change made meanwhile is still seen.
+          fromPoll.current = true;
+          onChanged();
+        }
         if (!busy.current && !typing) rev.current = r.rev;
       } catch {
         /* offline for a moment: try again on the next tick */
@@ -153,19 +158,26 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
     // Live push tells us the moment the board changed; the poll runs only while no stream is up.
     let streaming = false;
     const stop = subscribe(`/v1/boards/${encodeURIComponent(board.id)}/events`, () => void poll(), (on) => (streaming = on));
-    // While a stream is up the poll is only a safety net, every 21 s, for a notice that came while this person was busy.
+    // While a stream is up the poll is only a safety net, every 9 s, for a notice that came while this person was busy.
     let tick = 0;
-    const id = window.setInterval(() => (streaming && ++tick % 7 !== 0 ? undefined : void poll()), 3000);
+    const id = window.setInterval(() => (streaming && ++tick % 3 !== 0 ? undefined : void poll()), 3000);
+    // Back on this tab (or window): catch up at once on what changed while it was hidden.
+    const back = () => void poll();
+    document.addEventListener("visibilitychange", back);
+    window.addEventListener("focus", back);
     return () => {
       live = false;
       stop();
       window.clearInterval(id);
+      document.removeEventListener("visibilitychange", back);
+      window.removeEventListener("focus", back);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [board.id]);
   // A change made here is already on screen: take the new revision on the next poll without a refetch.
   useEffect(() => {
-    rev.current = null;
+    if (fromPoll.current) fromPoll.current = false;
+    else rev.current = null;
   }, [board]);
   useEffect(() => {
     if (!timer?.t.endsAt) return;
@@ -825,8 +837,8 @@ function LessonSection({ lesson, tint, exercises, kindOf, current, onOpen, onWho
 }
 
 const ANSWERS: Record<string, { label: string; tint: string; ink: string }> = {
-  Y: { label: "Yes, must be in place", tint: "#d9efe1", ink: "#2f8f5b" },
-  N: { label: "No, not needed", tint: "#f9d9d4", ink: "#d93a2b" },
+  Y: { label: "Must be in place", tint: "#d9efe1", ink: "#2f8f5b" },
+  N: { label: "Not needed", tint: "#f9d9d4", ink: "#d93a2b" },
   D: { label: "Depends on context", tint: "#fbe7c0", ink: "#b27400" },
 };
 
@@ -863,7 +875,7 @@ function Checklist({ board, frame, readOnly, onChanged, onError }: { board: Boar
       <div className="row" style={{ gap: 8 }}>
         {(["Y", "N", "D"] as const).map((c) => (
           <span key={c} className="check-tally" style={{ background: ANSWERS[c]!.tint }}>
-            {c === "Y" ? "Yes" : c === "N" ? "No" : "Depends"} {tally(c)}
+            {ANSWERS[c]!.label} {tally(c)}
           </span>
         ))}
         <span className="check-tally">Open {open}</span>
