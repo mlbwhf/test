@@ -2236,6 +2236,15 @@ describe("planning documents", () => {
     // Team 2 asks team 1 for a dependency: it rides as an addition, and team 1's own tickets stay as they are.
     await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2")], adds: [t("TY-500", 1, "Author index for team 2")] } }, ana);
     expect((await call("GET", `/v1/docs/${key}`, undefined, root)).body.doc.tickets.map((x: { id: string; team: number }) => `${x.id}:${x.team}`).sort()).toEqual(["TY-101:1", "TY-102:2", "TY-103:2", "TY-500:1"]);
+    // A dependency team 2 needs is team 2's to edit and withdraw, though team 1 delivers it; team 1's own work it cannot touch.
+    const dep = (id: string, team: number, parent: string, title: string, iter: number | null, note?: string) => ({ id, type: "dep", title, parent, team, iter, pts: 0, ...(note ? { note } : {}) });
+    await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2")], adds: [dep("TY-501", 1, "TY-102", "Login API", 2)] } }, ana);
+    await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2")], adds: [dep("TY-501", 1, "TY-102", "Login API ready", 3, "Ask Sam"), t("TY-101", 1, "hijacked")] } }, ana);
+    const d2 = (await call("GET", `/v1/docs/${key}`, undefined, root)).body.doc.tickets;
+    expect(d2.find((x: { id: string }) => x.id === "TY-501")).toMatchObject({ title: "Login API ready", iter: 3, note: "Ask Sam", team: 1 });
+    expect(d2.find((x: { id: string }) => x.id === "TY-101").title).toBe("A1");
+    await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2")], drops: ["TY-501", "TY-101"] } }, ana);
+    expect((await call("GET", `/v1/docs/${key}`, undefined, root)).body.doc.tickets.map((x: { id: string }) => x.id).sort()).toEqual(["TY-101", "TY-102", "TY-103", "TY-500"]);
     await call("PUT", `/v1/docs/${key}`, { team: 1, slice: { tickets: [t("TY-101", 1, "A1")] } }, root);
     // The ART backlog (team 0) travels with any team's slice: team 1 releases a feature to it, team 2's next save keeps it there.
     await call("PUT", `/v1/docs/${key}`, { team: 1, slice: { tickets: [t("TY-101", 0, "A1 back in the ART backlog")] } }, root);
