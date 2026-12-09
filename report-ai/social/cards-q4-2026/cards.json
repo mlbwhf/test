@@ -1,0 +1,81 @@
+[
+{
+"file": "01-ai-spending-2-67t.png",
+"eyebrow": "State of AI Spending 2026",
+"num": "$2.67<span>T</span>",
+"label": "Worldwide AI spending forecast for 2026",
+"sub": "Raised twice this year: $2.52T in January, $2.59T in May",
+"conf": "MEDIUM",
+"source": "Gartner forecast, 16 Sep 2026",
+"size": 250
+},
+{
+"file": "02-chatgpt-1b.png",
+"eyebrow": "State of AI Usage 2026",
+"num": "1B<span>+</span>",
+"label": "ChatGPT weekly active users",
+"sub": "Up from 900M+ in February 2026 and 800M in October 2025",
+"conf": "MEDIUM",
+"source": "OpenAI, 31 Aug 2026"
+},
+{
+"file": "03-tokens-5m-per-dollar.png",
+"eyebrow": "State of AI Tokens 2026",
+"num": "5M",
+"label": "tokens per $1 at GPT-4 (March 2023) quality, Oct 2026",
+"sub": "At OpenAI's flagship list price: 250,000 per $1, about the same as in 2024",
+"conf": "DERIVED",
+"source": "Report AI calculation from list prices, Oct 2026",
+"size": 360
+},
+{
+"file": "04-ai-use-18-8pct.png",
+"eyebrow": "AI Use by Country 2026",
+"num": "18.8<span>%</span>",
+"label": "of the world's working-age population used generative AI in Q2 2026",
+"sub": "Up from 15.1% in H1 2025. The UAE leads at 73.3%",
+"conf": "HIGH",
+"source": "Microsoft AI Diffusion data, Q2 2026",
+"size": 300
+},
+{
+"file": "05-sovereign-ai-58.png",
+"eyebrow": "Sovereign AI Index 2026",
+"num": "58",
+"label": "national and sovereign AI models across 31 countries and regions",
+"sub": "The index also asks whether anyone uses them",
+"conf": "MEDIUM",
+"source": "Report AI Sovereign AI Index 2026",
+"size": 380
+},
+{
+"file": "06-ml-7-winners.png",
+"eyebrow": "Machine-learning models compared",
+"num": "7",
+"label": "different models came first across 95 single train/test runs",
+"sub": "13 models, 19 public datasets, five splits each. One split is not a ranking",
+"conf": "DERIVED",
+"source": "Report AI benchmark, Nov 2026",
+"size": 420
+},
+{
+"file": "07-idc-ai-infra-521b.png",
+"eyebrow": "State of AI Spending 2026",
+"num": "$521<span>B</span>",
+"label": "AI infrastructure spending forecast for 2026",
+"sub": "Raised from $487B in April and $497B in July",
+"conf": "MEDIUM",
+"source": "IDC forecast, 6 Nov 2026",
+"size": 300
+},
+{
+"file": "08-anthropic-965b.png",
+"eyebrow": "State of AI Finance 2026",
+"num": "$965<span>B</span>",
+"label": "Anthropic's valuation in its May 2026 Series H",
+"sub": "OpenAI: $852B in its $122B round, 31 Mar 2026",
+"conf": "MEDIUM",
+"source": "Anthropic; Fortune, May 2026",
+"size": 300
+}
+]
