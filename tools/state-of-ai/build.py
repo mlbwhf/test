@@ -29,8 +29,13 @@ WORDS = {5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 
 # CSVs re-issued under a new name after the first upload (media has no trash; never overwrite)
 CSV_REV = {'state-of-ai-models-prices': 'report-ai-data-state-of-ai-models-prices-2026-rev20261115.csv',
            # 15 Nov 2026: 'Llama 5 (8 Apr)' corrected to Meta Muse Spark in the 2026 release list
-           'state-of-ai-2026': 'report-ai-data-state-of-ai-2026-in-numbers-rev20261115.csv',
+           # 9 Dec 2026: release-candidate refresh to the 11 Dec data freeze (published 15 Dec 2026)
+           'state-of-ai-2026': 'report-ai-data-state-of-ai-2026-in-numbers-rev20261211.csv',
            'state-of-ai-year-over-year': 'report-ai-data-state-of-ai-year-over-year-rev20261115.csv'}
+# Media-library month folder for a page's CSV when it is not 2026/11 (uploaded later)
+CSV_DIR = {'state-of-ai-2026': '2026/12'}
+# Data-freeze date shown in the byline and Cite box of an annual edition
+FREEZE = {'2026': '11 December 2026'}
 ON = ' class="on"'
 NOBR = ' style="border-right:none;"'
 def detail(link):
@@ -154,10 +159,10 @@ def header(crumb, eyebrow, h1, dek, byline, active):
 </div>'''
 
 
-def cite_box(title, edition, url, published_h, csv_name, n_metrics):
+def cite_box(title, edition, url, published_h, csv_name, n_metrics, csv_dir='2026/11', freeze=''):
     return f'''<div class="tai-cite"><div class="tai-mono" style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#2545f5;font-weight:600;margin-bottom:4px;">Cite this report</div>
-Report AI, <em>{E(title)}</em>{(", " + E(edition)) if edition else ""}, published {E(published_h)}. {E(url)}<br>
-<span id="download-data"><a href="/wp-content/uploads/2026/11/{csv_name}" download style="font-weight:600;">Download the data (CSV)</a> &middot; {n_metrics} metrics with source, date and confidence for every value. Free to quote with attribution and a link.</span></div>'''
+Report AI, <em>{E(title)}</em>{(", " + E(edition)) if edition else ""}, published {E(published_h)}.{(" Figures as of " + E(freeze) + ".") if freeze else ""} {E(url)}<br>
+<span id="download-data"><a href="/wp-content/uploads/{csv_dir}/{csv_name}" download style="font-weight:600;">Download the data (CSV)</a> &middot; {n_metrics} metrics with source, date and confidence for every value. Free to quote with attribution and a link.</span></div>'''
 
 
 def five(items):
@@ -202,7 +207,7 @@ def faq_html(faqs):
     return ''.join(f'<p style="font-size:15px;margin:0 0 6px;"><strong>{E(f["q"])}</strong></p><p style="font-size:14.5px;color:#55555e;margin:0 0 18px;">{E(f["a"])}</p>' for f in faqs)
 
 
-def ld(headline, desc, url, published, faqs, csv_name, dataset_name, years_cov):
+def ld(headline, desc, url, published, faqs, csv_name, dataset_name, years_cov, up=UP):
     g = [{"@type": "Article", "headline": headline, "description": desc, "url": url, "mainEntityOfPage": url,
           "datePublished": published, "dateModified": published,
           "author": {"@type": "Organization", "name": "Report AI", "url": "https://report-ai.org"},
@@ -213,7 +218,7 @@ def ld(headline, desc, url, published, faqs, csv_name, dataset_name, years_cov):
               "creator": {"@type": "Organization", "name": "Report AI", "url": "https://report-ai.org"},
               "publisher": {"@id": "https://report-ai.org/#organization"}, "isAccessibleForFree": True,
               "dateModified": published, "temporalCoverage": years_cov,
-              "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": UP + csv_name}]})
+              "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": up + csv_name}]})
     s = json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, separators=(',', ':'))
     return '\n<!-- wp:html -->\n<script type="application/ld+json">' + s + '</script>\n<!-- /wp:html -->'
 
@@ -280,6 +285,7 @@ def theme_report(t, d, published, published_h, outdir):
 def annual(year, ds, published, published_h, outdir, intro, status_note=''):
     slug = f'state-of-ai-{year}'; url = BASE + slug + '/'; title = f'State of AI in Numbers {year}'
     csv_name = CSV_REV.get(slug, f'report-ai-data-{slug}-in-numbers.csv')
+    csv_dir = CSV_DIR.get(slug, '2026/11')
     prev = str(int(year) - 1)
     yrs = [prev, year] if prev in YEARS else [year]
     secs = ''; rows = []; allfaq = []; C = Counter()
@@ -304,12 +310,13 @@ def annual(year, ds, published, published_h, outdir, intro, status_note=''):
         intro['dek'],
         f'By the Report AI editorial team &middot; Published <time datetime="{published}">{published_h}</time>{status_note}', str(year)) + \
         f'\n<div class="tai-padx"><div class="tai-mono" style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#2545f5;margin-bottom:14px;">{year} in {WORDS.get(len(lead), len(lead))} numbers</div>{five(lead)}' + \
-        cite_box(title, f'{year} edition', url, published_h, csv_name, len(rows)) + '</div>' + \
+        cite_box(title, f'{year} edition', url, published_h, csv_name, len(rows), csv_dir, FREEZE.get(year, '')) + '</div>' + \
         '\n<div class="tai-padx" style="background:#f5f5f7;"><div class="tai-mono" style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#2545f5;margin-bottom:14px;">The year in one page</div>' + \
         ''.join(f'<p>{E(p)}</p>' for p in intro['analysis']) + f'<p class="tai-mono" style="font-size:12px;color:#77777f;margin-top:18px;">In this report: {toc}</p></div>' + \
         secs + f'\n<div class="tai-padx"><h2>Frequently asked</h2>{faq_html(intro["faq"])}</div>' + methodology() + \
         related(SERIES_LINKS) + '\n</div>\n<!-- /wp:html -->'
-    body = '<!-- wp:html -->\n' + body + ld(title, intro['dek_plain'], url, published, intro['faq'], csv_name, f'{title} (data)', f'{yrs[0]}/{year}')
+    body = '<!-- wp:html -->\n' + body + ld(title, intro['dek_plain'], url, published, intro['faq'], csv_name, f'{title} (data)', f'{yrs[0]}/{year}',
+                                         f'https://report-ai.org/wp-content/uploads/{csv_dir}/')
     write_csv(os.path.join(outdir, csv_name), url, published, rows)
     return dict(slug=slug, title=f'{title} — Report AI', excerpt=clip(intro['dek_plain']), html=body, csv=csv_name, url=url)
 
@@ -486,7 +493,7 @@ if __name__ == '__main__':
     for y in ('2024', '2025', '2026'):
         if y in intros:
             pages.append(annual(y, ds, published, published_h, outdir, intros[y],
-                                ' &middot; Draft: publishes mid-December 2026' if y == '2026' else ''))
+                                f' &middot; Figures as of {FREEZE[y]}' if y in FREEZE else ''))
     if 'yoy' in intros:
         pages.append(yoy_page(ds, published, published_h, outdir, intros['yoy']))
     for p in pages:
