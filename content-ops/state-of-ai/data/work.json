@@ -70,13 +70,13 @@
      "site_page": null
     },
     "2026": {
-     "value": "617,189 (Jan–Oct, to date)",
-     "num": 617189,
-     "as_of": "5 Nov 2026 (Jan–Oct 2026)",
-     "source": "Challenger, Gray & Christmas, October 2026 report",
-     "url": "https://www.hcamag.com/us/specialization/transformation/ai-blamed-for-121401-job-cuts-but-the-labor-data-isnt-buying-it/594129",
+     "value": "692,510 (Jan–Nov, to date)",
+     "num": 692510,
+     "as_of": "3 Dec 2026 (Jan–Nov 2026)",
+     "source": "Challenger, Gray & Christmas, November 2026 report",
+     "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
      "confidence": "MEDIUM",
-     "note": "To date; down 44% year on year. October 2026: 43,994, down 71% from 153,074 in October 2025.",
+     "note": "To date; down 41% on Jan–Nov 2025 (~1.17M). November 2026: 75,321, up 71% on October (43,994) and about 6% on November 2025; the most for a November since 2022. 617,189 + 75,321 = 692,510 checks. Previous value (draft of 11–16 Nov 2026): 617,189 (Jan–Oct, as of 5 Nov 2026). Superseded by the November report.",
      "site_page": 3441
     }
    }

@@ -23,17 +23,17 @@
       ],
       "exhibits": [
         {
-          "title": "Nvidia's quarterly data-centre revenue has risen in every quarter since late 2024 and reached $89 billion in the quarter to July 2026",
-          "subtitle": "Nvidia data-centre segment revenue by fiscal quarter, labelled by quarter-end month, $ billion, Oct 2024–Jul 2026",
+          "title": "Nvidia's quarterly data-centre revenue has risen in every quarter since late 2024 and reached $107.6 billion in the quarter to October 2026",
+          "subtitle": "Nvidia data-centre segment revenue by fiscal quarter, labelled by quarter-end month, $ billion, Oct 2024–Oct 2026",
           "type": "line",
           "unit": "$B",
           "series": [
-            {"name": "Nvidia data-centre revenue", "points": [["Oct 2024", 30.8], ["Jan 2025", 35.6], ["Apr 2025", 39.2], ["Jul 2025", 41.0], ["Oct 2025", 51.2], ["Jan 2026", 62.3], ["Apr 2026", 75.2], ["Jul 2026", 89.0]]}
+            {"name": "Nvidia data-centre revenue", "points": [["Oct 2024", 30.8], ["Jan 2025", 35.6], ["Apr 2025", 39.2], ["Jul 2025", 41.0], ["Oct 2025", 51.2], ["Jan 2026", 62.3], ["Apr 2026", 75.2], ["Jul 2026", 89.0], ["Oct 2026", 107.6]]}
           ],
           "gantt": [],
           "table": null,
-          "source": "Source: Nvidia quarterly results (Q4 FY2025, Q3 FY2026, Q4 FY2026, Q1 and Q2 FY2027); Report AI analysis",
-          "notes": "Reported values: Jan 2025 $35.6B (Q4 FY2025 release), Oct 2025 $51.2B (Q3 FY2026, site page 968), Jan 2026 $62.3B, Apr 2026 $75.2B, Jul 2026 $89.0B. DERIVED from reported year-on-year growth rates: Oct 2024 = 51.2 / 1.66 = 30.8; Apr 2025 = 75.2 / 1.92 = 39.2; Jul 2025 = 89.0 / 2.17 = 41.0. Fiscal quarters end in late January, April, July and October. From Q1 FY2027 Nvidia reports 'Data Center' and 'Edge Computing' platforms; the series is the data-centre line in each release. Quarter to October 2026 not yet reported at 11 Nov 2026.",
+          "source": "Source: Nvidia quarterly results (Q4 FY2025, Q3 FY2026, Q4 FY2026, Q1, Q2 and Q3 FY2027); Report AI analysis",
+          "notes": "Reported values: Jan 2025 $35.6B (Q4 FY2025 release), Oct 2025 $51.2B (Q3 FY2026, site page 968), Jan 2026 $62.3B, Apr 2026 $75.2B, Jul 2026 $89.0B, Oct 2026 $107.6B (Q3 FY2027, reported 17 Nov 2026, +110% y/y). DERIVED from reported year-on-year growth rates: Oct 2024 = 51.2 / 1.66 = 30.8; Apr 2025 = 75.2 / 1.92 = 39.2; Jul 2025 = 89.0 / 2.17 = 41.0. Fiscal quarters end in late January, April, July and October. From Q1 FY2027 Nvidia reports 'Data Center' and 'Edge Computing' platforms; the series is the data-centre line in each release. Oct 2026 point added 9 Dec 2026 from the Q3 FY2027 release (secondary reproductions; investor.nvidia.com not reachable from our environment).",
           "confidence": "MEDIUM"
         },
         {

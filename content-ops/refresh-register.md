@@ -1509,3 +1509,26 @@ Full record: `content-ops/launch-2026-11-10-market-research.md`.
   - Pack for Instagram, Facebook and Threads: `content-ops/social/meta-pack-q4-2026.md`. Cards are in `report-ai/social/cards-q4-2026/`.
   - Recurring top-up task `trig_01QJVci1Ak3MvMLLoL2Ksdwg`, on the 8th, 18th and 28th at 14:41 ET. It stores no Buffer connector, so the owner must add Buffer to the routine.
 - **Annual release:** `content-ops/state-of-ai/release-plan-annual-2026.md`. The release depends on the migration finishing.
+
+## 9 Dec 2026 (afternoon): follow-up fixes on 970, 969, 47 and 433 (owner-approved); migration verified
+- **970:**
+  - Meta AI 1.2B (Q1 2026, unsourced) corrected to ~1B (May 2025, CNBC). Logged as an Error in 3229.
+  - Gemini updated to 1B+ monthly (28 Oct 2026).
+  - Article JSON-LD added.
+  - Still open: Meta "185M weekly" has no source; "quadrupled" should be ~4.9x; Google I/O is missing from the Sources list.
+- **969:**
+  - Subscribers 20M+ corrected to 50M+, and the "not yet announced 1B" sentence removed. Both logged as Errors.
+  - Revenue updated to almost $50B annualised (Sep 2026), logged as Superseded.
+  - Updated stamp, Article JSON-LD and a custom AIOSEO description added.
+  - Still open: the "Team" plan is possibly renamed "Business"; the ChatGPT Go India date is possibly Aug 2025.
+- **47:**
+  - OpenAI revenue updated to almost $50B annualised, logged as Superseded.
+  - "More than double" fixed; the 7 external links now use `nofollow`.
+  - CSV rev20261209b built; upload is pending, together with the annual CSV.
+- **433 merged into 43:**
+  - Redirect #84 (301); 433 set to noindex with a canonical to 43; no figures carried over (all stale or already on 43).
+  - Third copy, post 20 at `/ai-adoption-statistics-2026/`: redirect #85, noindex and canonical.
+  - Redirect #7 (`/stats/…`, 149 hits) now goes straight to 43; the two-hop chain through /library/ is removed.
+- **Open, needs a decision:**
+  - McKinsey's "State of AI in 2026: On the road to ROI" (Aug 2026) supersedes the Nov 2025 figures (88%, 23%, 39% EBIT) on 43, 862 and others. The reported 2026 values include 37% EBIT. Verify against the report before changing.
+- **Migration:** verified complete. Annual release fixed for Tue 15 Dec 09:00 ET.
