@@ -1486,3 +1486,26 @@ Full record: `content-ops/launch-2026-11-10-market-research.md`.
   - `dateModified` is 2026-11-26 because the Last-entry edit landed on 26 Nov site-local. Container restarts delayed it,
     and post_modified follows the edit.
 - **Other pages still showing ChatGPT 900M as current:** 43, 47, 317, 433, 969 and 970 (per `content-ops/state-of-ai/data/usage.json`).
+
+## 9 Dec 2026: ChatGPT 900M → 1B+ on six pages, social wave 1, release plan
+- **ChatGPT figure:**
+  - 43, 47, 317 and 433: updated, each with a What-changed block and stamps dated 9 Dec.
+  - 43 and 970 had been switched to 1B+ on 11 Nov without a note. Notes are added now.
+  - CSVs reissued as rev20261209: 43 (media 4423), 47 (4420) and 317 (4421).
+  - 969: reviewed, no change. Its 900M mentions are all dated history.
+- **970 correction (Error row in 3229):**
+  - The FAQ and the Meta AI text ranked weekly users against monthly users; each figure now states its own measure.
+  - The ChatGPT bar was redrawn at 1B+.
+  - A TechTimes "1B monthly, June 2026" estimate was removed.
+- **Still open from this round:**
+  - 970: the Meta AI 1.2B monthly (Q1 2026) figure has no supporting source in the page's list (its only Meta source is 1B, May 2025). The Gemini 900M (May 2026) figure is behind Alphabet's 1B monthly (28 Oct 2026).
+  - 969: says OpenAI "has not yet announced reaching" 1B (it has); the "20M+" subscribers figure clashes with 50M+ elsewhere; the $20B revenue tile is behind the ~$25B in the prose.
+  - 47: OpenAI revenue shown as ~$25B (early 2026) against a ~$50B run-rate (Sept 2026).
+  - 433: sits at the site root and overlaps 43 (/indexes/enterprise-ai/ai-adoption-statistics-2026/), a duplicate-topic risk.
+  - Thin under the content-depth rule: 43, 47, 317, 433, 969, 970.
+- **Corrections log (3229):** five Superseded rows and one Error row. Last entry and `dateModified` are both 9 Dec.
+- **Social:**
+  - Wave 1 (10 posts, 10–18 Dec) is scheduled in Buffer. Calendar: `content-ops/social/calendar-q4-2026.md`.
+  - Pack for Instagram, Facebook and Threads: `content-ops/social/meta-pack-q4-2026.md`. Cards are in `report-ai/social/cards-q4-2026/`.
+  - Recurring top-up task `trig_01QJVci1Ak3MvMLLoL2Ksdwg`, on the 8th, 18th and 28th at 14:41 ET. It stores no Buffer connector, so the owner must add Buffer to the routine.
+- **Annual release:** `content-ops/state-of-ai/release-plan-annual-2026.md`. The release depends on the migration finishing.
