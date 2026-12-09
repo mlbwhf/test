@@ -28578,7 +28578,7 @@
   "fr": "Souhaitable",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/canvases/[id]/page.tsx:535 apps/web/lib/public.ts:87 packages/core/src/classes.ts:553"
+  "where": "apps/web/app/(app)/canvases/[id]/page.tsx:535 apps/web/components/studio-model.ts:10 apps/web/components/studio-model.ts:10"
  },
  "Desirable items": {
   "fr": "",
@@ -29593,13 +29593,13 @@
  },
  "Do not need": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:10"
  },
  "Do not need to be in place": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:10"
  },
@@ -30594,9 +30594,15 @@
   "phase": "course",
   "where": "packages/core/src/courses/lpm.ts:96"
  },
- "Duration 5 min, as a class. The checklist board is the RTE class's ART readiness checklist: mark each item must be, should be, maybe or do not need in your context.": {
+ "Duration 5 min, as a class. The checklist board is the RTE class's ART readiness checklist: mark each item must be, desirable, maybe or not required in your context.": {
   "fr": "",
   "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/spc.ts:175"
+ },
+ "Duration 5 min, as a class. The checklist board is the RTE class's ART readiness checklist: mark each item must be, should be, maybe or do not need in your context.": {
+  "fr": "",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/spc.ts:175"
  },
@@ -49704,9 +49710,15 @@
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:10"
  },
- "Must be in place · Should be in place · Maybe, depends on context · Do not need to be in place": {
+ "Must be in place · Desirable · Maybe, depends on context · Not required": {
   "fr": "",
   "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:117"
+ },
+ "Must be in place · Should be in place · Maybe, depends on context · Do not need to be in place": {
+  "fr": "",
+  "status": "stale",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:117"
  },
@@ -52188,6 +52200,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/value-architect-companion.ts:1102"
+ },
+ "Not required": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:10 apps/web/components/studio-model.ts:10"
  },
  "not ROAMed": {
   "fr": "",
@@ -63101,9 +63119,15 @@
   "phase": "2",
   "where": "apps/web/components/readiness-board.tsx:20"
  },
- "Ready to roll: {0} must be, {1} should be, {2} maybe, {3} do not need. Be ready to explain every Maybe.": {
+ "Ready to roll: {0} must be, {1} desirable, {2} maybe, {3} not required. Be ready to explain every Maybe.": {
   "fr": "",
   "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:127"
+ },
+ "Ready to roll: {0} must be, {1} should be, {2} maybe, {3} do not need. Be ready to explain every Maybe.": {
+  "fr": "",
+  "status": "stale",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:127"
  },
@@ -69262,13 +69286,13 @@
  },
  "Should be": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:10"
  },
  "Should be in place": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:10"
  },
