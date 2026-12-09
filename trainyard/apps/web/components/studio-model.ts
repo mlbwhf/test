@@ -95,11 +95,11 @@ export function studioModel(c: StudioCtx): Record<string, any> {
   if (c.kind === "check") {
     // A class can bring its own list and answers (Implementing SAFe 11-3: ART and team activities); the default is the ART readiness checklist.
     const LIST: string[][] = Array.isArray(cfg.items) ? cfg.items : CHECKS, N = LIST.length;
-    // The ART readiness checklist (RTE, and Implementing SAFe lesson 10): must be, desirable, maybe, not required.
-    // Y, N and D keep the answers classes gave before as must be, not required and maybe.
-    const OPTS: [string, string, string][] = Array.isArray(cfg.opts) ? cfg.opts : READY;
+    // The ART readiness checklist: Yes, No, Depends in the RTE class; Implementing SAFe lesson 10 (config.ready)
+    // answers must be, desirable, maybe or not required.
+    const OPTS: [string, string, string][] = Array.isArray(cfg.opts) ? cfg.opts : cfg.ready ? READY : [["Y", "Yes", "Must be in place"], ["N", "No", "Not needed"], ["D", "Depends", "Depends on context"]];
     const COL = [["#2f8f5b", "#cfe8d4"], ["#d93a2b", "#f6b9ae"], ["#b27400", "#ffd37a"], ["#06384a", "#cde0f2"]];
-    const KC: Record<string, number> = cfg.opts ? {} : { Y: 0, S: 3, D: 2, N: 1 };
+    const KC: Record<string, number> = cfg.ready ? { Y: 0, S: 3, D: 2, N: 1 } : {};
     const CC: Record<string, string> = {}, CT: Record<string, string> = {};
     OPTS.forEach((o, i) => { const c = COL[(KC[o[0]] ?? i) % 4]!; CC[o[0]] = c[0]!; CT[o[0]] = c[1]!; });
     const ans = (i: number) => str(`chk:${i}`) || undefined;
@@ -114,17 +114,19 @@ export function studioModel(c: StudioCtx): Record<string, any> {
       views: [["board", "Sort board"], ["grid", "Cards"]].map((vv) => ({ label: vv[1], bg: cview === vv[0] ? "#ffb627" : "#fffaf0", go: () => setUi({ cview: vv[0] }) })),
       isBoard: cview === "board",
       isGrid: cview === "grid",
-      legend: cfg.legend ?? (cfg.opts ? null : "Must be in place · Desirable · Maybe, depends on context · Not required") ?? OPTS.map((o) => `(${o[0]}) ${o[2]}`).join(" · "),
-      head: cfg.head ?? "IN PLACE FOR PI PLANNING?",
+      legend: cfg.legend ?? (cfg.opts ? null : cfg.ready ? "Must be in place · Desirable · Maybe, depends on context · Not required" : "(Y) Yes, must be in place · (N) No, doesn’t need to be · (D) Depends on context") ?? OPTS.map((o) => `(${o[0]}) ${o[2]}`).join(" · "),
+      head: cfg.head ?? "MUST BE IN PLACE?",
       head1: cfg.head1 ?? "QUESTION",
-      opts: OPTS.map((o) => ({ k: o[0], l: cfg.opts ? o[2] : o[1] })),
+      opts: OPTS.map((o) => ({ k: o[0], l: cfg.ready ? o[1] : o[2] })),
       summary: answered < N
         ? `${answered} of ${N} answered. ${N - answered} cars still on the siding.`
         : cfg.pick
           ? (tally(cfg.pick[0]) === cfg.pick[1] ? `Done: your top ${cfg.pick[1]} are picked. Be ready to say why each one matters for your engagement.` : `Pick exactly ${cfg.pick[1]} as "${OPTS.find((o) => o[0] === cfg.pick[0])?.[2]}": you have ${tally(cfg.pick[0])}.`)
           : cfg.opts
             ? `All ${N} sorted: ${OPTS.map((o) => `${tally(o[0])} ${o[2].toLowerCase()}`).join(", ")}.`
-            : `Ready to roll: ${tally("Y")} must be, ${tally("S")} desirable, ${tally("D")} maybe, ${tally("N")} not required. Be ready to explain every Maybe.`,
+            : cfg.ready
+              ? `Ready to roll: ${tally("Y")} must be, ${tally("S")} desirable, ${tally("D")} maybe, ${tally("N")} not required. Be ready to explain every Maybe.`
+              : `Ready to roll: ${tally("Y")} must-haves, ${tally("N")} not needed, ${tally("D")} depend on context. Be ready to explain every Depends.`,
     };
     // A list split by level (Implementing SAFe 11-3: ART or team): a LEVEL column, a band where each level starts, and each level's count.
     const LV: Record<string, [string, string, string]> = { ART: ["#06384a", "#fff", "🚆"], Team: ["#ffb627", "#0d1815", "👥"] };

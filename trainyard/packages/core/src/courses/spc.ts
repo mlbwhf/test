@@ -174,7 +174,7 @@ const lesson10: ActivitySpec[] = [
       "As a class, review the needed and desirable items in the ART Readiness Checklist on the previous slides and discuss the following question:\n- Looking at the needed and desirable items, what would you change in your context?",
     side: [slide("10-18"), note("Duration 5 min, as a class. The checklist board is the RTE class's ART readiness checklist: mark each item must be, desirable, maybe or not required in your context.")],
     board: "check",
-    config: { head: "IN YOUR CONTEXT?" },
+    config: { head: "IN YOUR CONTEXT?", ready: true },
     ...BOARD,
   },
 ];
