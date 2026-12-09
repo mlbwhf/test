@@ -8,6 +8,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Loading } from "@/components/ui";
 import { OkrBoardView, PlanningRoomView, RoadmapView } from "@/components/planning-views";
 import { useDoc, useDocOnce, type DocKey } from "@/lib/doc";
@@ -366,7 +367,7 @@ export const SCN: Record<string, Scenario> = {
 };
 // Story titles are built from the feature until the handouts bring real stories.
 const STORY_T: [string, number][] = [["Model the data for ", 3], ["Build the screen for ", 5], ["Expose the API for ", 5], ["Test end to end: ", 8]];
-type Room = Required<Pick<WorkDoc, "scn" | "cal">> & WorkDoc & { msEdit: number | null; msText: string; depFor: string | null; depText: string; depFrom: string; depIter: string; pfEpic: string; pbPaths: any[]; pbW: number; pbH: number; strAll: boolean; lkOpen: string | null; lkAdd: string; rkText: string; reseed: boolean; artObjs: ArtObj[]; piHist: PiHist[]; epm: Record<string, Record<string, string>>; stg: Record<string, number>; artText: string; tObjText: Record<string, string>; tkOpen: Record<string, boolean>; calOpen: boolean; capOpen: boolean; busy: string; note: string; full: boolean; coll: string | null; collText: string; collEn: boolean; en: boolean; draft: number; view: string; sel: string | null; kind: TType; newText: string; parentSel: string; q: string; ghost: { x: number; y: number; id: string } | null; flash: string | null };
+type Room = Required<Pick<WorkDoc, "scn" | "cal">> & WorkDoc & { msEdit: number | null; msText: string; depFor: string | null; depText: string; depFrom: string; depIter: string; pfEpic: string; pbPaths: any[]; pbW: number; pbH: number; strAll: boolean; lkOpen: string | null; lkAdd: string; rkText: string; reseed: boolean; artObjs: ArtObj[]; piHist: PiHist[]; epm: Record<string, Record<string, string>>; stg: Record<string, number>; artText: string; tObjText: Record<string, string>; tkOpen: Record<string, boolean>; calOpen: boolean; capOpen: boolean; busy: string; note: string; full: boolean; coll: string | null; collText: string; collEn: boolean; en: boolean; draft: number; view: string; sel: string | null; kind: TType; newText: string; parentSel: string; q: string; ghost: { x: number; y: number; id: string } | null; flash: string | null; wire?: { x1: number; y1: number; x2: number; y2: number; ok: boolean; why: string } | null; hot?: string | null; ren?: string | null; renText?: string };
 
 function seedRoom(n: number, scn: string, _epics: string[], kn: { n: number }, own?: BacklogFeature[]): Ticket[] {
   const S = SCN[scn], t: Ticket[] = [];
@@ -571,20 +572,44 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   const iDates = (i: number) => dSpan(dAdd(cal.start, (i - 1) * cal.weeks * 7), iEnd(cal, i));
   const defCap = (i: number) => (i === cal.n ? 16 : (CAP0[i - 1] ?? 16));
   const setCal = (p: Partial<Cal>) => set((t) => { const c = { ...t.cal, ...p }; c.n = Math.max(3, Math.min(7, c.n)); return { cal: c, tickets: t.tickets.map((x) => (x.iter && x.iter > c.n ? { ...x, iter: null } : x)) }; });
+  // What is under the pointer on the ART planning board: a card, and the team row and column of the cell.
+  const targetAt = (x: number, y: number) => {
+    const els = typeof document === "undefined" ? [] : document.elementsFromPoint(x, y);
+    const card = els.map((n) => n.closest?.("[data-pb]")).find(Boolean) as Element | undefined, cell = els.map((n) => n.closest?.("[data-row]")).find(Boolean) as Element | undefined;
+    return { pb: card?.getAttribute("data-pb") ?? null, row: cell?.getAttribute("data-row") ?? null, col: cell?.getAttribute("data-drop") ?? null };
+  };
+  const provider = (row: string): { team: number; svc: "ux" | "arch" | undefined } => (/^\d+$/.test(row) ? { team: +row, svc: undefined } : { team: 0, svc: row as "ux" | "arch" });
+  const rowName = (row: string) => (/^\d+$/.test(row) ? (s.teams && +row ? `Team ${row}` : "The backlog") : row === "ux" ? "UX" : "Sys Arch");
   const drag = (e: React.PointerEvent, id: string) => {
     if (e.button) return;
     const x0 = e.clientX, y0 = e.clientY;
     let moved = false;
     // Keep the pointer even when the chip re-renders under it (live updates) or the finger leaves it.
     try { (e.currentTarget as Element).setPointerCapture?.(e.pointerId); } catch { /* not capturable */ }
-    const mv = (ev: PointerEvent) => { if (!moved && Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) < 5) return; moved = true; set(() => ({ ghost: { x: ev.clientX + 10, y: ev.clientY + 10, id } })); };
-    const cancel = () => { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel); set(() => ({ ghost: null })); };
+    let py = y0;
+    // Near the top or bottom of the window the page scrolls, so a far team row is in reach.
+    const tick = window.setInterval(() => { if (moved) { const d = py > window.innerHeight - 70 ? 22 : py < 90 ? -22 : 0; if (d) window.scrollBy(0, d); } }, 30);
+    const mv = (ev: PointerEvent) => { py = ev.clientY; if (!moved && Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) < 5) return; moved = true; set(() => ({ ghost: { x: ev.clientX + 10, y: ev.clientY + 10, id } })); };
+    const cancel = () => { window.clearInterval(tick); window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel); set(() => ({ ghost: null })); };
     const up = (ev: PointerEvent) => {
+      window.clearInterval(tick);
       window.removeEventListener("pointermove", mv);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", cancel);
       set(() => ({ ghost: null, sel: id }));
       if (!moved) return;
+      // On the ART planning board a dependency or risk card moves between teams too, and dropped on
+      // a feature it hangs on that feature instead.
+      const tk = by[id];
+      if (tk && (tk.type === "dep" || tk.type === "risk")) {
+        const at = targetAt(ev.clientX, ev.clientY);
+        if (at.pb?.startsWith("f:")) { if (at.pb.slice(2) !== tk.parent) { upd(id, { parent: at.pb.slice(2) }); flashIt(id); set(() => ({ note: `${tk.type === "dep" ? "Dependency" : "Risk"} now strung to ${by[at.pb!.slice(2)]?.title ?? "that feature"}.` })); } return; }
+        if (at.row && at.col && tk.type === "dep") {
+          const pv = provider(at.row), ff = featOfT(tk.parent);
+          if (ff && !pv.svc && pv.team === ff.team) { set(() => ({ note: `${rowName(at.row!)} owns ${ff.title}: a dependency comes from another team.` })); return; }
+          upd(id, { team: pv.team, svc: pv.svc, iter: at.col.startsWith("w:") ? +at.col.slice(2) : null }); flashIt(id); return;
+        }
+      }
       const z = document.elementsFromPoint(ev.clientX, ev.clientY).map((n) => n.closest && n.closest("[data-drop]")).find(Boolean) as Element | undefined;
       if (!z) return;
       const d = z.getAttribute("data-drop")!;
@@ -954,19 +979,21 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     const late = fd.filter((d) => d.type === "dep" && (!d.iter || (slot && d.iter > slot))).length, ep = epicOfF(f); fSlot[f.id] = slot; if (un || late || !slot) pbAtRisk++;
     const fp = st.reduce((a, x) => a + x.pts, 0), nLk = pioOf(f.id).length + st.reduce((a, x) => a + pioOf(x.id).length, 0);
     fCard[f.id] = { id: f.id, pb: `f:${f.id}`, key: f.id, pts: `${fp} pt`, hasLk: nLk > 0, lk: `🔗 ${nLk}`, lkT: [...new Set([...pioOf(f.id), ...st.flatMap((x) => pioOf(x.id))].map((p) => p.title))].join("\n"), nStr: fd.length, strT: `${fd.length} string${fd.length === 1 ? "" : "s"}`, t: `${f.en ? "⚙ " : ""}${f.title}`, epic: ep || "No epic", ec: ep ? epCol(ep) : "#8a8a99", when: slot ? `Done ${dFmt(iEnd(cal, slot))}` : "Next PI", meta: st.length ? `${pl.length}/${st.length} stories on wagons` : "No stories yet",
-      warn: un ? `⚠ ${un} stor${un > 1 ? "ies" : "y"} unplanned` : late ? `⚠ ${late} dependenc${late > 1 ? "ies land" : "y lands"} late` : "", hasWarn: !!(un || late), op: pfE && ep !== pfE ? 0.2 : 1, bd: un || late ? "#c8372d" : "#14123a", out: s.sel === f.id ? "3px solid #ff3d8f" : "none", anim: s.flash === f.id ? "glow .7s 3" : "none",
+      warn: un ? `⚠ ${un} stor${un > 1 ? "ies" : "y"} unplanned` : late ? `⚠ ${late} dependenc${late > 1 ? "ies land" : "y lands"} late` : "", hasWarn: !!(un || late), op: pfE && ep !== pfE ? 0.2 : 1, bd: un || late ? "#c8372d" : "#14123a", out: s.hot === `f:${f.id}` ? (s.wire?.ok ? "3px dashed #d0021b" : "3px dashed #8a8a99") : s.sel === f.id ? "3px solid #ff3d8f" : "none", anim: s.flash === f.id ? "glow .7s 3" : "none", conn: (e: React.PointerEvent) => connect(e, f),
       go: () => set(() => ({ sel: f.id })), open: (e: React.SyntheticEvent) => { e.stopPropagation(); set(() => ({ view: String(f.team), sel: f.id })); flashIt(f.id); }, addDep: (e: React.SyntheticEvent) => { e.stopPropagation(); set(() => ({ depFor: f.id, depText: "", depFrom: "", depIter: String(slot || 1) })); } };
   });
   const pbLinks: { from: string; to: string; color: string }[] = [];
   const depCard = (d: Ticket) => { const ff = featOfT(d.parent), isDep = d.type === "dep", ep = ff ? epicOfF(ff) : ""; if (ff && (s.strAll || s.sel === d.id || s.sel === ff.id)) pbLinks.push({ from: `d:${d.id}`, to: `f:${ff.id}`, color: isDep ? "#d0021b" : "#e0559a" });
-    return { id: d.id, pb: `d:${d.id}`, t: d.title, tag: isDep ? "DEPENDENCY" : "RISK", roam: d.roam || (isDep ? "" : "?"), hasRoam: !isDep, bg: isDep ? "#c8102e" : "#ff9fc6", fg: isDep ? "#fff" : "#14123a", to: ff ? `→ ${ff.title} · T${ff.team}` : "Not linked to a feature", op: pfE && ep !== pfE ? 0.2 : 1, out: s.sel === d.id ? "3px solid #ffe14d" : "none", down: (e: React.PointerEvent) => drag(e, d.id) }; };
+    return { id: d.id, pb: `d:${d.id}`, t: d.title, tag: isDep ? "DEPENDENCY" : "RISK", roam: d.roam || (isDep ? "" : "?"), hasRoam: !isDep, bg: isDep ? "#c8102e" : "#ff9fc6", fg: isDep ? "#fff" : "#14123a", to: ff ? `→ ${ff.title} · T${ff.team}` : "Not linked to a feature", op: pfE && ep !== pfE ? 0.2 : 1, out: s.sel === d.id ? "3px solid #ffe14d" : "none", down: (e: React.PointerEvent) => drag(e, d.id), anim: s.flash === d.id ? "glow .7s 3" : "none",
+    ren: s.ren === d.id, renText: s.renText ?? "", renPh: isDep ? "What it needs, e.g. Payment API ready" : "The risk", setRen: (e: React.ChangeEvent<HTMLInputElement>) => set(() => ({ renText: e.target.value })), renKd: (e: React.KeyboardEvent) => { if (e.key === "Enter") renDone(true); if (e.key === "Escape") renDone(false); }, renBlur: () => renDone(true), stop: (e: React.SyntheticEvent) => e.stopPropagation(), startRen: () => set(() => ({ ren: d.id, renText: d.title })) }; };
   const depIterOf = (d: Ticket): number | null => d.iter || (d.type === "risk" && featOfT(d.parent) ? fSlot[featOfT(d.parent)!.id] ?? null : null) || null;
   const rowHas = (rowKey: number | "ux" | "arch", t: Ticket) => (typeof rowKey === "number" ? t.team === rowKey && !t.svc : t.svc === rowKey);
   const mkCells = (rowKey: number | "ux" | "arch") => [...iters.map((i) => ({ key: `w:${i}`, ip: i === cal.n, feats: FEAT.filter((f) => rowHas(rowKey, f) && fSlot[f.id] === i).map((f) => fCard[f.id]), deps: DEPS.filter((d) => rowHas(rowKey, d) && depIterOf(d) === i).map(depCard) })),
     { key: "yard", ip: false, feats: FEAT.filter((f) => rowHas(rowKey, f) && !fSlot[f.id]).map((f) => fCard[f.id]), deps: DEPS.filter((d) => rowHas(rowKey, d) && !depIterOf(d)).map(depCard) }].map((c) => {
       // Each team's load against its capacity in that iteration, as on the PI planning board.
       const i = c.key.startsWith("w:") ? +c.key.slice(2) : 0, l = typeof rowKey === "number" && i ? loadOf(rowKey, i) : 0, cp = typeof rowKey === "number" && i ? capOf(rowKey, i) : 0;
-      return { ...c, bg: c.key === "yard" ? "#f4f1ea" : c.ip ? "#fff9dc" : "#fff", hasLoad: cp > 0, loadT: `${l}/${cp}`, loadW: `${Math.min(100, cp ? (l / cp) * 100 : 0)}%`, loadC: l > cp ? "#c8372d" : (lf < 1 ? l > Math.round(cp * lf) : l >= cp * 0.8) ? "#d98a1c" : "#2e8b57", loadFg: l > cp ? "#c8372d" : "#5b5b6e" };
+      const hot = s.hot === `${rowKey}|${c.key}`;
+      return { ...c, row: String(rowKey), hotOut: hot ? (s.wire?.ok ? "3px dashed #d0021b" : "3px dashed #8a8a99") : "none", bg: hot && s.wire?.ok ? "#ffe9ec" : c.key === "yard" ? "#f4f1ea" : c.ip ? "#fff9dc" : "#fff", hasLoad: cp > 0, loadT: `${l}/${cp}`, loadW: `${Math.min(100, cp ? (l / cp) * 100 : 0)}%`, loadC: l > cp ? "#c8372d" : (lf < 1 ? l > Math.round(cp * lf) : l >= cp * 0.8) ? "#d98a1c" : "#2e8b57", loadFg: l > cp ? "#c8372d" : "#5b5b6e" };
     });
   const pbRows: any[] = [];
   const strOf = (rowKey: number | "ux" | "arch") => DEPS.filter((d) => { const ff = featOfT(d.parent); return !!ff && (rowHas(rowKey, d) || rowHas(rowKey, ff)); }).length;
@@ -986,6 +1013,66 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   const pbTot = iters.map((i) => { const l = Array.from({ length: N }, (_, k) => loadOf(k + 1, i)).reduce((a, b) => a + b, 0), c = Array.from({ length: N }, (_, k) => capOf(k + 1, i)).reduce((a, b) => a + b, 0), nf = FEAT.filter((f) => fSlot[f.id] === i).length; return { t: `${nf} feature${nf === 1 ? "" : "s"} done`, l: `${l} / ${c} pts`, c: l > c ? "#c8372d" : "#14123a" }; });
   const df = s.depFor ? by[s.depFor] : undefined, depFromOpts = [{ id: "", t: "Pick a team…" }, ...Array.from({ length: N }, (_, k) => k + 1).filter((n) => !df || n !== df.team).map((n) => ({ id: String(n), t: `Team ${n}` })), ...SVC.map(([k, nm]) => ({ id: k, t: nm }))].map((o) => ({ ...o, sel: o.id === s.depFrom }));
   const addDep = () => { const title = s.depText.trim(), from = s.depFrom; if (!df || !title || !from) return; const t: Ticket = { id: key(), type: "dep", title, parent: df.id, team: /^\d+$/.test(from) ? +from : 0, ...(/^\d+$/.test(from) ? {} : { svc: from as "ux" | "arch" }), iter: +s.depIter || null, pts: 0 }; set((y) => ({ tickets: [...y.tickets, t], kn: y.kn + 1, depFor: null, depText: "" })); flashIt(t.id); };
+  // Drag to connect: pull a feature's red knob onto another team's feature, or onto any team's
+  // iteration, and the dependency is made right there; a string follows the pointer meanwhile.
+  const connect = (e: React.PointerEvent, f: Ticket) => {
+    if (e.button) return;
+    e.preventDefault(); e.stopPropagation();
+    const knob = e.currentTarget as Element, from = () => { const r = knob.getBoundingClientRect(); return { x1: r.left + r.width / 2, y1: r.top + r.height / 2 }; };
+    const { x1, y1 } = from();
+    try { knob.setPointerCapture?.(e.pointerId); } catch { /* not capturable */ }
+    let moved = false, px = x1, py = y1;
+    // Near the top or bottom of the window the page scrolls, so a far team row is in reach.
+    const tick = window.setInterval(() => {
+      if (!moved) return;
+      const d = py > window.innerHeight - 70 ? 22 : py < 90 ? -22 : 0;
+      if (d) { window.scrollBy(0, d); draw(); }
+    }, 30);
+    const plan = (x: number, y: number): { hot: string | null; ok: boolean; why: string; make?: () => void } => {
+      const at = targetAt(x, y);
+      if (at.pb?.startsWith("f:")) {
+        const g = by[at.pb.slice(2)];
+        if (!g || g.id === f.id) return { hot: null, ok: false, why: "" };
+        if (g.team === f.team) return { hot: at.pb, ok: false, why: `Same team: ${teamOf(f.team).name} plans this inside the team.` };
+        return { hot: at.pb, ok: true, why: `${f.title} needs ${g.title} · ${teamOf(g.team).name}`, make: () => mk(g.title, String(g.team), fSlot[g.id] ?? null) };
+      }
+      if (at.row && at.col) {
+        const pv = provider(at.row), it = at.col.startsWith("w:") ? +at.col.slice(2) : null;
+        if (!pv.svc && pv.team === f.team) return { hot: `${at.row}|${at.col}`, ok: false, why: `Same team: ${teamOf(f.team).name} plans this inside the team.` };
+        return { hot: `${at.row}|${at.col}`, ok: true, why: `${f.title} needs ${rowName(at.row)} · ${it ? iName(it) : "Next PI"}`, make: () => mk("", at.row!, it) };
+      }
+      return { hot: null, ok: false, why: "" };
+    };
+    const mk = (title: string, row: string, iter: number | null) => {
+      const pv = provider(row), id = key(), t: Ticket = { id, type: "dep", title: title || `Needs ${rowName(row)}`, parent: f.id, team: pv.team, ...(pv.svc ? { svc: pv.svc } : {}), iter, pts: 0 };
+      set((y) => ({ tickets: [...y.tickets, t], kn: y.kn + 1, sel: id, ren: id, renText: title, note: "" }));
+      flashIt(id);
+    };
+    const draw = () => { const p = plan(px, py); set(() => ({ wire: { ...from(), x2: px, y2: py, ok: p.ok, why: p.why }, hot: p.hot })); };
+    const mv = (ev: PointerEvent) => {
+      if (!moved && Math.abs(ev.clientX - x1) + Math.abs(ev.clientY - y1) < 6) return;
+      moved = true; px = ev.clientX; py = ev.clientY;
+      draw();
+    };
+    const end = (ev: PointerEvent | null) => {
+      window.clearInterval(tick);
+      window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel);
+      const p = ev && moved ? plan(ev.clientX, ev.clientY) : null;
+      set(() => ({ wire: null, hot: null }));
+      if (!moved && ev) set(() => ({ depFor: f.id, depText: "", depFrom: "", depIter: String(fSlot[f.id] || 1) }));
+      else if (p?.ok) p.make!();
+      else if (p?.why) set(() => ({ note: p.why }));
+    };
+    const up = (ev: PointerEvent) => end(ev), cancel = () => end(null);
+    window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", cancel);
+  };
+  const renDone = (keep: boolean) => { const id = s.ren, t = (s.renText ?? "").trim(); if (id && keep && t) upd(id, { title: t }); set(() => ({ ren: null, renText: "" })); };
+  const wire = s.wire && typeof document !== "undefined" ? createPortal(
+    <svg aria-hidden style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", pointerEvents: "none", zIndex: 60 }}>
+      <path d={`M${s.wire.x1},${s.wire.y1} C${s.wire.x1 + 60},${s.wire.y1} ${s.wire.x2 - 60},${s.wire.y2} ${s.wire.x2},${s.wire.y2}`} fill="none" stroke={s.wire.ok ? "#d0021b" : "#8a8a99"} strokeWidth={3} strokeDasharray={s.wire.ok ? "none" : "6 5"} />
+      <circle cx={s.wire.x1} cy={s.wire.y1} r={6} fill="#d0021b" /><circle cx={s.wire.x2} cy={s.wire.y2} r={7} fill={s.wire.ok ? "#d0021b" : "#8a8a99"} stroke="#fff" strokeWidth={2} />
+      {s.wire.why ? <foreignObject x={Math.min(s.wire.x2 + 14, (typeof window !== "undefined" ? window.innerWidth : 1200) - 300)} y={s.wire.y2 + 10} width={290} height={60}><div style={{ background: s.wire.ok ? "#14123a" : "#5b5b6e", color: "#fff", borderRadius: 10, padding: "5px 10px", font: "700 12px 'Instrument Sans',sans-serif", display: "inline-block" }}>{s.wire.ok ? "＋ " : ""}{s.wire.why}</div></foreignObject> : null}
+    </svg>, document.body) : null;
   // On a team board: add a dependency or a risk to the selected feature or story, without leaving the board.
   const teamAdd = (() => {
     if (!cur || !selT || virt || (selT.type !== "feature" && selT.type !== "story")) return null;
@@ -1040,14 +1127,14 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
             <button key={l} onClick={() => set(() => ({ strAll: k }))} style={{ border: 0, borderRadius: 99, padding: "4px 12px", font: "700 12.5px 'Instrument Sans',sans-serif", cursor: "pointer", background: s.strAll === k ? "#14123a" : "transparent", color: s.strAll === k ? "#fff" : "#14123a" }}>{l}</button>
           ))}
         </div>
-        <span style={{ fontSize: 12.5, color: "#5b5b6e" }}>{s.strAll ? "Every dependency and risk is strung to its feature." : s.sel && pbLinks.length ? `Showing the ${pbLinks.length} string${pbLinks.length === 1 ? "" : "s"} of the selected card.` : "Click a feature to see its strings."}</span>
+        <span style={{ fontSize: 12.5, color: "#5b5b6e" }}>{s.strAll ? "Every dependency and risk is strung to its feature." : s.sel && pbLinks.length ? `Showing the ${pbLinks.length} string${pbLinks.length === 1 ? "" : "s"} of the selected card.` : "Click a feature to see its strings. To add one, drag its red + onto another team’s feature or iteration."}</span>
         {artVotes.some((x) => x) ? <span title={`${artVotes.reduce((a, b) => a + b, 0)} votes across the ART`} style={{ marginLeft: "auto", display: "flex", gap: 6, alignItems: "center", background: artConf >= 3 ? "#c8f5c8" : "#ffd6cf", border: "2px solid #14123a", borderRadius: 99, padding: "3px 12px", font: "700 12.5px 'Instrument Sans',sans-serif" }}>✋ ART confidence <b style={{ font: "800 15px 'Familjen Grotesk',sans-serif" }}>{artConf.toFixed(1)}</b> / 5</span> : null}
       </div>
     ),
     pbHead, pbMs, pbRows, pbTot, pbPaths: s.pbPaths, pbW: s.pbW, pbH: s.pbH, pbCols: `170px repeat(${iters.length}, minmax(170px, 1fr)) minmax(160px, .9fr)`, pbMin: 170 + iters.length * 170 + 160, nextPI: `PI ${piNo + 1} >>>`,
     pbStats: ([[FEAT.length, "features on the board"], [FEAT.length - pbAtRisk, "on track"], [pbAtRisk, "at risk or unplanned"], [nDep, "dependencies"], [nOpenR, "open risks"], [miles.length, "milestones"]] as [number, string][]).map(([val, l], k) => ({ v: val, l, bg: k === 2 && val ? "#ffd6cf" : k === 4 && val ? "#ff9fc6" : "#fff" })),
     pbEpics: [{ t: "All epics", c: "#14123a", bg: !pfE ? "#14123a" : "#fff", fg: !pfE ? "#fff" : "#14123a", meta: `${FEAT.length} features`, go: () => set(() => ({ pfEpic: "" })) }, ...shared.map((e) => ({ t: e.title, c: epCol(e.title), bg: pfE === e.title ? epCol(e.title) : "#fff", fg: pfE === e.title ? ink(epCol(e.title)) : "#14123a", meta: `${e.teams.length} team${e.teams.length === 1 ? "" : "s"} · ${e.pts} pts${e.obj && e.obj !== "No objective linked" ? ` · ${e.obj}` : ""}`, go: () => set(() => ({ pfEpic: pfE === e.title ? "" : e.title })) }))],
-    depOn: !!df, depTitle: df ? `${df.id} · ${df.title} (Team ${df.team})` : "", depFromOpts, depFromVal: s.depFrom, setDepFrom: (e: React.ChangeEvent<HTMLSelectElement>) => set(() => ({ depFrom: e.target.value })), depIterOpts: [...iters.map((i) => ({ id: String(i), t: `${iName(i)} · ${iDates(i)}` })), { id: "", t: "Next PI" }].map((o) => ({ ...o, sel: o.id === s.depIter })), depIterVal: s.depIter, setDepIter: (e: React.ChangeEvent<HTMLSelectElement>) => set(() => ({ depIter: e.target.value })),
+    wire, depOn: !!df, depTitle: df ? `${df.id} · ${df.title} (Team ${df.team})` : "", depFromOpts, depFromVal: s.depFrom, setDepFrom: (e: React.ChangeEvent<HTMLSelectElement>) => set(() => ({ depFrom: e.target.value })), depIterOpts: [...iters.map((i) => ({ id: String(i), t: `${iName(i)} · ${iDates(i)}` })), { id: "", t: "Next PI" }].map((o) => ({ ...o, sel: o.id === s.depIter })), depIterVal: s.depIter, setDepIter: (e: React.ChangeEvent<HTMLSelectElement>) => set(() => ({ depIter: e.target.value })),
     teamAdd, depText: s.depText, setDepText: (e: React.ChangeEvent<HTMLInputElement>) => set(() => ({ depText: e.target.value })), depKd: (e: React.KeyboardEvent) => { if (e.key === "Enter") addDep(); }, addDep, cancelDep: () => set(() => ({ depFor: null })),
   };
   const hint: Record<string, string> = { "?": "Not enough information", "∞": "Too big, split it", 100: "Huge", 40: "Very large" };
