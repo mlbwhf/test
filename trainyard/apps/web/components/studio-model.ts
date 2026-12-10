@@ -421,19 +421,19 @@ export function studioModel(c: StudioCtx): Record<string, any> {
   }
 
   if (c.kind === "accel") {
-    type Ac = { a: string; m: string[] };
-    const ac = (i: number): Ac => ({ a: "", m: [], ...((S[`ac:${i}`] as Ac | undefined) ?? {}) });
-    const setAc = (i: number, p: Partial<Ac>) => op({ key: `ac:${i}`, op: "set", value: { ...ac(i), ...p } });
-    const usedBy = (a: string) => PROBS.map((_, i) => i).find((i) => ac(i).a === a);
-    const matched = PROBS.filter((_, i) => ac(i).a).length;
+    // Per problem: one flow metric, and any flow accelerators (they can repeat across problems).
+    type Fm = { m: string; a: string[] };
+    const fm = (i: number): Fm => ({ m: "", a: [], ...((S[`fm:${i}`] as Fm | undefined) ?? {}) });
+    const setFm = (i: number, p: Partial<Fm>) => op({ key: `fm:${i}`, op: "set", value: { ...fm(i), ...p } });
+    const matched = PROBS.filter((_, i) => fm(i).m || fm(i).a.length).length;
     v.acc = {
-      tally: matched + " of 6 matched · " + (8 - matched) + " accelerators left",
+      tally: matched + " of 6 matched",
       rows: PROBS.map((t, i) => {
-        const r = ac(i);
+        const r = fm(i);
         return {
-          n: i + 1, t, val: r.a, bg: r.a ? "#fff3d0" : "#fffaf0", pick: (e: React.ChangeEvent<HTMLSelectElement>) => setAc(i, { a: e.target.value }),
-          opts: ACCEL.map((a) => ({ v: a, l: a + (usedBy(a) !== undefined && usedBy(a) !== i ? " (used in #" + (usedBy(a)! + 1) + ")" : ""), dis: usedBy(a) !== undefined && usedBy(a) !== i })),
-          mets: MET.map((m) => ({ label: m.replace("Flow ", ""), on: r.m.includes(m), bg: r.m.includes(m) ? "#ffd37a" : "#fff", go: () => setAc(i, { m: r.m.includes(m) ? r.m.filter((x) => x !== m) : [...r.m, m] }) })),
+          n: i + 1, t, val: r.m, bg: r.m || r.a.length ? "#fff3d0" : "#fffaf0", pick: (e: React.ChangeEvent<HTMLSelectElement>) => setFm(i, { m: e.target.value }),
+          opts: MET.map((m) => ({ v: m, l: m, dis: false })),
+          mets: ACCEL.map((x) => ({ label: x, on: r.a.includes(x), bg: r.a.includes(x) ? "#ffd37a" : "#fff", go: () => setFm(i, { a: r.a.includes(x) ? r.a.filter((y) => y !== x) : [...r.a, x] }) })),
         };
       }),
     };

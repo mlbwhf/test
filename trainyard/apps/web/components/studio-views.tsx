@@ -350,14 +350,14 @@ export function AccView({ v }: { v: any }) {
     <>
 
 <div style={{ display: "flex", flexDirection: "column", gap: "12px" } as any}>
-<div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" } as any}><span style={{ font: "600 11px 'JetBrains Mono'", letterSpacing: ".08em", color: "#4d5a52" } as any}>EXAMPLE PROBLEMS SURFACED · EACH ACCELERATOR CAN BE USED ONCE · METRICS CAN REPEAT</span><span style={{ marginLeft: "auto", padding: "5px 12px", borderRadius: "99px", border: "2px solid #0d1815", background: "#cfe8d4", font: "700 12px 'Helvetica Neue',Helvetica,Arial" } as any}>{v.acc.tally}</span></div>
+<div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" } as any}><span style={{ font: "600 11px 'JetBrains Mono'", letterSpacing: ".08em", color: "#4d5a52" } as any}>EXAMPLE PROBLEMS SURFACED · ONE FLOW METRIC PER PROBLEM · ANY FLOW ACCELERATORS</span><span style={{ marginLeft: "auto", padding: "5px 12px", borderRadius: "99px", border: "2px solid #0d1815", background: "#cfe8d4", font: "700 12px 'Helvetica Neue',Helvetica,Arial" } as any}>{v.acc.tally}</span></div>
 {(v.acc.rows || []).map((r: any, r_n: number) => (<Fragment key={r_n}>
 <div style={{ border: "2px solid #0d1815", borderRadius: "8px", background: `${r.bg}`, padding: "14px 16px", display: "grid", gridTemplateColumns: "36px minmax(0,1.3fr) minmax(0,1fr)", gap: "8px 16px", boxShadow: "3px 3px 0 #0d1815" } as any}>
 <span style={{ width: "30px", height: "30px", borderRadius: "99px", background: "#ffb627", border: "2px solid #0d1815", font: "800 14px Syne", display: "flex", alignItems: "center", justifyContent: "center" } as any}>{r.n}</span>
 <span style={{ font: "500 14.5px/1.5 'Helvetica Neue',Helvetica,Arial" } as any}>{r.t}</span>
-<div style={{ display: "flex", flexDirection: "column", gap: "8px" } as any}><span style={{ font: "600 11px 'JetBrains Mono'", letterSpacing: ".08em", color: "#4d5a52" } as any}>FLOW ACCELERATOR</span>
-<select value={r.val} onChange={r.pick} aria-label={`Flow accelerator for problem ${r.n}`} style={{ cursor: "pointer", padding: "8px 10px", borderRadius: "8px", border: "2px solid #0d1815", background: "#fff", font: "700 14px 'Helvetica Neue',Helvetica,Arial" } as any}><option value="">Choose one…</option>{(r.opts || []).map((o: any, o_n: number) => (<Fragment key={o_n}><option value={o.v} disabled={o.dis}>{o.l}</option></Fragment>))}</select>
-<span style={{ font: "600 11px 'JetBrains Mono'", letterSpacing: ".08em", color: "#4d5a52" } as any}>FLOW METRICS (ANY)</span>
+<div style={{ display: "flex", flexDirection: "column", gap: "8px" } as any}><span style={{ font: "600 11px 'JetBrains Mono'", letterSpacing: ".08em", color: "#4d5a52" } as any}>FLOW METRIC</span>
+<select value={r.val} onChange={r.pick} aria-label={`Flow metric for problem ${r.n}`} style={{ cursor: "pointer", padding: "8px 10px", borderRadius: "8px", border: "2px solid #0d1815", background: "#fff", font: "700 14px 'Helvetica Neue',Helvetica,Arial" } as any}><option value="">Choose one…</option>{(r.opts || []).map((o: any, o_n: number) => (<Fragment key={o_n}><option value={o.v} disabled={o.dis}>{o.l}</option></Fragment>))}</select>
+<span style={{ font: "600 11px 'JetBrains Mono'", letterSpacing: ".08em", color: "#4d5a52" } as any}>FLOW ACCELERATORS (ANY)</span>
 <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" } as any}>{(r.mets || []).map((m: any, m_n: number) => (<Fragment key={m_n}><button onClick={m.go} aria-pressed={m.on} style={{ cursor: "pointer", padding: "5px 10px", borderRadius: "99px", border: "2px solid #0d1815", background: `${m.bg}`, font: "700 12px 'Helvetica Neue',Helvetica,Arial" } as any}>{m.label}</button></Fragment>))}</div></div>
 </div></Fragment>))}
 </div>
