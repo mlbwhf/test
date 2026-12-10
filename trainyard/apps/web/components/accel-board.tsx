@@ -7,6 +7,7 @@ import type React from "react";
 export function AccelBoardView({ v }: { v: any }) {
   const a = v.acc, mono = "600 11px 'JetBrains Mono'", sans = "'Helvetica Neue',Helvetica,Arial";
   const [over, setOver] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
   const drag = (tok: string) => (e: React.DragEvent) => { e.dataTransfer.setData("text/plain", tok); e.dataTransfer.effectAllowed = "copy"; };
   const pill = (on: boolean, bg: string): React.CSSProperties => ({ cursor: "grab", display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 11px", borderRadius: 99, border: "2px solid #0d1815", background: bg, font: `700 13px ${sans}`, boxShadow: on ? "0 0 0 3px #0d1815, 3px 3px 0 #0d1815" : "2px 2px 0 #0d1815", transform: on ? "translateY(-2px)" : "none" });
   const cnt = (n: number) => (n ? <span style={{ font: "700 10px 'JetBrains Mono'", background: "#0d1815", color: "#fff", borderRadius: 99, padding: "1px 6px" }}>×{n}</span> : null);
@@ -40,8 +41,16 @@ export function AccelBoardView({ v }: { v: any }) {
                 {a.metOpts.map((m: string) => (<option key={m} value={m}>{m}</option>))}
               </select>
               {r.toks.map((t: any) => (<button key={t.n} onClick={(e) => (e.stopPropagation(), t.drop())} title={`${t.full} · click to remove`} style={{ cursor: "pointer", display: "inline-flex", gap: 5, alignItems: "center", padding: "3px 9px 3px 3px", borderRadius: 99, border: "1.5px solid #0d1815", background: "#fffaf0", font: `700 12px ${sans}` }}><span style={{ width: 18, height: 18, borderRadius: 99, background: "#0d1815", color: "#ffb627", display: "inline-flex", alignItems: "center", justifyContent: "center", font: "800 10px Syne" }}>{t.n}</span>{t.label}</button>))}
-              {!r.toks.length ? <span style={{ font: mono, color: "#8a948e", border: "1.5px dashed #8a948e", borderRadius: 99, padding: "4px 8px" }}>accelerators</span> : null}
+              <button onClick={(e) => (e.stopPropagation(), setOpen(open === r.n ? null : r.n))} aria-expanded={open === r.n} style={{ cursor: "pointer", padding: "4px 10px", borderRadius: 99, border: "1.5px dashed #0d1815", background: open === r.n ? "#0d1815" : "transparent", color: open === r.n ? "#fff" : "#0d1815", font: `700 12px ${sans}` }}>{open === r.n ? "Done" : "+ Accelerator"}</button>
             </div>
+            {open === r.n ? (
+              <div onClick={(e) => e.stopPropagation()} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(150px,1fr))", gap: 6, background: "#fffaf0", border: "2px solid #0d1815", borderRadius: 10, padding: 8 }}>
+                {a.accs.map((x: any) => { const on = r.toks.some((t: any) => t.n === x.n); return (
+                  <button key={x.tok} onClick={() => r.take(x.tok)} aria-pressed={on} title={x.full} style={{ cursor: "pointer", display: "flex", gap: 6, alignItems: "center", padding: "5px 8px", borderRadius: 8, border: "1.5px solid #0d1815", background: on ? "#ffd37a" : "#fff", font: `700 12px ${sans}`, textAlign: "left" }}>
+                    <span style={{ flex: "0 0 18px", height: 18, borderRadius: 99, background: "#0d1815", color: "#ffb627", display: "inline-flex", alignItems: "center", justifyContent: "center", font: "800 10px Syne" }}>{on ? "✓" : x.n}</span>{x.full}
+                  </button>); })}
+              </div>
+            ) : null}
           </div>
         ))}
       </div>

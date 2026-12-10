@@ -437,7 +437,7 @@ export function studioModel(c: StudioCtx): Record<string, any> {
     const matched = PROBS.filter((_, i) => fm(i).m && fm(i).a.length).length;
     v.acc = {
       tally: matched + " of 6 done",
-      hint: arm ? `Now click every problem “${arm.slice(2)}” helps · it stays in the tray · click it again to put it down` : "Choose a flow metric on each problem · pick up an accelerator, then click the problems it helps (or drag it there)",
+      hint: arm ? `Now click every problem “${arm.slice(2)}” helps · it stays in the tray · click it again to put it down` : "Choose a flow metric on each problem · add accelerators with + Accelerator on the card, or pick one up here and click (or drag to) every problem it helps",
       metOpts: MET,
       mets: MET.map((m, i) => ({ tok: "m:" + m, label: m.replace("Flow ", ""), full: m, c: MC[i], on: arm === "m:" + m, uses: PROBS.filter((_, j) => fm(j).m === m).length, go: () => setUi({ accArm: arm === "m:" + m ? undefined : "m:" + m }) })),
       accs: ACCEL.map((x, i) => ({ tok: "a:" + x, n: i + 1, label: SHORT[i], full: x, on: arm === "a:" + x, uses: PROBS.filter((_, j) => fm(j).a.includes(x)).length, go: () => setUi({ accArm: arm === "a:" + x ? undefined : "a:" + x }) })),
