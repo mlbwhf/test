@@ -421,19 +421,34 @@ export function studioModel(c: StudioCtx): Record<string, any> {
   }
 
   if (c.kind === "accel") {
-    // Per problem: one flow metric, and any flow accelerators (they can repeat across problems).
+    // A tray of tokens above the problems: pick up a flow metric or an accelerator (click or drag) and
+    // drop it on a problem card. Each problem takes one flow metric and any accelerators.
     type Fm = { m: string; a: string[] };
     const fm = (i: number): Fm => ({ m: "", a: [], ...((S[`fm:${i}`] as Fm | undefined) ?? {}) });
     const setFm = (i: number, p: Partial<Fm>) => op({ key: `fm:${i}`, op: "set", value: { ...fm(i), ...p } });
-    const matched = PROBS.filter((_, i) => fm(i).m || fm(i).a.length).length;
+    const MC = ["#ffd37a", "#9fd8c7", "#f6b9ae", "#b9d3f0", "#d9cdf0", "#c9e3a1"];
+    const SHORT = ["Limit WIP", "Bottlenecks", "Fewer handoffs", "Faster feedback", "Smaller batches", "Shorter queues", "In the zone", "Legacy policies"];
+    const arm = ui.accArm as string | undefined;
+    const put = (i: number, tok: string) => {
+      const [k, val] = [tok.slice(0, 2), tok.slice(2)], r = fm(i);
+      if (k === "m:") setFm(i, { m: r.m === val ? "" : val });
+      else if (k === "a:") setFm(i, { a: r.a.includes(val) ? r.a.filter((y) => y !== val) : [...r.a, val] });
+    };
+    const matched = PROBS.filter((_, i) => fm(i).m && fm(i).a.length).length;
     v.acc = {
-      tally: matched + " of 6 matched",
+      tally: matched + " of 6 done",
+      hint: arm ? `Now click the problems that “${arm.slice(2)}” fits · click it again to put it down` : "Pick up a metric or an accelerator, then click a problem (or drag it there)",
+      mets: MET.map((m, i) => ({ tok: "m:" + m, label: m.replace("Flow ", ""), full: m, c: MC[i], on: arm === "m:" + m, uses: PROBS.filter((_, j) => fm(j).m === m).length, go: () => setUi({ accArm: arm === "m:" + m ? undefined : "m:" + m }) })),
+      accs: ACCEL.map((x, i) => ({ tok: "a:" + x, n: i + 1, label: SHORT[i], full: x, on: arm === "a:" + x, uses: PROBS.filter((_, j) => fm(j).a.includes(x)).length, go: () => setUi({ accArm: arm === "a:" + x ? undefined : "a:" + x }) })),
+      armed: !!arm,
       rows: PROBS.map((t, i) => {
-        const r = fm(i);
+        const r = fm(i), mi = MET.indexOf(r.m);
         return {
-          n: i + 1, t, val: r.m, bg: r.m || r.a.length ? "#fff3d0" : "#fffaf0", pick: (e: React.ChangeEvent<HTMLSelectElement>) => setFm(i, { m: e.target.value }),
-          opts: MET.map((m) => ({ v: m, l: m, dis: false })),
-          mets: ACCEL.map((x) => ({ label: x, on: r.a.includes(x), bg: r.a.includes(x) ? "#ffd37a" : "#fff", go: () => setFm(i, { a: r.a.includes(x) ? r.a.filter((y) => y !== x) : [...r.a, x] }) })),
+          n: i + 1, t, done: !!(r.m && r.a.length),
+          met: r.m ? { label: r.m.replace("Flow ", ""), c: MC[mi], drop: () => setFm(i, { m: "" }) } : null,
+          toks: r.a.map((x) => ({ n: ACCEL.indexOf(x) + 1, label: SHORT[ACCEL.indexOf(x)], full: x, drop: () => setFm(i, { a: r.a.filter((y) => y !== x) }) })),
+          hit: () => arm && put(i, arm),
+          take: (tok: string) => put(i, tok),
         };
       }),
     };

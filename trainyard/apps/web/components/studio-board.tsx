@@ -4,6 +4,7 @@
 // planning-views.tsx) driven by the ported logic (studio-model*.ts). Loaded on demand by
 // exercise-boards.tsx, so a page shows its first exercise before this bundle arrives.
 
+import { AccelBoardView } from "./accel-board";
 import dynamic from "next/dynamic";
 import type React from "react";
 import { useCallback, useEffect, useState } from "react";
@@ -35,7 +36,7 @@ const LpmView = dynamic(() => import("@/components/studio-views-lpm").then((m) =
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const VIEWS: Record<string, React.ComponentType<{ v: any }>> = {
   talk: Views.TalkView, quad: Views.QuadView, check: Views.CheckView, connect: Views.ConnectView, trust: Views.TrustView, bound: Views.BoundView, next: Views.NextView, vsm: Views.VsmView, ba: Views.BaView, rca: Views.RcaView,
-  metrics: Views.MetView, ctx: Views.CtxView, accel: Views.AccView, wheel: Views.WheelView, evt: Views.EvtView, kanban: Views.KanView, pitch: Views.PitchView, disc: Views.DiscView, bv: Views.BvView, roam: Views.RoamView, art: Views.ArtView,
+  metrics: Views.MetView, ctx: Views.CtxView, accel: AccelBoardView, wheel: Views.WheelView, evt: Views.EvtView, kanban: Views.KanView, pitch: Views.PitchView, disc: Views.DiscView, bv: Views.BvView, roam: Views.RoamView, art: Views.ArtView,
   // Leading SAFe (studio-views-lsa.tsx); an overview board picks its view from the exercise's setup.
   vote: Lsa.VoteView, vsid: Lsa.VsidView, delay: Lsa.DelayView, prin: Lsa.PrinView, sbd: Lsa.SbdView, dec: Lsa.DecView, emp: EmpathyCanvas, feat: Lsa.FeatView, wsjf: Lsa.WsjfView, rse: Lsa.RseView, cap: Lsa.CapView, attr: Lsa.AttrView,
   ov: ({ v }) => (v.view === "bp" ? <Lsa.OvBView v={v} /> : v.view === "pri" ? <Lsa.OvPView v={v} /> : <Lsa.OvDView v={v} />),
