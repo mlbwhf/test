@@ -22,14 +22,17 @@ export function AccelBoardView({ v }: { v: any }) {
           {a.accs.map((x: any) => (<button key={x.tok} draggable onDragStart={drag(x.tok)} onClick={x.go} aria-pressed={x.on} title={x.full} style={pill(x.on, "#fff")}><span style={{ width: 20, height: 20, borderRadius: 99, background: "#0d1815", color: "#ffb627", display: "inline-flex", alignItems: "center", justifyContent: "center", font: "800 11px Syne" }}>{x.n}</span>{x.label}{cnt(x.uses)}</button>))}
         </div>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,320px),1fr))", gap: 12 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,440px),1fr))", gap: 14 }}>
         {a.rows.map((r: any) => (
           <div key={r.n} data-prob={r.n} role={a.armed ? "button" : undefined} tabIndex={a.armed ? 0 : -1} onClick={r.hit} onKeyDown={(e) => (e.key === "Enter" ? r.hit() : undefined)}
             onDragOver={(e) => (e.preventDefault(), setOver(r.n))} onDragLeave={() => setOver(null)} onDrop={(e) => { e.preventDefault(); setOver(null); r.take(e.dataTransfer.getData("text/plain")); }}
-            style={{ cursor: a.armed ? "copy" : "default", border: `2px ${over === r.n || a.armed ? "dashed" : "solid"} #0d1815`, borderRadius: 12, background: r.done ? "#fff3d0" : over === r.n ? "#eef6f7" : "#fff", boxShadow: "3px 3px 0 #0d1815", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10, outline: over === r.n ? "3px solid #ffb627" : "none" }}>
-            <div style={{ display: "flex", gap: 10 }}>
-              <span style={{ flex: "0 0 28px", height: 28, borderRadius: 99, background: r.done ? "#1c9c7c" : "#ffb627", color: r.done ? "#fff" : "#0d1815", border: "2px solid #0d1815", font: "800 13px Syne", display: "flex", alignItems: "center", justifyContent: "center" }}>{r.done ? "✓" : r.n}</span>
-              <span style={{ font: `500 14px/1.45 ${sans}` }}>{r.t}</span>
+            style={{ cursor: a.armed ? "copy" : "default", border: `2px ${over === r.n || a.armed ? "dashed" : "solid"} #0d1815`, borderRadius: 12, background: r.done ? "#fff3d0" : over === r.n ? "#eef6f7" : "#fff", boxShadow: "4px 4px 0 #0d1815", padding: "18px 20px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 14, outline: over === r.n ? "3px solid #ffb627" : "none" }}>
+            <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
+              <span style={{ flex: "0 0 40px", height: 40, borderRadius: 99, background: r.done ? "#1c9c7c" : "#ffb627", color: r.done ? "#fff" : "#0d1815", border: "2px solid #0d1815", font: "800 18px Syne", display: "flex", alignItems: "center", justifyContent: "center" }}>{r.done ? "✓" : r.n}</span>
+              <div style={{ display: "grid", gap: 4, minWidth: 0 }}>
+                <span style={{ font: mono, letterSpacing: ".1em", color: "#b3342a" }}>PROBLEM {r.n}</span>
+                <span style={{ font: `600 17px/1.45 ${sans}`, color: "#0d1815" }}>{r.t}</span>
+              </div>
             </div>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", minHeight: 30, borderTop: "1.5px dashed #0d181833", paddingTop: 8 }}>
               <select value={r.metV} onClick={(e) => e.stopPropagation()} onChange={(e) => r.setMet(e.target.value)} aria-label={`Flow metric for problem ${r.n}`} style={{ cursor: "pointer", padding: "4px 8px", borderRadius: 6, border: "2px solid #0d1815", background: r.met ? r.met.c : "#fff", font: `700 12px ${sans}` }}>
