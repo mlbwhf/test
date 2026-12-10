@@ -18,11 +18,7 @@ export function AccelBoardView({ v }: { v: any }) {
           <span style={{ padding: "5px 12px", borderRadius: 99, border: "2px solid #0d1815", background: "#cfe8d4", font: `700 12px ${sans}` }}>{a.tally}</span>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-          <b style={{ font: mono, letterSpacing: ".08em", width: 150 }}>FLOW METRIC · ONE</b>
-          {a.mets.map((m: any) => (<button key={m.tok} draggable onDragStart={drag(m.tok)} onClick={m.go} aria-pressed={m.on} title={m.full} style={pill(m.on, m.c)}>{m.label}{cnt(m.uses)}</button>))}
-        </div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-          <b style={{ font: mono, letterSpacing: ".08em", width: 150 }}>ACCELERATORS · ANY</b>
+          <b style={{ font: mono, letterSpacing: ".08em", width: 150 }}>FLOW ACCELERATORS</b>
           {a.accs.map((x: any) => (<button key={x.tok} draggable onDragStart={drag(x.tok)} onClick={x.go} aria-pressed={x.on} title={x.full} style={pill(x.on, "#fff")}><span style={{ width: 20, height: 20, borderRadius: 99, background: "#0d1815", color: "#ffb627", display: "inline-flex", alignItems: "center", justifyContent: "center", font: "800 11px Syne" }}>{x.n}</span>{x.label}{cnt(x.uses)}</button>))}
         </div>
       </div>
@@ -36,7 +32,10 @@ export function AccelBoardView({ v }: { v: any }) {
               <span style={{ font: `500 14px/1.45 ${sans}` }}>{r.t}</span>
             </div>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", minHeight: 30, borderTop: "1.5px dashed #0d181833", paddingTop: 8 }}>
-              {r.met ? (<button onClick={(e) => (e.stopPropagation(), r.met.drop())} title="Remove" style={{ cursor: "pointer", padding: "4px 10px", borderRadius: 6, border: "2px solid #0d1815", background: r.met.c, font: `800 12px ${sans}` }}>📏 {r.met.label} ✕</button>) : <span style={{ font: mono, color: "#8a948e", border: "1.5px dashed #8a948e", borderRadius: 6, padding: "4px 8px" }}>metric</span>}
+              <select value={r.metV} onClick={(e) => e.stopPropagation()} onChange={(e) => r.setMet(e.target.value)} aria-label={`Flow metric for problem ${r.n}`} style={{ cursor: "pointer", padding: "4px 8px", borderRadius: 6, border: "2px solid #0d1815", background: r.met ? r.met.c : "#fff", font: `700 12px ${sans}` }}>
+                <option value="">Flow metric…</option>
+                {a.metOpts.map((m: string) => (<option key={m} value={m}>{m}</option>))}
+              </select>
               {r.toks.map((t: any) => (<button key={t.n} onClick={(e) => (e.stopPropagation(), t.drop())} title={`${t.full} · click to remove`} style={{ cursor: "pointer", display: "inline-flex", gap: 5, alignItems: "center", padding: "3px 9px 3px 3px", borderRadius: 99, border: "1.5px solid #0d1815", background: "#fffaf0", font: `700 12px ${sans}` }}><span style={{ width: 18, height: 18, borderRadius: 99, background: "#0d1815", color: "#ffb627", display: "inline-flex", alignItems: "center", justifyContent: "center", font: "800 10px Syne" }}>{t.n}</span>{t.label}</button>))}
               {!r.toks.length ? <span style={{ font: mono, color: "#8a948e", border: "1.5px dashed #8a948e", borderRadius: 99, padding: "4px 8px" }}>accelerators</span> : null}
             </div>

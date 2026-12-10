@@ -421,8 +421,8 @@ export function studioModel(c: StudioCtx): Record<string, any> {
   }
 
   if (c.kind === "accel") {
-    // A tray of tokens above the problems: pick up a flow metric or an accelerator (click or drag) and
-    // drop it on a problem card. Each problem takes one flow metric and any accelerators.
+    // Each problem card picks one flow metric from a drop-down; the accelerators sit in a tray above:
+    // pick one up (click or drag) and drop it on any problems it helps. A token stays in the tray when used.
     type Fm = { m: string; a: string[] };
     const fm = (i: number): Fm => ({ m: "", a: [], ...((S[`fm:${i}`] as Fm | undefined) ?? {}) });
     const setFm = (i: number, p: Partial<Fm>) => op({ key: `fm:${i}`, op: "set", value: { ...fm(i), ...p } });
@@ -437,7 +437,8 @@ export function studioModel(c: StudioCtx): Record<string, any> {
     const matched = PROBS.filter((_, i) => fm(i).m && fm(i).a.length).length;
     v.acc = {
       tally: matched + " of 6 done",
-      hint: arm ? `Now click the problems that “${arm.slice(2)}” fits · click it again to put it down` : "Pick up a metric or an accelerator, then click a problem (or drag it there)",
+      hint: arm ? `Now click every problem “${arm.slice(2)}” helps · it stays in the tray · click it again to put it down` : "Choose a flow metric on each problem · pick up an accelerator, then click the problems it helps (or drag it there)",
+      metOpts: MET,
       mets: MET.map((m, i) => ({ tok: "m:" + m, label: m.replace("Flow ", ""), full: m, c: MC[i], on: arm === "m:" + m, uses: PROBS.filter((_, j) => fm(j).m === m).length, go: () => setUi({ accArm: arm === "m:" + m ? undefined : "m:" + m }) })),
       accs: ACCEL.map((x, i) => ({ tok: "a:" + x, n: i + 1, label: SHORT[i], full: x, on: arm === "a:" + x, uses: PROBS.filter((_, j) => fm(j).a.includes(x)).length, go: () => setUi({ accArm: arm === "a:" + x ? undefined : "a:" + x }) })),
       armed: !!arm,
@@ -445,7 +446,7 @@ export function studioModel(c: StudioCtx): Record<string, any> {
         const r = fm(i), mi = MET.indexOf(r.m);
         return {
           n: i + 1, t, done: !!(r.m && r.a.length),
-          met: r.m ? { label: r.m.replace("Flow ", ""), c: MC[mi], drop: () => setFm(i, { m: "" }) } : null,
+          met: r.m ? { label: r.m.replace("Flow ", ""), c: MC[mi], drop: () => setFm(i, { m: "" }) } : null, metV: r.m, setMet: (m: string) => setFm(i, { m }),
           toks: r.a.map((x) => ({ n: ACCEL.indexOf(x) + 1, label: SHORT[ACCEL.indexOf(x)], full: x, drop: () => setFm(i, { a: r.a.filter((y) => y !== x) }) })),
           hit: () => arm && put(i, arm),
           take: (tok: string) => put(i, tok),
