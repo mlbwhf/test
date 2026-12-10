@@ -3158,6 +3158,7 @@ function WbItems({ items, path, st, op, readOnly, from = 0 }: { items: WbItem[];
         </label>
       ) : it.t === "copy" ? <WbCopy key={i} text={it.text ?? ""} {...(it.title ? { title: it.title } : {})} />
         : it.t === "link" ? <p key={i} className="wb-link"><i aria-hidden>↗</i>{it.text}</p>
+        : it.t === "text" && /^Reveal: /.test(it.title ?? "") ? <details key={i} className="wb-info wb-reveal"><summary><span className="ex-mono">Reveal the answer</span> <small>{it.title!.slice(8)}</small></summary>{it.text ? <WbText text={it.text} /> : null}</details>
         : it.t === "text" ? <div key={i} className="wb-info">{it.title ? <span className="ex-mono">{it.title}</span> : null}{it.text ? <WbText text={it.text} /> : null}</div>
         : (
           <section key={i} className="wb-sub">
@@ -3200,7 +3201,7 @@ export function WorkbookBoard({ config, st, op, readOnly }: BoardProps) {
       {intro ? <WbText text={intro} className="wb-intro" /> : null}
       {thread && !thread.kind ? (
         <details className="th-refine" open={thread.stops.findIndex((x) => x.label === thread.label) > thread.stops.findIndex((x) => x.kind === "workflow") + 1}>
-          <summary>Your workflow from Lesson 4: refine it as you go</summary>
+          <summary>Your workflow from Lesson {thread.stops.find((x) => x.kind === "workflow")?.lesson ?? ""}: refine it as you go</summary>
           <WorkflowStudio k="wf:steps" st={st} op={op} readOnly={readOnly} stage={4} />
         </details>
       ) : null}

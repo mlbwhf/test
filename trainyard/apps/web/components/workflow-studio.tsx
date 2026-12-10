@@ -145,7 +145,7 @@ export function AgentFlow({ stage }: { stage: number }) {
   );
 }
 
-// ---- The workflow thread: one piece of work carried from Lesson 3 to Lesson 6 -----------------
+// ---- The workflow thread: one piece of work carried from Lesson 3 to Lesson 11 -----------------
 export type ThreadStop = { label: string; lesson: number; title: string; kind?: "scenario" | "workflow"; key?: string };
 export type Thread = { id: string; label: string; kind?: "scenario" | "workflow"; stops: ThreadStop[] };
 const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -227,7 +227,7 @@ export function SimulationBoard({ items, intro, st, op, readOnly }: { items: Ite
   const copy = () => navigator.clipboard.writeText(prompt).then(() => (setCopied(true), window.setTimeout(() => setCopied(false), 1800))).catch(() => undefined);
   return (
     <div className="wb-main sim">
-      <div className={`wb-progress${done === total && chosen.length === 3 ? " done" : ""}`} role="img" aria-label={`${done} of ${total} done`}><i style={{ width: `${(done / total) * 100}%` }} /><span>{done === total && chosen.length === 3 ? "Scenario set · on to Lesson 4 ✓" : `${done} of ${total} done`}</span></div>
+      <div className={`wb-progress${done === total && chosen.length === 3 ? " done" : ""}`} role="img" aria-label={`${done} of ${total} done`}><i style={{ width: `${(done / total) * 100}%` }} /><span>{done === total && chosen.length === 3 ? "Scenario set · on to Lesson 9 ✓" : `${done} of ${total} done`}</span></div>
       {intro ? <div className="wb-text wb-intro"><p>{intro}</p></div> : null}
       <section className="po-panel wb-step">
         <header><i>1</i><b>{pick?.title ?? "Step 1"}</b></header>
@@ -267,14 +267,14 @@ export function SimulationBoard({ items, intro, st, op, readOnly }: { items: Ite
             </div>
             <div className="sim-sugg">
               <div>
-                <b>Starter workflow for Lesson 4</b>
+                <b>Starter workflow for Lesson 9</b>
                 <ol className="sim-chain">{tpl.workflow.map((w, i) => (<li key={i} className={`${w.pain ? "pain" : ""}${w.ai ? " ai" : ""}`}>{w.pain ? "🔥 " : ""}{w.ai ? "✨ " : ""}{w.t}</li>))}</ol>
-                <small>Minutes are illustrative: replace them with your own in Lesson 4.</small>
+                <small>Minutes are illustrative: replace them with your own in Lesson 9.</small>
               </div>
               {!readOnly ? (wf.length && !sure ? <button className="po-btn plain" onClick={() => setSure(true)}>Replace my workflow…</button>
                 : sure ? <span className="sim-sure">Replace your {wf.length} steps? <button className="po-btn" onClick={() => loadWorkflow(tpl)}>Yes, replace</button><button className="po-btn plain" onClick={() => setSure(false)}>Keep mine</button></span>
-                : <button className="po-btn" onClick={() => loadWorkflow(tpl)}>Start Lesson 4 with it</button>) : null}
-              {wf.length && !sure ? <small className="sim-in">✓ Your Lesson 4 map has {wf.length} steps</small> : null}
+                : <button className="po-btn" onClick={() => loadWorkflow(tpl)}>Start Lesson 9 with it</button>) : null}
+              {wf.length && !sure ? <small className="sim-in">✓ Your Lesson 9 map has {wf.length} steps</small> : null}
             </div>
           </div>
         ) : null}

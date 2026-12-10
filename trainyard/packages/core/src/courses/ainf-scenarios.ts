@@ -1,7 +1,7 @@
 // Ready-made starting points for the AI-Native Foundations Success Factor Simulation (Lesson 3).
 // One per scenario on the slide, keyed by the scenario exactly as the course words it. Each has a
 // short brief, published research to ground the discussion (with its source), three suggested
-// Success Factors, and a starter workflow the group can carry into Lesson 4.
+// Success Factors, and a starter workflow the group can carry into Lesson 9.
 // Everything here is a starting point: the class edits its own copy. To update a template, edit
 // it here; the facts carry their source and year so they can be checked and refreshed.
 // The starter workflows' minutes are illustrative, for the group to replace with its own.
@@ -25,7 +25,7 @@ export interface ScenarioTemplate {
   /** Three of the 7 Success Factors, by their course names. */
   factors: string[];
   why: string;
-  /** Starter workflow for Lesson 4: steps, minutes (illustrative), pain points and where AI could help. */
+  /** Starter workflow for Lesson 9: steps, minutes (illustrative), pain points and where AI could help. */
   workflow: { t: string; min: number; pain?: boolean; ai?: boolean; how?: string }[];
 }
 
