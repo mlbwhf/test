@@ -3288,6 +3288,12 @@
  },
  ", only on the public pages and only if you accept the cookie banner: counting visits and how visitors find us.": {
   "fr": "",
+  "status": "stale",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:76"
+ },
+ ", only on the public pages; analytics cookies only if you accept the cookie banner: counting visits and how visitors find us.": {
+  "fr": "",
   "status": "new",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:76"
@@ -6359,7 +6365,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:14"
+  "where": "apps/web/app/layout.tsx:16"
  },
  "• 40% of diabetic-flagged households complete a guided diet-swap journey.": {
   "fr": "",
@@ -10636,7 +10642,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/cookie-consent.tsx:103"
+  "where": "apps/web/components/cookie-consent.tsx:98"
  },
  "ACCEPTANCE": {
   "fr": "ACCEPTATION",
@@ -13544,7 +13550,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/layout.tsx:20"
  },
  "AI-Native SAFe": {
   "fr": "",
@@ -18340,7 +18346,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/layout.tsx:20"
  },
  "Azure DevOps integration: Kanban and PI planning boards on live work items": {
   "fr": "",
@@ -25540,13 +25546,13 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:50 apps/web/components/cookie-consent.tsx:69"
+  "where": "apps/web/app/privacy/page.tsx:50 apps/web/components/cookie-consent.tsx:66"
  },
  "Cookies on trainyard.app": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/cookie-consent.tsx:96"
+  "where": "apps/web/components/cookie-consent.tsx:91"
  },
  "Coordinates many teams and suppliers to build, integrate and deliver large, complex solutions.": {
   "fr": "Coordonne de nombreuses équipes et fournisseurs pour construire, intégrer et livrer des solutions vastes et complexes.",
@@ -27969,7 +27975,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/users/page.tsx:210 apps/web/components/cookie-consent.tsx:102"
+  "where": "apps/web/app/(app)/users/page.tsx:210 apps/web/components/cookie-consent.tsx:97"
  },
  "Declined (and why)": {
   "fr": "",
@@ -36976,6 +36982,12 @@
   "phase": "3",
   "where": "apps/web/app/pricing/page.tsx:52 apps/web/components/readiness-board.tsx:102"
  },
+ "FREE": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/lib/pricing.ts:26"
+ },
  "free 30-day trial": {
   "fr": "",
   "status": "new",
@@ -44415,7 +44427,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/board/page.tsx:66 apps/web/app/(app)/value-streams/page.tsx:460 apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/(app)/board/page.tsx:66 apps/web/app/(app)/value-streams/page.tsx:460 apps/web/app/layout.tsx:20"
  },
  "Jira / Azure DevOps": {
   "fr": "",
@@ -44469,7 +44481,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/layout.tsx:20"
  },
  "Jira app (Atlassian Forge) with two-way sync": {
   "fr": "Application Jira (Atlassian Forge) avec synchronisation bidirectionnelle",
@@ -46263,7 +46275,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/layout.tsx:20"
  },
  "Lean Portfolio Management": {
   "fr": "Gestion de portefeuille Lean",
@@ -48700,9 +48712,15 @@
   "phase": "1",
   "where": "apps/web/components/planning-pages.tsx:340 apps/web/components/popm-boards.tsx:796 apps/web/components/studio-model-lpm.ts:19"
  },
- "May we use Google Tag Manager and Google Analytics to see how visitors find and use these public pages? They set analytics cookies only if you accept. Classes, boards and the app never load them.": {
+ "May we use analytics cookies (Google Analytics, through Google Tag Manager) to see how visitors find and use these public pages? Nothing is stored on your device unless you accept. Classes, boards and the app never load them.": {
   "fr": "",
   "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/cookie-consent.tsx:93"
+ },
+ "May we use Google Tag Manager and Google Analytics to see how visitors find and use these public pages? They set analytics cookies only if you accept. Classes, boards and the app never load them.": {
+  "fr": "",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/cookie-consent.tsx:98"
  },
@@ -55158,7 +55176,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/imports/page.tsx:170 apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/(app)/imports/page.tsx:170 apps/web/app/layout.tsx:20"
  },
  "Open source": {
   "fr": "Open source",
@@ -55363,13 +55381,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:16"
+  "where": "apps/web/app/layout.tsx:18"
  },
  "Open-source planning rooms for scaled agile, an outcome dashboard for executives and boards, and free class boards for SAFe trainers.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:52"
+  "where": "apps/web/app/layout.tsx:62"
  },
  "Open-source planning rooms for scaled agile, hosted or self-hosted.": {
   "fr": "",
@@ -56304,9 +56322,15 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:868"
  },
- "Our public pages use Google Tag Manager and Google Analytics only if you accept the cookie banner. The app, classes and boards never load them, and there are no advertising trackers or session recording anywhere on trainyard.app.": {
+ "Our public pages load Google Tag Manager, but Google Analytics sets cookies only if you accept the cookie banner. The app, classes and boards never load them, and there are no advertising trackers or session recording anywhere on trainyard.app.": {
   "fr": "",
   "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:27"
+ },
+ "Our public pages use Google Tag Manager and Google Analytics only if you accept the cookie banner. The app, classes and boards never load them, and there are no advertising trackers or session recording anywhere on trainyard.app.": {
+  "fr": "",
+  "status": "stale",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:27"
  },
@@ -58599,7 +58623,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/compare/[tool]/page.tsx:26 apps/web/app/layout.tsx:18 apps/web/components/compare-tool.tsx:46"
+  "where": "apps/web/app/compare/[tool]/page.tsx:26 apps/web/app/layout.tsx:20 apps/web/components/compare-tool.tsx:46"
  },
  "PI Planning": {
   "fr": "PI Planning",
@@ -58635,7 +58659,7 @@
   "fr": "Tableau de PI Planning",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/layout.tsx:18 apps/web/components/embed-bar.tsx:10 apps/web/components/exercise-boards.tsx:441",
+  "where": "apps/web/app/layout.tsx:20 apps/web/components/embed-bar.tsx:10 apps/web/components/exercise-boards.tsx:441",
   "note": "page title"
  },
  "PI Planning board": {
@@ -58727,7 +58751,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/layout.tsx:20"
  },
  "PI planning tools come in five families. Enterprise agile platforms (Jira Align) model the whole SAFe hierarchy from strategy to teams, with portfolio financials and reporting across many trains, on an enterprise contract. Jira plugins (Easy Agile, Agile Hive, BigPicture) keep planning inside Jira and price by every Jira user on the site. Dedicated planning servers (iObeya, PIPlanning.io) give a purpose-built room and integrate with the tracker. Whiteboards (Miro) give freedom and templates with no planning data model. Open source (Trainyard) gives the purpose-built room, the integrations and the choice of hosting it yourself.": {
   "fr": "",
@@ -61396,7 +61420,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:7 apps/web/app/privacy/page.tsx:19 apps/web/components/cookie-consent.tsx:98"
+  "where": "apps/web/app/privacy/page.tsx:7 apps/web/app/privacy/page.tsx:19 apps/web/components/cookie-consent.tsx:93"
  },
  "Privacy review": {
   "fr": "Revue de confidentialité",
@@ -62077,7 +62101,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/layout.tsx:20"
  },
  "Program board and PI planning inside the platform": {
   "fr": "",
@@ -67297,7 +67321,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/layout.tsx:20"
  },
  "SAFe canvases: portfolio canvas (current and future state, dated), SWOT and TOWS, Envision the future state with scored options and the epics it yields, portfolio vision, LACE mission, epic hypothesis, Lean business case, value stream and ART canvases, ART launch readiness.": {
   "fr": "",
@@ -67942,7 +67966,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/layout.tsx:20"
  },
  "Scaled Agile Framework events and artifacts, named as SAFe names them.": {
   "fr": "",
@@ -70621,7 +70645,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:49"
+  "where": "apps/web/app/layout.tsx:59"
  },
  "Skipped:": {
   "fr": "Ignorés :",
@@ -70888,7 +70912,7 @@
  },
  "SOLO": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "3",
   "where": "apps/web/lib/pricing.ts:26"
  },
@@ -83305,13 +83329,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:19"
+  "where": "apps/web/app/layout.tsx:21"
  },
  "Trainyard: scaled agile planning, PI planning boards and AI portfolio management": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:14"
+  "where": "apps/web/app/layout.tsx:16"
  },
  "Trainyard: the classroom for anyone who trains. PI planning, SAFe canvases and value streams, open source": {
   "fr": "",
@@ -85658,7 +85682,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:18"
+  "where": "apps/web/app/layout.tsx:20"
  },
  "Value stream mapping with active time, wait time and percent complete and accurate, current and future state, calculated from status history on request.": {
   "fr": "",
@@ -89569,6 +89593,12 @@
  },
  "When you first visit our public pages (the home page, pricing, guides, templates and similar), a banner asks whether we may use Google Tag Manager and Google Analytics. Nothing from Google loads until you accept. If you accept, Google Analytics sets its cookies (named _ga and _ga_*, kept up to 2 years) to count visits and see which pages people use and how they found us; Google processes that data for us under its own terms, and it may be transferred to and stored in the United States. Advertising storage stays off. If you decline, nothing is loaded and no cookie is set. You can change your choice at any time with": {
   "fr": "",
+  "status": "stale",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:50"
+ },
+ "When you first visit our public pages (the home page, pricing, guides, templates and similar), Google Tag Manager loads with Google Consent Mode, every kind of consent switched off, and a banner asks whether we may use analytics cookies. Until you accept, nothing is stored on your device; Google may receive cookieless signals (such as that a page was viewed, with your IP address and browser type), which it uses only in aggregate. If you accept, Google Analytics sets its cookies (named _ga and _ga_*, kept up to 2 years) to count visits and see which pages people use and how they found us; Google processes that data for us under its own terms, and it may be transferred to and stored in the United States. Advertising storage stays off. If you decline, no cookie is set. You can change your choice at any time with": {
+  "fr": "",
   "status": "new",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:50"
@@ -91018,6 +91048,12 @@
   "status": "draft",
   "phase": "1",
   "where": "packages/core/src/classes.ts:265"
+ },
+ "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/lib/public-paths.ts:16"
  },
  "WIP": {
   "fr": "WIP",
