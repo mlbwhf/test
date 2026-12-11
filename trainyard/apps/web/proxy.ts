@@ -43,7 +43,7 @@ export function proxy(req: NextRequest) {
     // A class exercise built in Flowise shows the learner's own agent in place: Flowise Cloud, our own
     // Flowise (a trainyard.app subdomain), plus
     // the hosts of a self-hosted Flowise named in TRAINYARD_FRAME_SRC (space-separated origins).
-    `frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://calendar.google.com https://*.flowiseai.com https://*.trainyard.app${(process.env.TRAINYARD_FRAME_SRC ?? "").split(/\s+/).filter((h) => /^https:\/\/[a-z0-9.*-]+(:\d+)?$/i.test(h)).map((h) => ` ${h}`).join("")}`,
+    `frame-src 'self' https://www.googletagmanager.com https://js.stripe.com https://hooks.stripe.com https://calendar.google.com https://*.flowiseai.com https://*.trainyard.app${(process.env.TRAINYARD_FRAME_SRC ?? "").split(/\s+/).filter((h) => /^https:\/\/[a-z0-9.*-]+(:\d+)?$/i.test(h)).map((h) => ` ${h}`).join("")}`,
     `frame-ancestors ${embed ? `'self' ${ancestors}` : "'none'"}`,
     "base-uri 'self'",
     "form-action 'self'",

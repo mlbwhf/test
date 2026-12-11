@@ -6,7 +6,7 @@ import "./globals.css";
 import "./method-fonts.css";
 import { apiUrl, inlineJson, siteUrl } from "@/lib/site";
 import { locate } from "@/lib/spaces";
-import { gtmSnippet, isPublicPath } from "@/lib/public-paths";
+import { consentSnippet, GTM_ID, gtmSnippet, isPublicPath } from "@/lib/public-paths";
 import { GtmGuard } from "@/components/cookie-consent";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -50,10 +50,18 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en" data-theme={theme}>
       {gtm ? (
         <head>
+          <script nonce={nonce} dangerouslySetInnerHTML={{ __html: consentSnippet() }} />
+          {/* Google Tag Manager */}
           <script nonce={nonce} dangerouslySetInnerHTML={{ __html: gtmSnippet() }} />
+          {/* End Google Tag Manager */}
         </head>
       ) : null}
       <body>
+        {gtm ? (
+          <noscript>
+            <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
+          </noscript>
+        ) : null}
         <GtmGuard />
         <a href="#main" className="skip-link">
           Skip to content

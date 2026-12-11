@@ -10,14 +10,20 @@ export function isPublicPath(path: string): boolean {
 export const GTM_ID = "GTM-T8G22799";
 export const CONSENT_KEY = "trainyard.cookies";
 
-/** The Tag Manager snippet, with Google Consent Mode: everything denied until the visitor accepts. */
-export function gtmSnippet(): string {
+/** Google Consent Mode defaults: everything denied until the visitor accepts. Runs before Tag Manager. */
+export function consentSnippet(): string {
   return [
     "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}",
     `var g=false;try{g=localStorage.getItem(${JSON.stringify(CONSENT_KEY)})==="granted"}catch(e){}`,
     "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:g?'granted':'denied',wait_for_update:500});",
-    "gtag('js',new Date());",
-    "dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
-    `(function(d){var j=d.createElement('script'),n=d.currentScript&&d.currentScript.nonce;j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';if(n)j.setAttribute('nonce',n);d.head.appendChild(j);})(document);`,
   ].join("\n");
+}
+
+/** Google's Tag Manager snippet, verbatim as the container's install page gives it. */
+export function gtmSnippet(): string {
+  return `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');`;
 }
