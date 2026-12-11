@@ -1,5 +1,37 @@
 # Agile Agilist — Build Status & Draft Register
 
+## 2026-12-11 — prices, exam attempts, career quizzes, and assessments for Trainyard
+
+- **Prices** (register snippet 32391, `aa_reg_price_list()`): Launching AI-Native ARTs 999, AI-Native Foundations 1,450,
+  neither with a crossed-out figure or an early bird. `aa_reg_page_prices()` now rewrites a class page's typed prices
+  and JSON-LD from the record even when nothing is crossed out.
+- **Exam attempts** (owner): every class with an exam except SPC and ASPC includes two attempts when both are taken
+  within 60 days. `aa_reg_two_tries()` in the register snippet prints it in the class hero (en, fr, es); the
+  "What's the retake policy?" answer was changed on 17 English class pages (1917, 11792, 23813, 11497, 3710, 3605, 3567,
+  1943, 1941, 1939, 1937, 1934, 1930, 1928, 1922, 24467, 26177). SPC (1914) is unchanged. Not changed: the lines that
+  say "first attempt included", the French, Spanish and Arabic FAQ answers, and AI-Native Foundations' "30 days after
+  class" access line, which now disagrees with the 60 days.
+- **Career quizzes** (`/career-compass/` ID 28615, `/cert-recommender/` ID 28611; copies in `pages/assessments/`): the
+  result is now a career journey, one role per step with the certification for it. Both share one `CERTS` table with
+  the current prices, lengths and links; the six AI micro-credential entries that pointed at pages that do not exist
+  were replaced by the five AI-Native classes; Innovation Creator, Facilitator and Leader were added (level 4). The
+  selector has a new goal, "Build an innovation practice", which puts the Innovation certification first; otherwise it
+  closes the journey. Prices are typed into `CERTS` on both pages: change them there when the price list changes.
+- **Assessments and Trainyard** (owner, 11 Dec: "create all our assessment in Trainyard as a platform to host and
+  visual results, while having the option to keep customer in our website"). State on agile-agilist.com today: eight
+  assessments, all static pages with the questions and scoring in inline JavaScript, results shown in the browser and
+  stored nowhere on a server. Agile `/assessments/agile-assessment/` (15923, 18 questions, 6 dimensions), AI
+  `/assessments/ai-assessment/` (15444, 24 questions, 8 dimensions), Product Management
+  `/assessments/product-management-assessment/` (15972, 18 questions, 6 dimensions), Innovation Framework
+  `/assessments/innovation-framework/` (25032, 15 questions, 5 principles), Mutation Readiness
+  `/assessments/mutation-readiness/` (25033, 18 questions), Agile Maturity `/assessments/agile-maturity/` (28785,
+  4 dimensions rated 1 to 5), Career Compass (28615, 6 questions) and Agile Career Selector (28611, 6 questions).
+  The student dashboard (`inc/student-portal.php`, `aa_sp_assessment()`) links each student to one of the first
+  three by course family. Trainyard has no general assessment module yet (only course boards with their own ratings,
+  and the `/embed` route with `frame-ancestors`). What the website needs from Trainyard to keep a visitor on
+  agile-agilist.com: an embeddable take-the-assessment page per assessment that allows framing from
+  agile-agilist.com, a results page per respondent, and a stable id per assessment so the website and the student
+  dashboard can link or embed it. Nothing has been built on either side for this yet.
 ## 2026-12-03 — changes made from twochasms.com work (read before editing these pages)
 - `/training/innovation-framework/` (ID 39220, LIVE): the "The book" section now shows eight character portraits
   hot-linked from twochasms.com (`/wp-content/uploads/2026/12/head-<name>.webp`), each linking to its persona page
