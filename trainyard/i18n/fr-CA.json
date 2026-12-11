@@ -3292,9 +3292,15 @@
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:76"
  },
- ", only on the public pages; analytics cookies only if you accept the cookie banner: counting visits and how visitors find us.": {
+ ", only on the public pages, which you can turn off with Cookie settings: counting visits and how visitors find us.": {
   "fr": "",
   "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:76"
+ },
+ ", only on the public pages; analytics cookies only if you accept the cookie banner: counting visits and how visitors find us.": {
+  "fr": "",
+  "status": "stale",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:76"
  },
@@ -3408,6 +3414,12 @@
   "where": "apps/web/app/support/page.tsx:53"
  },
  ", with Google Analytics, only if you consent in the cookie banner. You can withdraw that consent at any time.": {
+  "fr": "",
+  "status": "stale",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:64"
+ },
+ ", with Google Analytics. You can turn it off at any time with Cookie settings.": {
   "fr": "",
   "status": "new",
   "phase": "3",
@@ -10642,7 +10654,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/cookie-consent.tsx:98"
+  "where": "apps/web/components/cookie-consent.tsx:96"
  },
  "ACCEPTANCE": {
   "fr": "ACCEPTATION",
@@ -17920,6 +17932,12 @@
   "where": "apps/web/components/planning-pages.tsx:1187"
  },
  "at the bottom of every public page; withdrawing removes those cookies from this browser. The app, class boards and planning rooms never load Google Tag Manager or Google Analytics.": {
+  "fr": "",
+  "status": "stale",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:50"
+ },
+ "at the bottom of every public page: choosing Decline stops analytics cookies and removes the ones already set in this browser. The app, class boards and planning rooms never load Google Tag Manager or Google Analytics.": {
   "fr": "",
   "status": "new",
   "phase": "3",
@@ -25552,7 +25570,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/cookie-consent.tsx:91"
+  "where": "apps/web/components/cookie-consent.tsx:89"
  },
  "Coordinates many teams and suppliers to build, integrate and deliver large, complex solutions.": {
   "fr": "Coordonne de nombreuses équipes et fournisseurs pour construire, intégrer et livrer des solutions vastes et complexes.",
@@ -27975,7 +27993,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/users/page.tsx:210 apps/web/components/cookie-consent.tsx:97"
+  "where": "apps/web/app/(app)/users/page.tsx:210 apps/web/components/cookie-consent.tsx:95"
  },
  "Declined (and why)": {
   "fr": "",
@@ -48714,7 +48732,7 @@
  },
  "May we use analytics cookies (Google Analytics, through Google Tag Manager) to see how visitors find and use these public pages? Nothing is stored on your device unless you accept. Classes, boards and the app never load them.": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/cookie-consent.tsx:93"
  },
@@ -55387,7 +55405,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:62"
+  "where": "apps/web/app/layout.tsx:70"
  },
  "Open-source planning rooms for scaled agile, hosted or self-hosted.": {
   "fr": "",
@@ -56322,15 +56340,27 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:868"
  },
- "Our public pages load Google Tag Manager, but Google Analytics sets cookies only if you accept the cookie banner. The app, classes and boards never load them, and there are no advertising trackers or session recording anywhere on trainyard.app.": {
+ "Our public pages (the home page, pricing, guides, templates and similar) load Google Tag Manager and Google Analytics, using Google Consent Mode with advertising storage switched off. Google Analytics sets its cookies (named _ga and _ga_*, kept up to 2 years) to count visits and see which pages people use and how they found us; Google processes that data for us under its own terms, and it may be transferred to and stored in the United States. You can turn analytics off at any time with": {
   "fr": "",
   "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:50"
+ },
+ "Our public pages load Google Tag Manager, but Google Analytics sets cookies only if you accept the cookie banner. The app, classes and boards never load them, and there are no advertising trackers or session recording anywhere on trainyard.app.": {
+  "fr": "",
+  "status": "stale",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:27"
  },
  "Our public pages use Google Tag Manager and Google Analytics only if you accept the cookie banner. The app, classes and boards never load them, and there are no advertising trackers or session recording anywhere on trainyard.app.": {
   "fr": "",
   "status": "stale",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:27"
+ },
+ "Our public pages use Google Tag Manager and Google Analytics to count visits; you can turn analytics off with Cookie settings at the bottom of any public page. The app, classes and boards never load them, and there are no advertising trackers or session recording anywhere on trainyard.app.": {
+  "fr": "",
+  "status": "new",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:27"
  },
@@ -61420,7 +61450,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:7 apps/web/app/privacy/page.tsx:19 apps/web/components/cookie-consent.tsx:93"
+  "where": "apps/web/app/privacy/page.tsx:7 apps/web/app/privacy/page.tsx:19 apps/web/components/cookie-consent.tsx:91"
  },
  "Privacy review": {
   "fr": "Revue de confidentialité",
@@ -70645,7 +70675,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/layout.tsx:59"
+  "where": "apps/web/app/layout.tsx:67"
  },
  "Skipped:": {
   "fr": "Ignorés :",
@@ -86620,6 +86650,12 @@
  },
  "We don&apos;t record your screen, mouse movements, clicks or keystrokes (no &quot;session replay&quot;), and we don&apos;t use advertising tools. Analytics runs only on the public pages and only with your consent (see above). Fonts are served from trainyard.app itself, so loading a page doesn&apos;t send your IP address to Google or any other font service. Stripe&apos;s payment script loads only on the page where you pay, not across the site.": {
   "fr": "",
+  "status": "stale",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:52"
+ },
+ "We don&apos;t record your screen, mouse movements, clicks or keystrokes (no &quot;session replay&quot;), and we don&apos;t use advertising tools. Analytics runs only on the public pages, and you can turn it off (see above). Fonts are served from trainyard.app itself, so loading a page doesn&apos;t send your IP address to Google or any other font service. Stripe&apos;s payment script loads only on the page where you pay, not across the site.": {
+  "fr": "",
   "status": "new",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:52"
@@ -86863,6 +86899,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:69"
+ },
+ "We use analytics cookies (Google Analytics, through Google Tag Manager) to see how visitors find and use these public pages. Decline turns them off in this browser and removes the ones already set; Accept turns them back on. Classes, boards and the app never load them.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/cookie-consent.tsx:91"
  },
  "We use it": {
   "fr": "Nous l’utilisons",
@@ -89599,7 +89641,7 @@
  },
  "When you first visit our public pages (the home page, pricing, guides, templates and similar), Google Tag Manager loads with Google Consent Mode, every kind of consent switched off, and a banner asks whether we may use analytics cookies. Until you accept, nothing is stored on your device; Google may receive cookieless signals (such as that a page was viewed, with your IP address and browser type), which it uses only in aggregate. If you accept, Google Analytics sets its cookies (named _ga and _ga_*, kept up to 2 years) to count visits and see which pages people use and how they found us; Google processes that data for us under its own terms, and it may be transferred to and stored in the United States. Advertising storage stays off. If you decline, no cookie is set. You can change your choice at any time with": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:50"
  },
