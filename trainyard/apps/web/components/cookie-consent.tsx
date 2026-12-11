@@ -1,19 +1,21 @@
 "use client";
 
-// Google Tag Manager on the public site, only with the visitor's consent. Nothing from Google loads
-// until they accept the banner; declining (or never answering) keeps the page free of it. The
-// banner and the loader sit in the public footer, so the app, classes and boards never load it.
-// Google Consent Mode: analytics storage is granted on accept, advertising storage stays denied.
-// The choice is kept in this browser (localStorage); "Cookie settings" in the footer reopens it.
+// Google Tag Manager on the public site, with Google Consent Mode. The root layout puts the Tag
+// Manager snippet in every public page (lib/public-paths.ts) with all consent denied, so Google can
+// detect the container but sets no cookie. Accepting this banner grants analytics storage
+// (advertising storage stays denied); declining, or never answering, keeps everything denied.
+// The app, classes and boards never carry the snippet. The choice is kept in this browser
+// (localStorage); "Cookie settings" in the footer reopens the banner.
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CONSENT_KEY as KEY, isPublicPath } from "@/lib/public-paths";
 
-export const GTM_ID = "GTM-T8G22799";
-const KEY = "trainyard.cookies";
 const REOPEN = "trainyard:cookie-settings";
 
-type W = Window & { dataLayer?: unknown[]; __trainyardGtm?: boolean };
+type W = Window & { dataLayer?: unknown[] };
+const gtmOn = () => ((window as W).dataLayer ?? []).some((e) => !!e && typeof e === "object" && "gtm.start" in (e as object));
 
 function read(): string | null {
   try {
@@ -30,36 +32,31 @@ function write(v: "granted" | "denied") {
   }
 }
 
-function loadGtm() {
+function consent(analytics: "granted" | "denied") {
   const w = window as W;
-  if (w.__trainyardGtm) return;
-  w.__trainyardGtm = true;
-  w.dataLayer = w.dataLayer || [];
+  if (!w.dataLayer) return;
   // gtag() must push the arguments object itself, as Google's snippet does.
   // eslint-disable-next-line prefer-rest-params
   const gtag = function (..._: unknown[]) { w.dataLayer!.push(arguments); };
-  gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
-  w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-  gtag("js", new Date());
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-  document.head.appendChild(s);
+  gtag("consent", "update", { analytics_storage: analytics });
 }
 
-/** Withdrawing consent: tell Google, clear its cookies on this site, and reload without it. */
-function unloadGtm() {
-  const w = window as W;
-  if (!w.__trainyardGtm) return;
-  // eslint-disable-next-line prefer-rest-params
-  const gtag = function (..._: unknown[]) { w.dataLayer!.push(arguments); };
-  gtag("consent", "update", { analytics_storage: "denied" });
+/** Withdrawing consent also removes the Google Analytics cookies already set on this site. */
+function clearGaCookies() {
   const host = location.hostname.split(".").slice(-2).join(".");
   for (const c of document.cookie.split(";")) {
     const name = c.split("=")[0]!.trim();
     if (/^_ga|^_gid$|^_gat/.test(name)) for (const d of ["", `; domain=.${host}`, `; domain=${location.hostname}`]) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
   }
-  location.reload();
+}
+
+/** Moving from a public page into the app in the same tab: reload, so the app runs without Tag Manager. */
+export function GtmGuard() {
+  const path = usePathname();
+  useEffect(() => {
+    if (path && !isPublicPath(path) && gtmOn()) window.location.reload();
+  }, [path]);
+  return null;
 }
 
 /** The footer link that reopens the banner. */
@@ -75,19 +72,17 @@ export function CookieConsent() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const v = read();
-    if (v === "granted") loadGtm();
-    else if (v !== "denied") setOpen(true);
+    if (v !== "granted" && v !== "denied") setOpen(true);
     const reopen = () => setOpen(true);
     window.addEventListener(REOPEN, reopen);
     return () => window.removeEventListener(REOPEN, reopen);
   }, []);
   if (!open) return null;
   const choose = (v: "granted" | "denied") => {
-    const was = read();
     write(v);
     setOpen(false);
-    if (v === "granted") loadGtm();
-    else if (was === "granted") unloadGtm();
+    consent(v);
+    if (v === "denied") clearGaCookies();
   };
   const btn = (primary: boolean): React.CSSProperties => ({ cursor: "pointer", padding: "9px 18px", borderRadius: 99, border: "2px solid #0d1815", background: primary ? "#ffb627" : "#fffaf0", color: "#0d1815", font: "700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif", boxShadow: "2px 2px 0 #0d1815" });
   return (
@@ -95,7 +90,7 @@ export function CookieConsent() {
       <div style={{ flex: "1 1 320px", minWidth: 0, display: "grid", gap: 4 }}>
         <b id="ty-cookie-title" style={{ font: "800 16px 'Helvetica Neue',Helvetica,Arial,sans-serif" }}>Cookies on trainyard.app</b>
         <span style={{ font: "400 14px/1.45 'Helvetica Neue',Helvetica,Arial,sans-serif" }}>
-          May we use Google Tag Manager and Google Analytics to see how visitors find and use these public pages? They set analytics cookies only if you accept. Classes, boards and the app never load them. <Link href="/privacy#cookies" style={{ color: "#0d1815", textDecoration: "underline" }}>Privacy policy</Link>
+          May we use analytics cookies (Google Analytics, through Google Tag Manager) to see how visitors find and use these public pages? Nothing is stored on your device unless you accept. Classes, boards and the app never load them. <Link href="/privacy#cookies" style={{ color: "#0d1815", textDecoration: "underline" }}>Privacy policy</Link>
         </span>
       </div>
       <div style={{ display: "flex", gap: 10 }}>

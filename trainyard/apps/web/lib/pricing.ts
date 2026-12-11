@@ -23,7 +23,7 @@ export interface Plan {
 export const PLANS: Plan[] = [
   {
     id: "practice",
-    tag: "SOLO",
+    tag: "FREE",
     name: "Practice",
     monthly: null,
     yearly: null,

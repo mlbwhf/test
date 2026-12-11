@@ -6,6 +6,8 @@ import "./globals.css";
 import "./method-fonts.css";
 import { apiUrl, inlineJson, siteUrl } from "@/lib/site";
 import { locate } from "@/lib/spaces";
+import { gtmSnippet, isPublicPath } from "@/lib/public-paths";
+import { GtmGuard } from "@/components/cookie-consent";
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = siteUrl();
@@ -41,10 +43,18 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // the mirror API host, which that network allows for the same reason.
   const reqHost = (h.get("x-forwarded-host") ?? h.get("host") ?? "").split(",")[0]!.trim().replace(/:\d+$/, "");
   const mirror = process.env.TRAINYARD_PUBLIC_WEB_MIRROR?.trim(), mirrorApi = process.env.TRAINYARD_PUBLIC_API_MIRROR?.trim();
+  // Google Tag Manager on the public site only, consent denied until the visitor accepts the banner.
+  const gtm = h.get("x-embed") !== "1" && isPublicPath(h.get("x-pathname") ?? "");
   const api = mirror && mirrorApi && reqHost === mirror ? `https://${mirrorApi}` : apiUrl();
   return (
     <html lang="en" data-theme={theme}>
+      {gtm ? (
+        <head>
+          <script nonce={nonce} dangerouslySetInnerHTML={{ __html: gtmSnippet() }} />
+        </head>
+      ) : null}
       <body>
+        <GtmGuard />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
