@@ -7941,3 +7941,23 @@ figure.preview {
 .badge-preview p { margin: 0; }
 .badge-preview ul { margin: 0; padding-left: 18px; font-size: 14px; }
 .badge-new { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+
+/* The measurement off switch: reads as a link. */
+.consent-link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.site-footer .consent-link {
+  text-decoration: none;
+}
+.site-footer .consent-link:hover {
+  text-decoration: underline;
+}
+.legal .consent-link {
+  color: var(--link);
+}

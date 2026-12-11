@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COMMON_ZONES, detectedZone, zoneName } from "@/lib/class-time";
 import { loadTurnstile } from "@/components/turnstile-field";
 import { rxMoney } from "@/components/class-page/shared";
+import { track } from "@/lib/analytics";
 
 type TicketOption = { id: string; name: string; priceMinor: number; remaining: number; regularMinor?: number };
 type Person = { name: string; email: string; jobTitle: string; timeZone: string };
@@ -137,6 +138,9 @@ export function Checkout(p: Props) {
   const unit = ticket?.priceMinor ?? 0;
   const free = unit === 0;
   const n = people.length;
+  /** Tells the Google tag, when it is loaded, that a registration finished. Amounts only: no names or emails. */
+  const registered = (method: "card" | "invoice" | "free") =>
+    track("registration_complete", { value: (pricing && pricing.quantity === n ? pricing.totalMinor : unit * n) / 100, currency: p.currency, seats: n, payment_method: method });
 
   // The learner's own zone, once the browser can tell us.
   useEffect(() => {
@@ -236,6 +240,7 @@ export function Checkout(p: Props) {
     }
     const o = r.data;
     if (o.order.status === "paid") {
+      registered("free");
       window.location.assign(registeredHref(o.order.id, buyer));
       return null;
     }
@@ -264,12 +269,14 @@ export function Checkout(p: Props) {
         // Development only: no Stripe key, so the API's test endpoint stands in for the card.
         if (!o.paymentRef) return setError({ message: "No payment was created for this order." });
         await call(`${p.api}/public/v1/dev/payments/${encodeURIComponent(o.paymentRef)}/succeed`, { method: "POST", body: "{}" });
+        registered("card");
         return window.location.assign(registeredHref(o.orderId, o.buyerEmail));
       }
       if (!o.clientSecret) return setError({ message: "The payment couldn't be started. Reload the page and try again." });
       const back = new URL(registeredHref(o.orderId, o.buyerEmail), window.location.href).toString();
       const res = await sx!.stripe.confirmPayment({ elements: sx!.elements, clientSecret: o.clientSecret, redirect: "if_required", confirmParams: { return_url: back } });
       if (res.error) return setError({ message: res.error.message ?? "The payment didn't go through. Check the card details and try again." });
+      registered("card");
       window.location.assign(back);
     } finally {
       setBusy(false);
@@ -293,6 +300,7 @@ export function Checkout(p: Props) {
     setBusy(false);
     freshChallenge();
     if (!r.ok) return setError(r.error);
+    registered("invoice");
     window.location.assign(registeredHref(r.data.orderId, r.data.buyerEmail));
   };
 
