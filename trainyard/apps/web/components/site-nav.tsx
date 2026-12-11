@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { INTEGRATION_GROUPS, INTEGRATION_LIST } from "@/lib/integrations";
 import { REPO_URL } from "@/lib/site";
+import { CookieConsent, CookieSettingsLink } from "@/components/cookie-consent";
 
 export function SiteLogo({ size = 58 }: { size?: number }) {
   return (
@@ -174,13 +175,14 @@ export function SiteFooter({ giant = true }: { giant?: boolean }) {
       <div className="meta">
         <span>Trainyard · Apache-2.0 · built by Agile Agilist</span>
         <span>
-          <Link href="/classes">Classes</Link> · <Link href="/methods">Templates</Link> · <Link href="/coverage">Coverage</Link> · <Link href="/insights">Dashboards</Link> · <Link href="/roadmaps">Roadmaps</Link> · <Link href="/integrations">Integrations</Link> · <Link href="/#faq">FAQ</Link> · <Link href="/pricing">Pricing</Link> · <Link href="/guides">Guides</Link> · <Link href="/support">Support</Link> · <Link href="/book">Book a session</Link> · <Link href="/compare">Compare</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <a href="/llms.txt">llms.txt</a> · <Link href="/login">Sign in</Link> ·{" "}
+          <Link href="/classes">Classes</Link> · <Link href="/methods">Templates</Link> · <Link href="/coverage">Coverage</Link> · <Link href="/insights">Dashboards</Link> · <Link href="/roadmaps">Roadmaps</Link> · <Link href="/integrations">Integrations</Link> · <Link href="/#faq">FAQ</Link> · <Link href="/pricing">Pricing</Link> · <Link href="/guides">Guides</Link> · <Link href="/support">Support</Link> · <Link href="/book">Book a session</Link> · <Link href="/compare">Compare</Link> · <Link href="/privacy">Privacy</Link> · <CookieSettingsLink /> · <Link href="/terms">Terms</Link> · <a href="/llms.txt">llms.txt</a> · <Link href="/login">Sign in</Link> ·{" "}
           <a href={REPO_URL} rel="noopener">
             Source
           </a>
         </span>
       </div>
       <FollowAlong />
+      <CookieConsent />
       <p className="legal">SAFe® and Scaled Agile Framework® are registered trademarks of Scaled Agile, Inc. Jira is a trademark of Atlassian. Azure DevOps is a trademark of Microsoft. Other product names belong to their owners. Trainyard is not affiliated with them.</p>
     </footer>
   );

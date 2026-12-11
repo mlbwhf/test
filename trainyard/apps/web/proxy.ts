@@ -33,9 +33,11 @@ export function proxy(req: NextRequest) {
     // fields are iframes from js.stripe.com, 3-D Secure challenges from hooks.stripe.com.
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://js.stripe.com${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    // Google Tag Manager and Google Analytics, loaded on public pages only after the visitor accepts
+    // the cookie banner (components/cookie-consent.tsx); the script itself comes in through 'strict-dynamic'.
+    "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
     "font-src 'self'",
-    `connect-src 'self' ${api}${mirrorApi ? ` https://${mirrorApi}` : ""} https://api.stripe.com https://r.stripe.com${dev ? " ws: http://localhost:* http://127.0.0.1:*" : ""}`,
+    `connect-src 'self' ${api}${mirrorApi ? ` https://${mirrorApi}` : ""} https://api.stripe.com https://r.stripe.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com${dev ? " ws: http://localhost:* http://127.0.0.1:*" : ""}`,
     // The /book page shows Google Calendar appointment schedules in place; a class's PI Planning
     // exercises show the planning room (/embed/planning-room) in place.
     // A class exercise built in Flowise shows the learner's own agent in place: Flowise Cloud, our own
