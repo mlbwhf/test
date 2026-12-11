@@ -3286,11 +3286,17 @@
   "phase": "1",
   "where": "apps/web/components/planning-pages.tsx:963"
  },
+ ", only on the public pages and only if you accept the cookie banner: counting visits and how visitors find us.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:76"
+ },
  ", only when the AI assistant is turned on for a workspace: processes the prompts sent to it.": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:73"
+  "where": "apps/web/app/privacy/page.tsx:77"
  },
  ", onto a team above or onto a story": {
   "fr": "",
@@ -3395,6 +3401,12 @@
   "phase": "3",
   "where": "apps/web/app/support/page.tsx:53"
  },
+ ", with Google Analytics, only if you consent in the cookie banner. You can withdraw that consent at any time.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:64"
+ },
  ", your": {
   "fr": "",
   "status": "new",
@@ -3442,7 +3454,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:87"
+  "where": "apps/web/app/privacy/page.tsx:91"
  },
  ": a second domain": {
   "fr": "",
@@ -3454,7 +3466,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:69"
+  "where": "apps/web/app/privacy/page.tsx:72"
  },
  ": epics link to the objective they serve, so unfunded work shows. Or read": {
   "fr": "",
@@ -3504,13 +3516,13 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:72"
+  "where": "apps/web/app/privacy/page.tsx:75"
  },
  ": payments, invoices and the customer billing portal.": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:70"
+  "where": "apps/web/app/privacy/page.tsx:73"
  },
  ": PI objectives": {
   "fr": "",
@@ -3529,7 +3541,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:60"
+  "where": "apps/web/app/privacy/page.tsx:62"
  },
  ": refine it as you go": {
   "fr": "",
@@ -3541,7 +3553,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:71"
+  "where": "apps/web/app/privacy/page.tsx:74"
  },
  ": stories against capacity": {
   "fr": "",
@@ -3559,7 +3571,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:68"
+  "where": "apps/web/app/privacy/page.tsx:71"
  },
  ": too small for a train of its own": {
   "fr": "",
@@ -10196,7 +10208,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:96"
+  "where": "apps/web/components/site-nav.tsx:97"
  },
  "A read-only workspace with every class and the main templates filled in.": {
   "fr": "",
@@ -10619,6 +10631,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:430",
   "note": "Fragment preceded by a number in code."
+ },
+ "Accept": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/cookie-consent.tsx:103"
  },
  "ACCEPTANCE": {
   "fr": "ACCEPTATION",
@@ -12267,7 +12285,7 @@
   "fr": "Advanced SPC",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:298 apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:8",
+  "where": "apps/web/components/landing.tsx:298 apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:8",
   "note": "course name kept in English"
  },
  "Advanced: interview, challenge, break down, analysis, chain-of-thought?": {
@@ -13010,7 +13028,7 @@
   "fr": "Co-formateur IA",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:49"
+  "where": "apps/web/components/site-nav.tsx:50"
  },
  "AI co-trainer with your own key": {
   "fr": "",
@@ -13864,7 +13882,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:142"
+  "where": "apps/web/components/site-nav.tsx:143"
  },
  "All methods": {
   "fr": "",
@@ -14452,6 +14470,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/harbor-mobile.ts:81"
  },
+ "Analytics cookies on the public pages": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:49"
+ },
  "Analyze": {
   "fr": "",
   "status": "new",
@@ -14555,7 +14579,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:59"
+  "where": "apps/web/app/privacy/page.tsx:61"
  },
  "and propagate": {
   "fr": "",
@@ -14598,7 +14622,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:96"
+  "where": "apps/web/app/privacy/page.tsx:100"
  },
  "And what comes of it:": {
   "fr": "",
@@ -14790,7 +14814,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:73"
+  "where": "apps/web/app/privacy/page.tsx:77"
  },
  "Anticipate impediments": {
   "fr": "Anticiper les obstacles",
@@ -14832,7 +14856,7 @@
   "fr": "N’importe quel tableur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/imports/page.tsx:56 apps/web/components/site-nav.tsx:47"
+  "where": "apps/web/app/(app)/imports/page.tsx:56 apps/web/components/site-nav.tsx:48"
  },
  "Any surprising outcomes, innovations, or new needs that emerged?": {
   "fr": "",
@@ -14844,7 +14868,7 @@
   "fr": "Tout système qui exporte un tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:48"
+  "where": "apps/web/components/site-nav.tsx:49"
  },
  "Any system that exports a table can become a board: upload or paste a CSV, name the column to group by, and each row becomes a card.": {
   "fr": "",
@@ -14898,7 +14922,7 @@
   "fr": "Apache-2.0, auto-hébergeable avec toutes les fonctionnalités",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:49"
+  "where": "apps/web/components/site-nav.tsx:50"
  },
  "Apart from what these terms promise, Trainyard is provided &quot;as is&quot;, without warranties of fitness for a particular purpose or non-infringement, to the extent the law allows. Neither of us is liable for indirect or consequential losses, such as lost profits or data you could have exported. For paid plans, our total liability for any claim is limited to what you paid us for Trainyard in the 12 months before it arose. Free plans (Practice, free class boards and joining a class as a student) are provided at your own risk: as a condition of using them free of charge,": {
   "fr": "",
@@ -15684,7 +15708,7 @@
   "fr": "ART Leader",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:10 packages/core/src/classes.ts:676",
+  "where": "apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:10 packages/core/src/classes.ts:676",
   "note": "Kept in English as a likely course/mode name; check."
  },
  "ART leaders and teams are empowered to make fast \"pivot, persevere, or stop\" decisions based on objective evidence.": {
@@ -17814,7 +17838,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:87"
+  "where": "apps/web/app/privacy/page.tsx:91"
  },
  "At each checkpoint, mark each team Yes, Partly, Not yet or Needs help.": {
   "fr": "",
@@ -17888,6 +17912,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/planning-pages.tsx:1187"
+ },
+ "at the bottom of every public page; withdrawing removes those cookies from this browser. The app, class boards and planning rooms never load Google Tag Manager or Google Analytics.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:50"
  },
  "at the minimum ·": {
   "fr": "au minimum ·",
@@ -19291,7 +19321,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:81"
+  "where": "apps/web/app/privacy/page.tsx:85"
  },
  "Billing wrong": {
   "fr": "",
@@ -19588,7 +19618,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:51"
+  "where": "apps/web/app/privacy/page.tsx:53"
  },
  "Booth demo": {
   "fr": "",
@@ -19926,7 +19956,7 @@
   "fr": "APPORTEZ VOS TABLEAUX",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:47"
+  "where": "apps/web/components/site-nav.tsx:48"
  },
  "Bring your material": {
   "fr": "",
@@ -19962,7 +19992,7 @@
   "fr": "Utilisez votre propre clé. Vous approuvez tout.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:49"
+  "where": "apps/web/components/site-nav.tsx:50"
  },
  "Brings a new hire from talent need to productive, onboarded staff": {
   "fr": "",
@@ -22226,7 +22256,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:101"
+  "where": "apps/web/app/privacy/page.tsx:105"
  },
  "Changes made in Azure DevOps arrive when someone refreshes the board, not instantly.": {
   "fr": "",
@@ -22577,7 +22607,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:95"
+  "where": "apps/web/app/privacy/page.tsx:99"
  },
  "CHILDREN": {
   "fr": "ENFANTS",
@@ -22993,7 +23023,7 @@
   "fr": "Des tableaux de formation pour formateurs SAFe, un par cohorte.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:40"
+  "where": "apps/web/components/site-nav.tsx:41"
  },
  "Class boards for SAFe trainers: Leading SAFe, SPC, Advanced SPC, POPM, ART Leader and RTE": {
   "fr": "",
@@ -23041,7 +23071,7 @@
   "fr": "Fin de la formation.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:173"
+  "where": "apps/web/components/site-nav.tsx:174"
  },
  "Class language": {
   "fr": "Langue de la formation",
@@ -23101,7 +23131,7 @@
   "fr": "FORMATIONS · FORMATEUR",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:44 apps/web/components/site-nav.tsx:40"
+  "where": "apps/web/components/landing.tsx:44 apps/web/components/site-nav.tsx:41"
  },
  "Classes need a free account.": {
   "fr": "",
@@ -23671,7 +23701,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:69"
+  "where": "apps/web/app/privacy/page.tsx:72"
  },
  "Cluster": {
   "fr": "",
@@ -24806,7 +24836,7 @@
   "fr": "Connectez ou importez : vos tableaux arrivent tels quels",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:47"
+  "where": "apps/web/components/site-nav.tsx:48"
  },
  "Connect the Council Supervisor": {
   "fr": "",
@@ -25506,6 +25536,18 @@
   "phase": "2",
   "where": "apps/web/components/bright.tsx:21"
  },
+ "Cookie settings": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:50 apps/web/components/cookie-consent.tsx:69"
+ },
+ "Cookies on trainyard.app": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/cookie-consent.tsx:96"
+ },
  "Coordinates many teams and suppliers to build, integrate and deliver large, complex solutions.": {
   "fr": "Coordonne de nombreuses équipes et fournisseurs pour construire, intégrer et livrer des solutions vastes et complexes.",
   "status": "draft",
@@ -26130,7 +26172,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:177 packages/core/src/readiness.ts:171"
+  "where": "apps/web/components/site-nav.tsx:178 packages/core/src/readiness.ts:171"
  },
  "coverage page: no package {0}": {
   "fr": "",
@@ -26533,7 +26575,7 @@
   "fr": "CRM, finance, enquêtes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:48"
+  "where": "apps/web/components/site-nav.tsx:49"
  },
  "CRM, finance, the learning platform, survey vendors and Jira, by CSV today and scheduled connectors on request. Epics from the roadmap link to the objective they serve, so unfunded work and unfunded objectives both show.": {
   "fr": "",
@@ -26595,7 +26637,7 @@
   "fr": "CSV",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/boards/[id]/page.tsx:25 apps/web/app/(app)/imports/page.tsx:40 apps/web/components/site-nav.tsx:48",
+  "where": "apps/web/app/(app)/boards/[id]/page.tsx:25 apps/web/app/(app)/imports/page.tsx:40 apps/web/components/site-nav.tsx:49",
   "note": "format, kept"
  },
  "CSV file": {
@@ -26608,7 +26650,7 @@
   "fr": "CSV depuis Excel, Sheets, Airtable ou Jira",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:47"
+  "where": "apps/web/components/site-nav.tsx:48"
  },
  "CSV of status changes": {
   "fr": "",
@@ -27359,7 +27401,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:42"
+  "where": "apps/web/components/site-nav.tsx:43"
  },
  "Dashboards and alerts": {
   "fr": "",
@@ -27401,7 +27443,7 @@
   "fr": "DONNÉES POUR LES OKR",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:48"
+  "where": "apps/web/components/site-nav.tsx:49"
  },
  "Data Foundations (campaign analytics, customer data)": {
   "fr": "Fondations de données (analytique des campagnes, données clients)",
@@ -27927,7 +27969,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/users/page.tsx:210"
+  "where": "apps/web/app/(app)/users/page.tsx:210 apps/web/components/cookie-consent.tsx:102"
  },
  "Declined (and why)": {
   "fr": "",
@@ -28648,7 +28690,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:87"
+  "where": "apps/web/app/privacy/page.tsx:91"
  },
  "Depends": {
   "fr": "Ça dépend",
@@ -31789,7 +31831,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:98"
+  "where": "apps/web/app/privacy/page.tsx:102"
  },
  "Embed a board or canvas as a live view": {
   "fr": "Intégrer un tableau ou un canevas comme vue en direct",
@@ -33622,7 +33664,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:140"
+  "where": "apps/web/components/site-nav.tsx:141"
  },
  "Everything a trainer sticks on the wall.": {
   "fr": "",
@@ -34031,7 +34073,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:42"
+  "where": "apps/web/components/site-nav.tsx:43"
  },
  "Executive sponsor": {
   "fr": "Sponsor exécutif",
@@ -34546,7 +34588,7 @@
   "fr": "Extension avec synchronisation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:46"
+  "where": "apps/web/components/site-nav.tsx:47"
  },
  "External audit": {
   "fr": "Audit externe",
@@ -34768,7 +34810,7 @@
   "fr": "FAQ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:177"
+  "where": "apps/web/components/site-nav.tsx:178"
  },
  "Far apart: someone knows something the others don't.": {
   "fr": "",
@@ -36369,7 +36411,7 @@
   "fr": "SUIVEZ-NOUS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:160"
+  "where": "apps/web/components/site-nav.tsx:161"
  },
  "Follow route": {
   "fr": "Suivre l’itinéraire",
@@ -36878,7 +36920,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:146"
+  "where": "apps/web/components/site-nav.tsx:147"
  },
  "Framework coverage: what Trainyard covers in SAFe, Scrum, Kanban, Lean, Six Sigma and manufacturing": {
   "fr": "",
@@ -37717,7 +37759,7 @@
   "fr": "Général",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/canvases/[id]/page.tsx:503 apps/web/components/site-nav.tsx:41 packages/core/src/canvases.ts:576"
+  "where": "apps/web/app/(app)/canvases/[id]/page.tsx:503 apps/web/components/site-nav.tsx:42 packages/core/src/canvases.ts:576"
  },
  "General advice": {
   "fr": "Conseils généraux",
@@ -38160,6 +38202,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/two-chasms.ts:113"
  },
+ "Google Tag Manager and Google Analytics": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:76"
+ },
  "Google UK English": {
   "fr": "",
   "status": "new",
@@ -38176,7 +38224,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:72"
+  "where": "apps/web/app/privacy/page.tsx:75"
  },
  "Gorilla": {
   "fr": "Gorille",
@@ -38660,7 +38708,7 @@
   "fr": "Guides",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/guides/[slug]/page.tsx:35 apps/web/app/guides/page.tsx:14 apps/web/components/site-nav.tsx:177"
+  "where": "apps/web/app/guides/[slug]/page.tsx:35 apps/web/app/guides/page.tsx:14 apps/web/components/site-nav.tsx:178"
  },
  "Guides from inside the product.": {
   "fr": "",
@@ -39538,7 +39586,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:68"
+  "where": "apps/web/app/privacy/page.tsx:71"
  },
  "Hour 1, Sensing: Define a shared understanding of insights, feedback, and data.": {
   "fr": "",
@@ -40012,7 +40060,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:77"
+  "where": "apps/web/app/privacy/page.tsx:81"
  },
  "How many": {
   "fr": "Combien",
@@ -41119,7 +41167,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:102"
+  "where": "apps/web/app/privacy/page.tsx:106"
  },
  "If we deliver [this epic], [the customers it serves] will [the change in behaviour we expect].": {
   "fr": "",
@@ -41149,7 +41197,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:52"
+  "where": "apps/web/app/privacy/page.tsx:54"
  },
  "If you cannot name the product, SF2 statement 1 is probably not fully in place.": {
   "fr": "Si vous ne pouvez pas nommer le produit, l’énoncé 1 de SF2 n’est probablement pas entièrement en place.",
@@ -41162,7 +41210,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:54"
+  "where": "apps/web/app/privacy/page.tsx:56"
  },
  "If you had access to this AI tool earlier, how could it have helped with mapping the value streams?": {
   "fr": "",
@@ -42924,7 +42972,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:17 packages/core/src/classes.ts:749"
+  "where": "apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:17 packages/core/src/classes.ts:749"
  },
  "Innovation Creator certification": {
   "fr": "",
@@ -42936,7 +42984,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:18 packages/core/src/classes.ts:758"
+  "where": "apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:18 packages/core/src/classes.ts:758"
  },
  "Innovation Facilitator certification": {
   "fr": "",
@@ -42948,7 +42996,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:19 packages/core/src/classes.ts:767"
+  "where": "apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:19 packages/core/src/classes.ts:767"
  },
  "Innovation Leader certification": {
   "fr": "",
@@ -43280,7 +43328,7 @@
   "fr": "Intégrations",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/integrations/page.tsx:14 apps/web/components/site-nav.tsx:91 apps/web/components/site-nav.tsx:177"
+  "where": "apps/web/app/integrations/page.tsx:14 apps/web/components/site-nav.tsx:92 apps/web/components/site-nav.tsx:178"
  },
  "INTEGRATIONS": {
   "fr": "",
@@ -44427,7 +44475,7 @@
   "fr": "Application Jira (Atlassian Forge) avec synchronisation bidirectionnelle",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:46"
+  "where": "apps/web/components/site-nav.tsx:47"
  },
  "Jira app and Azure DevOps extension": {
   "fr": "",
@@ -44628,7 +44676,7 @@
   "fr": "Kanban",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:77 apps/web/components/landing.tsx:96 apps/web/components/site-nav.tsx:41"
+  "where": "apps/web/components/landing.tsx:77 apps/web/components/landing.tsx:96 apps/web/components/site-nav.tsx:42"
  },
  "KANBAN · ONE STEP AT A TIME": {
   "fr": "KANBAN · UNE ÉTAPE À LA FOIS",
@@ -46099,7 +46147,7 @@
   "fr": "Leading SAFe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:296 apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:6",
+  "where": "apps/web/components/landing.tsx:296 apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:6",
   "note": "course name kept in English"
  },
  "Leading SAFe, SPC, Advanced SPC, POPM and RTE class boards, lesson by lesson with the exercises, the PI planning simulation and the votes built in. Sign up free, open a classroom, teach.": {
@@ -46161,7 +46209,7 @@
   "fr": "Lean",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:78 apps/web/components/landing.tsx:96 apps/web/components/site-nav.tsx:41"
+  "where": "apps/web/components/landing.tsx:78 apps/web/components/landing.tsx:96 apps/web/components/site-nav.tsx:42"
  },
  "Lean / Obeya": {
   "fr": "",
@@ -46407,7 +46455,7 @@
   "fr": "Plateforme d’apprentissage, fournisseurs, Jira",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:48"
+  "where": "apps/web/components/site-nav.tsx:49"
  },
  "Learning: what learners know after a module that they did not before.": {
   "fr": "",
@@ -47226,7 +47274,7 @@
   "fr": "Exemple en direct",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:42"
+  "where": "apps/web/components/site-nav.tsx:43"
  },
  "Live initiatives": {
   "fr": "",
@@ -47783,7 +47831,7 @@
   "fr": "LPM",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:13 packages/core/src/classes.ts:707"
+  "where": "apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:13 packages/core/src/classes.ts:707"
  },
  "LPM authorities": {
   "fr": "Instances LPM",
@@ -47807,7 +47855,7 @@
   "fr": "Atelier LPM",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:14 packages/core/src/classes.ts:717"
+  "where": "apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:14 packages/core/src/classes.ts:717"
  },
  "LS": {
   "fr": "LS",
@@ -48282,7 +48330,7 @@
   "fr": "Production",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:80 apps/web/components/site-nav.tsx:41 packages/core/src/courses/kpis.ts:36",
+  "where": "apps/web/components/landing.tsx:80 apps/web/components/site-nav.tsx:42 packages/core/src/courses/kpis.ts:36",
   "note": "'Manufacturing' as an industry/domain label"
  },
  "Manufacturing and Validation": {
@@ -48651,6 +48699,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/planning-pages.tsx:340 apps/web/components/popm-boards.tsx:796 apps/web/components/studio-model-lpm.ts:19"
+ },
+ "May we use Google Tag Manager and Google Analytics to see how visitors find and use these public pages? They set analytics cookies only if you accept. Classes, boards and the app never load them.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/cookie-consent.tsx:98"
  },
  "Maya": {
   "fr": "",
@@ -49103,7 +49157,7 @@
   "fr": "Menu",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:84"
+  "where": "apps/web/components/site-nav.tsx:85"
  },
  "MERGE": {
   "fr": "FUSIONNER",
@@ -49497,7 +49551,7 @@
   "fr": "Miro, Lucid, Mural, Trello, monday.com, iObeya",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:47",
+  "where": "apps/web/components/site-nav.tsx:48",
   "note": "Product names only."
  },
  "Miro's .rtb backups are encrypted by Miro and cannot be read.": {
@@ -54121,7 +54175,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:42"
+  "where": "apps/web/components/site-nav.tsx:43"
  },
  "Oliver Grant": {
   "fr": "",
@@ -55108,7 +55162,7 @@
   "fr": "Open source",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:49"
+  "where": "apps/web/components/site-nav.tsx:50"
  },
  "Open space · keep on the radar": {
   "fr": "Open space · à garder en vue",
@@ -56248,6 +56302,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:868"
  },
+ "Our public pages use Google Tag Manager and Google Analytics only if you accept the cookie banner. The app, classes and boards never load them, and there are no advertising trackers or session recording anywhere on trainyard.app.": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:27"
+ },
  "Our results": {
   "fr": "Nos résultats",
   "status": "draft",
@@ -56272,9 +56332,15 @@
   "phase": "course",
   "where": "packages/core/src/courses/two-chasms.ts:193"
  },
- "Our servers log each request with its time, address (URL) and the IP address it came from, to keep the service secure, limit abuse and fix problems. Your browser keeps your sign-in key and your current workspace in its local storage so you stay signed in; nothing else is stored on your device.": {
+ "Our servers log each request with its time, address (URL) and the IP address it came from, to keep the service secure, limit abuse and fix problems. Your browser keeps your sign-in key and your current workspace in its local storage so you stay signed in, and your cookie choice if you made one.": {
   "fr": "",
   "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:48"
+ },
+ "Our servers log each request with its time, address (URL) and the IP address it came from, to keep the service secure, limit abuse and fix problems. Your browser keeps your sign-in key and your current workspace in its local storage so you stay signed in; nothing else is stored on your device.": {
+  "fr": "",
+  "status": "stale",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:48"
  },
@@ -58816,7 +58882,7 @@
   "fr": "Choisissez une méthode et tout le tableau change de forme.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:41"
+  "where": "apps/web/components/site-nav.tsx:42"
  },
  "Pick a method: the page takes on that method's look.": {
   "fr": "",
@@ -60061,7 +60127,7 @@
   "fr": "POPM",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:299 apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:9"
+  "where": "apps/web/components/landing.tsx:299 apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:9"
  },
  "POPM Training – All divisions contributing to green autonomous vehicles": {
   "fr": "Formation POPM – Toutes les divisions qui contribuent aux véhicules autonomes verts",
@@ -60479,7 +60545,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:71"
+  "where": "apps/web/app/privacy/page.tsx:74"
  },
  "Potash, B. \"Hexagonal Thinking.\"": {
   "fr": "Potash, B. « Hexagonal Thinking ».",
@@ -61178,7 +61244,7 @@
   "fr": "Tarifs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/pricing/page.tsx:28 apps/web/components/site-nav.tsx:93 apps/web/components/site-nav.tsx:177"
+  "where": "apps/web/app/pricing/page.tsx:28 apps/web/components/site-nav.tsx:94 apps/web/components/site-nav.tsx:178"
  },
  "Pricing decision": {
   "fr": "Décision tarifaire",
@@ -61310,7 +61376,7 @@
   "fr": "Confidentialité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/privacy/page.tsx:18 apps/web/components/site-nav.tsx:177"
+  "where": "apps/web/app/privacy/page.tsx:18 apps/web/components/site-nav.tsx:178"
  },
  "Privacy check": {
   "fr": "",
@@ -61328,7 +61394,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:7 apps/web/app/privacy/page.tsx:19"
+  "where": "apps/web/app/privacy/page.tsx:7 apps/web/app/privacy/page.tsx:19 apps/web/components/cookie-consent.tsx:98"
  },
  "Privacy review": {
   "fr": "Revue de confidentialité",
@@ -61606,7 +61672,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/app/pricing/page.tsx:18 apps/web/components/site-nav.tsx:88 packages/core/src/ainative.ts:317"
+  "where": "apps/web/app/pricing/page.tsx:18 apps/web/components/site-nav.tsx:89 packages/core/src/ainative.ts:317"
  },
  "Product / solution vision": {
   "fr": "",
@@ -64453,7 +64519,7 @@
   "fr": "S’inscrire →",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:103"
+  "where": "apps/web/components/site-nav.tsx:104"
  },
  "Register an agent": {
   "fr": "",
@@ -66374,7 +66440,7 @@
   "fr": "Feuilles de route",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/roadmaps/page.tsx:35 apps/web/components/site-nav.tsx:42 apps/web/components/site-nav.tsx:177"
+  "where": "apps/web/app/roadmaps/page.tsx:35 apps/web/components/site-nav.tsx:43 apps/web/components/site-nav.tsx:178"
  },
  "ROADMAPS · PORTFOLIO, SOLUTION AND PI": {
   "fr": "",
@@ -66856,7 +66922,7 @@
   "fr": "RTE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:300 apps/web/components/site-nav.tsx:40 apps/web/components/studio-views.tsx:378"
+  "where": "apps/web/components/landing.tsx:300 apps/web/components/site-nav.tsx:41 apps/web/components/studio-views.tsx:378"
  },
  "Rule": {
   "fr": "",
@@ -67428,7 +67494,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:147"
+  "where": "apps/web/components/site-nav.tsx:148"
  },
  "SAFe's ART readiness checklist as a working tool: nine needed items and six desirable ones, each with the consideration question behind it, mapped to the launch timeline. Score it before the date-certain quick-start.": {
   "fr": "",
@@ -67464,7 +67530,7 @@
   "fr": "SAFe® et Scaled Agile Framework® sont des marques déposées de Scaled Agile, Inc. Jira est une marque d’Atlassian. Azure DevOps est une marque de Microsoft. Les autres noms de produits appartiennent à leurs propriétaires. Trainyard n’est pas affilié à ces sociétés.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:184"
+  "where": "apps/web/components/site-nav.tsx:186"
  },
  "SAFe® and Scaled Agile Framework® are registered trademarks of Scaled Agile, Inc. Other framework names belong to their owners. The boards are Trainyard&apos;s own; this page is not an endorsement by any framework&apos;s owner.": {
   "fr": "",
@@ -68121,7 +68187,7 @@
   "fr": "Scrum",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:76 apps/web/components/landing.tsx:96 apps/web/components/site-nav.tsx:41"
+  "where": "apps/web/components/landing.tsx:76 apps/web/components/landing.tsx:96 apps/web/components/site-nav.tsx:42"
  },
  "Scrum master": {
   "fr": "Scrum Master",
@@ -68380,7 +68446,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:90"
+  "where": "apps/web/app/privacy/page.tsx:94"
  },
  "SECURITY": {
   "fr": "",
@@ -68428,7 +68494,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:105"
+  "where": "apps/web/app/privacy/page.tsx:109"
  },
  "See author info": {
   "fr": "Voir les infos sur l’auteur",
@@ -69089,7 +69155,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:82"
+  "where": "apps/web/app/privacy/page.tsx:86"
  },
  "Service availability/uptime": {
   "fr": "Disponibilité du service",
@@ -70433,7 +70499,7 @@
   "fr": "Site",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:76"
+  "where": "apps/web/components/site-nav.tsx:77"
  },
  "Situational context": {
   "fr": "Contexte de la situation",
@@ -70445,7 +70511,7 @@
   "fr": "Six Sigma",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:79 apps/web/components/landing.tsx:96 apps/web/components/site-nav.tsx:41"
+  "where": "apps/web/components/landing.tsx:79 apps/web/components/landing.tsx:96 apps/web/components/site-nav.tsx:42"
  },
  "Size": {
   "fr": "",
@@ -71070,7 +71136,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:75"
+  "where": "apps/web/app/privacy/page.tsx:79"
  },
  "someone builds or runs it": {
   "fr": "",
@@ -71210,7 +71276,7 @@
   "fr": "Source",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:760 apps/web/app/(app)/outcomes/page.tsx:910 apps/web/components/site-nav.tsx:179"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:760 apps/web/app/(app)/outcomes/page.tsx:910 apps/web/components/site-nav.tsx:180"
  },
  "Source epic": {
   "fr": "Épopée d’origine",
@@ -71306,7 +71372,7 @@
   "fr": "SPC",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:297 apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:7"
+  "where": "apps/web/components/landing.tsx:297 apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:7"
  },
  "Speaks up, takes principled risks and makes the hard decisions.": {
   "fr": "Ose s’exprimer, prend des risques réfléchis et prend les décisions difficiles.",
@@ -75570,7 +75636,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/(app)/users/page.tsx:466 apps/web/app/privacy/page.tsx:70"
+  "where": "apps/web/app/(app)/users/page.tsx:466 apps/web/app/privacy/page.tsx:73"
  },
  "Stripe handles the card. You come back here with your sign-in key.": {
   "fr": "",
@@ -75624,7 +75690,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:80"
+  "where": "apps/web/app/privacy/page.tsx:84"
  },
  "Students": {
   "fr": "Participants",
@@ -75912,7 +75978,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/app/support/page.tsx:20 apps/web/components/site-nav.tsx:95 apps/web/components/site-nav.tsx:177"
+  "where": "apps/web/app/support/page.tsx:20 apps/web/components/site-nav.tsx:96 apps/web/components/site-nav.tsx:178"
  },
  "SUPPORT": {
   "fr": "",
@@ -77866,7 +77932,7 @@
   "fr": "MODÈLES · TOUTES MÉTHODES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/methods/page.tsx:31 apps/web/components/site-nav.tsx:41"
+  "where": "apps/web/app/methods/page.tsx:31 apps/web/components/site-nav.tsx:42"
  },
  "Templates → Classes →": {
   "fr": "",
@@ -77908,13 +77974,13 @@
   "fr": "Conditions",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/terms/page.tsx:19 apps/web/components/site-nav.tsx:177"
+  "where": "apps/web/app/terms/page.tsx:19 apps/web/components/site-nav.tsx:178"
  },
  "terms of service": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:105 apps/web/components/pay-inline.tsx:126"
+  "where": "apps/web/app/privacy/page.tsx:109 apps/web/components/pay-inline.tsx:126"
  },
  "Terms of service": {
   "fr": "",
@@ -81288,7 +81354,7 @@
  },
  "There are no analytics, advertising trackers or session recording on trainyard.app, and no tracking cookies.": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:27"
  },
@@ -82377,7 +82443,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:61"
+  "where": "apps/web/app/privacy/page.tsx:63"
  },
  "To assess": {
   "fr": "",
@@ -82389,7 +82455,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:59"
+  "where": "apps/web/app/privacy/page.tsx:61"
  },
  "to check": {
   "fr": "à vérifier",
@@ -82438,7 +82504,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:60"
+  "where": "apps/web/app/privacy/page.tsx:62"
  },
  "To move it: click an empty place, or another hexagon to swap.": {
   "fr": "Pour le déplacer : cliquez sur un emplacement vide, ou sur un autre hexagone pour les échanger.",
@@ -82470,7 +82536,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:58"
+  "where": "apps/web/app/privacy/page.tsx:60"
  },
  "to rank them with WSJF and write the Lean business cases.": {
   "fr": "",
@@ -82538,6 +82604,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/okr-explorer.tsx:139"
+ },
+ "To understand how visitors use our public pages": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:64"
  },
  "to what it waits on; dashed when the timing is wrong": {
   "fr": "",
@@ -82917,7 +82989,7 @@
   "fr": "OUTILS DE SUIVI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:46"
+  "where": "apps/web/components/site-nav.tsx:47"
  },
  "Tracks each move's progress; loads the Harbor Mobile example on request": {
   "fr": "",
@@ -82959,13 +83031,13 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:92"
+  "where": "apps/web/app/privacy/page.tsx:96"
  },
  "Train": {
   "fr": "Train",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/not-found.tsx:18 apps/web/components/book-session.tsx:42 apps/web/components/site-nav.tsx:80",
+  "where": "apps/web/app/not-found.tsx:18 apps/web/components/book-session.tsx:42 apps/web/components/site-nav.tsx:81",
   "note": "404 page; may be decorative word, check"
  },
  "Train additional AI Value Architects": {
@@ -83093,7 +83165,7 @@
   "fr": "Trainyard · Apache-2.0 · développé par Agile Agilist",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:175"
+  "where": "apps/web/components/site-nav.tsx:176"
  },
  "Trainyard and": {
   "fr": "",
@@ -83135,7 +83207,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:96"
+  "where": "apps/web/app/privacy/page.tsx:100"
  },
  "Trainyard is a professional tool for teams and trainers. It is not meant for children under 16, and we don&apos;t knowingly collect their information.": {
   "fr": "",
@@ -83207,7 +83279,7 @@
   "fr": "Code source de Trainyard sur GitHub",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:161"
+  "where": "apps/web/components/site-nav.tsx:162"
  },
  "Trainyard splits the class evenly and can shuffle it for you.": {
   "fr": "Trainyard répartit la formation équitablement et peut la mélanger pour vous.",
@@ -83478,7 +83550,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:97"
+  "where": "apps/web/components/site-nav.tsx:98"
  },
  "try to get into other workspaces or accounts, probe or overload the service, or get around plan limits or security;": {
   "fr": "",
@@ -83650,7 +83722,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:40 packages/core/src/class-meta.ts:16 packages/core/src/classes.ts:740"
+  "where": "apps/web/components/site-nav.tsx:41 packages/core/src/class-meta.ts:16 packages/core/src/classes.ts:740"
  },
  "Two Chasms Framework workshops": {
   "fr": "",
@@ -85313,7 +85385,7 @@
   "fr": "Value Architect",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/bright.tsx:61 apps/web/components/bright.tsx:547 apps/web/components/site-nav.tsx:40",
+  "where": "apps/web/components/bright.tsx:61 apps/web/components/bright.tsx:547 apps/web/components/site-nav.tsx:41",
   "note": "Kept in English as a likely course/mode name; check."
  },
  "Value Architect — name and role": {
@@ -86520,9 +86592,15 @@
   "phase": "course",
   "where": "packages/core/src/courses/value-maximization.ts:35"
  },
- "We don&apos;t record your screen, mouse movements, clicks or keystrokes (no &quot;session replay&quot;), and we don&apos;t use analytics or advertising tools. Fonts are served from trainyard.app itself, so loading a page doesn&apos;t send your IP address to Google or any other font service. Stripe&apos;s payment script loads only on the page where you pay, not across the site.": {
+ "We don&apos;t record your screen, mouse movements, clicks or keystrokes (no &quot;session replay&quot;), and we don&apos;t use advertising tools. Analytics runs only on the public pages and only with your consent (see above). Fonts are served from trainyard.app itself, so loading a page doesn&apos;t send your IP address to Google or any other font service. Stripe&apos;s payment script loads only on the page where you pay, not across the site.": {
   "fr": "",
   "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:52"
+ },
+ "We don&apos;t record your screen, mouse movements, clicks or keystrokes (no &quot;session replay&quot;), and we don&apos;t use analytics or advertising tools. Fonts are served from trainyard.app itself, so loading a page doesn&apos;t send your IP address to Google or any other font service. Stripe&apos;s payment script loads only on the page where you pay, not across the site.": {
+  "fr": "",
+  "status": "stale",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:50"
  },
@@ -86536,7 +86614,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:63"
+  "where": "apps/web/app/privacy/page.tsx:66"
  },
  "We email you 7 days before the first charge.": {
   "fr": "",
@@ -86716,7 +86794,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:99"
+  "where": "apps/web/app/privacy/page.tsx:103"
  },
  "We sent a six-digit code to": {
   "fr": "",
@@ -86758,7 +86836,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:66"
+  "where": "apps/web/app/privacy/page.tsx:69"
  },
  "We use it": {
   "fr": "Nous l’utilisons",
@@ -88723,7 +88801,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/site-nav.tsx:143"
+  "where": "apps/web/components/site-nav.tsx:144"
  },
  "What teams put on their boards": {
   "fr": "",
@@ -89485,7 +89563,13 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:61"
+  "where": "apps/web/app/privacy/page.tsx:63"
+ },
+ "When you first visit our public pages (the home page, pricing, guides, templates and similar), a banner asks whether we may use Google Tag Manager and Google Analytics. Nothing from Google loads until you accept. If you accept, Google Analytics sets its cookies (named _ga and _ga_*, kept up to 2 years) to count visits and see which pages people use and how they found us; Google processes that data for us under its own terms, and it may be transferred to and stored in the United States. Advertising storage stays off. If you decline, nothing is loaded and no cookie is set. You can change your choice at any time with": {
+  "fr": "",
+  "status": "new",
+  "phase": "3",
+  "where": "apps/web/app/privacy/page.tsx:50"
  },
  "When you say someone has positively influenced you, what does that mean?": {
   "fr": "Quand vous dites qu’une personne vous a influencé positivement, qu’est-ce que cela signifie ?",
@@ -90445,7 +90529,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:65"
+  "where": "apps/web/app/privacy/page.tsx:68"
  },
  "Who receives the value: internal, external or both": {
   "fr": "",
@@ -90853,7 +90937,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:56"
+  "where": "apps/web/app/privacy/page.tsx:58"
  },
  "Why would it help establish trust?": {
   "fr": "Pourquoi aiderait-il à établir la confiance ?",
@@ -91637,7 +91721,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:79"
+  "where": "apps/web/app/privacy/page.tsx:83"
  },
  "workspace is ready: five boards at a time, up to 10 people, free. Sign in with your email and password. The key below is for scripts and integrations; it is shown once.": {
   "fr": "",
@@ -91883,7 +91967,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:53"
+  "where": "apps/web/app/privacy/page.tsx:55"
  },
  "written back": {
   "fr": "",
@@ -92561,7 +92645,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:58"
+  "where": "apps/web/app/privacy/page.tsx:60"
  },
  "You train: Leading SAFe, SPC, Advanced SPC, POPM and RTE class boards, and your own Miro class boards imported.": {
   "fr": "",
@@ -92711,7 +92795,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/privacy/page.tsx:85"
+  "where": "apps/web/app/privacy/page.tsx:89"
  },
  "Your class starts at": {
   "fr": "",
