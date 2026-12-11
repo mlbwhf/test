@@ -1,9 +1,9 @@
 "use client";
 
 // Google Tag Manager on the public site, with Google Consent Mode. The root layout puts the Tag
-// Manager snippet in every public page (lib/public-paths.ts) with all consent denied, so Google can
-// detect the container but sets no cookie. Accepting this banner grants analytics storage
-// (advertising storage stays denied); declining, or never answering, keeps everything denied.
+// Manager snippet in every public page (lib/public-paths.ts) with analytics storage granted and
+// advertising storage denied. There is no banner on first visit: "Cookie settings" in the footer
+// opens this panel, where Decline turns analytics off (and clears the _ga cookies) and Accept turns it back on.
 // The app, classes and boards never carry the snippet. The choice is kept in this browser
 // (localStorage); "Cookie settings" in the footer reopens the banner.
 
@@ -71,8 +71,6 @@ export function CookieSettingsLink() {
 export function CookieConsent() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const v = read();
-    if (v !== "granted" && v !== "denied") setOpen(true);
     const reopen = () => setOpen(true);
     window.addEventListener(REOPEN, reopen);
     return () => window.removeEventListener(REOPEN, reopen);
@@ -90,7 +88,7 @@ export function CookieConsent() {
       <div style={{ flex: "1 1 320px", minWidth: 0, display: "grid", gap: 4 }}>
         <b id="ty-cookie-title" style={{ font: "800 16px 'Helvetica Neue',Helvetica,Arial,sans-serif" }}>Cookies on trainyard.app</b>
         <span style={{ font: "400 14px/1.45 'Helvetica Neue',Helvetica,Arial,sans-serif" }}>
-          May we use analytics cookies (Google Analytics, through Google Tag Manager) to see how visitors find and use these public pages? Nothing is stored on your device unless you accept. Classes, boards and the app never load them. <Link href="/privacy#cookies" style={{ color: "#0d1815", textDecoration: "underline" }}>Privacy policy</Link>
+          We use analytics cookies (Google Analytics, through Google Tag Manager) to see how visitors find and use these public pages. Decline turns them off in this browser and removes the ones already set; Accept turns them back on. Classes, boards and the app never load them. <Link href="/privacy#cookies" style={{ color: "#0d1815", textDecoration: "underline" }}>Privacy policy</Link>
         </span>
       </div>
       <div style={{ display: "flex", gap: 10 }}>
