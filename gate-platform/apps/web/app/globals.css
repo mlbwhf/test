@@ -7941,3 +7941,81 @@ figure.preview {
 .badge-preview p { margin: 0; }
 .badge-preview ul { margin: 0; padding-left: 18px; font-size: 14px; }
 .badge-new { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+
+/* The question before the Google tag loads: an Ink bar with two buttons of equal weight. */
+.consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 246, 242, 0.18);
+  background: #14213d;
+  color: #f7f6f2;
+  box-shadow: 0 12px 32px rgba(20, 33, 61, 0.28);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.consent p {
+  margin: 0;
+  flex: 1 1 340px;
+  color: inherit;
+}
+.consent a {
+  color: inherit;
+  text-decoration: underline;
+}
+.consent-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+.consent-btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #f7f6f2;
+  background: transparent;
+  color: #f7f6f2;
+  cursor: pointer;
+}
+.consent-btn:hover {
+  background: #f7f6f2;
+  color: #14213d;
+}
+.consent-btn:focus-visible {
+  outline: 2px solid #3fcb7e;
+  outline-offset: 2px;
+}
+.consent-link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+@media print {
+  .consent {
+    display: none;
+  }
+}
+.site-footer .consent-link {
+  text-decoration: none;
+}
+.site-footer .consent-link:hover {
+  text-decoration: underline;
+}
+.legal .consent-link {
+  color: var(--link);
+}

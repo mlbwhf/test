@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { publicApi } from "@/lib/public-api";
 
-export const LEGAL_UPDATED = "December 5, 2026";
+export const LEGAL_UPDATED = "December 11, 2026";
 export const OPERATOR = "EnrollClass, operated by Agile Agilist";
 
 export function LegalPage({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
