@@ -559,7 +559,8 @@ function rcaModel(c: StudioCtx, op: Op, list: <T = Item>(k: string) => T[], str:
     none: ranked.length === 0, has: ranked.length > 0, top: ranked.length ? ranked[0]!.t : "",
     grid: Array.from({ length: mx + 1 }, (_, i) => ({ y: PY(i), ty: PY(i) + 4, l: i })),
     bars: topN.map((x, i) => ({ x: 56 + i * 72, w: 44, y: PY(x.v), h: (220 * x.v) / mx, cx: 78 + i * 72, ly: 248, fill: x.vital ? "#2c8c93" : "#b9d6d8", rank: "#" + x.rank })),
-    line: topN.map((x, i) => 78 + i * 72 + "," + (10 + 220 * (1 - x.cum / 100))).join(" "), y80: 10 + 220 * 0.2, y80t: 10 + 220 * 0.2 - 4,
+    // The line falls: the share of votes still left after each cause; it crosses the dashed line once 80% is covered.
+    line: topN.map((x, i) => 78 + i * 72 + "," + (10 + 220 * (x.cum / 100))).join(" "), y80: 10 + 220 * 0.8, y80t: 10 + 220 * 0.8 - 4,
     rows: ranked.map((x) => ({ rank: "#" + x.rank, t: x.t, b: x.b.toUpperCase(), v: x.v, cum: x.cum, bg: x.vital ? "#b6e05a" : "#e6efc7" })),
   };
   const bxf = (b: (typeof BR)[number], y: number) => b[2] - 0.6 * (b[1] ? 300 - y : y - 300);

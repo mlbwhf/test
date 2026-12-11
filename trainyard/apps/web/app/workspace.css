@@ -2496,3 +2496,14 @@ details.bs-signals > summary { cursor: pointer; display: flex; gap: 10px; align-
 .sim-chain li.pain { border-color: #c2412d80; } .sim-chain li.ai { background: #efeaff; }
 .sim-sure { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; font-weight: 700; } .sim-in { color: #2e8b57; font-weight: 700; }
 .wf-start { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; background: #fff7df; border: 2px solid #0d1815; border-radius: 12px; padding: 8px 12px; } .wf-start span { font-size: 14px; } .wf-start small { font-size: 12.5px; color: #4d5a52; }
+
+/* Problem-solving workshop: the problem statement as one readable sentence, with callouts. */
+.ps p { margin: 0; text-wrap: pretty; }
+.ps p + p { margin-top: 0.15em; }
+.ps-part { position: relative; }
+.ps-tag { position: absolute; left: 0; top: -1.5em; z-index: 1; white-space: nowrap; background: #427d82; color: #fff; border: 1.5px solid #2b565a; border-radius: 0.6em; padding: 0.18em 0.55em; pointer-events: none; }
+.ps-tag::after { content: ""; position: absolute; left: 0.8em; bottom: -0.45em; border: 0.4em solid transparent; border-bottom: 0; border-top-color: #2b565a; }
+.ps-text { outline: none; cursor: text; border-radius: 0.2em; padding: 0.12em 0.15em; background: color-mix(in srgb, var(--ps-bg) 55%, transparent); box-decoration-break: clone; -webkit-box-decoration-break: clone; border-bottom: 1.5px solid #06384a40; }
+.ps-text:hover { background: var(--ps-bg); }
+.ps-text:focus { background: var(--ps-bg); box-shadow: 0 0 0 2px #06384a; }
+.ps-text:empty::before { content: attr(data-ph); color: #06384a99; font-style: italic; }
