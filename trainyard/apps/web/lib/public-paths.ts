@@ -10,11 +10,11 @@ export function isPublicPath(path: string): boolean {
 export const GTM_ID = "GTM-T8G22799";
 export const CONSENT_KEY = "trainyard.cookies";
 
-/** Google Consent Mode defaults: everything denied until the visitor accepts. Runs before Tag Manager. */
+/** Google Consent Mode defaults: analytics on unless the visitor turned it off in Cookie settings; advertising always off. Runs before Tag Manager. */
 export function consentSnippet(): string {
   return [
     "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}",
-    `var g=false;try{g=localStorage.getItem(${JSON.stringify(CONSENT_KEY)})==="granted"}catch(e){}`,
+    `var g=true;try{g=localStorage.getItem(${JSON.stringify(CONSENT_KEY)})!=="denied"}catch(e){}`,
     "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:g?'granted':'denied',wait_for_update:500});",
   ].join("\n");
 }
