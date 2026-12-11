@@ -1,13 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { GTM_ID, tagAllowedOn } from "@/lib/analytics";
 
 type Choice = "granted" | "denied";
 const COOKIE = "ec_consent";
-const OPEN_EVENT = "ec:consent-open";
+const CHANGED = "ec:measurement";
 type TagWindow = Window & { dataLayer?: unknown[]; __ecTag?: boolean };
+
+// Where the law asks for consent before cookies: there the tag runs with every consent signal
+// "denied" (no cookies, no ad data), so Google is never told a visitor agreed to something they were not asked.
+const CONSENT_REGIONS = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"];
 
 function savedChoice(): Choice | null {
   const m = /(?:^|; )ec_consent=(granted|denied)/.exec(document.cookie);
@@ -21,7 +25,13 @@ function saveChoice(choice: Choice, domain: string): void {
   document.cookie = `${COOKIE}=${choice}; Max-Age=${180 * 86_400}; Path=/${shared}; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
 }
 
-/** Nothing is requested from Google before this runs, and it only runs after "Accept". */
+/** Off when the visitor turned it off, or their browser sends Global Privacy Control and they never turned it on. */
+function measurementOff(): boolean {
+  const choice = savedChoice();
+  if (choice) return choice === "denied";
+  return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+}
+
 function loadTag(): void {
   const w = window as TagWindow;
   if (w.__ecTag) return;
@@ -34,6 +44,7 @@ function loadTag(): void {
     layer.push(arguments);
   }
   gtag("consent", "default", { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", region: CONSENT_REGIONS });
   gtag("js", new Date());
   const s = document.createElement("script");
   s.async = true;
@@ -41,64 +52,37 @@ function loadTag(): void {
   document.head.appendChild(s);
 }
 
-/**
- * Asks before the Google tag loads, on public pages only. "No thanks" and "Accept" weigh the
- * same; a browser's Global Privacy Control signal counts as "No thanks" without asking.
- */
-export function Consent({ domain }: { domain: string }) {
+/** Loads the Google tag on public pages, with no question asked, unless measurement is off for this visitor. */
+export function GoogleTag() {
   const pathname = usePathname() ?? "/";
-  const [open, setOpen] = useState(false);
-
   useEffect(() => {
     const allowed = tagAllowedOn(window.location.hostname, pathname);
-    const w = window as TagWindow;
     // The tag must not follow someone into the dashboard or a page with their details: start that page clean.
-    if (w.__ecTag && !allowed) return window.location.reload();
-    if (!allowed) return setOpen(false);
-    const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
-    const choice = savedChoice() ?? (gpc ? "denied" : null);
-    if (choice === "granted") loadTag();
-    setOpen(choice === null);
+    if ((window as TagWindow).__ecTag && !allowed) return window.location.reload();
+    if (allowed && !measurementOff()) loadTag();
   }, [pathname]);
-
-  useEffect(() => {
-    const show = () => setOpen(true);
-    window.addEventListener(OPEN_EVENT, show);
-    return () => window.removeEventListener(OPEN_EVENT, show);
-  }, []);
-
-  const choose = useCallback((choice: Choice) => {
-    saveChoice(choice, domain);
-    setOpen(false);
-    if (choice === "granted") return loadTag();
-    // Withdrawn after the tag loaded: reload so it is gone from the page.
-    if ((window as TagWindow).__ecTag) window.location.reload();
-  }, [domain]);
-
-  if (!open) return null;
-  return (
-    <div className="consent" role="region" aria-label="Cookies and measurement">
-      <p>
-        With your OK, EnrollClass loads Google Tag Manager to measure visits and how our advertising performs. Nothing is loaded from Google unless you accept.{" "}
-        <a href="/privacy">Privacy policy</a>
-      </p>
-      <div className="consent-actions">
-        <button type="button" className="consent-btn" onClick={() => choose("denied")}>
-          No thanks
-        </button>
-        <button type="button" className="consent-btn" onClick={() => choose("granted")}>
-          Accept
-        </button>
-      </div>
-    </div>
-  );
+  return null;
 }
 
-/** "Cookie settings": reopens the question so a choice can be changed at any time. */
-export function ConsentLink({ className }: { className?: string }) {
+/** The off switch, in the footer and the privacy policy: turns the Google tag off (or back on) for this browser. */
+export function MeasurementSwitch({ domain }: { domain: string }) {
+  const [off, setOff] = useState(false);
+  useEffect(() => {
+    const sync = () => setOff(measurementOff());
+    sync();
+    window.addEventListener(CHANGED, sync);
+    return () => window.removeEventListener(CHANGED, sync);
+  }, []);
+  const flip = () => {
+    saveChoice(off ? "granted" : "denied", domain);
+    window.dispatchEvent(new Event(CHANGED));
+    // Off: reload so the tag is gone from this page. On: it starts with the next page.
+    if (!off && (window as TagWindow).__ecTag) window.location.reload();
+    else if (off && tagAllowedOn(window.location.hostname, window.location.pathname)) loadTag();
+  };
   return (
-    <button type="button" className={className ?? "consent-link"} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
-      Cookie settings
+    <button type="button" className="consent-link" onClick={flip} aria-pressed={off}>
+      {off ? "Measurement is off (turn on)" : "Turn off measurement"}
     </button>
   );
 }

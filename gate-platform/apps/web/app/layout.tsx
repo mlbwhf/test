@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./fonts.css";
 import "./globals.css";
-import { Consent } from "@/components/consent";
+import { GoogleTag } from "@/components/consent";
 
 // Brand type: Bricolage Grotesque for display, Instrument Sans for body, IBM Plex Mono for
 // money, dates and labels. Served from /fonts (app/fonts.css), so builds need no network.
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         {children}
-        <Consent domain={(process.env.GATE_DOMAIN ?? "enrollclass.com").toLowerCase()} />
+        <GoogleTag />
       </body>
     </html>
   );

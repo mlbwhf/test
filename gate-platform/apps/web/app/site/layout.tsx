@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Logo, SeatMark } from "@/components/brand";
-import { ConsentLink } from "@/components/consent";
+import { MeasurementSwitch } from "@/components/consent";
 
 export const metadata: Metadata = {
   title: { default: "EnrollClass: payments and enrollment for training businesses", template: "%s · EnrollClass" },
@@ -51,7 +51,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
           <Link href="/privacy">Privacy policy</Link>
           <Link href="/refunds">Refunds and cancellations</Link>
           <Link href="/copyright">Copyright policy</Link>
-          <ConsentLink />
+          <MeasurementSwitch domain={(process.env.GATE_DOMAIN ?? "enrollclass.com").toLowerCase()} />
           <a href="mailto:support@enrollclass.com">support@enrollclass.com</a>
         </nav>
         <p className="mono">© {new Date().getFullYear()} EnrollClass. Payments processed by Stripe.</p>

@@ -138,7 +138,7 @@ export function Checkout(p: Props) {
   const unit = ticket?.priceMinor ?? 0;
   const free = unit === 0;
   const n = people.length;
-  /** Tells the Google tag, if the visitor accepted it, that a registration finished. Amounts only: no names or emails. */
+  /** Tells the Google tag, when it is loaded, that a registration finished. Amounts only: no names or emails. */
   const registered = (method: "card" | "invoice" | "free") =>
     track("registration_complete", { value: (pricing && pricing.quantity === n ? pricing.totalMinor : unit * n) / 100, currency: p.currency, seats: n, payment_method: method });
 

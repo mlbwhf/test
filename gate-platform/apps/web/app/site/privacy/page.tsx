@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { LegalPage, OPERATOR, PostalLine } from "../legal";
-import { ConsentLink } from "@/components/consent";
+import { MeasurementSwitch } from "@/components/consent";
+
+const DOMAIN = (process.env.GATE_DOMAIN ?? "enrollclass.com").toLowerCase();
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +26,7 @@ export default function Privacy() {
       <p>To confirm and manage registrations, send confirmation, reminder and certificate emails, hold and release funds, prevent fraud, meet tax and accounting obligations, and support users. Providers may use our AI drafting tools on their own course descriptions and messages; learner records are not used to train any model.</p>
 
       <h2>4. Who else sees it</h2>
-      <p>Subprocessors, each bound by their own data protection terms: Stripe (payments and provider payouts), Resend (transactional email), Hostinger (hosting, Netherlands), Cloudflare (DNS, email routing, and Turnstile, a check that a sign-in or registration form is filled in by a person; it sees your IP address on those forms only), Anthropic (AI drafting for providers, prompt content only), Google (Tag Manager, visit statistics and advertising measurement, on public pages and only if you accept). Optional integrations a provider enables, such as Zoom, Microsoft Teams or HubSpot, receive the attendee details needed for that integration. We do not sell personal data.</p>
+      <p>Subprocessors, each bound by their own data protection terms: Stripe (payments and provider payouts), Resend (transactional email), Hostinger (hosting, Netherlands), Cloudflare (DNS, email routing, and Turnstile, a check that a sign-in or registration form is filled in by a person; it sees your IP address on those forms only), Anthropic (AI drafting for providers, prompt content only), Google (Tag Manager, visit statistics and advertising measurement, on public pages unless you turn it off). Optional integrations a provider enables, such as Zoom, Microsoft Teams or HubSpot, receive the attendee details needed for that integration. We do not sell personal data.</p>
 
       <h2>5. Where it lives and how long</h2>
       <p>Production data is stored in the European Union (Netherlands) with encrypted backups. Registration and financial records are kept for seven years to satisfy tax and accounting rules, then deleted. A provider can request deletion of a learner's non-financial details at any time; we also honour requests from learners directly where the provider has closed its account.</p>
@@ -33,7 +35,7 @@ export default function Privacy() {
       <p>Depending on where you live (including under GDPR, UK GDPR, PIPEDA and provincial Canadian law) you may ask to access, correct, export or delete your personal data, or object to certain processing. Learners should contact their provider first, since the provider owns the registration; or write to us and we will route the request. We answer within 30 days.</p>
 
       <h2>7. Cookies and measurement</h2>
-      <p>The dashboard and learner pages use only strictly necessary cookies for sign-in and form protection. On the public pages (this site, the help center, class pages and the registration form) we ask before measuring anything. If you accept, we load Google Tag Manager, which we use for visit statistics and to measure our advertising through Google; Google then sees your IP address and may set its own cookies. If you choose &quot;No thanks&quot;, or your browser sends a Global Privacy Control signal, nothing is loaded from Google. Your choice is kept for 180 days in one cookie (ec_consent), and you can change it at any time: <ConsentLink />.</p>
+      <p>The dashboard and learner pages use only strictly necessary cookies for sign-in and form protection. On the public pages (this site, the help center, class pages and the registration form) we load Google Tag Manager, which we use for visit statistics and to measure our advertising through Google; Google sees your IP address and may set its own cookies. For visitors in the European Economic Area, the United Kingdom and Switzerland the tag runs without cookies and without advertising data. You can turn it off for your browser at any time: <MeasurementSwitch domain={DOMAIN} />. That choice is kept for 180 days in one cookie (ec_consent). If your browser sends a Global Privacy Control signal, the tag is off unless you turn it on.</p>
       <p>The Google tag never loads on the dashboard, on sign-in, or on pages for a ticket, an order, an invoice or a certificate, and we do not send it names or email addresses. No page records your session, keystrokes or mouse movements. Otherwise fonts and scripts are served from our own servers; the only other outside scripts are Stripe&apos;s on payment forms and Cloudflare Turnstile on sign-in and registration forms. A provider&apos;s class page may show a video the provider chose, played from YouTube in its privacy-enhanced mode or from Vimeo with tracking off, and a badge image kept on the provider&apos;s badge platform; those services see your IP address when that page loads.</p>
 
       <h2>8. Emails</h2>

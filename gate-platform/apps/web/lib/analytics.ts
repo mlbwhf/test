@@ -1,6 +1,6 @@
 import { SITE_PATHS } from "./site-paths";
 
-/** The Google tag (a Tag Manager container). It loads only after a visitor accepts, and only on public pages. */
+/** The Google tag (a Tag Manager container). It loads on public pages only, unless the visitor turned measurement off. */
 export const GTM_ID = "GTM-PD9379WP";
 
 /**
@@ -17,7 +17,7 @@ export function tagAllowedOn(hostname: string, pathname: string): boolean {
   return false;
 }
 
-/** Sends an event to the tag if the visitor accepted it; does nothing otherwise. Never pass names or emails. */
+/** Sends an event to the tag when it is loaded; does nothing otherwise. Never pass names or emails. */
 export function track(event: string, params: Record<string, string | number> = {}): void {
   if (typeof window === "undefined") return;
   const w = window as unknown as { dataLayer?: unknown[]; __ecTag?: boolean };
