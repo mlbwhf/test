@@ -1300,6 +1300,28 @@ function aa_reg_hours_local( $slot, $start ) {
 }
 
 /**
+ * EXAM ATTEMPTS INCLUDED IN THE PRICE (owner, 11 Dec 2026).
+ *
+ * "All except SPC, ASPC two tries included, if done within 60 days." Every
+ * class with an exam carries two attempts in its price, the first and one
+ * retake, when both are taken within 60 days. SPC and ASPC are the
+ * exception and say nothing here; a class with no exam says nothing either.
+ * One function, so every place that prints the rule prints the same rule.
+ */
+function aa_reg_two_tries( $slug, $course = null ) {
+	$lang = aa_reg_lang();
+	$one  = (array) apply_filters( 'aa_reg_one_try', array( 'spc', 'aspc' ) );
+	if ( in_array( aa_reg_en_slug( (string) $slug, $lang ), $one, true ) ) { return ''; }
+	if ( ! is_array( $course ) || ! empty( $course['no_exam'] ) ) { return ''; }
+	$t = array(
+		'en' => 'Two exam attempts included within 60 days',
+		'fr' => 'Deux tentatives d’examen incluses dans les 60 jours',
+		'es' => 'Dos intentos de examen incluidos en 60 días',
+	);
+	return isset( $t[ $lang ] ) ? $t[ $lang ] : '';
+}
+
+/**
  * THE LANGUAGE A CLASS IS TAUGHT IN, SAID AT THE TOP OF A FRENCH PAGE
  * (owner, 3 Dec 2026).
  *
@@ -3591,6 +3613,8 @@ function aa_reg_hero( $atts ) {
 	$lang_note = aa_reg_lang_note( $a['course'] );
 	if ( $lang_note !== '' ) { $h .= '<li class="aahero-proof-lang">' . esc_html( $lang_note ) . '</li>'; }
 	foreach ( $course['proof'] as $p ) { $h .= '<li>' . esc_html( $p ) . '</li>'; }
+	$tries = aa_reg_two_tries( $a['course'], $course );
+	if ( $tries !== '' ) { $h .= '<li class="aahero-proof-tries">' . esc_html( $tries ) . '</li>'; }
 	/* The salary sits with the proof pills rather than in its own row: it is
 	   the same kind of claim as "exam fee included" -- one short fact about
 	   what the course is worth -- and it costs no vertical space here. Only
