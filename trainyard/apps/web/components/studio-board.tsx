@@ -4,6 +4,7 @@
 // planning-views.tsx) driven by the ported logic (studio-model*.ts). Loaded on demand by
 // exercise-boards.tsx, so a page shows its first exercise before this bundle arrives.
 
+import { AccelBoardView } from "./accel-board";
 import dynamic from "next/dynamic";
 import type React from "react";
 import { useCallback, useEffect, useState } from "react";
@@ -29,14 +30,15 @@ export { STUDIO_KINDS, LSA_KINDS, RTE_KINDS };
 const wait = () => <div className="faint" style={{ padding: 16 }}>Loading…</div>;
 const AartView = dynamic(() => import("@/components/planning-views").then((m) => m.AartView), { ssr: false, loading: wait });
 const LabView = dynamic(() => import("@/components/studio-views-lab").then((m) => m.LabView), { ssr: false, loading: wait });
+const EmpathyCanvas = dynamic(() => import("@/components/empathy-canvas").then((m) => m.EmpathyCanvas), { ssr: false, loading: wait });
 const LpmView = dynamic(() => import("@/components/studio-views-lpm").then((m) => m.LpmView), { ssr: false, loading: wait });
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const VIEWS: Record<string, React.ComponentType<{ v: any }>> = {
   talk: Views.TalkView, quad: Views.QuadView, check: Views.CheckView, connect: Views.ConnectView, trust: Views.TrustView, bound: Views.BoundView, next: Views.NextView, vsm: Views.VsmView, ba: Views.BaView, rca: Views.RcaView,
-  metrics: Views.MetView, ctx: Views.CtxView, accel: Views.AccView, wheel: Views.WheelView, evt: Views.EvtView, kanban: Views.KanView, pitch: Views.PitchView, disc: Views.DiscView, bv: Views.BvView, roam: Views.RoamView, art: Views.ArtView,
+  metrics: Views.MetView, ctx: Views.CtxView, accel: AccelBoardView, wheel: Views.WheelView, evt: Views.EvtView, kanban: Views.KanView, pitch: Views.PitchView, disc: Views.DiscView, bv: Views.BvView, roam: Views.RoamView, art: Views.ArtView,
   // Leading SAFe (studio-views-lsa.tsx); an overview board picks its view from the exercise's setup.
-  vote: Lsa.VoteView, vsid: Lsa.VsidView, delay: Lsa.DelayView, prin: Lsa.PrinView, sbd: Lsa.SbdView, dec: Lsa.DecView, emp: Lsa.EmpView, feat: Lsa.FeatView, wsjf: Lsa.WsjfView, rse: Lsa.RseView, cap: Lsa.CapView, attr: Lsa.AttrView,
+  vote: Lsa.VoteView, vsid: Lsa.VsidView, delay: Lsa.DelayView, prin: Lsa.PrinView, sbd: Lsa.SbdView, dec: Lsa.DecView, emp: EmpathyCanvas, feat: Lsa.FeatView, wsjf: Lsa.WsjfView, rse: Lsa.RseView, cap: Lsa.CapView, attr: Lsa.AttrView,
   ov: ({ v }) => (v.view === "bp" ? <Lsa.OvBView v={v} /> : v.view === "pri" ? <Lsa.OvPView v={v} /> : <Lsa.OvDView v={v} />),
   // SAFe Release Train Engineer, lessons 6 and 7 (studio-views-rte.tsx, studio-model-rte.ts).
   tta: Rte.TtaView, tuck: Rte.TuckView, fac: Rte.FacView, sus: Rte.SusView,

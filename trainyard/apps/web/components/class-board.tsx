@@ -12,7 +12,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { activityTiming, cardChoices, classTeams, isClassWide, roundOf, teamCopyOf, teamOf, teamOp, teamPolicy, teamsAt, teamState, type Board, type CardType, type ClassTimer, type Frame, type SideItem } from "@trainyard/core";
+import { activityTiming, cardChoices, CLASS_PARTS, partOfLesson, type ClassPart, classTeams, isClassWide, roundOf, teamCopyOf, teamOf, teamOp, teamPolicy, teamsAt, teamState, type Board, type CardType, type ClassTimer, type Frame, type SideItem } from "@trainyard/core";
 import { CanvasEditor } from "@/components/canvas-editor";
 import { ActivityEditor } from "@/components/activity-editor";
 import { BadgeRing, ClassIcon, classShort } from "@/components/class-icon";
@@ -133,6 +133,7 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
   const [now, setNow] = useState(() => Date.now());
   const rev = useRef<string | null>(null);
   const busy = useRef(false);
+  const fromPoll = useRef(false);
   useEffect(() => {
     let live = true;
     const poll = async () => {
@@ -143,7 +144,11 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
         setTimer(r.timer ? { t: r.timer, offset: Date.parse(r.now) - Date.now() } : null);
         // Someone changed the board: fetch it, unless this person is in the middle of something.
         const typing = document.activeElement instanceof HTMLTextAreaElement || document.activeElement instanceof HTMLInputElement;
-        if (rev.current && r.rev !== rev.current && !busy.current && !typing) onChanged();
+        if (rev.current && r.rev !== rev.current && !busy.current && !typing) {
+          // The board that comes back is this revision: keep it, so a change made meanwhile is still seen.
+          fromPoll.current = true;
+          onChanged();
+        }
         if (!busy.current && !typing) rev.current = r.rev;
       } catch {
         /* offline for a moment: try again on the next tick */
@@ -153,19 +158,26 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
     // Live push tells us the moment the board changed; the poll runs only while no stream is up.
     let streaming = false;
     const stop = subscribe(`/v1/boards/${encodeURIComponent(board.id)}/events`, () => void poll(), (on) => (streaming = on));
-    // While a stream is up the poll is only a safety net, every 21 s, for a notice that came while this person was busy.
+    // While a stream is up the poll is only a safety net, every 9 s, for a notice that came while this person was busy.
     let tick = 0;
-    const id = window.setInterval(() => (streaming && ++tick % 7 !== 0 ? undefined : void poll()), 3000);
+    const id = window.setInterval(() => (streaming && ++tick % 3 !== 0 ? undefined : void poll()), 3000);
+    // Back on this tab (or window): catch up at once on what changed while it was hidden.
+    const back = () => void poll();
+    document.addEventListener("visibilitychange", back);
+    window.addEventListener("focus", back);
     return () => {
       live = false;
       stop();
       window.clearInterval(id);
+      document.removeEventListener("visibilitychange", back);
+      window.removeEventListener("focus", back);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [board.id]);
   // A change made here is already on screen: take the new revision on the next poll without a refetch.
   useEffect(() => {
-    rev.current = null;
+    if (fromPoll.current) fromPoll.current = false;
+    else rev.current = null;
   }, [board]);
   useEffect(() => {
     if (!timer?.t.endsAt) return;
@@ -189,6 +201,32 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
   const isEvent = !!board.fields?.event;
   const LESSON = isEvent ? "Part" : "Lesson";
   const short = classShort(classId, board.name);
+  // A class taught as two courses back to back (SPC: Leading SAFe, then Implementing SAFe) is shown in parts.
+  const parts: ClassPart[] = useMemo(() => (Array.isArray(board.fields?.parts) ? (board.fields.parts as ClassPart[]) : typeof classId === "string" ? (CLASS_PARTS[classId] ?? []) : []), [board.fields, classId]);
+  const partIdx = (l: Frame) => (isLesson(l) && parts.length ? partOfLesson(parts, Number(lessonName(l).n)) : -1);
+  const [partSel, setPartSel] = useState<number | null>(null);
+  useEffect(() => {
+    try {
+      const v = localStorage.getItem(`trainyard.part.${board.id}`);
+      setPartSel(v === null ? null : Number(v));
+    } catch {
+      /* no storage */
+    }
+  }, [board.id]);
+  const pickPart = (i: number | null) => {
+    setPartSel(i);
+    try {
+      if (i === null) localStorage.removeItem(`trainyard.part.${board.id}`);
+      else localStorage.setItem(`trainyard.part.${board.id}`, String(i));
+    } catch {
+      /* no storage */
+    }
+  };
+  const sel = parts.length && partSel !== null && partSel < parts.length ? partSel : null;
+  // The Welcome area opens the class, so it shows with the first part.
+  const inSel = (l: Frame) => sel === null || partIdx(l) === sel || (sel === 0 && !isLesson(l));
+  const partEx = (i: number) => lessons.filter((l) => partIdx(l) === i).flatMap((l) => exercisesOf.get(l.id) ?? []);
+  const isSkipped = (l: Frame) => /\(skipped\)|not covered/i.test(l.title);
   const timerChip = timer ? (
     <span className={`class-timer${left === 0 ? " done" : ""}${timer.t.endsAt ? "" : " paused"}`} role="timer" aria-live={left === 0 ? "assertive" : "off"}>
       <button className="class-timer-label" onClick={() => timer.t.frameId && flat.some((x) => x.ex.id === timer.t.frameId) && go({ at: "exercise", id: timer.t.frameId })}>
@@ -295,7 +333,7 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
             <BadgeRing classId={classId} name={board.name} done={done} total={flat.length} size={150} />
             <div style={{ flex: 1 }}>
               <span className="train-eyebrow">
-                {isEvent ? "EVENT" : "CLASS"} · {lessons.filter(isLesson).length} {isEvent ? "PARTS" : "LESSONS"} · {flat.length} {isEvent ? "BOARDS" : "EXERCISES"}
+                {isEvent ? "EVENT" : "CLASS"} · {parts.length ? `${parts.length} PARTS · ` : ""}{lessons.filter(isLesson).length} {isEvent ? "PARTS" : "LESSONS"} · {flat.length} {isEvent ? "BOARDS" : "EXERCISES"}
               </span>
               <h2>{board.name}</h2>
               <div className="train-progress">
@@ -311,16 +349,54 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
               </button>
             ) : null}
           </div>
-          <div className="train-cars" role="list" aria-label="Lessons">
+          {parts.length ? (
+            <div className="train-parts" role="group" aria-label="Show part">
+              <button className={`train-part-tab${sel === null ? " on" : ""}`} aria-pressed={sel === null} onClick={() => pickPart(null)}>
+                <span className="train-part-k">WHOLE CLASS</span>
+                <b>All {lessons.filter(isLesson).length} lessons</b>
+                <span className="train-mono">{done}/{flat.length}</span>
+              </button>
+              {parts.map((p, i) => {
+                const ex = partEx(i);
+                const d = ex.filter((e) => e.done).length;
+                return (
+                  <button key={p.title} className={`train-part-tab${sel === i ? " on" : ""}`} aria-pressed={sel === i} onClick={() => pickPart(i)} style={{ ["--pct" as string]: `${ex.length ? (100 * d) / ex.length : 0}%` }}>
+                    <span className="train-part-k">
+                      PART {i + 1} · LESSONS {p.from}–{p.to}
+                      {p.days ? ` · ${p.days.toUpperCase()}` : ""}
+                    </span>
+                    <b>{p.title}</b>
+                    <span className="train-part-bar" aria-hidden>
+                      <i />
+                    </span>
+                    <span className="train-mono">
+                      {d}/{ex.length}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+          <div className="train-cars" role="list" aria-label="Lessons" key={`cars-${partSel}`}>
             <div className="train-loco" role="listitem">
               <ClassIcon classId={classId} name={board.name} size={44} />
               <b>{short}</b>
             </div>
             {lessons.map((l, i) => {
+              if (!inSel(l)) return null;
               const ex = exercisesOf.get(l.id) ?? [];
               const ln = lessonName(l);
-              return (
-                <button key={l.id} role="listitem" className="train-car" style={{ ["--tint" as string]: TINTS[i % TINTS.length] }} onClick={() => go(ex[0] ? { at: "exercise", id: ex[0].id } : { at: "lesson", id: l.id })}>
+              const pi = partIdx(l);
+              const sign = pi >= 0 && Number(ln.n) === parts[pi]!.from ? (
+                <button key={`sign-${pi}`} role="listitem" className="train-sign" onClick={() => pickPart(pi)} title={`Show only part ${pi + 1}`}>
+                  <span className="train-part-k">PART {pi + 1}</span>
+                  <b>{parts[pi]!.title}</b>
+                  {parts[pi]!.days ? <small>{parts[pi]!.days}</small> : null}
+                </button>
+              ) : null;
+              return [
+                sign,
+                <button key={l.id} role="listitem" className={`train-car${isSkipped(l) ? " skip" : ""}`} style={{ ["--tint" as string]: TINTS[i % TINTS.length] }} onClick={() => go(ex[0] ? { at: "exercise", id: ex[0].id } : { at: "lesson", id: l.id })}>
                   <span className="train-car-title">
                     <b>{ln.n || "·"}</b> {ln.title}
                   </span>
@@ -329,15 +405,67 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
                       <i key={e.id} className={e.done ? "on" : undefined} title={titleOf(e)} />
                     ))}
                   </span>
-                </button>
-              );
+                </button>,
+              ];
             })}
           </div>
         </section>
         <div className="train-sections">
-          {lessons.map((l, i) => (
-            <LessonSection key={l.id} lesson={l} tint={TINTS[i % TINTS.length]!} exercises={exercisesOf.get(l.id) ?? []} kindOf={kindOf} current={next?.ex.id} onOpen={(id) => go({ at: "exercise", id })} onWhole={() => go({ at: "lesson", id: l.id })} add={trainer && !readOnly && isLesson(l) ? <ActivityEditor boardId={board.id} frame={l} onSaved={onChanged} onError={onError} /> : null} />
-          ))}
+          {lessons.map((l, i) => {
+            if (!inSel(l)) return null;
+            const pi = partIdx(l);
+            const banner =
+              pi >= 0 && Number(lessonName(l).n) === parts[pi]!.from
+                ? (() => {
+                    const p = parts[pi]!;
+                    const ex = partEx(pi);
+                    const d = ex.filter((e) => e.done).length;
+                    const mins = ex.reduce((n, e) => n + minutesOf(e), 0);
+                    const nextIn = ex.find((e) => !e.done) ?? ex[0];
+                    const titles = lessons.filter((x) => partIdx(x) === pi);
+                    return (
+                      <section key={`part-${pi}`} className="train-part" style={{ ["--pct" as string]: `${ex.length ? (100 * d) / ex.length : 0}%` }}>
+                        <div className="train-part-num" aria-hidden>
+                          <span>PART</span>
+                          <b>{pi + 1}</b>
+                        </div>
+                        <div className="train-part-body">
+                          <span className="train-part-k">
+                            LESSONS {p.from}–{p.to}
+                            {p.days ? ` · ${p.days.toUpperCase()}` : ""} · {ex.length} EXERCISES{mins ? ` · ${Math.round(mins / 6) / 10} H` : ""}
+                          </span>
+                          <h3>{p.title}</h3>
+                          <ol className="train-part-list">
+                            {titles.map((x) => (
+                              <li key={x.id} className={isSkipped(x) ? "skip" : undefined}>
+                                <b>{lessonName(x).n}</b> {lessonName(x).title.replace(/\s*\((skipped|not covered[^)]*)\)/i, "")}
+                                {isSkipped(x) ? <em>not covered</em> : null}
+                              </li>
+                            ))}
+                          </ol>
+                          <span className="train-part-bar" aria-hidden>
+                            <i />
+                          </span>
+                        </div>
+                        <div className="train-part-go">
+                          <span className="train-mono">
+                            {d}/{ex.length} done
+                          </span>
+                          {nextIn ? (
+                            <button className="train-btn primary" onClick={() => go({ at: "exercise", id: nextIn.id })}>
+                              {d ? "Continue part" : "Start part"} {pi + 1} ▸
+                            </button>
+                          ) : null}
+                        </div>
+                      </section>
+                    );
+                  })()
+                : null;
+            return [
+              banner,
+              <LessonSection key={l.id} lesson={l} tint={TINTS[i % TINTS.length]!} exercises={exercisesOf.get(l.id) ?? []} kindOf={kindOf} current={next?.ex.id} onOpen={(id) => go({ at: "exercise", id })} onWhole={() => go({ at: "lesson", id: l.id })} add={trainer && !readOnly && isLesson(l) ? <ActivityEditor boardId={board.id} frame={l} onSaved={onChanged} onError={onError} /> : null} />,
+            ];
+          })}
         </div>
       </div>
     );
@@ -412,8 +540,21 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
                 const ln = lessonName(l);
                 const cur = l.id === lesson?.id;
                 const open = navOpen && (menuOpen[l.id] ?? cur);
+                const pi = partIdx(l);
+                const head = pi >= 0 && Number(ln.n) === parts[pi]!.from;
                 return (
                   <div key={l.id} className="studio-menu-lesson">
+                    {head ? (
+                      <div className={`studio-menu-part${pi === partIdx(lesson ?? l) ? " on" : ""}`} title={`Part ${pi + 1}: ${parts[pi]!.title}`}>
+                        {navOpen ? (
+                          <>
+                            <span>PART {pi + 1}</span> {parts[pi]!.title}
+                          </>
+                        ) : (
+                          <span>P{pi + 1}</span>
+                        )}
+                      </div>
+                    ) : null}
                     <button className="studio-menu-row" title={lessonLabel(l)} style={{ background: cur ? TINTS[li % TINTS.length] : "transparent" }} onClick={() => (navOpen ? setMenuOpen({ ...menuOpen, [l.id]: !open }) : (setNavOpen(true), setMenuOpen({ ...menuOpen, [l.id]: true })))} aria-expanded={open}>
                       <b>{ln.n || "★"}</b>
                       {navOpen ? (
@@ -696,8 +837,8 @@ function LessonSection({ lesson, tint, exercises, kindOf, current, onOpen, onWho
 }
 
 const ANSWERS: Record<string, { label: string; tint: string; ink: string }> = {
-  Y: { label: "Yes, must be in place", tint: "#d9efe1", ink: "#2f8f5b" },
-  N: { label: "No, not needed", tint: "#f9d9d4", ink: "#d93a2b" },
+  Y: { label: "Must be in place", tint: "#d9efe1", ink: "#2f8f5b" },
+  N: { label: "Not needed", tint: "#f9d9d4", ink: "#d93a2b" },
   D: { label: "Depends on context", tint: "#fbe7c0", ink: "#b27400" },
 };
 
@@ -734,7 +875,7 @@ function Checklist({ board, frame, readOnly, onChanged, onError }: { board: Boar
       <div className="row" style={{ gap: 8 }}>
         {(["Y", "N", "D"] as const).map((c) => (
           <span key={c} className="check-tally" style={{ background: ANSWERS[c]!.tint }}>
-            {c === "Y" ? "Yes" : c === "N" ? "No" : "Depends"} {tally(c)}
+            {ANSWERS[c]!.label} {tally(c)}
           </span>
         ))}
         <span className="check-tally">Open {open}</span>

@@ -8,11 +8,13 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Loading } from "@/components/ui";
 import { OkrBoardView, PlanningRoomView, RoadmapView } from "@/components/planning-views";
 import { useDoc, useDocOnce, type DocKey } from "@/lib/doc";
 import { ALICE_FEATURES, GEEKBOOKS_FEATURES, type BacklogFeature } from "@/components/handout-scenarios";
 import { api, ApiFailure, useMe } from "@/lib/api";
+import { PokerTable } from "./planning-poker";
 
 const page = (bg: string) => ({ margin: "-16px", padding: "0 0 60px", background: bg, minHeight: "100vh", fontFamily: "'Instrument Sans', sans-serif", color: "#14123a" }) as React.CSSProperties;
 const Note = ({ text }: { text: string | null }) => (text ? <div style={{ margin: "0 5vw", padding: "10px 16px", background: "#fff4c2", border: "2px solid #14123a", borderRadius: 12, fontWeight: 600 }}>{text}</div> : null);
@@ -312,7 +314,7 @@ export function OkrBoardPage() {
 type TType = "epic" | "capability" | "feature" | "story" | "risk" | "pio" | "dep";
 /** A milestone or event on the ART planning board, on an iteration (0 = next PI). */
 type Milestone = { id: string; t: string; iter: number };
-type Ticket = { id: string; type: TType; title: string; text?: string; en?: boolean; note?: string; f?: Record<string, string>; team: number; iter: number | null; pts: number; est?: string; parent?: string; roam?: string | null; bv?: number; commit?: boolean; /** Actual business value scored at the System Demo (PI objectives); null or absent = not scored. */ abv?: number | null; /** The ART PI objective this team objective rolls up into. */ art?: string; /** A dependency owed by a shared service (UX, System Architecture) rather than a team: team 0 plus this. */ svc?: "ux" | "arch" };
+type Ticket = { id: string; type: TType; title: string; text?: string; en?: boolean; note?: string; f?: Record<string, string>; team: number; iter: number | null; pts: number; est?: string; parent?: string; roam?: string | null; bv?: number; commit?: boolean; /** Actual business value scored at the System Demo (PI objectives); null or absent = not scored. */ abv?: number | null; /** The ART PI objective this team objective rolls up into. */ art?: string; /** PI objectives: the features and stories that deliver it. */ links?: string[]; /** A dependency owed by a shared service (UX, System Architecture) rather than a team: team 0 plus this. */ svc?: "ux" | "arch" };
 /** An ART PI objective: team objectives roll up into it (template mode). */
 type ArtObj = { id: string; title: string; commit: boolean };
 /** One PI of the predictability history: each team's percentage, and the ART's (null = from the teams). */
@@ -322,7 +324,7 @@ export type Cal = { start: string; weeks: 1 | 2 | 3; n: number };
 /** A team's capacity the SAFe way: eight points per full-time member per two-week iteration, less vacation days (Leading SAFe). */
 export type TeamCap = { rows: { r: string; n: number; a: number; on: boolean }[]; vac: number };
 export const SAMPLE_TEAM: TeamCap = { rows: [{ r: "Developers", n: 3, a: 100, on: true }, { r: "Testers", n: 2, a: 100, on: true }, { r: "Product Owner", n: 1, a: 100, on: false }, { r: "Scrum Master / Team Coach", n: 1, a: 100, on: false }], vac: 0 };
-export type WorkDoc = { scn?: string; cal?: Cal; backlog?: BacklogFeature[]; teamCap?: Record<string, TeamCap>; colors?: Record<string, string>; teams: number; caps: Record<string, number>; kn: number; tickets: Ticket[]; artObjs?: ArtObj[]; piHist?: PiHist[]; /** Fields written on the roadmap's epics (virtual epics, by title). */ epm?: Record<string, Record<string, string>>; /** Kanban stage overrides in the tracking tree, by node id. */ stg?: Record<string, number>; miles?: Milestone[] };
+export type WorkDoc = { scn?: string; cal?: Cal; backlog?: BacklogFeature[]; teamCap?: Record<string, TeamCap>; colors?: Record<string, string>; teams: number; caps: Record<string, number>; kn: number; tickets: Ticket[]; artObjs?: ArtObj[]; piHist?: PiHist[]; /** Fields written on the roadmap's epics (virtual epics, by title). */ epm?: Record<string, Record<string, string>>; /** Kanban stage overrides in the tracking tree, by node id. */ stg?: Record<string, number>; miles?: Milestone[]; /** Plan to this share of capacity (0.5–1), as teams plan to 70–80%. */ lf?: number; };
 const TC = ["#4a5fe8", "#ff3d8f", "#1fb89a", "#ff8a3d", "#8a5cf5", "#c99a10", "#2aa4d8", "#ef4b4b"];
 const KC = { epic: "#4a5fe8", feature: "#14123a", enabler: "#c8372d" };
 const TYPES: [TType, string][] = [["epic", "Epic"], ["capability", "Capability"], ["feature", "Feature"], ["story", "Story"]];
@@ -336,7 +338,11 @@ const ink = (c: string) => { const h = String(c).replace("#", ""), v = [0, 2, 4]
 const POKER: (string | number)[] = ["?", 1, 2, 3, 5, 8, 13, 21, 40, 100, "∞"];
 const ROAM: [string, string, string][] = [["R", "Resolved", "#5ff0e0"], ["O", "Owned", "#ffe14d"], ["A", "Accepted", "#b8e07a"], ["M", "Mitigated", "#ff9fc6"]];
 const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** A user story sentence split into its three lines: "As a <role>, I <want>, so that <why>". Anything else gives empty lines. */
+const splitStory = (text: string) => { const m = /^\s*As an?\s+(.+?),?\s+I\s+(.+?),?\s+so that\s+(.+?)\.?\s*$/is.exec(text); return m ? { role: m[1]!.trim(), want: m[2]!.trim(), why: m[3]!.trim() } : { role: "", want: "", why: "" }; };
 const dAdd = (st: string, d: number) => { const x = new Date(`${st}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + d); return x; };
+/** The last day of iteration `k` (1-based): the day before the next one starts, or the Friday before when that falls on a weekend. */
+const iEnd = (cal: Cal, k: number) => { const x = dAdd(cal.start, k * cal.weeks * 7 - 1), w = x.getUTCDay(); if (w === 6 || w === 0) x.setUTCDate(x.getUTCDate() - (w === 6 ? 1 : 2)); return x; };
 const dFmt = (x: Date) => `${MO[x.getUTCMonth()]} ${x.getUTCDate()}`;
 const dSpan = (a: Date, b: Date) => `${dFmt(a)} – ${a.getUTCMonth() === b.getUTCMonth() ? b.getUTCDate() : dFmt(b)}`;
 const CAL0: Cal = { start: "2026-03-09", weeks: 2, n: 5 };
@@ -361,25 +367,37 @@ export const SCN: Record<string, Scenario> = {
 };
 // Story titles are built from the feature until the handouts bring real stories.
 const STORY_T: [string, number][] = [["Model the data for ", 3], ["Build the screen for ", 5], ["Expose the API for ", 5], ["Test end to end: ", 8]];
-type Room = Required<Pick<WorkDoc, "scn" | "cal">> & WorkDoc & { msEdit: number | null; msText: string; depFor: string | null; depText: string; depFrom: string; depIter: string; pfEpic: string; pbPaths: any[]; pbW: number; pbH: number; artObjs: ArtObj[]; piHist: PiHist[]; epm: Record<string, Record<string, string>>; stg: Record<string, number>; artText: string; tObjText: Record<string, string>; tkOpen: Record<string, boolean>; calOpen: boolean; capOpen: boolean; busy: string; note: string; full: boolean; coll: string | null; collText: string; collEn: boolean; en: boolean; draft: number; view: string; sel: string | null; kind: TType; newText: string; parentSel: string; q: string; ghost: { x: number; y: number; id: string } | null; flash: string | null };
+type Room = Required<Pick<WorkDoc, "scn" | "cal">> & WorkDoc & { msEdit: number | null; msText: string; depFor: string | null; depText: string; depFrom: string; depIter: string; pfEpic: string; pbPaths: any[]; pbW: number; pbH: number; strAll: boolean; lkOpen: string | null; lkAdd: string; rkText: string; reseed: boolean; artObjs: ArtObj[]; piHist: PiHist[]; epm: Record<string, Record<string, string>>; stg: Record<string, number>; artText: string; tObjText: Record<string, string>; tkOpen: Record<string, boolean>; calOpen: boolean; capOpen: boolean; busy: string; note: string; full: boolean; coll: string | null; collText: string; collEn: boolean; en: boolean; draft: number; view: string; sel: string | null; kind: TType; newText: string; parentSel: string; q: string; ghost: { x: number; y: number; id: string } | null; flash: string | null; wire?: { x1: number; y1: number; x2: number; y2: number; ok: boolean; why: string } | null; hot?: string | null; dpop?: DPop | null };
+/** The dependency card being written or edited: who needs it (parent), from whom, by when, and a note. */
+type DPop = { id: string | null; parent: string; x: number; y: number; title: string; from: string; iter: string; note: string };
 
-function seedRoom(n: number, scn: string, epics: string[], kn: { n: number }, own?: BacklogFeature[]): Ticket[] {
+function seedRoom(n: number, scn: string, _epics: string[], kn: { n: number }, own?: BacklogFeature[]): Ticket[] {
   const S = SCN[scn], t: Ticket[] = [];
   if (!S) return t;
   const features = S.own ? (own ?? []) : S.features;
   const titles = features ? features.map((f) => f.title) : S.feats;
   if (!titles.length) return t;
   const key = () => `TY-${++kn.n}`;
+  if (features) {
+    // A handout or uploaded backlog: every feature once, by its own name, with its stories and enablers as
+    // written and sized (0 = the team sizes it), all in the freight yard. Features are dealt to the teams in
+    // turn; the trainer moves them in Setup. No epic is guessed.
+    const fid: string[] = [];
+    features.forEach((f, j) => { const id = key(), team = (j % n) + 1; fid.push(id); t.push({ id, type: "feature", title: f.title, team, iter: null, pts: 0 });
+      f.stories.forEach((st) => t.push({ id: key(), type: "story", title: st.title, ...(st.enabler ? { en: true } : {}), text: [st.text, st.note ? `Note: ${st.note}` : ""].filter(Boolean).join(" "), parent: id, team, iter: null, pts: st.pts })); });
+    // Each risk once, on the feature whose stories talk about it most (bandwidth → the feature with the bandwidth spike).
+    const words = (x: string) => new Set(x.toLowerCase().match(/[a-z]{4,}/g) ?? []);
+    S.risks.forEach((r, i) => { const rw = words(r); let best = i % features.length, hit = 0;
+      features.forEach((f, j) => { const fw = words([f.title, ...f.stories.map((st) => `${st.title} ${st.text ?? ""}`)].join(" ")); const c = [...rw].filter((w) => fw.has(w)).length; if (c > hit) { hit = c; best = j; } });
+      t.push({ id: key(), type: "risk", title: r, parent: fid[best], team: (best % n) + 1, iter: null, pts: 0, roam: null }); });
+    for (let k = 1; k <= n; k++) S.pios.forEach(([title, bv, c]) => t.push({ id: key(), type: "pio", title, team: k, bv: k % 2 && c ? bv : 0, commit: c, pts: 0, iter: null }));
+    return t;
+  }
   for (let k = 1; k <= n; k++) {
     const fids: string[] = [], fs: string[] = [];
     // Three features per team, each team starting three further along the list, so teams get different work.
-    for (let j = 0; j < Math.min(3, titles.length); j++) { const id = key(), title = titles[((k - 1) * 3 + j) % titles.length]!; fids.push(id); fs.push(title); t.push({ id, type: "feature", title, parent: epics[(k + j * 2) % epics.length], team: k, iter: features ? null : j < 2 ? j + 1 : null, pts: 0, ...(!features && j === 2 ? { en: true } : {}) }); }
-    if (features) {
-      // The handout's stories, as written and sized (0 = the team sizes it), all in the freight yard to plan.
-      fs.forEach((title, j) => { const f = features.find((x) => x.title === title); f?.stories.forEach((st) => t.push({ id: key(), type: "story", title: st.title, ...(st.enabler ? { en: true } : {}), text: [st.text, st.note ? `Note: ${st.note}` : ""].filter(Boolean).join(" "), parent: fids[j], team: k, iter: null, pts: st.pts })); });
-    } else {
-      for (let j = 0; j < 4; j++) { const [pre, pts] = STORY_T[j]!; t.push({ id: key(), type: "story", title: pre + fs[j % 3]!, parent: fids[j % 3], team: k, iter: j < 2 ? 1 + (j % 2) : j === 2 ? 3 : null, pts: j === 3 ? 0 : pts, ...(j === 2 ? { en: true } : {}) }); }
-    }
+    for (let j = 0; j < Math.min(3, titles.length); j++) { const id = key(), title = titles[((k - 1) * 3 + j) % titles.length]!; fids.push(id); fs.push(title); t.push({ id, type: "feature", title, team: k, iter: j < 2 ? j + 1 : null, pts: 0, ...(j === 2 ? { en: true } : {}) }); }
+    for (let j = 0; j < 4; j++) { const [pre, pts] = STORY_T[j]!; t.push({ id: key(), type: "story", title: pre + fs[j % 3]!, parent: fids[j % 3], team: k, iter: j < 2 ? 1 + (j % 2) : j === 2 ? 3 : null, pts: j === 3 ? 0 : pts, ...(j === 2 ? { en: true } : {}) }); }
     if (S.risks.length) t.push({ id: key(), type: "risk", title: S.risks[k % S.risks.length]!, parent: fids[1], team: k, iter: null, pts: 0, roam: null });
     S.pios.forEach(([title, bv, c]) => t.push({ id: key(), type: "pio", title, team: k, bv: k % 2 && c ? bv : 0, commit: c, pts: 0, iter: null }));
   }
@@ -446,7 +464,7 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     return () => window.removeEventListener("keydown", kd);
   }, []);
   useEffect(() => {
-    if (loaded && road !== undefined && okr !== undefined && !s) setS({ scn: doc?.scn && SCN[doc.scn] ? doc.scn : "geek", cal: doc?.cal ?? CAL0, backlog: doc?.backlog, teamCap: doc?.teamCap, colors: doc?.colors ?? {}, calOpen: false, capOpen: false, busy: "", note: "", full: false, coll: null, collText: "", collEn: false, en: false, teams: doc?.teams ?? 0, tickets: doc?.tickets ?? [], caps: doc?.caps ?? {}, kn: doc?.kn ?? 100, draft: doc?.teams || 4, view: "yard", sel: null, kind: "story", newText: "", parentSel: "", q: "", ghost: null, flash: null, artObjs: doc?.artObjs ?? [], piHist: doc?.piHist ?? [], epm: doc?.epm ?? {}, stg: doc?.stg ?? {}, artText: "", tObjText: {}, tkOpen: {}, ...(doc?.miles ? { miles: doc.miles } : {}), msEdit: null, msText: "", depFor: null, depText: "", depFrom: "", depIter: "1", pfEpic: "", pbPaths: [], pbW: 0, pbH: 0 });
+    if (loaded && road !== undefined && okr !== undefined && !s) setS({ scn: doc?.scn && SCN[doc.scn] ? doc.scn : "geek", cal: doc?.cal ?? CAL0, backlog: doc?.backlog, teamCap: doc?.teamCap, colors: doc?.colors ?? {}, calOpen: false, capOpen: false, busy: "", note: "", full: false, coll: null, collText: "", collEn: false, en: false, teams: doc?.teams ?? 0, tickets: doc?.tickets ?? [], caps: doc?.caps ?? {}, kn: doc?.kn ?? 100, draft: doc?.teams || 4, view: "yard", sel: null, kind: "story", newText: "", parentSel: "", q: "", ghost: null, flash: null, artObjs: doc?.artObjs ?? [], piHist: doc?.piHist ?? [], epm: doc?.epm ?? {}, stg: doc?.stg ?? {}, artText: "", tObjText: {}, tkOpen: {}, ...(doc?.miles ? { miles: doc.miles } : {}), msEdit: null, msText: "", depFor: null, depText: "", depFrom: "", depIter: "1", pfEpic: "", pbPaths: [], pbW: 0, pbH: 0, strAll: false, lkOpen: null, lkAdd: "", rkText: "", reseed: false, ...(doc?.lf ? { lf: doc.lf } : {}) });
   }, [loaded, doc, road, okr, s]);
   // Saving, light and safe for many people at once: inside a team, only that team's tickets, capacity
   // cells and capacity sheet go out (a few kilobytes, merged on the server); the whole room goes out
@@ -459,35 +477,41 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   useEffect(() => {
     if (!s || !s.teams || applied.current !== remote) return;
     const inTeam = s.view === "yard" || s.view === "setup" || s.view === "objs" || s.view === "pred" ? null : +s.view;
-    const global = JSON.stringify([s.scn, s.cal, s.backlog, s.colors, s.teams, s.artObjs, s.piHist, s.epm, s.stg, s.miles]);
+    const global = JSON.stringify([s.scn, s.cal, s.backlog, s.colors, s.teams, s.artObjs, s.piHist, s.epm, s.stg, s.miles, s.lf]);
     const globalChanged = lastGlobal.current !== "" && lastGlobal.current !== global;
     lastGlobal.current = global;
     // The room itself changed (set up, calendar, scenario, colours, team count): the whole room goes, from the trainer.
     if ((globalChanged || !doc?.teams) && !guest) {
-      save({ scn: s.scn, cal: s.cal, ...(s.backlog ? { backlog: s.backlog } : {}), ...(s.teamCap ? { teamCap: s.teamCap } : {}), ...(s.colors && Object.keys(s.colors).length ? { colors: s.colors } : {}), teams: s.teams, tickets: s.tickets, caps: s.caps, kn: s.kn, ...(s.artObjs.length ? { artObjs: s.artObjs } : {}), ...(s.piHist.length ? { piHist: s.piHist } : {}), ...(Object.keys(s.epm).length ? { epm: s.epm } : {}), ...(Object.keys(s.stg).length ? { stg: s.stg } : {}), ...(s.miles ? { miles: s.miles } : {}) });
+      save({ scn: s.scn, cal: s.cal, ...(s.backlog ? { backlog: s.backlog } : {}), ...(s.teamCap ? { teamCap: s.teamCap } : {}), ...(s.colors && Object.keys(s.colors).length ? { colors: s.colors } : {}), teams: s.teams, tickets: s.tickets, caps: s.caps, kn: s.kn, ...(s.artObjs.length ? { artObjs: s.artObjs } : {}), ...(s.piHist.length ? { piHist: s.piHist } : {}), ...(Object.keys(s.epm).length ? { epm: s.epm } : {}), ...(Object.keys(s.stg).length ? { stg: s.stg } : {}), ...(s.miles ? { miles: s.miles } : {}), ...(s.lf ? { lf: s.lf } : {}) });
       return;
     }
     // The teams whose part changed since the room last came from the server (inside a team, that team).
     const was = new Map((doc?.tickets ?? []).map((t) => [t.id, t]));
     const touched = new Set<number>();
+    // A dependency this team needs (another team delivers it) is this team's to edit: it rides along by id.
+    const need = (t: Ticket | undefined) => !!inTeam && !!t && t.type === "dep" && t.team !== inTeam && (s.tickets.find((p) => p.id === t.parent) ?? was.get(t.parent ?? ""))?.team === inTeam;
     for (const t of s.tickets) if (!inTeam || t.team === inTeam || t.team === 0) { const w = was.get(t.id); if (!w || JSON.stringify(w) !== JSON.stringify(t)) touched.add(t.team); }
-    for (const [id, w] of was) if (!s.tickets.some((t) => t.id === id)) touched.add(w.team);
+    const drops = [...was.values()].filter((w) => need(w) && !s.tickets.some((t) => t.id === w.id)).map((w) => w.id);
+    for (const [id, w] of was) if (!s.tickets.some((t) => t.id === id) && !drops.includes(id)) touched.add(w.team);
     for (const k of Object.keys(s.caps)) if (s.caps[k] !== doc?.caps?.[k]) touched.add(Number(k.split(":")[0]));
     for (const k of Object.keys(doc?.caps ?? {})) if (!(k in s.caps)) touched.add(Number(k.split(":")[0]));
     for (const k of Object.keys(s.teamCap ?? {})) if (JSON.stringify(s.teamCap?.[k]) !== JSON.stringify(doc?.teamCap?.[k])) touched.add(Number(k));
     const slice = (team: number) => ({ tickets: s.tickets.filter((t) => t.team === team || t.team === 0), caps: Object.fromEntries(Object.entries(s.caps).filter(([k]) => k.startsWith(`${team}:`))), ...(s.teamCap?.[String(team)] ? { teamCap: s.teamCap[String(team)] } : {}), kn: s.kn });
+    // A ticket made here for another team (a dependency this team needs from them) rides with this team's slice as an addition.
+    const adds = inTeam ? s.tickets.filter((t) => t.team !== inTeam && t.team !== 0 && (!was.has(t.id) || (need(t) && JSON.stringify(was.get(t.id)) !== JSON.stringify(t)))) : [];
+    if (adds.length || drops.length) { touched.add(inTeam!); adds.forEach((t) => touched.delete(t.team)); }
     const teams = [...touched].filter((n) => Number.isFinite(n) && n >= 0);
     if (!teams.length) return;
     // The backlog alone (team 0) rides with any team; with nothing else touched it goes as its own slice.
-    for (const n of teams.includes(0) && teams.length > 1 ? teams.filter((n) => n !== 0) : teams) saveSlice(n, slice(n));
+    for (const n of teams.includes(0) && teams.length > 1 ? teams.filter((n) => n !== 0) : teams) saveSlice(n, n === inTeam && (adds.length || drops.length) ? { ...slice(n), ...(adds.length ? { adds } : {}), ...(drops.length ? { drops } : {}) } : slice(n));
   }, [s, save, saveSlice, guest, doc, remote]);
   // Someone else's change arrived (another team, the trainer): take the room as the server has it,
   // keeping what is only on this screen (the view, the selection, open panels).
   useEffect(() => {
     applied.current = remote;
     if (!remote || !doc) return;
-    lastGlobal.current = JSON.stringify([doc.scn && SCN[doc.scn] ? doc.scn : "geek", doc.cal ?? CAL0, doc.backlog, doc.colors ?? {}, doc.teams ?? 0, doc.artObjs ?? [], doc.piHist ?? [], doc.epm ?? {}, doc.stg ?? {}, doc.miles]);
-    setS((t) => (t ? { ...t, scn: doc.scn && SCN[doc.scn] ? doc.scn : t.scn, cal: doc.cal ?? t.cal, backlog: doc.backlog, teamCap: doc.teamCap, colors: doc.colors ?? {}, teams: doc.teams ?? 0, tickets: doc.tickets ?? [], caps: doc.caps ?? {}, kn: Math.max(t.kn, doc.kn ?? 0), artObjs: doc.artObjs ?? [], piHist: doc.piHist ?? [], epm: doc.epm ?? {}, stg: doc.stg ?? {}, miles: doc.miles, sel: t.sel && !(doc.tickets ?? []).some((x) => x.id === t.sel) ? null : t.sel } : t));
+    lastGlobal.current = JSON.stringify([doc.scn && SCN[doc.scn] ? doc.scn : "geek", doc.cal ?? CAL0, doc.backlog, doc.colors ?? {}, doc.teams ?? 0, doc.artObjs ?? [], doc.piHist ?? [], doc.epm ?? {}, doc.stg ?? {}, doc.miles, doc.lf]);
+    setS((t) => (t ? { ...t, scn: doc.scn && SCN[doc.scn] ? doc.scn : t.scn, cal: doc.cal ?? t.cal, backlog: doc.backlog, teamCap: doc.teamCap, colors: doc.colors ?? {}, teams: doc.teams ?? 0, tickets: doc.tickets ?? [], caps: doc.caps ?? {}, kn: Math.max(t.kn, doc.kn ?? 0), artObjs: doc.artObjs ?? [], piHist: doc.piHist ?? [], epm: doc.epm ?? {}, stg: doc.stg ?? {}, miles: doc.miles, lf: doc.lf, sel: t.sel && !(doc.tickets ?? []).some((x) => x.id === t.sel) ? null : t.sel } : t));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remote]);
   if (!s) return <Loading error={error ? new ApiFailure(0, "ERROR", error) : null} />;
@@ -523,7 +547,7 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     return [...d, A("note", "NOTES", "Anything else the team should know", 3)];
   };
   const flashIt = (id: string) => { set(() => ({ flash: id })); setTimeout(() => set(() => ({ flash: null })), 2200); };
-  const start = () => { const n = s.draft; const kn = { n: s.kn }; const tickets = s.teams ? s.tickets.filter((t) => t.team <= n) : seedRoom(n, s.scn, epics, kn, s.backlog); if (!tickets.length && SCN[s.scn]?.own) { set(() => ({ note: "Upload a backlog or pull one from a tracker first." })); return; } set(() => ({ teams: n, tickets, kn: kn.n, view: "yard", sel: null, note: "" })); };
+  const start = () => { const n = s.draft; const kn = { n: s.kn }; const tickets = s.teams ? s.tickets.filter((t) => t.team <= n) : seedRoom(n, s.scn, epics, kn, s.backlog); if (!tickets.length && SCN[s.scn]?.own) { set(() => ({ note: "Upload a backlog or pull one from a tracker first." })); return; } set((t) => ({ teams: n, tickets, kn: kn.n, view: t.teams ? "yard" : "setup", sel: null, note: t.teams ? "" : "Now hand out the features: pick a team for each one, then go to the planning room." })); };
   // The trainer's own backlog: spreadsheets or CSV parsed by the API, or a tracker's features and stories.
   const storyCount = (fs: BacklogFeature[]) => fs.reduce((a, f) => a + f.stories.length, 0);
   const upload = async (files: FileList | null) => {
@@ -550,23 +574,53 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   // The PI calendar: iteration i runs from start + (i-1) weeks to the Friday of its last week; the last iteration is IP.
   const cal = s.cal, iters = Array.from({ length: cal.n }, (_, k) => k + 1);
   const iName = (i: number) => (i === cal.n ? "IP iteration" : `Iteration ${i}`);
-  const iDates = (i: number) => dSpan(dAdd(cal.start, (i - 1) * cal.weeks * 7), dAdd(cal.start, i * cal.weeks * 7 - 3));
+  const iDates = (i: number) => dSpan(dAdd(cal.start, (i - 1) * cal.weeks * 7), iEnd(cal, i));
   const defCap = (i: number) => (i === cal.n ? 16 : (CAP0[i - 1] ?? 16));
   const setCal = (p: Partial<Cal>) => set((t) => { const c = { ...t.cal, ...p }; c.n = Math.max(3, Math.min(7, c.n)); return { cal: c, tickets: t.tickets.map((x) => (x.iter && x.iter > c.n ? { ...x, iter: null } : x)) }; });
+  // What is under the pointer on the ART planning board: a card, and the team row and column of the cell.
+  const targetAt = (x: number, y: number) => {
+    const els = typeof document === "undefined" ? [] : document.elementsFromPoint(x, y);
+    const card = els.map((n) => n.closest?.("[data-pb]")).find(Boolean) as Element | undefined, cell = els.map((n) => n.closest?.("[data-row]")).find(Boolean) as Element | undefined;
+    const dock = els.map((n) => n.closest?.("[data-dock]")).find(Boolean) as Element | undefined, zone = els.map((n) => n.closest?.("[data-drop]")).find(Boolean) as Element | undefined;
+    return { pb: card?.getAttribute("data-pb") ?? null, row: cell?.getAttribute("data-row") ?? null, col: cell?.getAttribute("data-drop") ?? null, dock: dock?.getAttribute("data-dock") ?? null, zone: zone?.getAttribute("data-drop") ?? null };
+  };
+  const provider = (row: string): { team: number; svc: "ux" | "arch" | undefined } => (/^\d+$/.test(row) ? { team: +row, svc: undefined } : { team: 0, svc: row as "ux" | "arch" });
+  const rowName = (row: string) => (/^\d+$/.test(row) ? (s.teams && +row ? `Team ${row}` : "The backlog") : row === "ux" ? "UX" : "Sys Arch");
   const drag = (e: React.PointerEvent, id: string) => {
     if (e.button) return;
     const x0 = e.clientX, y0 = e.clientY;
     let moved = false;
     // Keep the pointer even when the chip re-renders under it (live updates) or the finger leaves it.
     try { (e.currentTarget as Element).setPointerCapture?.(e.pointerId); } catch { /* not capturable */ }
-    const mv = (ev: PointerEvent) => { if (!moved && Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) < 5) return; moved = true; set(() => ({ ghost: { x: ev.clientX + 10, y: ev.clientY + 10, id } })); };
-    const cancel = () => { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel); set(() => ({ ghost: null })); };
+    let py = y0;
+    // Near the top or bottom of the window the page scrolls, so a far team row is in reach.
+    const tick = window.setInterval(() => { if (moved) { const d = py > window.innerHeight - 70 ? 22 : py < 90 ? -22 : 0; if (d) window.scrollBy(0, d); } }, 30);
+    const mv = (ev: PointerEvent) => { py = ev.clientY; if (!moved && Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) < 5) return; moved = true; set(() => ({ ghost: { x: ev.clientX + 10, y: ev.clientY + 10, id } })); };
+    const cancel = () => { window.clearInterval(tick); window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel); set(() => ({ ghost: null })); };
     const up = (ev: PointerEvent) => {
+      window.clearInterval(tick);
       window.removeEventListener("pointermove", mv);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", cancel);
       set(() => ({ ghost: null, sel: id }));
       if (!moved) return;
+      // On the ART planning board a dependency or risk card moves between teams too, and dropped on
+      // a feature it hangs on that feature instead.
+      const tk = by[id];
+      if (tk && (tk.type === "dep" || tk.type === "risk")) {
+        const at = targetAt(ev.clientX, ev.clientY);
+        if (at.pb?.startsWith("f:")) { if (at.pb.slice(2) !== tk.parent) { upd(id, { parent: at.pb.slice(2) }); flashIt(id); set(() => ({ note: `${tk.type === "dep" ? "Dependency" : "Risk"} now strung to ${by[at.pb!.slice(2)]?.title ?? "that feature"}.` })); } return; }
+        if (at.dock && tk.type === "dep") {
+          const pv = provider(at.dock), ow = by[tk.parent ?? ""]?.team;
+          if (!pv.svc && pv.team === ow) { set(() => ({ note: `${rowName(at.dock!)} owns this work: a dependency comes from another team.` })); return; }
+          upd(id, { team: pv.team, svc: pv.svc }); flashIt(id); set(() => ({ note: `${tk.title} now comes from ${rowName(at.dock!)}.` })); return;
+        }
+        if (at.row && at.col && tk.type === "dep") {
+          const pv = provider(at.row), ff = featOfT(tk.parent);
+          if (ff && !pv.svc && pv.team === ff.team) { set(() => ({ note: `${rowName(at.row!)} owns ${ff.title}: a dependency comes from another team.` })); return; }
+          upd(id, { team: pv.team, svc: pv.svc, iter: at.col.startsWith("w:") ? +at.col.slice(2) : null }); flashIt(id); return;
+        }
+      }
       const z = document.elementsFromPoint(ev.clientX, ev.clientY).map((n) => n.closest && n.closest("[data-drop]")).find(Boolean) as Element | undefined;
       if (!z) return;
       const d = z.getAttribute("data-drop")!;
@@ -599,6 +653,17 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   const teamCapOf = (n: number) => { const tc = s.teamCap?.[String(n)]; return tc ? Math.round(capPts(tc)) : undefined; };
   const capOf = (n: number, i: number) => s.caps[`${n}:${i}`] ?? teamCapOf(n) ?? defCap(i);
   const loadOf = (n: number, i: number) => s.tickets.filter((t) => t.team === n && t.type === "story" && t.iter === i).reduce((a, t) => a + t.pts, 0);
+  // The load factor: teams plan to a share of capacity (70–80%) and keep the rest for the unexpected. The
+  // planned target is worked out from it rather than written on a sticky.
+  const lf = s.lf ?? 1, tgtOf = (n: number, i: number) => Math.round(capOf(n, i) * lf);
+  // The confidence vote, one tally per team (how many people raised 1–5 fingers), kept with the team's
+  // capacities so every team records its own; the ART's vote is the average of everyone's.
+  const votes = (n: number) => [1, 2, 3, 4, 5].map((f) => s.caps[`${n}:conf${f}`] ?? 0);
+  const voteAvg = (vs: number[]) => { const c = vs.reduce((a, b) => a + b, 0); return c ? vs.reduce((a, b, k) => a + b * (k + 1), 0) / c : 0; };
+  // What a PI objective is delivered by: the features and stories linked to it, and what they carry.
+  const lkOf = (p: Ticket) => (p.links ?? []).map((id) => s.tickets.find((t) => t.id === id)).filter((t): t is Ticket => !!t);
+  const lkStories = (p: Ticket) => { const L = lkOf(p), ids = new Set(L.map((t) => t.id)); return s.tickets.filter((t) => t.type === "story" && (ids.has(t.id) || (t.parent && ids.has(t.parent)))); };
+  const pioOf = (id: string) => s.tickets.filter((p) => p.type === "pio" && (p.links ?? []).includes(id));
   const checks = (n: number): [string, boolean][] => {
     const T = s.tickets.filter((t) => t.team === n), pio = T.filter((t) => t.type === "pio"), rk = T.filter((t) => t.type === "risk");
     return [["Every story is on a wagon", T.some((t) => t.type === "story") && T.filter((t) => t.type === "story").every((t) => t.iter)], ["No wagon over capacity", iters.every((i) => loadOf(n, i) <= capOf(n, i))], ["Every story is sized", T.some((t) => t.type === "story") && T.filter((t) => t.type === "story").every((t) => t.pts > 0)], ["Every objective has business value", pio.length > 0 && pio.every((t) => (t.bv ?? 0) > 0)], ["Every risk is ROAMed", rk.length > 0 && rk.every((t) => t.roam)]];
@@ -657,25 +722,35 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   };
   const short = (x: string, n = 90) => (x.length > n ? `${x.slice(0, n - 1).trimEnd()}…` : x);
   // Hands a ticket to another team with everything under it; it lands in that team's freight yard.
-  const moveTeam = (id: string, to: number) => {
+  const moveTeam = (id: string, to: number, stay = false) => {
     const root = by[id];
     if (!root || !Number.isFinite(to) || to === root.team) return;
     const under = new Set<string>([id]);
     let grew = true;
     while (grew) {
       grew = false;
-      for (const x of s.tickets) if (x.parent && under.has(x.parent) && !under.has(x.id)) (under.add(x.id), (grew = true));
+      for (const x of s.tickets) if (x.type !== "dep" && x.parent && under.has(x.parent) && !under.has(x.id)) (under.add(x.id), (grew = true));
     }
-    set((t) => ({ tickets: t.tickets.map((x) => (under.has(x.id) ? { ...x, team: to, iter: null } : x)), view: to ? String(to) : "yard", sel: id, flash: id }));
+    set((t) => ({ tickets: t.tickets.map((x) => (under.has(x.id) ? { ...x, team: to, iter: null } : x)), ...(stay ? {} : { view: to ? String(to) : "yard", sel: id, flash: id }) }));
   };
-  const teamPick = (t: Ticket) => ({ teamOpts: [{ id: "0", t: "ART backlog · no team" }, ...Array.from({ length: N }, (_, k) => ({ id: String(k + 1), t: teamOf(k + 1).name }))], teamVal: String(t.team), setTeam: (e: React.ChangeEvent<HTMLSelectElement>) => moveTeam(t.id, Number(e.target.value)), canTeam: t.type !== "story" && t.type !== "pio" });
-  const mkCard = (t: Ticket) => { const c = col(t), n = kidsN(t.id), pv = preview(t); return { key: t.id, t: t.title, color: c, bg: c, fg: ink(c), img: t.en ? HATCH : "none", en: t.en ? "⚙ " : "", hasKids: n > 0, n, sub: short(pv), hint: `${t.id} · ${t.title}${pv ? `\n${pv}` : ""}`, ...teamPick(t), open: () => set(() => ({ coll: t.id })), stop: (e: React.SyntheticEvent) => e.stopPropagation(), down: (e: React.PointerEvent) => drag(e, t.id), ...out(t) }; };
-  const mkStory = (t: Ticket) => { const pv = preview(t); return { key: t.id, t: t.title, pts: sz(t), w: t.pts >= 8 ? 100 : t.pts >= 3 ? 66 : 50, fc: fcOf(t), bg: col(t), fg: ink(col(t)), img: t.en ? HATCH : CRATE, sub: short(pv, 70), hint: `${t.id} · ${t.title}${pv ? `\n${pv}` : ""}`, down: (e: React.PointerEvent) => drag(e, t.id), ...out(t) }; };
+  const teamPick = (t: Ticket) => ({ teamOpts: [{ id: "0", t: "ART backlog · no team" }, ...Array.from({ length: N }, (_, k) => ({ id: String(k + 1), t: teamOf(k + 1).name }))], teamVal: String(t.team), setTeam: (e: React.ChangeEvent<HTMLSelectElement>) => moveTeam(t.id, Number(e.target.value)), canTeam: t.type !== "story" && t.type !== "pio" && t.team === 0 });
+  const mkCard = (t: Ticket) => { const c = col(t), n = kidsN(t.id), pv = preview(t); return { key: t.id, t: t.title, color: c, bg: c, fg: ink(c), img: t.en ? HATCH : "none", en: t.en ? "⚙ " : "", hasKids: n > 0, n, sub: short(pv), hint: `${t.id} · ${t.title}${pv ? `\n${pv}` : ""}`, ...teamPick(t), open: () => set(() => ({ coll: t.id })), stop: (e: React.SyntheticEvent) => e.stopPropagation(), down: (e: React.PointerEvent) => drag(e, t.id), pb: `f:${t.id}`, canConn: t.type === "feature", conn: (e: React.PointerEvent) => connect(e, t), ...out(t) }; };
+  const mkStory = (t: Ticket) => { const pv = preview(t); return { key: t.id, t: t.title, pts: sz(t), w: t.pts >= 8 ? 100 : t.pts >= 3 ? 66 : 50, fc: fcOf(t), bg: col(t), fg: ink(col(t)), img: t.en ? HATCH : CRATE, sub: short(pv, 70), hint: `${t.id} · ${t.title}${pv ? `\n${pv}` : ""}`, down: (e: React.PointerEvent) => drag(e, t.id), pb: `f:${t.id}`, conn: (e: React.PointerEvent) => connect(e, t), ...out(t) }; };
   const wagons = iters.map((i) => {
-    const l = loadOf(ct, i), c = capOf(ct, i), over = l > c, here = T.filter((t) => t.iter === i);
-    return { key: `w:${i}`, name: iName(i), dates: iDates(i), load: l, cap: c, fill: Math.min(100, (l / (c || 1)) * 100), gauge: over ? "#ef4b4b" : l / (c || 1) > 0.85 ? "#ffb020" : "#5fb83a", numColor: over ? "#c8372d" : "#14123a", bg: over ? "#fde0dc" : "#fbf9f4",
+    const l = loadOf(ct, i), c = capOf(ct, i), g = tgtOf(ct, i), over = l > c, here = T.filter((t) => t.iter === i);
+    return { key: `w:${i}`, hotOut: s.hot === `wag:${i}` ? "3px dashed #d0021b" : "none", name: iName(i), dates: iDates(i), load: l, cap: lf < 1 ? `${c} · plan ${g}` : c, fill: Math.min(100, (l / (c || 1)) * 100), tgtX: lf < 1 && c ? `${Math.min(100, (g / c) * 100)}%` : "", gauge: over ? "#ef4b4b" : lf < 1 ? (l > g ? "#ffb020" : "#5fb83a") : l / (c || 1) > 0.85 ? "#ffb020" : "#5fb83a", numColor: over ? "#c8372d" : "#14123a", bg: over ? "#fde0dc" : "#fbf9f4",
       capUp: () => set((t) => ({ caps: { ...t.caps, [`${ct}:${i}`]: c + 1 } })), capDown: () => set((t) => ({ caps: { ...t.caps, [`${ct}:${i}`]: Math.max(0, c - 1) } })),
       flags: here.filter(isCard).map(mkCard), crates: here.filter((t) => t.type === "story").map(mkStory),
+      depNode: (() => {
+        // Dependencies on this team's wagon: what we deliver to another team, and what we wait for from one.
+        const fTeam = (d: Ticket) => { let c = d.parent ? by[d.parent] : undefined; if (c?.type === "story" && c.parent) c = by[c.parent]; return c; };
+        const D = s.tickets.filter((d) => d.type === "dep" && d.iter === i), owe = D.filter((d) => d.team === ct && !d.svc), need = D.filter((d) => fTeam(d)?.team === ct);
+        if (!owe.length && !need.length) return null;
+        // Drag to another wagon (when), onto a team in the dock (who) or onto a feature or story (for what); double-click to edit it and its note.
+        // Only what this team needs is its to move or edit; what another team asks of it is shown, not changed here.
+        const box = (d: Ticket, txt: string, mine: boolean) => <div key={d.id} data-pb={mine ? `d:${d.id}` : undefined} onPointerDown={mine ? (e) => { e.stopPropagation(); drag(e, d.id); } : undefined} onClick={mine ? undefined : (e) => { e.stopPropagation(); set(() => ({ sel: d.id })); }} onDoubleClick={mine ? (e) => editDep(d, e.clientX, e.clientY) : undefined} title={`${d.title}${d.note ? `\n${d.note}` : ""}\n${mine ? "Drag to another iteration, onto a team above or onto a story · double-click to edit" : "Asked by another team: they change it on their board"}`} style={{ background: mine ? "#c8102e" : "#fff", color: mine ? "#fff" : "#c8102e", border: `2px ${mine ? "solid" : "dashed"} #c8102e`, borderRadius: 4, padding: "3px 7px", font: "700 11.5px/1.25 'Instrument Sans',sans-serif", cursor: mine ? "grab" : "pointer", touchAction: "none", userSelect: "none", outline: s.sel === d.id ? "3px solid #ffe14d" : "none", animation: s.flash === d.id ? "glow .7s 3" : "none" }}><div style={{ font: "800 9px ui-monospace,Menlo,monospace", opacity: 0.85, pointerEvents: "none" }}>{txt}</div><div style={{ pointerEvents: "none" }}>{d.title}</div>{d.note ? <div style={{ font: "500 10.5px/1.3 'Instrument Sans',sans-serif", opacity: 0.9, marginTop: 2, pointerEvents: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>📝 {d.note}</div> : null}</div>;
+        return <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>{owe.map((d) => box(d, `WE DELIVER → ${teamOf(fTeam(d)?.team ?? 0).name.toUpperCase()}`, false))}{need.map((d) => box(d, `WE NEED ← ${d.svc === "ux" ? "UX" : d.svc === "arch" ? "SYS ARCH" : teamOf(d.team).name.toUpperCase()}`, true))}</div>;
+      })(),
       hazards: here.filter((t) => t.type === "risk").map((t) => ({ t: t.title, roam: t.roam || "?", bg: t.roam ? "#fff" : "#f8a08a", down: (e: React.PointerEvent) => drag(e, t.id), outline: out(t).outline })) };
   });
   const yt = T.filter((t) => !t.iter && t.type !== "pio" && t.type !== "risk" && t.type !== "dep").map((t) => ({ ...mkCard(t), pts: t.type === "story" ? ` · ${sz(t)}` : "" }));
@@ -714,7 +789,9 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
       setTeamW: (e: React.ChangeEvent<HTMLSelectElement>) => moveTeam(selT.id, Number(e.target.value)),
     };
     facts = [{ k: "TEAM", v: teamOf(selT.team).name }, { k: "LOCATION", v: where(selT) }, { k: selT.type === "story" ? "SIZE" : "CHILDREN", v: selT.type === "story" ? `${sz(selT)} pts` : String(down.length) }, { k: selT.type === "risk" ? "ROAM" : "STATUS", v: selT.type === "risk" ? (selT.roam || "Not yet ROAMed") : selT.iter ? "Loaded" : "In the yard" }];
-    const fv = selT.f ?? {};
+    const fv0 = selT.f ?? {}, us = selT.type === "story" && !selT.en ? splitStory(selT.text ?? "") : null;
+    // The story card shows the story as written ("As a …, I can …, so that …") until the team rewrites a line.
+    const fv: Record<string, string> = us ? { ...fv0, role: fv0.role ?? us.role, want: fv0.want ?? us.want, why: fv0.why ?? us.why } : fv0;
     form = formDefs(selT).map((d) => ({ label: d.label, ph: d.ph, area: d.area, line: !d.area, rows: d.rows, val: d.k === "note" ? (selT.note ?? "") : (fv[d.k] ?? ""), set: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF(selT.id, d.k, e.target.value), chipBg: tc, chipFg: ink2 }));
     etypes = ["Architecture", "Infrastructure", "Exploration", "Compliance"].map((n) => ({ n, bg: fv.etype === n ? tc : "#fff", fg: fv.etype === n ? ink2 : "#14123a", go: () => setF(selT.id, "etype", fv.etype === n ? "" : n) }));
     parentOptsW = parentList(selT).map((o) => ({ ...o, sel: o.id === (selT.parent ?? "") }));
@@ -731,8 +808,8 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
         tail: [row("bo", "Business outcomes", "[ The measurable benefits the business can anticipate if the epic hypothesis is proven correct ]", true), row("ind", "Leading indicators", "[ The early measures that help predict the business outcome hypothesis ]", true), row("nfr", "Nonfunctional requirements (NFRs)", "[ NFRs associated with the epic ]", true)],
         shirts: SHIRTS.map((x) => ({ t: x[0], cost: x[1], on: shirt === x[0], bg: shirt === x[0] ? "#ffe14d" : "#dde9fb", go: () => setF(selT.id, "shirt", shirt === x[0] && fv.shirt ? "" : x[0]) })), shirtCost: (SHIRTS.find((x) => x[0] === shirt) ?? [])[1],
         arts: tnums.map((n) => { const lo = fl.filter((x) => x.t!.team === n).reduce((a, x) => a + ptsN(x), 0), hi = Math.round(lo * 1.25), vv = +(fv[`v${n}`] ?? 0) || 120, c = +(fv[`c${n}`] ?? 0) || 40, av = Math.round((vv * c) / 100); return { name: `Team ${n}`, color: teamOf(n).color, range: `${lo} – ${hi}`, vel: String(vv), cap: String(c), avail: av, fc: av ? `${Math.ceil(lo / av)} – ${Math.ceil(hi / av)}` : "—", setV: sf(`v${n}`), setC: sf(`c${n}`) }; }) };
-      return { isFeat: ty === "feature" || ty === "capability", isEpic: ty === "epic" && !isClass, epic: epic ?? { head: [], desc: [], tail: [], shirts: [], arts: [] }, isStory: ty === "story", isEn: en, isUser: ty === "story" && !en, label: ty === "story" ? (en ? "Enabler story" : "User story") : `Example ${en ? "enabler " : ""}${ty}`, banner: tc, bannerFg: ink2, title: selT.title, rollPts: tot, rollN: selNode ? leafSt(selNode).length : 0, hyp: fv.hyp || fv.desc || "", acRaw, ac: ac.map((x, i) => ({ n: i + 1, x })), roleV: fv.role ?? "", wantV: fv.want ?? "", whyV: fv.why ?? "",
-        sizes: [1, 2, 3, 5, 8, 13].map((vv) => { const on = !selT.est && selT.pts === vv; return { v: vv, on, bg: on ? "#ffe14d" : "#fff", sh: on ? "3px 3px 0 #14123a" : "1px 1px 0 #14123a", go: () => upd(selT.id, { pts: on ? 0 : vv, est: "" }) }; }), setRole: sf("role"), setWant: sf("want"), setWhy: sf("why"), setHyp: sf(fv.desc && !fv.hyp ? "desc" : "hyp"), setAc: sf("ac"),
+      return { isFeat: ty === "feature" || ty === "capability", isEpic: ty === "epic" && !isClass, epic: epic ?? { head: [], desc: [], tail: [], shirts: [], arts: [] }, isStory: ty === "story", isEn: en, isUser: ty === "story" && !en, label: ty === "story" ? (en ? "Enabler story" : "User story") : `Example ${en ? "enabler " : ""}${ty}`, banner: tc, bannerFg: ink2, title: selT.title, rollPts: tot, rollN: selNode ? leafSt(selNode).length : 0, hyp: fv.hyp || fv.desc || "", acRaw, ac: ac.map((x, i) => ({ n: i + 1, x })), roleV: fv.role ?? "", wantV: fv.want ?? "", whyV: (fv.why ?? "").replace(/^I\s+/, ""), whyLab: !fv.why || /^I\s/.test(fv.why) ? "so that I" : "so that",
+        sizes: [1, 2, 3, 5, 8, 13].map((vv) => { const on = !selT.est && selT.pts === vv; return { v: vv, on, bg: on ? "#ffe14d" : "#fff", sh: on ? "3px 3px 0 #14123a" : "1px 1px 0 #14123a", go: () => upd(selT.id, { pts: on ? 0 : vv, est: "" }) }; }), setRole: sf("role"), setWant: sf("want"), setWhy: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF(selT.id, "why", (!fv.why || /^I\s/.test(fv.why) ? "I " : "") + e.target.value), setHyp: sf(fv.desc && !fv.hyp ? "desc" : "hyp"), setAc: sf("ac"),
         bg: en ? "#e9c4ca" : "#cfe27a", bd: en ? "#7a2e3a" : "#7d8f1a", fold: en ? "#7a2e3a" : "#7d8f1a" };
     })();
   }
@@ -793,16 +870,57 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   const addTO = (n: number) => { const title = (s.tObjText[n] ?? "").trim(); if (!title) return; set((x) => ({ tickets: [...x.tickets, { id: `TY-${x.kn + 1}`, type: "pio" as TType, title, team: n, bv: 0, commit: true, pts: 0, iter: null }], kn: x.kn + 1, tObjText: { ...x.tObjText, [n]: "" } })); };
   const num10 = (vv: string): number | null => { const x = parseInt(vv, 10); return isNaN(x) ? null : Math.max(0, Math.min(10, x)); };
   const predOf = (plan: number, act: number, any: boolean) => { const pr = plan ? Math.round((act / plan) * 100) : 0; return { stamp: any ? `${pr}%` : `BV ${plan}`, stampL: any ? "PREDICTABILITY" : "PLANNED", stampC: !any ? "#4a5fe8" : pr >= 80 && pr <= 100 ? "#2f7d1f" : pr > 100 ? "#c99a10" : "#c8372d" }; };
+  // The 🔗 on a PI objective: how many features and stories deliver it, and a popover with the breakdown
+  // (points, iterations, risks) where they are linked and unlinked.
+  const pill = { border: "1.5px solid #14123a", borderRadius: 99, padding: "1px 8px", font: "800 10.5px ui-monospace,Menlo,monospace", cursor: "pointer" } as const;
+  const lkNode = (p: Ticket) => {
+    const L = lkOf(p), on = s.lkOpen === p.id, st = lkStories(p), pts = st.reduce((a, t) => a + t.pts, 0), its = [...new Set(st.map((t) => t.iter).filter((x): x is number => !!x))].sort((a, b) => a - b);
+    const ids = new Set([...L.map((t) => t.id), ...st.map((t) => t.id)]), rk = s.tickets.filter((t) => t.type === "risk" && t.parent && ids.has(t.parent));
+    const cand = s.tickets.filter((t) => (t.type === "feature" || t.type === "story") && t.team === p.team && !(p.links ?? []).includes(t.id));
+    const setL = (links: string[]) => upd(p.id, { links });
+    return (
+      <span style={{ position: "relative", display: "inline-flex" }}>
+        <button onClick={() => set((x) => ({ lkOpen: x.lkOpen === p.id ? null : p.id, lkAdd: "" }))} title="The features and stories that deliver this objective" style={{ ...pill, background: L.length ? "#14123a" : "#fff", color: L.length ? "#fff" : "#14123a" }}>🔗 {L.length}</button>
+        {on ? (
+          <div onClick={(e) => e.stopPropagation()} style={{ position: "absolute", left: 0, top: 26, zIndex: 40, width: 320, background: "#fff", border: "2px solid #14123a", borderRadius: 14, boxShadow: "5px 5px 0 #14123a", padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8, font: "500 13px 'Instrument Sans',sans-serif", color: "#14123a" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><b style={{ font: "700 11px ui-monospace,Menlo,monospace", letterSpacing: ".1em", color: "#5b5b6e" }}>DELIVERED BY</b><button onClick={() => set(() => ({ lkOpen: null }))} style={{ border: 0, background: "none", cursor: "pointer" }}>✕</button></div>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              {([[L.filter((t) => t.type === "feature").length, L.filter((t) => t.type === "feature").length === 1 ? "feature" : "features"], [st.length, st.length === 1 ? "story" : "stories"], [pts, "pts"], [rk.length, rk.length === 1 ? "risk" : "risks"]] as [number, string][]).map(([n, l]) => (
+                <span key={l} style={{ background: l.startsWith("risk") && n ? "#ff9fc6" : "#f4f1ea", borderRadius: 99, padding: "2px 9px", font: "700 12px 'Instrument Sans',sans-serif" }}><b style={{ font: "800 14px 'Familjen Grotesk',sans-serif" }}>{n}</b> {l}</span>
+              ))}
+              <span style={{ background: "#eef2f7", borderRadius: 99, padding: "2px 9px", font: "700 12px 'Instrument Sans',sans-serif" }}>{its.length ? its.map((i) => iName(i)).join(", ") : "No iteration yet"}</span>
+            </div>
+            {L.length ? L.map((t) => (
+              <div key={t.id} style={{ display: "flex", gap: 6, alignItems: "center", borderTop: "1px dashed #14123a22", paddingTop: 6 }}>
+                <i style={{ width: 10, height: 10, borderRadius: 3, background: col(t), border: "1.5px solid #14123a", flex: "none" }} />
+                <span style={{ font: "700 10.5px ui-monospace,Menlo,monospace", color: "#5b5b6e" }}>{t.id}</span>
+                <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: 600 }} title={t.title}>{t.title}</span>
+                <span style={{ font: "700 10.5px ui-monospace,Menlo,monospace" }}>{t.type === "story" ? `${sz(t)} pt · ${t.iter ? iName(t.iter) : "yard"}` : `${s.tickets.filter((x) => x.parent === t.id).reduce((a, x) => a + x.pts, 0)} pt`}</span>
+                <button onClick={() => setL((p.links ?? []).filter((x) => x !== t.id))} title="Unlink" style={{ border: 0, background: "none", cursor: "pointer", opacity: 0.5 }}>✕</button>
+              </div>
+            )) : <span style={{ color: "#5b5b6e" }}>Nothing linked yet. Link the features and stories that deliver this objective.</span>}
+            <div style={{ display: "flex", gap: 6 }}>
+              <select value={s.lkAdd} onChange={(e) => set(() => ({ lkAdd: e.target.value }))} style={{ flex: 1, minWidth: 0, border: "1.5px solid #14123a", borderRadius: 99, padding: "4px 8px", font: "600 12px 'Instrument Sans',sans-serif" }}>
+                <option value="">Link a feature or story…</option>
+                {cand.map((t) => <option key={t.id} value={t.id}>{t.type === "feature" ? "Feature" : "Story"} · {t.id} · {t.title}</option>)}
+              </select>
+              <button disabled={!s.lkAdd} onClick={() => { if (s.lkAdd) { setL([...(p.links ?? []), s.lkAdd]); set(() => ({ lkAdd: "" })); } }} style={{ ...pill, background: "#ffe14d", padding: "4px 12px" }}>Link</button>
+            </div>
+          </div>
+        ) : null}
+      </span>
+    );
+  };
   const sheetOf = (n: number, wl0: boolean) => {
     const wl = wl0 && !isClass, tmn = teamOf(n), P = allP.filter((p) => p.team === n), C = P.filter((p) => p.commit), U = P.filter((p) => !p.commit), lk = P.filter((p) => aoIds.has(p.art ?? "")).length;
     const row = (p: Ticket, i: number, sec: boolean) => { const on = aoIds.has(p.art ?? ""), ai = AO.findIndex((a) => a.id === p.art);
       return { num: sec ? `${i + 1}.` : "◦", t: p.title, bv: p.bv || "", abv: hasA(p) ? p.abv : "", abvBg: hasA(p) ? "#7fe08a" : "#c8f5c833", wl, nl: !wl && !isClass, off: !on, artTag: on ? `↑ ART ${ai + 1}` : "NOT ROLLED UP", tagBg: on ? tmn.color : "#c8372d", selBg: on ? "#fff" : "#ffe0dc",
         rename: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => upd(p.id, { title: e.target.value }), setBv: (e: React.ChangeEvent<HTMLInputElement>) => upd(p.id, { bv: num10(e.target.value) ?? 0 }), setAbv: (e: React.ChangeEvent<HTMLInputElement>) => upd(p.id, { abv: num10(e.target.value) }),
-        flip: () => upd(p.id, { commit: !p.commit }), flipT: p.commit ? "Move to uncommitted" : "Move to committed", flipI: p.commit ? "↓ uncommit" : "↑ commit", del: () => set((x) => ({ tickets: x.tickets.filter((y) => y.id !== p.id) })),
+        flip: () => upd(p.id, { commit: !p.commit }), flipT: p.commit ? "Move to uncommitted" : "Move to committed", flipI: p.commit ? "↓ uncommit" : "↑ commit", del: () => set((x) => ({ tickets: x.tickets.filter((y) => y.id !== p.id) })), links: lkNode(p),
         opts: [{ id: "", t: "Not rolled up", sel: !on }, ...AO.map((a, j) => ({ id: a.id, t: `↑ ART ${j + 1} · ${a.title}`, sel: p.art === a.id }))], linkVal: on ? p.art : "", link: (e: React.ChangeEvent<HTMLSelectElement>) => upd(p.id, { art: e.target.value }),
         promote: () => set((x) => { const id = `AO-${x.kn + 1}`; return { artObjs: [...x.artObjs, { id, title: p.title, commit: !!p.commit }], kn: x.kn + 1, tickets: x.tickets.map((t) => (t.id === p.id ? { ...t, art: id } : t)) }; }) }; };
     const pBV = C.reduce((z, p) => z + (p.bv ?? 0), 0), uBV = U.reduce((z, p) => z + (p.bv ?? 0), 0), any = P.some(hasA), aBV = P.reduce((z, p) => z + abvOf(p), 0);
-    return { range: dSpan(dAdd(s.cal.start, 0), dAdd(s.cal.start, s.cal.n * s.cal.weeks * 7 - 3)), name: tmn.name, color: tmn.color, rot: [-0.8, 0.6, -0.4, 0.9][(n - 1) % 4], committed: C.map((p, i) => row(p, i, true)), uncommitted: U.map((p, i) => row(p, i, false)), hasU: U.length > 0, empty: !P.length,
+    return { range: dSpan(dAdd(s.cal.start, 0), iEnd(s.cal, s.cal.n)), name: tmn.name, color: tmn.color, rot: [-0.8, 0.6, -0.4, 0.9][(n - 1) % 4], committed: C.map((p, i) => row(p, i, true)), uncommitted: U.map((p, i) => row(p, i, false)), hasU: U.length > 0, empty: !P.length,
       pBV, uBV, aBV: any ? aBV : "—", abvFoot: any ? "#7fe08a" : "#c8f5c833", ...predOf(pBV, aBV, any), statA: `Uncommitted BV ${uBV} · excluded from plan, counts toward actual`, statB: wl ? `${lk} of ${P.length} rolled up to the ART` : isClass ? "Business owners set BV 1–10 for each objective" : "ABV is scored with business owners at the System Demo",
       newText: s.tObjText[n] ?? "", setNew: (e: React.ChangeEvent<HTMLInputElement>) => { const vv = e.target.value; set((x) => ({ tObjText: { ...x.tObjText, [n]: vv } })); }, add: () => addTO(n), kd: (e: React.KeyboardEvent) => { if (e.key === "Enter") addTO(n); } };
   };
@@ -872,20 +990,23 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     const st = s.tickets.filter((x) => x.type === "story" && x.parent === f.id), pl = st.filter((x) => x.iter), un = st.length - pl.length, last = pl.reduce((mm, x) => Math.max(mm, x.iter ?? 0), 0);
     const slot = st.length ? (last || f.iter || null) : (f.iter || null), fd = DEPS.filter((d) => { const ff = featOfT(d.parent); return !!ff && ff.id === f.id; });
     const late = fd.filter((d) => d.type === "dep" && (!d.iter || (slot && d.iter > slot))).length, ep = epicOfF(f); fSlot[f.id] = slot; if (un || late || !slot) pbAtRisk++;
-    fCard[f.id] = { id: f.id, pb: `f:${f.id}`, key: f.id, t: `${f.en ? "⚙ " : ""}${f.title}`, epic: ep || "No epic", ec: ep ? epCol(ep) : "#8a8a99", when: slot ? `Done ${dFmt(dAdd(cal.start, slot * cal.weeks * 7 - 3))}` : "Next PI", meta: st.length ? `${pl.length}/${st.length} stories on wagons` : "No stories yet",
-      warn: un ? `⚠ ${un} stor${un > 1 ? "ies" : "y"} unplanned` : late ? `⚠ ${late} dependenc${late > 1 ? "ies land" : "y lands"} late` : "", hasWarn: !!(un || late), op: pfE && ep !== pfE ? 0.2 : 1, bd: un || late ? "#c8372d" : "#14123a", out: s.sel === f.id ? "3px solid #ff3d8f" : "none", anim: s.flash === f.id ? "glow .7s 3" : "none",
+    const fp = st.reduce((a, x) => a + x.pts, 0), nLk = pioOf(f.id).length + st.reduce((a, x) => a + pioOf(x.id).length, 0);
+    fCard[f.id] = { id: f.id, pb: `f:${f.id}`, key: f.id, pts: `${fp} pt`, hasLk: nLk > 0, lk: `🔗 ${nLk}`, lkT: [...new Set([...pioOf(f.id), ...st.flatMap((x) => pioOf(x.id))].map((p) => p.title))].join("\n"), nStr: fd.length, strT: `${fd.length} string${fd.length === 1 ? "" : "s"}`, t: `${f.en ? "⚙ " : ""}${f.title}`, epic: ep || "No epic", ec: ep ? epCol(ep) : "#8a8a99", when: slot ? `Done ${dFmt(iEnd(cal, slot))}` : "Next PI", meta: st.length ? `${pl.length}/${st.length} stories on wagons` : "No stories yet",
+      warn: un ? `⚠ ${un} stor${un > 1 ? "ies" : "y"} unplanned` : late ? `⚠ ${late} dependenc${late > 1 ? "ies land" : "y lands"} late` : "", hasWarn: !!(un || late), op: pfE && ep !== pfE ? 0.2 : 1, bd: un || late ? "#c8372d" : "#14123a", out: s.hot === `f:${f.id}` ? (s.wire?.ok ? "3px dashed #d0021b" : "3px dashed #8a8a99") : s.sel === f.id ? "3px solid #ff3d8f" : "none", anim: s.flash === f.id ? "glow .7s 3" : "none", conn: (e: React.PointerEvent) => connect(e, f),
       go: () => set(() => ({ sel: f.id })), open: (e: React.SyntheticEvent) => { e.stopPropagation(); set(() => ({ view: String(f.team), sel: f.id })); flashIt(f.id); }, addDep: (e: React.SyntheticEvent) => { e.stopPropagation(); set(() => ({ depFor: f.id, depText: "", depFrom: "", depIter: String(slot || 1) })); } };
   });
   const pbLinks: { from: string; to: string; color: string }[] = [];
-  const depCard = (d: Ticket) => { const ff = featOfT(d.parent), isDep = d.type === "dep", ep = ff ? epicOfF(ff) : ""; if (ff) pbLinks.push({ from: `d:${d.id}`, to: `f:${ff.id}`, color: isDep ? "#d0021b" : "#e0559a" });
-    return { id: d.id, pb: `d:${d.id}`, t: d.title, tag: isDep ? "DEPENDENCY" : "RISK", roam: d.roam || (isDep ? "" : "?"), hasRoam: !isDep, bg: isDep ? "#c8102e" : "#ff9fc6", fg: isDep ? "#fff" : "#14123a", to: ff ? `→ ${ff.title} · T${ff.team}` : "Not linked to a feature", op: pfE && ep !== pfE ? 0.2 : 1, out: s.sel === d.id ? "3px solid #ffe14d" : "none", down: (e: React.PointerEvent) => drag(e, d.id) }; };
+  const depCard = (d: Ticket) => { const ff = featOfT(d.parent), isDep = d.type === "dep", ep = ff ? epicOfF(ff) : ""; if (ff && (s.strAll || s.sel === d.id || s.sel === ff.id)) pbLinks.push({ from: `d:${d.id}`, to: `f:${ff.id}`, color: isDep ? "#d0021b" : "#e0559a" });
+    return { id: d.id, pb: `d:${d.id}`, t: d.title, tag: isDep ? "DEPENDENCY" : "RISK", roam: d.roam || (isDep ? "" : "?"), hasRoam: !isDep, bg: isDep ? "#c8102e" : "#ff9fc6", fg: isDep ? "#fff" : "#14123a", to: ff ? `→ ${ff.title} · T${ff.team}` : "Not linked to a feature", op: pfE && ep !== pfE ? 0.2 : 1, out: s.sel === d.id ? "3px solid #ffe14d" : "none", down: (e: React.PointerEvent) => drag(e, d.id), anim: s.flash === d.id ? "glow .7s 3" : "none",
+    hasNt: !!d.note, nt: `📝 ${d.note ?? ""}`, startRen: (e: React.MouseEvent) => (isDep ? editDep(d, e.clientX, e.clientY) : set(() => ({ sel: d.id }))) }; };
   const depIterOf = (d: Ticket): number | null => d.iter || (d.type === "risk" && featOfT(d.parent) ? fSlot[featOfT(d.parent)!.id] ?? null : null) || null;
   const rowHas = (rowKey: number | "ux" | "arch", t: Ticket) => (typeof rowKey === "number" ? t.team === rowKey && !t.svc : t.svc === rowKey);
   const mkCells = (rowKey: number | "ux" | "arch") => [...iters.map((i) => ({ key: `w:${i}`, ip: i === cal.n, feats: FEAT.filter((f) => rowHas(rowKey, f) && fSlot[f.id] === i).map((f) => fCard[f.id]), deps: DEPS.filter((d) => rowHas(rowKey, d) && depIterOf(d) === i).map(depCard) })),
     { key: "yard", ip: false, feats: FEAT.filter((f) => rowHas(rowKey, f) && !fSlot[f.id]).map((f) => fCard[f.id]), deps: DEPS.filter((d) => rowHas(rowKey, d) && !depIterOf(d)).map(depCard) }].map((c) => {
       // Each team's load against its capacity in that iteration, as on the PI planning board.
       const i = c.key.startsWith("w:") ? +c.key.slice(2) : 0, l = typeof rowKey === "number" && i ? loadOf(rowKey, i) : 0, cp = typeof rowKey === "number" && i ? capOf(rowKey, i) : 0;
-      return { ...c, bg: c.key === "yard" ? "#f4f1ea" : c.ip ? "#fff9dc" : "#fff", hasLoad: cp > 0, loadT: `${l}/${cp}`, loadW: `${Math.min(100, cp ? (l / cp) * 100 : 0)}%`, loadC: l > cp ? "#c8372d" : l >= cp * 0.8 ? "#d98a1c" : "#2e8b57", loadFg: l > cp ? "#c8372d" : "#5b5b6e" };
+      const hot = s.hot === `${rowKey}|${c.key}`;
+      return { ...c, row: String(rowKey), hotOut: hot ? (s.wire?.ok ? "3px dashed #d0021b" : "3px dashed #8a8a99") : "none", bg: hot && s.wire?.ok ? "#ffe9ec" : c.key === "yard" ? "#f4f1ea" : c.ip ? "#fff9dc" : "#fff", hasLoad: cp > 0, loadT: `${l}/${cp}`, loadW: `${Math.min(100, cp ? (l / cp) * 100 : 0)}%`, loadC: l > cp ? "#c8372d" : (lf < 1 ? l > Math.round(cp * lf) : l >= cp * 0.8) ? "#d98a1c" : "#2e8b57", loadFg: l > cp ? "#c8372d" : "#5b5b6e" };
     });
   const pbRows: any[] = [];
   const strOf = (rowKey: number | "ux" | "arch") => DEPS.filter((d) => { const ff = featOfT(d.parent); return !!ff && (rowHas(rowKey, d) || rowHas(rowKey, ff)); }).length;
@@ -905,28 +1026,281 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
   const pbTot = iters.map((i) => { const l = Array.from({ length: N }, (_, k) => loadOf(k + 1, i)).reduce((a, b) => a + b, 0), c = Array.from({ length: N }, (_, k) => capOf(k + 1, i)).reduce((a, b) => a + b, 0), nf = FEAT.filter((f) => fSlot[f.id] === i).length; return { t: `${nf} feature${nf === 1 ? "" : "s"} done`, l: `${l} / ${c} pts`, c: l > c ? "#c8372d" : "#14123a" }; });
   const df = s.depFor ? by[s.depFor] : undefined, depFromOpts = [{ id: "", t: "Pick a team…" }, ...Array.from({ length: N }, (_, k) => k + 1).filter((n) => !df || n !== df.team).map((n) => ({ id: String(n), t: `Team ${n}` })), ...SVC.map(([k, nm]) => ({ id: k, t: nm }))].map((o) => ({ ...o, sel: o.id === s.depFrom }));
   const addDep = () => { const title = s.depText.trim(), from = s.depFrom; if (!df || !title || !from) return; const t: Ticket = { id: key(), type: "dep", title, parent: df.id, team: /^\d+$/.test(from) ? +from : 0, ...(/^\d+$/.test(from) ? {} : { svc: from as "ux" | "arch" }), iter: +s.depIter || null, pts: 0 }; set((y) => ({ tickets: [...y.tickets, t], kn: y.kn + 1, depFor: null, depText: "" })); flashIt(t.id); };
+  // Drag to connect: pull a feature's red knob onto another team's feature, or onto any team's
+  // iteration, and the dependency is made right there; a string follows the pointer meanwhile.
+  const connect = (e: React.PointerEvent, f: Ticket) => {
+    if (e.button) return;
+    e.preventDefault(); e.stopPropagation();
+    const knob = e.currentTarget as Element, from = () => { const r = knob.getBoundingClientRect(); return { x1: r.left + r.width / 2, y1: r.top + r.height / 2 }; };
+    const { x1, y1 } = from();
+    try { knob.setPointerCapture?.(e.pointerId); } catch { /* not capturable */ }
+    let moved = false, px = x1, py = y1;
+    // Near the top or bottom of the window the page scrolls, so a far team row is in reach.
+    const tick = window.setInterval(() => {
+      if (!moved) return;
+      const d = py > window.innerHeight - 70 ? 22 : py < 90 ? -22 : 0;
+      if (d) { window.scrollBy(0, d); draw(); }
+    }, 30);
+    const plan = (x: number, y: number): { hot: string | null; ok: boolean; why: string; make?: () => void } => {
+      const at = targetAt(x, y);
+      if (at.pb?.startsWith("f:")) {
+        const g = by[at.pb.slice(2)];
+        if (!g || g.id === f.id) return { hot: null, ok: false, why: "" };
+        if (g.team === f.team) return { hot: at.pb, ok: false, why: `Same team: ${teamOf(f.team).name} plans this inside the team.` };
+        return { hot: at.pb, ok: true, why: `${f.title} needs ${g.title} · ${teamOf(g.team).name}`, make: () => mk(g.title, String(g.team), fSlot[g.id] ?? null) };
+      }
+      if (at.row && at.col) {
+        const pv = provider(at.row), it = at.col.startsWith("w:") ? +at.col.slice(2) : null;
+        if (!pv.svc && pv.team === f.team) return { hot: `${at.row}|${at.col}`, ok: false, why: `Same team: ${teamOf(f.team).name} plans this inside the team.` };
+        return { hot: `${at.row}|${at.col}`, ok: true, why: `${f.title} needs ${rowName(at.row)} · ${it ? iName(it) : "Next PI"}`, make: () => mk("", at.row!, it) };
+      }
+      // On a team board: a team in the dock above the wagons, or a wagon (then the team is picked in the card).
+      if (at.dock) {
+        const pv = provider(at.dock);
+        if (!pv.svc && pv.team === f.team) return { hot: `dock:${at.dock}`, ok: false, why: `Same team: ${teamOf(f.team).name} plans this inside the team.` };
+        return { hot: `dock:${at.dock}`, ok: true, why: `${f.title} needs ${rowName(at.dock)}`, make: () => mk("", at.dock!, f.iter ?? fSlot[f.id] ?? null) };
+      }
+      if (at.zone?.startsWith("w:") && !at.row) { const it = +at.zone.slice(2); return { hot: `wag:${it}`, ok: true, why: `${f.title} needs something by ${iName(it)} · pick the team next`, make: () => mk("", "", it) }; }
+      return { hot: null, ok: false, why: "" };
+    };
+    let lx = x1, ly = y1;
+    const mk = (title: string, row: string, iter: number | null) => set(() => ({ dpop: { id: null, parent: f.id, x: lx, y: ly, title, from: row, iter: iter ? String(iter) : "", note: "" }, note: "" }));
+    const draw = () => { const p = plan(px, py); set(() => ({ wire: { ...from(), x2: px, y2: py, ok: p.ok, why: p.why }, hot: p.hot })); };
+    const mv = (ev: PointerEvent) => {
+      if (!moved && Math.abs(ev.clientX - x1) + Math.abs(ev.clientY - y1) < 6) return;
+      moved = true; px = ev.clientX; py = ev.clientY;
+      draw();
+    };
+    const end = (ev: PointerEvent | null) => {
+      window.clearInterval(tick);
+      window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel);
+      if (ev) { lx = ev.clientX; ly = ev.clientY; }
+      const p = ev && moved ? plan(ev.clientX, ev.clientY) : null;
+      set(() => ({ wire: null, hot: null }));
+      if (!moved && ev) mk("", "", f.iter ?? fSlot[f.id] ?? null);
+      else if (p?.ok) p.make!();
+      else if (p?.why) set(() => ({ note: p.why }));
+    };
+    const up = (ev: PointerEvent) => end(ev), cancel = () => end(null);
+    window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", cancel);
+  };
+  const editDep = (d: Ticket, x: number, y: number) => set(() => ({ sel: d.id, dpop: { id: d.id, parent: d.parent ?? "", x, y, title: d.title, from: d.svc ? d.svc : String(d.team), iter: d.iter ? String(d.iter) : "", note: d.note ?? "" } }));
+  const dpop = (() => {
+    const p = s.dpop;
+    if (!p || typeof document === "undefined") return null;
+    const owner = by[p.parent], ow = owner?.team ?? 0, pf = (q: Partial<DPop>) => set((t) => ({ dpop: t.dpop ? { ...t.dpop, ...q } : null }));
+    const opts = [...Array.from({ length: N }, (_, k) => k + 1).filter((n) => n !== ow).map((n) => [String(n), teamOf(n).name]), ...SVC.map(([k, nm]) => [k, nm])];
+    const close = () => set(() => ({ dpop: null }));
+    const save = () => {
+      if (!p.from) { set(() => ({ note: "Pick the team it comes from." })); return; }
+      const pv = provider(p.from), title = p.title.trim() || `Needs ${rowName(p.from)}`, note = p.note.trim(), iter = +p.iter || null;
+      if (p.id) upd(p.id, { title, team: pv.team, svc: pv.svc, iter, note: note || undefined });
+      else { const id = key(), t: Ticket = { id, type: "dep", title, parent: p.parent, team: pv.team, ...(pv.svc ? { svc: pv.svc } : {}), iter, pts: 0, ...(note ? { note } : {}) }; set((y) => ({ tickets: [...y.tickets, t], kn: y.kn + 1, sel: id })); flashIt(id); }
+      set(() => ({ dpop: null, note: `${title} · from ${rowName(p.from)}${iter ? ` by ${iName(iter)}` : ""}${p.id ? " updated" : " added"}.` }));
+    };
+    const del = () => { if (p.id) set((t) => ({ tickets: t.tickets.filter((x) => x.id !== p.id), dpop: null, sel: null })); };
+    const W = 320, vw = window.innerWidth, vh = window.innerHeight, left = Math.max(8, Math.min(p.x + 12, vw - W - 8)), top = Math.max(8, Math.min(p.y + 12, vh - 330));
+    const lab = { font: "800 10px ui-monospace,Menlo,monospace", letterSpacing: ".1em", color: "#5b5b6e" } as const;
+    const fld = { width: "100%", boxSizing: "border-box", border: "2px solid #14123a", borderRadius: 8, padding: "6px 9px", font: "600 13px 'Instrument Sans',sans-serif", background: "#fff", color: "#14123a" } as const;
+    const kd = (e: React.KeyboardEvent) => { if (e.key === "Escape") close(); if (e.key === "Enter" && !(e.target instanceof HTMLTextAreaElement)) save(); };
+    return createPortal(
+      <div role="dialog" aria-label={p.id ? "Edit dependency" : "New dependency"} onKeyDown={kd} style={{ position: "fixed", left, top, width: W, zIndex: 70, background: "#fff", border: "2px solid #14123a", borderTop: "8px solid #c8102e", borderRadius: 10, boxShadow: "5px 5px 0 #14123a", padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}><b style={{ font: "800 14px 'Familjen Grotesk',sans-serif" }}>{p.id ? "Dependency" : "New dependency"}</b><span style={{ fontSize: 12, color: "#5b5b6e", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>for {owner ? `${owner.id} · ${owner.title}` : "—"}</span></div>
+        <label style={lab}>WHAT WE NEED<input autoFocus value={p.title} onChange={(e) => pf({ title: e.target.value })} placeholder={p.from ? `Needs ${rowName(p.from)}` : "e.g. Payment API ready"} style={{ ...fld, marginTop: 3 }} /></label>
+        <div style={{ display: "flex", gap: 8 }}>
+          <label style={{ ...lab, flex: 1 }}>FROM<select value={p.from} onChange={(e) => pf({ from: e.target.value })} style={{ ...fld, marginTop: 3 }}><option value="">Pick a team…</option>{opts.map(([k, nm]) => <option key={k} value={k}>{nm}</option>)}</select></label>
+          <label style={{ ...lab, flex: 1 }}>NEEDED BY<select value={p.iter} onChange={(e) => pf({ iter: e.target.value })} style={{ ...fld, marginTop: 3 }}>{iters.map((i) => <option key={i} value={String(i)}>{iName(i)}</option>)}<option value="">Next PI</option></select></label>
+        </div>
+        <label style={lab}>NOTE<textarea value={p.note} onChange={(e) => pf({ note: e.target.value })} rows={3} placeholder="Why we need it, who to talk to, what done looks like" style={{ ...fld, marginTop: 3, resize: "vertical", font: "500 13px/1.35 'Instrument Sans',sans-serif" }} /></label>
+        <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+          <button onClick={save} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "6px 14px", font: "800 13px 'Instrument Sans',sans-serif", background: "#c8102e", color: "#fff", cursor: "pointer" }}>{p.id ? "Save" : "+ Add dependency"}</button>
+          <button onClick={close} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "6px 12px", font: "700 13px 'Instrument Sans',sans-serif", background: "#fff", cursor: "pointer" }}>Cancel</button>
+          {p.id ? <button onClick={del} style={{ marginLeft: "auto", border: 0, background: "none", color: "#c8372d", font: "700 12.5px 'Instrument Sans',sans-serif", cursor: "pointer" }}>Delete</button> : null}
+        </div>
+      </div>, document.body);
+  })();
+  const wire = s.wire && typeof document !== "undefined" ? createPortal(
+    <svg aria-hidden style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", pointerEvents: "none", zIndex: 60 }}>
+      <path d={`M${s.wire.x1},${s.wire.y1} C${s.wire.x1 + 60},${s.wire.y1} ${s.wire.x2 - 60},${s.wire.y2} ${s.wire.x2},${s.wire.y2}`} fill="none" stroke={s.wire.ok ? "#d0021b" : "#8a8a99"} strokeWidth={3} strokeDasharray={s.wire.ok ? "none" : "6 5"} />
+      <circle cx={s.wire.x1} cy={s.wire.y1} r={6} fill="#d0021b" /><circle cx={s.wire.x2} cy={s.wire.y2} r={7} fill={s.wire.ok ? "#d0021b" : "#8a8a99"} stroke="#fff" strokeWidth={2} />
+      {s.wire.why ? <foreignObject x={Math.min(s.wire.x2 + 14, (typeof window !== "undefined" ? window.innerWidth : 1200) - 300)} y={s.wire.y2 + 10} width={290} height={60}><div style={{ background: s.wire.ok ? "#14123a" : "#5b5b6e", color: "#fff", borderRadius: 10, padding: "5px 10px", font: "700 12px 'Instrument Sans',sans-serif", display: "inline-block" }}>{s.wire.ok ? "＋ " : ""}{s.wire.why}</div></foreignObject> : null}
+    </svg>, document.body) : null;
+  // On a team board: add a dependency or a risk to the selected feature or story, without leaving the board.
+  const teamAdd = (() => {
+    if (!cur || !selT || virt || (selT.type !== "feature" && selT.type !== "story")) return null;
+    const f = selT.type === "feature" ? selT : selT.parent ? by[selT.parent] : undefined;
+    const lab = { font: "700 11px ui-monospace,Menlo,monospace", color: "#5b5b6e", letterSpacing: ".1em" } as const;
+    const inp = { flex: "1 1 160px", minWidth: 0, border: "2px solid #14123a", borderRadius: 99, padding: "6px 12px", font: "500 13px 'Instrument Sans',sans-serif" } as const;
+    const selS = { border: "2px solid #14123a", borderRadius: 99, padding: "5px 8px", font: "600 12.5px 'Instrument Sans',sans-serif", background: "#fff", maxWidth: 150 } as const;
+    const btn = (bg: string, fg: string) => ({ border: "2px solid #14123a", borderRadius: 99, padding: "5px 12px", font: "800 12.5px 'Instrument Sans',sans-serif", cursor: "pointer", background: bg, color: fg }) as const;
+    const addD = () => { const title = s.depText.trim(), from = s.depFrom; if (!f || !title || !from) return; const t: Ticket = { id: key(), type: "dep", title, parent: f.id, team: /^\d+$/.test(from) ? +from : 0, ...(/^\d+$/.test(from) ? {} : { svc: from as "ux" | "arch" }), iter: +s.depIter || null, pts: 0 }; set((y) => ({ tickets: [...y.tickets, t], kn: y.kn + 1, depText: "" })); flashIt(t.id); };
+    const addR = () => { const title = s.rkText.trim(); if (!title) return; const t: Ticket = { id: key(), type: "risk", title, parent: selT.id, team: selT.team, iter: selT.iter ?? null, pts: 0, roam: null }; set((y) => ({ tickets: [...y.tickets, t], kn: y.kn + 1, rkText: "" })); flashIt(t.id); };
+    const its = s.tickets.filter((d) => (d.type === "dep" || d.type === "risk") && d.parent && (d.parent === selT.id || (f && d.parent === f.id)));
+    return (
+      <div style={{ padding: "4px 16px 14px", display: "flex", flexDirection: "column", gap: 10 }}>
+        <div style={lab}>ADD TO THE BOARD</div>
+        {f ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, background: "#fde0dc", border: "2px solid #14123a", borderRadius: 14, padding: "8px 10px" }}>
+            <b style={{ fontSize: 13 }}>Dependency · {f.title} needs</b>
+            <input value={s.depText} onChange={(e) => set(() => ({ depText: e.target.value }))} onKeyDown={(e) => { if (e.key === "Enter") addD(); }} placeholder="what, e.g. Payment API ready" style={{ ...inp, flex: "none", width: "100%", boxSizing: "border-box" }} />
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+              <select value={s.depFrom} onChange={(e) => set(() => ({ depFrom: e.target.value }))} style={selS}>
+                <option value="">from which team…</option>
+                {Array.from({ length: N }, (_, k) => k + 1).filter((n) => n !== f.team).map((n) => <option key={n} value={String(n)}>{teamOf(n).name}</option>)}
+                <option value="ux">UX</option><option value="arch">System Architecture</option>
+              </select>
+              <select value={s.depIter} onChange={(e) => set(() => ({ depIter: e.target.value }))} style={selS}>
+                {iters.map((i) => <option key={i} value={String(i)}>by {iName(i)}</option>)}<option value="">Next PI</option>
+              </select>
+              <button onClick={addD} disabled={!s.depText.trim() || !s.depFrom} style={btn("#c8102e", "#fff")}>+ Dependency</button>
+            </div>
+          </div>
+        ) : null}
+        <div style={{ display: "flex", flexDirection: "column", gap: 6, background: "#ffe3ef", border: "2px solid #14123a", borderRadius: 14, padding: "8px 10px" }}>
+          <b style={{ fontSize: 13 }}>Risk on this {selT.type}</b>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <input value={s.rkText} onChange={(e) => set(() => ({ rkText: e.target.value }))} onKeyDown={(e) => { if (e.key === "Enter") addR(); }} placeholder="what could stop it" style={inp} />
+            <button onClick={addR} disabled={!s.rkText.trim()} style={btn("#ff9fc6", "#14123a")}>+ Risk</button>
+          </div>
+        </div>
+        {its.length ? <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>{its.map((d) => <div key={d.id} onClick={() => set(() => ({ sel: d.id }))} style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 12.5, fontWeight: 600, cursor: "pointer", background: d.type === "dep" ? "#c8102e" : "#ff9fc6", color: d.type === "dep" ? "#fff" : "#14123a", borderRadius: 8, padding: "4px 8px" }}><span style={{ font: "800 9.5px ui-monospace,Menlo,monospace" }}>{d.type === "dep" ? `DEP · ${d.svc === "ux" ? "UX" : d.svc === "arch" ? "SYS ARCH" : teamOf(d.team).name} · ${d.iter ? iName(d.iter) : "Next PI"}` : `RISK · ${d.roam || "not ROAMed"}`}</span>{d.title}</div>)}</div> : null}
+      </div>
+    );
+  })();
   const nDep = s.tickets.filter((t) => t.type === "dep").length, nOpenR = s.tickets.filter((t) => t.type === "risk" && !t.roam).length;
+  const artVotes = [1, 2, 3, 4, 5].map((f) => Array.from({ length: N }, (_, k) => votes(k + 1)[f - 1]!).reduce((a, b) => a + b, 0)), artConf = voteAvg(artVotes);
+  const nStrAll = DEPS.filter((d) => featOfT(d.parent)).length;
   const pbVals = {
+    strBar: (
+      <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+        <span style={{ font: "700 11px ui-monospace,Menlo,monospace", color: "#5b5b6e", letterSpacing: ".1em" }}>STRINGS</span>
+        <div style={{ display: "flex", gap: 2, background: "#f4f1ea", border: "2px solid #14123a", borderRadius: 99, padding: 3 }}>
+          {([[false, "Selected card"], [true, `All ${nStrAll}`]] as [boolean, string][]).map(([k, l]) => (
+            <button key={l} onClick={() => set(() => ({ strAll: k }))} style={{ border: 0, borderRadius: 99, padding: "4px 12px", font: "700 12.5px 'Instrument Sans',sans-serif", cursor: "pointer", background: s.strAll === k ? "#14123a" : "transparent", color: s.strAll === k ? "#fff" : "#14123a" }}>{l}</button>
+          ))}
+        </div>
+        <span style={{ fontSize: 12.5, color: "#5b5b6e" }}>{s.strAll ? "Every dependency and risk is strung to its feature." : s.sel && pbLinks.length ? `Showing the ${pbLinks.length} string${pbLinks.length === 1 ? "" : "s"} of the selected card.` : "Click a feature to see its strings. To add one, drag its red + onto another team’s feature or iteration."}</span>
+        {artVotes.some((x) => x) ? <span title={`${artVotes.reduce((a, b) => a + b, 0)} votes across the ART`} style={{ marginLeft: "auto", display: "flex", gap: 6, alignItems: "center", background: artConf >= 3 ? "#c8f5c8" : "#ffd6cf", border: "2px solid #14123a", borderRadius: 99, padding: "3px 12px", font: "700 12.5px 'Instrument Sans',sans-serif" }}>✋ ART confidence <b style={{ font: "800 15px 'Familjen Grotesk',sans-serif" }}>{artConf.toFixed(1)}</b> / 5</span> : null}
+      </div>
+    ),
     pbHead, pbMs, pbRows, pbTot, pbPaths: s.pbPaths, pbW: s.pbW, pbH: s.pbH, pbCols: `170px repeat(${iters.length}, minmax(170px, 1fr)) minmax(160px, .9fr)`, pbMin: 170 + iters.length * 170 + 160, nextPI: `PI ${piNo + 1} >>>`,
     pbStats: ([[FEAT.length, "features on the board"], [FEAT.length - pbAtRisk, "on track"], [pbAtRisk, "at risk or unplanned"], [nDep, "dependencies"], [nOpenR, "open risks"], [miles.length, "milestones"]] as [number, string][]).map(([val, l], k) => ({ v: val, l, bg: k === 2 && val ? "#ffd6cf" : k === 4 && val ? "#ff9fc6" : "#fff" })),
     pbEpics: [{ t: "All epics", c: "#14123a", bg: !pfE ? "#14123a" : "#fff", fg: !pfE ? "#fff" : "#14123a", meta: `${FEAT.length} features`, go: () => set(() => ({ pfEpic: "" })) }, ...shared.map((e) => ({ t: e.title, c: epCol(e.title), bg: pfE === e.title ? epCol(e.title) : "#fff", fg: pfE === e.title ? ink(epCol(e.title)) : "#14123a", meta: `${e.teams.length} team${e.teams.length === 1 ? "" : "s"} · ${e.pts} pts${e.obj && e.obj !== "No objective linked" ? ` · ${e.obj}` : ""}`, go: () => set(() => ({ pfEpic: pfE === e.title ? "" : e.title })) }))],
-    depOn: !!df, depTitle: df ? `${df.id} · ${df.title} (Team ${df.team})` : "", depFromOpts, depFromVal: s.depFrom, setDepFrom: (e: React.ChangeEvent<HTMLSelectElement>) => set(() => ({ depFrom: e.target.value })), depIterOpts: [...iters.map((i) => ({ id: String(i), t: `${iName(i)} · ${iDates(i)}` })), { id: "", t: "Next PI" }].map((o) => ({ ...o, sel: o.id === s.depIter })), depIterVal: s.depIter, setDepIter: (e: React.ChangeEvent<HTMLSelectElement>) => set(() => ({ depIter: e.target.value })),
-    depText: s.depText, setDepText: (e: React.ChangeEvent<HTMLInputElement>) => set(() => ({ depText: e.target.value })), depKd: (e: React.KeyboardEvent) => { if (e.key === "Enter") addDep(); }, addDep, cancelDep: () => set(() => ({ depFor: null })),
+    wire, dpop, depOn: !!df,
+    // On a team board: the other teams to drag a red + onto, to say we need something from them.
+    dock: cur ? (
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, margin: "0 0 10px", padding: "8px 10px", border: "2px dashed #c8102e", borderRadius: 12, background: "#fff5f6" }}>
+        <b style={{ font: "800 11px ui-monospace,Menlo,monospace", letterSpacing: ".08em", color: "#c8102e", marginRight: 4 }}>DEPENDENCIES</b>
+        <span style={{ fontSize: 12.5, color: "#5b5b6e", marginRight: 6 }}>Drag a story's red <b style={{ color: "#d0021b" }}>+</b> onto the team you need, or onto a wagon:</span>
+        {[...Array.from({ length: N }, (_, k) => k + 1).filter((n) => n !== cur).map((n) => [String(n), teamOf(n).name, teamOf(n).color]), ...SVC.map(([k, nm]) => [k, nm, "#8a8a99"])].map(([k, nm, c]) => {
+          const hot = s.hot === `dock:${k}`, n = s.tickets.filter((d) => d.type === "dep" && (d.svc ? d.svc === k : String(d.team) === k) && by[d.parent ?? ""]?.team === cur).length;
+          return <span key={k} data-dock={k} style={{ display: "inline-flex", alignItems: "center", gap: 6, border: `2px ${hot ? "dashed" : "solid"} ${hot ? (s.wire?.ok ? "#d0021b" : "#8a8a99") : "#14123a"}`, background: hot && s.wire?.ok ? "#ffe9ec" : "#fff", borderRadius: 99, padding: "4px 10px 4px 6px", font: "700 12.5px 'Instrument Sans',sans-serif", transform: hot ? "scale(1.06)" : "none", transition: "transform .12s" }}><i style={{ width: 14, height: 14, borderRadius: "50%", background: c, border: "2px solid #14123a", display: "block" }} />{nm}{n ? <b style={{ background: "#c8102e", color: "#fff", borderRadius: 99, padding: "0 6px", font: "800 10.5px ui-monospace,Menlo,monospace" }} title={`${n} dependenc${n > 1 ? "ies" : "y"} on ${nm}`}>{n}</b> : null}</span>;
+        })}
+      </div>) : null, depTitle: df ? `${df.id} · ${df.title} (Team ${df.team})` : "", depFromOpts, depFromVal: s.depFrom, setDepFrom: (e: React.ChangeEvent<HTMLSelectElement>) => set(() => ({ depFrom: e.target.value })), depIterOpts: [...iters.map((i) => ({ id: String(i), t: `${iName(i)} · ${iDates(i)}` })), { id: "", t: "Next PI" }].map((o) => ({ ...o, sel: o.id === s.depIter })), depIterVal: s.depIter, setDepIter: (e: React.ChangeEvent<HTMLSelectElement>) => set(() => ({ depIter: e.target.value })),
+    teamAdd, depText: s.depText, setDepText: (e: React.ChangeEvent<HTMLInputElement>) => set(() => ({ depText: e.target.value })), depKd: (e: React.KeyboardEvent) => { if (e.key === "Enter") addDep(); }, addDep, cancelDep: () => set(() => ({ depFor: null })),
   };
   const hint: Record<string, string> = { "?": "Not enough information", "∞": "Too big, split it", 100: "Huge", 40: "Very large" };
   const v = {
     needSetup: !s.teams || s.view === "setup", inRoom: !!s.teams && s.view !== "setup", draft: s.draft, draftChips: Array.from({ length: s.draft }, (_, k) => teamOf(k + 1)),
     draftUp: () => set((t) => ({ draft: Math.min(8, t.draft + 1) })), draftDown: () => set((t) => ({ draft: Math.max(2, t.draft - 1) })),
+    assignPanel: s.teams ? (() => {
+      // Hand out features: each feature (with its stories, risks and dependencies) goes to one team in one
+      // click, with every team's share of points against its capacity in view.
+      const FT = s.tickets.filter((t) => t.type === "feature"), ptsOf = (f: Ticket) => s.tickets.filter((x) => x.type === "story" && x.parent === f.id).reduce((a, x) => a + x.pts, 0);
+      const nOf = (f: Ticket) => s.tickets.filter((x) => x.type === "story" && x.parent === f.id).length;
+      const teamsN = Array.from({ length: N }, (_, k) => k + 1), capT = (n: number) => iters.reduce((a, i) => a + tgtOf(n, i), 0);
+      const share = (n: number) => FT.filter((f) => f.team === n).reduce((a, f) => a + ptsOf(f), 0);
+      const balance = () => { const load: Record<number, number> = Object.fromEntries(teamsN.map((n) => [n, 0])), plan: Record<string, number> = {};
+        [...FT].sort((a, b) => ptsOf(b) - ptsOf(a) || nOf(b) - nOf(a)).forEach((f) => { const n = teamsN.reduce((best, m) => ((load[m]! + 1) / (capT(m) || 1) < (load[best]! + 1) / (capT(best) || 1) ? m : best), 1); plan[f.id] = n; load[n]! += ptsOf(f) || 1; });
+        set((t) => { const top = (x: Ticket): string | null => { let c: Ticket | undefined = x; for (let g = 0; g < 6 && c; g++) { if (plan[c.id]) return c.id; c = c.parent ? t.tickets.find((y) => y.id === c!.parent) : undefined; } return null; };
+          return { tickets: t.tickets.map((x) => { const f = x.type === "dep" ? null : top(x); return f ? { ...x, team: plan[f]!, iter: null } : x; }) }; }); };
+      const lab = { font: "700 12px ui-monospace,Menlo,monospace", color: "#5b5b6e", letterSpacing: ".1em" } as const;
+      const un = FT.filter((f) => !f.team).length;
+      return (
+        <div id="assign" style={{ marginTop: 30 }}>
+          <div style={{ ...lab, margin: "0 0 10px" }}>ASSIGN FEATURES TO TEAMS</div>
+          <div style={{ background: "#fff", border: "2px solid #14123a", borderRadius: 20, boxShadow: "5px 5px 0 #14123a", padding: "14px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "stretch" }}>
+              {teamsN.map((n) => { const tm = teamOf(n), l = share(n), c = capT(n), over = l > c; return (
+                <div key={n} style={{ flex: "1 1 150px", border: "2px solid #14123a", borderRadius: 14, padding: "6px 10px", background: "#fbf9f4" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, font: "800 15px 'Familjen Grotesk',sans-serif" }}><i style={{ width: 14, height: 14, borderRadius: "50%", background: tm.color, border: "2px solid #14123a" }} />{tm.name}<span style={{ marginLeft: "auto", font: "700 11px ui-monospace,Menlo,monospace", color: over ? "#c8372d" : "#5b5b6e" }}>{l}/{c} pts</span></div>
+                  <div style={{ height: 6, borderRadius: 99, background: "#14123a14", overflow: "hidden", marginTop: 5 }}><i style={{ display: "block", height: "100%", width: `${Math.min(100, c ? (l / c) * 100 : 0)}%`, background: over ? "#c8372d" : tm.color }} /></div>
+                  <div style={{ fontSize: 12, color: "#5b5b6e", marginTop: 3 }}>{FT.filter((f) => f.team === n).length} features</div>
+                </div>); })}
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+              <button onClick={balance} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "6px 14px", fontWeight: 700, fontSize: 13, cursor: "pointer", background: "#ffe14d" }}>Balance by points</button>
+              <button onClick={() => FT.forEach((f) => f.team && moveTeam(f.id, 0, true))} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "6px 14px", fontWeight: 700, fontSize: 13, cursor: "pointer", background: "#fff" }}>All back to the ART backlog</button>
+              {SCN[s.scn]?.features || (SCN[s.scn]?.own && s.backlog?.length) ? (s.reseed ? (
+                <span style={{ display: "flex", gap: 6, alignItems: "center", background: "#ffd6cf", border: "2px solid #14123a", borderRadius: 99, padding: "3px 6px 3px 12px", fontSize: 13, fontWeight: 600 }}>Replace every feature, story, risk and dependency with the {SCN[s.scn]!.name} backlog? Team PI objectives stay.
+                  <button onClick={() => { const kn = { n: s.kn }, fresh = seedRoom(N, s.scn, epics, kn, s.backlog).filter((t) => t.type !== "pio"); set((t) => ({ tickets: [...t.tickets.filter((x) => x.type === "pio"), ...fresh], kn: kn.n, reseed: false, sel: null })); }} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "4px 12px", fontWeight: 800, fontSize: 12.5, cursor: "pointer", background: "#c8372d", color: "#fff" }}>Yes, reload</button>
+                  <button onClick={() => set(() => ({ reseed: false }))} style={{ border: 0, background: "none", cursor: "pointer", fontWeight: 700, fontSize: 12.5 }}>Cancel</button></span>
+              ) : <button onClick={() => set(() => ({ reseed: true }))} style={{ border: "2px solid #14123a", borderRadius: 99, padding: "6px 14px", fontWeight: 700, fontSize: 13, cursor: "pointer", background: "#fff" }}>Reload features from the {SCN[s.scn]!.own ? "uploaded backlog" : "handout"}</button>) : null}
+              <span style={{ fontSize: 13, color: "#5b5b6e" }}>{un ? `${un} feature${un === 1 ? "" : "s"} not assigned yet.` : "Every feature has a team."} A feature takes its stories and risks with it; a dependency stays with the team that owes it. Capacity is the planned target{lf < 1 ? ` at ${Math.round(lf * 100)}% load` : ""}.</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              {FT.map((f) => (
+                <div key={f.id} style={{ display: "flex", gap: "6px 12px", alignItems: "center", flexWrap: "wrap", borderTop: "1px dashed #14123a22", padding: "7px 0" }}>
+                  <span style={{ font: "700 11px ui-monospace,Menlo,monospace", color: "#5b5b6e", minWidth: 52 }}>{f.id}</span>
+                  <span style={{ flex: "1 1 220px", minWidth: 0, fontWeight: 700, fontSize: 14 }}>{f.en ? "⚙ " : ""}{f.title}<span style={{ fontWeight: 500, fontSize: 12, color: "#5b5b6e" }}> · {nOf(f)} stories · {ptsOf(f)} pts</span></span>
+                  <select value={f.parent ?? ""} onChange={(e) => upd(f.id, { parent: e.target.value || undefined })} aria-label={`Epic of ${f.title}`} style={{ maxWidth: 190, border: "2px solid #14123a", borderRadius: 99, padding: "5px 10px", font: "600 12.5px 'Instrument Sans',sans-serif", background: f.parent ? "#fff" : "#fff4c2", color: "#14123a" }}>
+                    <option value="">Epic: none yet</option>
+                    {[...epicS, ...epicT].map((o) => <option key={o.id} value={o.id}>{o.t}</option>)}
+                    {f.parent && ![...epicS, ...epicT].some((o) => o.id === f.parent) ? <option value={f.parent}>{by[f.parent]?.title ?? f.parent}</option> : null}
+                  </select>
+                  <div style={{ display: "flex", gap: 3, background: "#f4f1ea", border: "2px solid #14123a", borderRadius: 99, padding: 3, flexWrap: "wrap" }}>
+                    {[0, ...teamsN].map((n) => { const on = f.team === n, c = n ? teamOf(n).color : "#8a8a99"; return (
+                      <button key={n} onClick={() => moveTeam(f.id, n, true)} title={n ? teamOf(n).name : "ART backlog"} style={{ border: 0, borderRadius: 99, padding: "4px 11px", font: "700 12.5px 'Instrument Sans',sans-serif", cursor: "pointer", background: on ? c : "transparent", color: on ? ink(c) : "#14123a" }}>{n ? teamOf(n).name.replace(/^Team /, "T") : "Backlog"}</button>); })}
+                  </div>
+                </div>
+              ))}
+              {!FT.length ? <span style={{ fontSize: 13, color: "#8a8a99" }}>No features yet. Choose a simulation or load your own backlog, then press Start planning.</span> : null}
+            </div>
+          </div>
+        </div>
+      );
+    })() : null,
+    startLabel: s.teams ? "Go to the planning room" : "Start planning",
     startRoom: start, resize: () => set(() => ({ view: "setup" })), teamCount: N, showNav: false,
     nIter: cal.n, calN: cal.n, calStart: cal.start, calOpen: s.calOpen, toggleCal: () => set((t) => ({ calOpen: !t.calOpen })), calBtnBg: s.calOpen ? "#ffe14d" : "#fff",
     setStart: (e: React.ChangeEvent<HTMLInputElement>) => { if (e.target.value) setCal({ start: e.target.value }); }, nUp: () => setCal({ n: cal.n + 1 }), nDown: () => setCal({ n: cal.n - 1 }),
     calWeeks: ([1, 2, 3] as const).map((w) => ({ n: `${w} ${w === 1 ? "week" : "weeks"}`, bg: cal.weeks === w ? "#14123a" : "transparent", fg: cal.weeks === w ? "#fff" : "#14123a", go: () => setCal({ weeks: w }) })),
     calPreview: iters.map((i) => ({ name: iName(i), dates: iDates(i), bg: i === cal.n ? "#ffe14d" : "#fbf9f4" })),
-    piRange: dSpan(dAdd(cal.start, 0), dAdd(cal.start, cal.n * cal.weeks * 7 - 3)), scnName: SCN[s.scn]!.name,
+    piRange: dSpan(dAdd(cal.start, 0), iEnd(cal, cal.n)), scnName: SCN[s.scn]!.name,
     // Whether this page hears changes the moment they happen, and whose room it is.
     liveText: live ? "LIVE" : "REFRESHING EVERY 3 S", liveBg: live ? "#5ff0e0" : "#ffe14d", liveTitle: live ? "Connected: other teams' changes show the moment they are saved." : "No live stream from the server right now: the page checks for changes every few seconds.",
     roomText: docKey === "planning-room" ? "WORKSPACE ROOM · NOT WHAT STUDENT LINKS SEE" : "CLASS ROOM", roomTitle: docKey === "planning-room" ? "This is the workspace's planning room under Plan. A class's students work in the class's own room: open it from the class exercise." : "The planning room of this class: students' links work here.",
     scenarios: Object.keys(SCN).map((k) => { const S = SCN[k]!; const fs = S.own ? (s.backlog ?? []) : S.features; return { name: S.name, blurb: S.blurb, meta: fs ? (fs.length ? `${fs.length} FEATURES · ${storyCount(fs)} STORIES${S.pios.length ? ` · ${S.pios.length} OBJECTIVES` : ""}` : "UPLOAD OR CONNECT") : S.feats.length ? `${S.feats.length} FEATURES · ${S.pios.length} OBJECTIVES` : "NO SEED DATA", bg: s.scn === k ? "#ffe14d" : "#fff", sh: s.scn === k ? "5px 5px 0 #14123a" : "none", go: () => set(() => ({ scn: k })) }; }),
+    planBar: (() => {
+      const vs = votes(ct), avg = voteAvg(vs), tot = vs.reduce((a, b) => a + b, 0), cp = iters.reduce((a, i) => a + capOf(ct, i), 0), tg = iters.reduce((a, i) => a + tgtOf(ct, i), 0), ld = iters.reduce((a, i) => a + loadOf(ct, i), 0);
+      const vote = (f: number, d: number) => set((x) => ({ caps: { ...x.caps, [`${ct}:conf${f}`]: Math.max(0, (x.caps[`${ct}:conf${f}`] ?? 0) + d) } }));
+      const box = { background: "#fff", border: "2px solid #14123a", borderRadius: 18, boxShadow: "4px 4px 0 #14123a", padding: "10px 14px", display: "flex", gap: "8px 14px", alignItems: "center", flexWrap: "wrap", flex: "1 1 340px", minWidth: 0 } as const;
+      const lab = { font: "700 11px ui-monospace,Menlo,monospace", color: "#5b5b6e", letterSpacing: ".1em" } as const;
+      return (
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <div style={box}>
+            <span style={lab}>LOAD FACTOR</span>
+            <div style={{ display: "flex", gap: 2, background: "#f4f1ea", border: "2px solid #14123a", borderRadius: 99, padding: 3 }}>
+              {[1, 0.9, 0.8, 0.7].map((k) => <button key={k} onClick={() => set(() => ({ lf: k === 1 ? undefined : k }))} style={{ border: 0, borderRadius: 99, padding: "4px 11px", font: "700 13px 'Instrument Sans',sans-serif", cursor: "pointer", background: lf === k ? "#14123a" : "transparent", color: lf === k ? "#fff" : "#14123a" }}>{Math.round(k * 100)}%</button>)}
+            </div>
+            <span style={{ fontSize: 13, lineHeight: 1.35 }}>Plan to <b>{tg}</b> of <b>{cp}</b> pts · loaded <b style={{ color: ld > cp ? "#c8372d" : ld > tg ? "#b26a00" : "#2e8b57" }}>{ld}</b>{lf < 1 ? ` · ${cp - tg} pts kept for the unexpected` : ""}</span>
+          </div>
+          <div style={box}>
+            <span style={lab}>CONFIDENCE VOTE</span>
+            <div style={{ display: "flex", gap: 4 }}>
+              {[1, 2, 3, 4, 5].map((f) => (
+                <span key={f} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
+                  <button onClick={() => vote(f, 1)} onContextMenu={(e) => { e.preventDefault(); vote(f, -1); }} title={`Add a ${f}-finger vote (right-click to remove one)`} style={{ width: 34, height: 34, borderRadius: 10, border: "2px solid #14123a", background: f <= 2 ? "#ffd6cf" : f === 3 ? "#fff4c2" : "#c8f5c8", font: "800 16px 'Familjen Grotesk',sans-serif", cursor: "pointer" }}>{f}</button>
+                  <b style={{ font: "700 11px ui-monospace,Menlo,monospace" }}>{vs[f - 1]}</b>
+                </span>
+              ))}
+            </div>
+            <span style={{ fontSize: 13, lineHeight: 1.35 }}>{tot ? <>Average <b style={{ font: "800 16px 'Familjen Grotesk',sans-serif", color: avg >= 3 ? "#2e8b57" : "#c8372d" }}>{avg.toFixed(1)}</b> from {tot} vote{tot === 1 ? "" : "s"}{vs[0]! + vs[1]! ? ` · hear the ${vs[0]! + vs[1]!} with 1–2 fingers` : ""}</> : "Count the fingers: click a number once per person."}</span>
+            {tot ? <button onClick={() => set((x) => ({ caps: Object.fromEntries(Object.entries(x.caps).filter(([k]) => !k.startsWith(`${ct}:conf`))) }))} style={{ border: 0, background: "none", cursor: "pointer", fontSize: 12, color: "#5b5b6e", textDecoration: "underline" }}>Reset</button> : null}
+          </div>
+        </div>
+      );
+    })(),
     capacityPanel: (() => {
       const tc = s.teamCap?.[String(ct)];
       const setTc = (next: TeamCap | undefined) => set((t) => { const all = { ...(t.teamCap ?? {}) }; if (next) all[String(ct)] = next; else delete all[String(ct)]; return { teamCap: all }; });
@@ -1043,10 +1417,11 @@ export function PlanningRoomPage({ docKey = "planning-room", mode = "template" }
     isYard: s.view === "yard", isTeam: !!cur, yard, shared, team: tm, wagons, yardTickets: yt, yardEmpty: !yt.length, risks: rks, noRisks: !rks.length, pios, cBV, reliab: aBV ? `${Math.round((cBV / aBV) * 100)}% reliability` : "no BV yet",
     addPio: () => set((x) => ({ tickets: [...x.tickets, { id: `TY-${x.kn + 1}`, type: "pio", title: "New objective", team: ct, bv: 0, commit: true, pts: 0, iter: null }], kn: x.kn + 1 })),
     pokerA: POKER.slice(0, 6).map((val, k) => mkPk(val, k, 2.5)), pokerB: POKER.slice(6).map((val, k) => mkPk(val, k, 2)),
+    poker: <PokerTable story={pk ? { id: pk.id, title: pk.title, pts: pk.pts, ...(pk.est ? { est: pk.est } : {}) } : null} stories={s.tickets.filter((t) => t.type === "story" && t.team === ct).map((t) => ({ id: t.id, title: t.title, pts: t.pts, ...(t.est ? { est: t.est } : {}) }))} cards={POKER} hint={hint} onSet={(val) => pk && upd(pk.id, typeof val === "number" ? { pts: val, est: "" } : { pts: 0, est: String(val) })} onPick={(id) => set(() => ({ sel: id }))} />,
     pokerFor: pk ? `Sizing: ${pk.title}${pk.est ? ` · ${hint[pk.est]}` : pk.pts >= 40 ? ` · ${hint[pk.pts]}` : ""}` : "Click a story, then a card.",
     checks: ck.map(([t, ok]) => ({ t, fg: ok ? "#fff" : "#a9a7d6", bg: ok ? "#5ff0e0" : "transparent", mark: ok ? "✓" : "" })), doneCount: ck.filter((x) => x[1]).length,
     hasSel: !!selT, sel, chain, down, noDown: !down.length, closeSel: () => set(() => ({ sel: null })),
-    delSel: () => set((t) => ({ tickets: t.tickets.filter((x) => x.id !== t.sel && x.parent !== t.sel), sel: null })),
+    delSel: () => { const d = s.sel ? by[s.sel] : undefined; if (cur && d?.type === "dep" && by[d.parent ?? ""]?.team !== cur) { set(() => ({ note: "Another team asked for this dependency: they change or withdraw it on their board." })); return; } set((t) => ({ tickets: t.tickets.filter((x) => x.id !== t.sel && x.parent !== t.sel), sel: null })); },
     ghost: !!g, gx: g?.x ?? 0, gy: g?.y ?? 0, gt: g && by[g.id] ? by[g.id]!.title : "",
   };
   return (

@@ -45,6 +45,8 @@ export function useDoc<T extends object>(key: DocKey, { pollMs = 3000 }: { pollM
   // teams in a row all go out instead of the last one cancelling the rest.
   const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const inflight = useRef(0);
+  // A change notice that came while this page was saving or hidden: fetched as soon as it can be.
+  const missed = useRef(false);
   // The poll, reachable from a save: after a slice is merged on the server the page fetches the
   // merged room at once, so what it compares against is what the server holds.
   const pollRef = useRef<(force?: boolean) => Promise<void>>(async () => undefined);
@@ -62,10 +64,14 @@ export function useDoc<T extends object>(key: DocKey, { pollMs = 3000 }: { pollM
     // The poll: skipped while a save is pending or in flight (an edit in progress is already in the
     // page's state and on its way), and while this tab is hidden.
     const poll = async (force = false) => {
-      if (gone || !rev.current || timers.current.size || inflight.current || (!force && document.visibilityState !== "visible")) return;
+      if (gone || !rev.current) return;
+      // Busy saving, or hidden: remember it, and fetch the moment the save lands or the tab is back.
+      if (timers.current.size || inflight.current || (!force && document.visibilityState !== "visible")) { missed.current = true; return; }
+      missed.current = false;
       try {
         const r = await api<{ rev: string; same?: boolean; doc?: T | null }>("GET", `/v1/docs/${encodeURIComponent(key)}?rev=${encodeURIComponent(rev.current)}`);
-        if (gone || r.same || timers.current.size || inflight.current) return;
+        if (gone || r.same) return;
+        if (timers.current.size || inflight.current) { missed.current = true; return; }
         rev.current = r.rev;
         last.current = canon(r.doc ?? null);
         lastSlice.current = {};
@@ -78,14 +84,19 @@ export function useDoc<T extends object>(key: DocKey, { pollMs = 3000 }: { pollM
     // Live push: a change notice fetches at once; the poll runs only while no stream is up.
     let streaming = false;
     const stop = pollMs > 0 ? subscribe(`/v1/docs/${encodeURIComponent(key)}/events`, () => void poll(), (on) => ((streaming = on), setLive(on))) : () => undefined;
-    // While a stream is up the poll is only a safety net, every 20 s, for a notice that came during a save.
+    // While a stream is up the poll is only a safety net, every 9 s (a few bytes), for a notice that was lost.
     let tick = 0;
     pollRef.current = poll;
-    const id = pollMs > 0 ? window.setInterval(() => (streaming && ++tick % Math.max(1, Math.round(20_000 / pollMs)) !== 0 ? undefined : void poll()), pollMs) : 0;
+    const id = pollMs > 0 ? window.setInterval(() => (streaming && !missed.current && ++tick % Math.max(1, Math.round(9_000 / pollMs)) !== 0 ? undefined : void poll()), pollMs) : 0;
+    // Back on this tab (or window): catch up at once on what changed while it was hidden.
+    const back = () => void poll();
+    if (pollMs > 0) (document.addEventListener("visibilitychange", back), window.addEventListener("focus", back));
     return () => {
       gone = true;
       stop();
       if (id) window.clearInterval(id);
+      document.removeEventListener("visibilitychange", back);
+      window.removeEventListener("focus", back);
     };
   }, [key, pollMs]);
   const put = useCallback(

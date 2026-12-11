@@ -3,7 +3,11 @@
 // designed. The class shares one state per exercise (the frame's state, changed one op at a time);
 // view choices that are one person's own (an enlarged box, the board tab, a selected spoke) stay local.
 
+
 import type { Board, Frame, StateOp } from "@trainyard/core";
+
+/** The answers to the ART readiness checklist: what must be in place for PI Planning, what is desirable, what may be, and what is not required. */
+const READY: [string, string, string][] = [["Y", "Must be", "Must be in place"], ["S", "Desirable", "Desirable"], ["D", "Maybe", "Maybe, depends on context"], ["N", "Not required", "Not required"]];
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Op = (c: StateOp) => void;
@@ -49,7 +53,7 @@ const BR: [string, number, number, string][] = [["People", 1, 400, "#1c9c7c"], [
 const MET = ["Flow Distribution", "Flow Velocity", "Flow Time", "Flow Load", "Flow Efficiency", "Flow Predictability"];
 const ACCEL = ["Visualize and limit WIP", "Address bottlenecks", "Minimize handoffs and dependencies", "Get faster feedback", "Work in smaller batches", "Reduce queue lengths", "Optimize time ‘in the zone’", "Remediate legacy policies and practices"];
 const PROBS = ["Teams consistently deprioritize enablers and tech debt because Business Owners push for more features each PI. The ART’s ability to integrate and release reliably is degrading.", "Team and ART velocity varies wildly PI to PI. The RTE suspects hidden dependencies and uneven workload distribution across teams.", "Features spend months in development before they’re validated with customers. System Demos reveal integration surprises late in the PI.", "The ART kanban is cluttered; work enters faster than it exits. Teams feel busy, but nothing is getting done.", "Shared services and test environments create long waits between development and integration. The same blockers reappear every PI.", "Business Owners are frustrated that planned PI Objectives are rarely achieved even though teams feel productive. The RTE sees mismatched cadence and inconsistent sync practices."];
-const EVENTS = ["ART Sync", "Coach Sync", "PO Sync"];
+const EVENTS = ["ART Sync", "Coach Sync", "PO Sync", "System Demo"];
 const RISKS = ["Team member X is a bottleneck. They are the only one who can handle critical parts of the implementation for an important Feature that is scheduled for delivery in the Iteration.", "No system team is available yet. The integration infrastructure is in poor condition and could put the integration and/or the System Demo at risk.", "Two teams have a shared Product Owner. This might have a negative impact on the team’s Iteration Planning and demos.", "The QA team is pointing out that application performance might be at risk during Iteration 3, as there will be an influx of new users. They are unsure how this might impact the ART.", "In Iteration 3, an important supplier might be delayed with their crucial delivery. They have been late before, and this time it might impact several teams.", "There is a holiday mid-PI, and many people will be on vacation."];
 const BVROWS: [string, number][] = [["Show routing calculations between the 5 most frequent destinations", 10], ["Navigate autonomously from distribution center the most frequent destination", 8], ["Parallel park for a delivery", 7], ["Return to distribution center after delivery", 10], ["Include traffic data in route planning", 7], ["Recall a delivery that is already in progress", 7], ["Reduce GPS signal loss by 25%", 2]];
 const ART_Q = ["What problems do you see?", "How would you, the RTE, act if you could see these on the ART planning board at the end of Day 1 in PI Planning?", "What could be a potential solution for the specific problems?"];
@@ -91,10 +95,13 @@ export function studioModel(c: StudioCtx): Record<string, any> {
   if (c.kind === "check") {
     // A class can bring its own list and answers (Implementing SAFe 11-3: ART and team activities); the default is the ART readiness checklist.
     const LIST: string[][] = Array.isArray(cfg.items) ? cfg.items : CHECKS, N = LIST.length;
-    const OPTS: [string, string, string][] = Array.isArray(cfg.opts) ? cfg.opts : [["Y", "Yes", "Must be in place"], ["N", "No", "Not needed"], ["D", "Depends", "Depends on context"]];
+    // The ART readiness checklist (RTE lesson 3, SPC lesson 10): Must be in place, Not needed, Depends on context
+    // answers must be, desirable, maybe or not required.
+    const OPTS: [string, string, string][] = Array.isArray(cfg.opts) ? cfg.opts : cfg.ready ? READY : [["Y", "Must be in place", "Must be in place"], ["N", "Not needed", "Not needed"], ["D", "Depends on context", "Depends on context"]];
     const COL = [["#2f8f5b", "#cfe8d4"], ["#d93a2b", "#f6b9ae"], ["#b27400", "#ffd37a"], ["#06384a", "#cde0f2"]];
+    const KC: Record<string, number> = cfg.ready ? { Y: 0, S: 3, D: 2, N: 1 } : {};
     const CC: Record<string, string> = {}, CT: Record<string, string> = {};
-    OPTS.forEach((o, i) => { CC[o[0]] = COL[i % 4]![0]!; CT[o[0]] = COL[i % 4]![1]!; });
+    OPTS.forEach((o, i) => { const c = COL[(KC[o[0]] ?? i) % 4]!; CC[o[0]] = c[0]!; CT[o[0]] = c[1]!; });
     const ans = (i: number) => str(`chk:${i}`) || undefined;
     const setAns = (i: number, val: string | null) => setStr(`chk:${i}`, ans(i) === val ? "" : (val ?? ""));
     const tally = (k: string) => LIST.filter((_, i) => ans(i) === k).length, answered = OPTS.reduce((n, o) => n + tally(o[0]), 0);
@@ -107,19 +114,28 @@ export function studioModel(c: StudioCtx): Record<string, any> {
       views: [["board", "Sort board"], ["grid", "Cards"]].map((vv) => ({ label: vv[1], bg: cview === vv[0] ? "#ffb627" : "#fffaf0", go: () => setUi({ cview: vv[0] }) })),
       isBoard: cview === "board",
       isGrid: cview === "grid",
-      legend: cfg.legend ?? (cfg.opts ? null : "(Y) Yes, must be in place · (N) No, doesn’t need to be · (D) Depends on context") ?? OPTS.map((o) => `(${o[0]}) ${o[2]}`).join(" · "),
+      legend: cfg.legend ?? (cfg.opts ? null : cfg.ready ? "Must be in place · Desirable · Maybe, depends on context · Not required" : "Must be in place · Not needed · Depends on context") ?? OPTS.map((o) => `(${o[0]}) ${o[2]}`).join(" · "),
       head: cfg.head ?? "MUST BE IN PLACE?",
       head1: cfg.head1 ?? "QUESTION",
-      opts: OPTS.map((o) => ({ k: o[0], l: o[2] })),
+      opts: OPTS.map((o) => ({ k: o[0], l: cfg.ready ? o[1] : o[2] })),
       summary: answered < N
         ? `${answered} of ${N} answered. ${N - answered} cars still on the siding.`
         : cfg.pick
           ? (tally(cfg.pick[0]) === cfg.pick[1] ? `Done: your top ${cfg.pick[1]} are picked. Be ready to say why each one matters for your engagement.` : `Pick exactly ${cfg.pick[1]} as "${OPTS.find((o) => o[0] === cfg.pick[0])?.[2]}": you have ${tally(cfg.pick[0])}.`)
           : cfg.opts
             ? `All ${N} sorted: ${OPTS.map((o) => `${tally(o[0])} ${o[2].toLowerCase()}`).join(", ")}.`
-            : `Ready to roll: ${tally("Y")} must-haves, ${tally("N")} not needed, ${tally("D")} depend on context. Be ready to explain every Depends.`,
+            : cfg.ready
+              ? `Ready to roll: ${tally("Y")} must be, ${tally("S")} desirable, ${tally("D")} maybe, ${tally("N")} not required. Be ready to explain every Maybe.`
+              : `Ready to roll: ${tally("Y")} must be in place, ${tally("N")} not needed, ${tally("D")} depend on context. Be ready to explain every Depends on context.`,
     };
-    ck.rows = LIST.map((cc, i) => ({ n: i + 1, t: cc[0], d: cc[1], val: ans(i) || "", bg: ans(i) ? CT[ans(i)!] : "#fffaf0", col: ans(i) ? CC[ans(i)!] : "#0d1815", fg: ans(i) ? CC[ans(i)!] : "#0d1815", set: (e: React.ChangeEvent<HTMLSelectElement>) => setStr(`chk:${i}`, e.target.value) }));
+    // A list split by level (Implementing SAFe 11-3: ART or team): a LEVEL column, a band where each level starts, and each level's count.
+    const LV: Record<string, [string, string, string]> = { ART: ["#06384a", "#fff", "🚆"], Team: ["#ffb627", "#0d1815", "👥"] };
+    const lvOf = (i: number) => (cfg.level ? (LIST[i]?.[2] ?? "") : "");
+    ck.level = !!cfg.level;
+    ck.cols = cfg.level ? "44px 112px minmax(0,1fr) 180px" : "44px minmax(0,1fr) 180px";
+    ck.levels = cfg.level ? Object.keys(LV).map((k) => { const ids = LIST.map((_, i) => i).filter((i) => lvOf(i) === k); return { k, bg: LV[k]![0], fg: LV[k]![1], ic: LV[k]![2], n: ids.length, picked: cfg.pick ? ids.filter((i) => ans(i) === cfg.pick[0]).length : 0 }; }) : [];
+    ck.pickL = cfg.pick ? OPTS.find((o) => o[0] === cfg.pick[0])?.[1] ?? "" : "";
+    ck.rows = LIST.map((cc, i) => ({ n: i + 1, t: cc[0], d: cc[1], val: ans(i) || "", bg: ans(i) ? CT[ans(i)!] : "#fffaf0", col: ans(i) ? CC[ans(i)!] : "#0d1815", fg: ans(i) ? CC[ans(i)!] : "#0d1815", set: (e: React.ChangeEvent<HTMLSelectElement>) => setStr(`chk:${i}`, e.target.value), lvl: lvOf(i), lvBg: LV[lvOf(i)]?.[0] ?? "#fff", lvFg: LV[lvOf(i)]?.[1] ?? "#0d1815", lvIc: LV[lvOf(i)]?.[2] ?? "", band: cfg.level && lvOf(i) !== lvOf(i - 1) ? lvOf(i) : "", bandN: LIST.filter((_, j) => lvOf(j) === lvOf(i)).length, bandBg: LV[lvOf(i)]?.[0] ?? "#0d1815", bandFg: LV[lvOf(i)]?.[1] ?? "#fff" }));
     const si = Math.min(ui.csel || 0, N - 1);
     ck.sel = { t: LIST[si]![0], d: LIST[si]![1], btns: ck.cards[si].btns };
     ck.lanes = ([[null, "On the siding", "#fffaf0", "#efe8d8"] as [string | null, string, string, string]].concat(OPTS.map((o) => [o[0], o[2], CT[o[0]]!, "#fffaf0"]))).map((L) => {
@@ -405,19 +421,35 @@ export function studioModel(c: StudioCtx): Record<string, any> {
   }
 
   if (c.kind === "accel") {
-    type Ac = { a: string; m: string[] };
-    const ac = (i: number): Ac => ({ a: "", m: [], ...((S[`ac:${i}`] as Ac | undefined) ?? {}) });
-    const setAc = (i: number, p: Partial<Ac>) => op({ key: `ac:${i}`, op: "set", value: { ...ac(i), ...p } });
-    const usedBy = (a: string) => PROBS.map((_, i) => i).find((i) => ac(i).a === a);
-    const matched = PROBS.filter((_, i) => ac(i).a).length;
+    // Each problem card picks one flow metric from a drop-down; the accelerators sit in a tray above:
+    // pick one up (click or drag) and drop it on any problems it helps. A token stays in the tray when used.
+    type Fm = { m: string; a: string[] };
+    const fm = (i: number): Fm => ({ m: "", a: [], ...((S[`fm:${i}`] as Fm | undefined) ?? {}) });
+    const setFm = (i: number, p: Partial<Fm>) => op({ key: `fm:${i}`, op: "set", value: { ...fm(i), ...p } });
+    const MC = ["#ffd37a", "#9fd8c7", "#f6b9ae", "#b9d3f0", "#d9cdf0", "#c9e3a1"];
+    const SHORT = ["Limit WIP", "Bottlenecks", "Fewer handoffs", "Faster feedback", "Smaller batches", "Shorter queues", "In the zone", "Legacy policies"];
+    const arm = ui.accArm as string | undefined;
+    const put = (i: number, tok: string) => {
+      const [k, val] = [tok.slice(0, 2), tok.slice(2)], r = fm(i);
+      if (k === "m:") setFm(i, { m: r.m === val ? "" : val });
+      else if (k === "a:") setFm(i, { a: r.a.includes(val) ? r.a.filter((y) => y !== val) : [...r.a, val] });
+    };
+    const matched = PROBS.filter((_, i) => fm(i).m && fm(i).a.length).length;
     v.acc = {
-      tally: matched + " of 6 matched · " + (8 - matched) + " accelerators left",
+      tally: matched + " of 6 done",
+      hint: arm ? `Now click every problem “${arm.slice(2)}” helps · it stays in the tray · click it again to put it down` : "Choose a flow metric on each problem · add accelerators with + Accelerator on the card, or pick one up here and click (or drag to) every problem it helps",
+      metOpts: MET,
+      mets: MET.map((m, i) => ({ tok: "m:" + m, label: m.replace("Flow ", ""), full: m, c: MC[i], on: arm === "m:" + m, uses: PROBS.filter((_, j) => fm(j).m === m).length, go: () => setUi({ accArm: arm === "m:" + m ? undefined : "m:" + m }) })),
+      accs: ACCEL.map((x, i) => ({ tok: "a:" + x, n: i + 1, label: SHORT[i], full: x, on: arm === "a:" + x, uses: PROBS.filter((_, j) => fm(j).a.includes(x)).length, go: () => setUi({ accArm: arm === "a:" + x ? undefined : "a:" + x }) })),
+      armed: !!arm,
       rows: PROBS.map((t, i) => {
-        const r = ac(i);
+        const r = fm(i), mi = MET.indexOf(r.m);
         return {
-          n: i + 1, t, val: r.a, bg: r.a ? "#fff3d0" : "#fffaf0", pick: (e: React.ChangeEvent<HTMLSelectElement>) => setAc(i, { a: e.target.value }),
-          opts: ACCEL.map((a) => ({ v: a, l: a + (usedBy(a) !== undefined && usedBy(a) !== i ? " (used in #" + (usedBy(a)! + 1) + ")" : ""), dis: usedBy(a) !== undefined && usedBy(a) !== i })),
-          mets: MET.map((m) => ({ label: m.replace("Flow ", ""), on: r.m.includes(m), bg: r.m.includes(m) ? "#ffd37a" : "#fff", go: () => setAc(i, { m: r.m.includes(m) ? r.m.filter((x) => x !== m) : [...r.m, m] }) })),
+          n: i + 1, t, done: !!(r.m && r.a.length),
+          met: r.m ? { label: r.m.replace("Flow ", ""), c: MC[mi], drop: () => setFm(i, { m: "" }) } : null, metV: r.m, setMet: (m: string) => setFm(i, { m }),
+          toks: r.a.map((x) => ({ n: ACCEL.indexOf(x) + 1, label: SHORT[ACCEL.indexOf(x)], full: x, drop: () => setFm(i, { a: r.a.filter((y) => y !== x) }) })),
+          hit: () => arm && put(i, arm),
+          take: (tok: string) => put(i, tok),
         };
       }),
     };

@@ -72,7 +72,7 @@ async function main() {
   }
   console.log(assist ? `[assist] ${assist.name}` : "[assist] off (set ANTHROPIC_API_KEY, or TRAINYARD_LLM_URL for a local model)");
 
-  const platformAdminEmails = (process.env.TRAINYARD_PLATFORM_ADMINS ?? "").split(",").map((e) => e.trim()).filter(Boolean);
+  const platformAdminEmails = (process.env.TRAINYARD_PLATFORM_ADMINS ?? "").split(/[\s,;]+/).map((e) => e.trim()).filter(Boolean);
   if (platformAdminEmails.length) {
     const known = platformAdminEmails.filter((e) => store.state.users.some((u) => u.email.toLowerCase() === e.toLowerCase()));
     console.log(`[auth] platform admins by email: ${platformAdminEmails.length} listed, ${known.length} with an account`);

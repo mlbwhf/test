@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         <h2>The short version</h2>
         <ul>
           <li>We collect what we need to run your workspace and bill you, and nothing for advertising.</li>
-          <li>There are no analytics, advertising trackers or session recording on trainyard.app, and no tracking cookies.</li>
+          <li>Our public pages load Google Tag Manager, but Google Analytics sets cookies only if you accept the cookie banner. The app, classes and boards never load them, and there are no advertising trackers or session recording anywhere on trainyard.app.</li>
           <li>Card details go straight to Stripe; we never see or store your card number.</li>
           <li>We don&apos;t sell or rent personal information.</li>
           <li>You can export your workspace at any time and ask us to delete it.</li>
@@ -45,9 +45,11 @@ export default function PrivacyPage() {
         <h3>Payments</h3>
         <p>For paid plans: your plan, number of seats, billing interval and the status of your subscription and invoices. Stripe collects your card or bank details directly; we receive only a customer reference and the status of your payments.</p>
         <h3>Technical information</h3>
-        <p>Our servers log each request with its time, address (URL) and the IP address it came from, to keep the service secure, limit abuse and fix problems. Your browser keeps your sign-in key and your current workspace in its local storage so you stay signed in; nothing else is stored on your device.</p>
+        <p>Our servers log each request with its time, address (URL) and the IP address it came from, to keep the service secure, limit abuse and fix problems. Your browser keeps your sign-in key and your current workspace in its local storage so you stay signed in, and your cookie choice if you made one.</p>
+        <h3 id="cookies">Analytics cookies on the public pages</h3>
+        <p>When you first visit our public pages (the home page, pricing, guides, templates and similar), Google Tag Manager loads with Google Consent Mode, every kind of consent switched off, and a banner asks whether we may use analytics cookies. Until you accept, nothing is stored on your device; Google may receive cookieless signals (such as that a page was viewed, with your IP address and browser type), which it uses only in aggregate. If you accept, Google Analytics sets its cookies (named _ga and _ga_*, kept up to 2 years) to count visits and see which pages people use and how they found us; Google processes that data for us under its own terms, and it may be transferred to and stored in the United States. Advertising storage stays off. If you decline, no cookie is set. You can change your choice at any time with <b>Cookie settings</b> at the bottom of every public page; withdrawing removes those cookies from this browser. The app, class boards and planning rooms never load Google Tag Manager or Google Analytics.</p>
         <h3>What we don&apos;t collect</h3>
-        <p>We don&apos;t record your screen, mouse movements, clicks or keystrokes (no &quot;session replay&quot;), and we don&apos;t use analytics or advertising tools. Fonts are served from trainyard.app itself, so loading a page doesn&apos;t send your IP address to Google or any other font service. Stripe&apos;s payment script loads only on the page where you pay, not across the site.</p>
+        <p>We don&apos;t record your screen, mouse movements, clicks or keystrokes (no &quot;session replay&quot;), and we don&apos;t use advertising tools. Analytics runs only on the public pages and only with your consent (see above). Fonts are served from trainyard.app itself, so loading a page doesn&apos;t send your IP address to Google or any other font service. Stripe&apos;s payment script loads only on the page where you pay, not across the site.</p>
         <h3>Booking a session</h3>
         <p>If you book a demo, support or billing call, the booking is made in Google Calendar, which collects the name, email and any note you enter and sends the invitation.</p>
         <h3>Writing to us</h3>
@@ -59,6 +61,7 @@ export default function PrivacyPage() {
           <li><b>To bill you</b> and meet tax and accounting obligations: subscriptions, invoices, trial confirmations and the reminder before your first charge.</li>
           <li><b>To keep Trainyard secure and working</b>: preventing abuse, investigating problems, backups. This is our legitimate interest in running a safe service.</li>
           <li><b>To answer you</b> when you contact support or book a session.</li>
+          <li><b>To understand how visitors use our public pages</b>, with Google Analytics, only if you consent in the cookie banner. You can withdraw that consent at any time.</li>
         </ul>
         <p>We don&apos;t use your workspace content to train AI models. If your workspace uses the optional AI assistant, the text you ask it about is sent to the AI provider for that request only (see below).</p>
 
@@ -70,6 +73,7 @@ export default function PrivacyPage() {
           <li><b>Stripe</b>: payments, invoices and the customer billing portal.</li>
           <li><b>Postmark</b>: sending account, class and billing emails.</li>
           <li><b>Google Workspace</b>: our email, and Google Calendar for booked sessions.</li>
+          <li><b>Google Tag Manager and Google Analytics</b>, only on the public pages; analytics cookies only if you accept the cookie banner: counting visits and how visitors find us.</li>
           <li><b>Anthropic</b>, only when the AI assistant is turned on for a workspace: processes the prompts sent to it.</li>
         </ul>
         <p>Some of these providers process data outside your country, including in the United States. Where the law requires it, we rely on their standard contractual safeguards for those transfers. We may also disclose information when the law requires it, or to protect the rights and safety of our users or the public.</p>
@@ -93,7 +97,7 @@ export default function PrivacyPage() {
         </p>
 
         <h2>Children</h2>
-        <p>Trainyard is a professional tool for teams and trainers. It is not meant for children under 16: sign-up asks people to confirm they are 16 or older, and we don&apos;t knowingly collect information from children. If you believe a child has given us personal information, write to <a href={`mailto:${email}`}>{email}</a> and we will delete it.</p>
+        <p>Trainyard is a professional tool for teams and trainers. Account holders must be 18 or older, and sign-up asks people to confirm it. Students and members added by a trainer or workspace owner must be at least 16. We don&apos;t knowingly collect information from children under 16. If you believe a child has given us personal information, write to <a href={`mailto:${email}`}>{email}</a> and we will delete it.</p>
 
         <h2>Emails we send</h2>
         <p>We send only service emails: sign-up codes, invitations, class links, billing and trial notices, and records of your classes. We don&apos;t send marketing from the product. Each email says who sent it, why you received it and how to reach us; if you were invited and don&apos;t want further invitations, reply and we will stop them.</p>

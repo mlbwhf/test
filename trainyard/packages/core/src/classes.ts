@@ -11,6 +11,7 @@
 // Scaled Agile, Inc.; course names identify the class the trainer runs, the exercises are the
 // trainer's.
 
+import { CLASS_PARTS } from "./class-parts.js";
 import { emptyBoard, instantiate, type Board, type BoardNode, type Frame } from "./boards.js";
 import { addActivities, boardRevision, type ActivitySpec, type CoursePack } from "./activities.js";
 import { RTE_COURSE } from "./courses/rte.js";
@@ -24,11 +25,24 @@ import { VALUE_ARCHITECT_COMPANION } from "./courses/value-architect-companion.j
 import { FOUNDATIONS_COMPANION } from "./courses/foundations-companion.js";
 
 // Exercises built in Flowise show the learner's agent beside the steps. The AI Risk Council is one
-// agent across lesson 4's three build activities; the meal recommender is lesson 2.6's.
+// agent across lesson 4's three build activities; the meal recommender is lesson 7's.
 // Lesson 4's AI Risk Council runs in the Council Chamber board (apps/web council.tsx), with Flowise inside it.
 const AI_NATIVE_VALUE_ARCHITECT_COURSE = companionCourse(VALUE_ARCHITECT_COMPANION);
 const AI_NATIVE_FOUNDATIONS_COURSE = companionCourse(FOUNDATIONS_COMPANION, (sub, title) =>
-  sub === "2.6" && /meal/i.test(title) ? { title: "Meal Recommendation Agent", hint: "The class's own agent is ready below. Step 4 makes yours public: paste its link here and everyone at the table can try it, cost breakdown included, without leaving the class.", url: "https://flowise.trainyard.app/chatbot/2bedf694-94e6-43d4-a7f4-7403d3461908" } : undefined,
+  sub === "7.1" && /meal/i.test(title) ? { title: "Meal Recommendation Agent", hint: "The class's own agent is ready below. Step 4 makes yours public: paste its link here and everyone at the table can try it, cost breakdown included, without leaving the class.", url: "https://flowise.trainyard.app/chatbot/2bedf694-94e6-43d4-a7f4-7403d3461908" } : undefined,
+  // One workflow carried through the class: a scenario in Lesson 3, the workflow mapped and
+  // redesigned in Lesson 9, planned in Lesson 11. (Lesson 6's three buckets come before the
+  // workflow is mapped, so they stand on their own.)
+  (sub, title) => {
+    const at: [string, RegExp, string, ("scenario" | "workflow")?][] = [
+      ["3.1", /^Success Factor Simulation$/, "Scenario", "scenario"],
+      ["9.1", /^The Workflow Redesign Method$/, "Workflow", "workflow"],
+      ["9.1", /^Share Your Plan$/, "Commit"],
+      ["11.1", /^Draft Your Personal Roadmap$/, "Roadmap"],
+    ];
+    const m = at.find(([s, re]) => s === sub && re.test(title));
+    return m ? { id: "ainf-workflow", label: m[2], ...(m[3] ? { kind: m[3] } : {}) } : undefined;
+  },
 );
 import { LPM_COURSE, LPM_WORKSHOP_COURSE } from "./courses/lpm.js";
 import { TWO_CHASMS_LESSONS, INNOVATION_CREATOR_LESSONS, INNOVATION_FACILITATOR_LESSONS, INNOVATION_LEADER_LESSONS } from "./courses/two-chasms.js";
@@ -348,7 +362,7 @@ export function classBoard(spec0: ClassSpec, now = "2026-01-01T00:00:00.000Z"): 
   board.isTemplate = true;
   board.frames = b.frames;
   board.nodes = b.nodes;
-  board.fields = { class: spec.id, days: spec.days, lessons: spec.lessons.length };
+  board.fields = { class: spec.id, days: spec.days, lessons: spec.lessons.length, ...(CLASS_PARTS[spec.id] ? { parts: CLASS_PARTS[spec.id] } : {}) };
   if (spec.course) fillCourse(board, spec.course);
   return board;
 }
@@ -599,7 +613,7 @@ const CARS_SCENARIO: Exercise[] = [
 /** The Implementing SAFe chapters as canvas exercises, used for the chapters whose slides are not in yet. */
 const SPC_CANVAS: Lesson[] = [
       { title: "Get Certified (Skipped)", exercises: [{ kind: "slide", title: "Lesson 7 is skipped", body: "Implementing SAFe moves straight from Leading the Change to Reaching the SAFe Tipping Point; certification is lesson 15." }] },
-      { title: "Large Solution Integration and Delivery", exercises: [{ kind: "slide", title: "Large Solution Integration and Delivery", body: "The activities for this lesson are added with its slides." }] },
+      { title: "Large Solution Integration and Delivery", exercises: [{ kind: "slide", title: "Large Solution Integration and Delivery", body: "Your trainer leads this lesson from the course slides. Its class exercises are not on the board yet." }] },
       { title: "Get Certified", exercises: [{ kind: "stickies", title: "Your first 90 days as an SPC", lanes: ["Month 1", "Month 2", "Month 3"], rows: 2 }] },
 ];
 
@@ -671,7 +685,7 @@ const RAW_CLASSES: ClassSpec[] = [
     id: "ainf",
     name: "AI-Native Foundations",
     short: "AI-Native Foundations",
-    blurb: "Seven lessons from the EDGE world and AI technical literacy (data, LLMs, prompting, RAG, agents) to the AI-Native success factors, workflow redesign, AI as a thought partner, a personal roadmap and your AI-Native story. Lesson 2.6 builds a meal recommendation agent in Flowise and uses it right in the class.",
+    blurb: "Twelve lessons in four modules: the EDGE world, AI-Native and its success factors, AI basics and large language models; prompting and safe use, AI as your thought partner and AI agents; data and RAG, and improving your workflow with AI; frontiers in AI, your roadmap to AI-Native and your AI-Native story. Lesson 7 builds a meal recommendation agent in Flowise and uses it right in the class.",
     days: 1,
     welcome: ["Quick agenda", "Icebreaker"],
     lessons: AI_NATIVE_FOUNDATIONS_COURSE.map((l) => ({ title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),

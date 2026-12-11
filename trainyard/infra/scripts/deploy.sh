@@ -8,11 +8,19 @@ cd "$(dirname "$0")"
 [ -f .env ] || { echo ".env missing; copy env.production.example and fill it in" >&2; exit 1; }
 # Read single values without sourcing: values are not shell-safe.
 envval() { sed -nE "s/^$1=([^#]*).*/\1/p" .env | head -n1 | sed -E "s/^[[:space:]]+|[[:space:]]+\$//g; s/^\"(.*)\"\$/\1/; s/^'(.*)'\$/\1/"; }
-pin_env() { local var=$1 val=$2; if grep -qE "^$var=" .env; then sed -i -E "s|^$var=.*|$var=$val|" .env; else printf '\n%s=%s\n' "$var" "$val" >> .env; fi; }
+# Values go through the environment into awk, never into a sed expression, so any character is safe.
+pin_env() {
+  local var=$1 val=$2
+  PIN_VAR="$var" PIN_VAL="$val" awk 'BEGIN { v = ENVIRON["PIN_VAR"]; x = ENVIRON["PIN_VAL"]; done = 0 }
+    index($0, v "=") == 1 { if (!done) print v "=" x; done = 1; next } { print }
+    END { if (!done) { print ""; print v "=" x } }' .env > .env.pin && cat .env.pin > .env && rm -f .env.pin
+}
 # The canonical hosts and aliases can come from CI (the repository variables), so moving the
 # site to a new domain is a change of variables and a deploy, not an edit on the server.
 for pair in TRAINYARD_WEB_HOST:TRAINYARD_CI_WEB_HOST TRAINYARD_API_HOST:TRAINYARD_CI_API_HOST TRAINYARD_WEB_ALIASES:TRAINYARD_CI_WEB_ALIASES TRAINYARD_API_ALIASES:TRAINYARD_CI_API_ALIASES STRIPE_TRIAL_DAYS:TRAINYARD_CI_TRIAL_DAYS TRAINYARD_PLATFORM_ADMINS:TRAINYARD_CI_PLATFORM_ADMINS; do
   var=${pair%%:*}; src=${pair##*:}; val=${!src:-}
+  # Admin emails: one line, comma-separated, whatever separators the secret was saved with.
+  [ "$var" = TRAINYARD_PLATFORM_ADMINS ] && val=$(printf '%s' "$val" | tr -s ' \t\r\n;,' ',' | sed -E 's/^,+|,+$//g')
   [ -n "$val" ] || continue
   shown=$val; [ "$var" = TRAINYARD_PLATFORM_ADMINS ] && shown="(hidden)"
   [ "$(envval "$var")" = "$val" ] || { echo "== .env $var -> $shown"; pin_env "$var" "$val"; }

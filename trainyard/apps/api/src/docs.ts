@@ -30,8 +30,8 @@ export function docRevision(doc: unknown): string {
 }
 
 /** The part of a planning room one team writes: its tickets (and the ART backlog, team 0), its capacity cells (`team:iter`), its capacity sheet, and the id counter. */
-type Slice = { tickets?: unknown[]; caps?: Record<string, unknown>; teamCap?: unknown; kn?: number };
-const TeamSlice = z.object({ tickets: z.array(z.record(z.string(), z.unknown())).max(2000).optional(), caps: z.record(z.string(), z.unknown()).optional(), teamCap: z.unknown().optional(), kn: z.number().int().min(0).optional() });
+type Slice = { tickets?: unknown[]; caps?: Record<string, unknown>; teamCap?: unknown; kn?: number; adds?: unknown[]; drops?: string[] };
+const TeamSlice = z.object({ tickets: z.array(z.record(z.string(), z.unknown())).max(2000).optional(), caps: z.record(z.string(), z.unknown()).optional(), teamCap: z.unknown().optional(), kn: z.number().int().min(0).optional(), adds: z.array(z.record(z.string(), z.unknown())).max(50).optional(), drops: z.array(z.string().max(40)).max(50).optional() });
 
 /**
  * Merges one team's slice into the room: only that team's tickets and capacity change, the rest of
@@ -46,6 +46,19 @@ export function mergeTeamSlice(room: Record<string, unknown> | null, team: numbe
   const arriving = new Set((slice.tickets ?? []).filter(mine).map((t) => (t as { id?: unknown }).id));
   const others = (Array.isArray(base.tickets) ? (base.tickets as unknown[]) : []).filter((t) => !mine(t) && !arriving.has((t as { id?: unknown }).id));
   if (slice.tickets) base.tickets = [...others, ...slice.tickets.filter(mine)];
+  // New tickets this team made for another team (a dependency it needs from them): added once, by id,
+  // without touching anything else of that team.
+  // A dependency this team needs is its own to edit, move or withdraw, though another team delivers it:
+  // its copy is replaced (or dropped) by id when it hangs on one of this team's tickets.
+  type T = { id?: unknown; type?: unknown; parent?: unknown; team?: unknown };
+  const all = () => (base.tickets as T[] | undefined) ?? [];
+  const ours = (d: T | undefined) => !!d && d.type === "dep" && all().some((p) => p.id === d.parent && p.team === team);
+  if (slice.adds?.length) {
+    const byId = new Map(all().map((t) => [t.id, t]));
+    const swap = new Map((slice.adds as T[]).filter((t) => byId.has(t.id) && ours(byId.get(t.id)) && ours(t)).map((t) => [t.id, t]));
+    base.tickets = [...all().map((t) => swap.get(t.id) ?? t), ...(slice.adds as T[]).filter((t) => !byId.has(t.id))];
+  }
+  if (slice.drops?.length) { const gone = new Set(slice.drops); base.tickets = all().filter((t) => !(gone.has(t.id as string) && ours(t))); }
   if (slice.caps) {
     const caps = { ...((base.caps as Record<string, unknown> | undefined) ?? {}) };
     for (const k of Object.keys(caps)) if (k.startsWith(`${team}:`)) delete caps[k];

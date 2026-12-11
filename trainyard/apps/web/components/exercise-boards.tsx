@@ -388,7 +388,15 @@ function DayStructure({ st, op, trainer, readOnly }: BoardProps) {
 // The Class Studio boards and their logic arrive as their own bundle, the first time one is opened.
 const StudioBoard = dynamic(() => import("@/components/studio-board"), { ssr: false, loading: () => <div className="studio-board faint" style={{ padding: 24 }}>Loading the exercise…</div> });
 
+// The value stream identification template (Implementing SAFe lesson 9), in its own bundle.
+const OvsBoard = dynamic(() => import("@/components/ovs-board").then((m) => m.OvsBoard), { ssr: false, loading: () => <div className="faint" style={{ padding: 24 }}>Loading the template…</div> });
+
+// The KPI scorecard (Implementing SAFe lesson 13), in its own bundle.
+const KpiBoard = dynamic(() => import("@/components/kpi-board").then((m) => m.KpiBoard), { ssr: false, loading: () => <div className="faint" style={{ padding: 24 }}>Loading the scorecard…</div> });
+
 export function ExerciseBoard(props: BoardProps & { kind: string }) {
+  if (props.kind === "kpi") return <KpiBoard {...props} />;
+  if (props.kind === "ovs") return <OvsBoard {...props} />;
   if (PI_ROOM_KINDS.has(props.kind)) return <PiRoomEmbed boardId={props.board.id} trainer={props.trainer} lang={typeof props.board.fields?.lang === "string" ? props.board.fields.lang : undefined} />;
   if (props.kind === "matrix") return <MatrixBoard {...props} />;
   // Every class's agenda opens with the structure of a class day, above the lessons.

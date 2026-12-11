@@ -482,7 +482,7 @@ describe("built-in templates and board editing", () => {
   it("lists built-in templates sized to the workspace and creates editable boards from them", async () => {
     const { call, store } = await setup();
     const list = await call("GET", "/v1/templates/boards");
-    expect(list.body.builtin.length).toBe(70);
+    expect(list.body.builtin.length).toBe(71);
     const pi = list.body.builtin.find((b: { id: string }) => b.id === "tpl-builtin-pi-planning");
     expect(pi.info.event).toBe("PI Planning");
     expect(pi.info.method).toBe("safe");
@@ -1333,6 +1333,38 @@ describe("trial, monthly start and the money-back guarantee", () => {
     expect(calls.at(-1)!.body).not.toContain("trial_period_days");
     // The guarantee has a window.
     expect((await call("POST", "/v1/billing/refund", {}, key)).body.error.code).toBe("NO_SUBSCRIPTION");
+  });
+});
+
+describe("free trial needs a card", () => {
+  it("does not open a workspace on the $0 trial invoice until Stripe holds a card", async () => {
+    let card: string | null = null;
+    const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200, headers: { "content-type": "application/json" } });
+    const fakeFetch = (async (url: string | URL | Request, init?: RequestInit) => {
+      const u = String(url);
+      const method = init?.method ?? "GET";
+      if (u.endsWith("/customers")) return json({ id: "cus_c" });
+      if (u.endsWith("/subscriptions") && method === "POST") return json({ id: "sub_c", status: "trialing", trial_end: 1_900_000_000, items: { data: [{ id: "si_c", price: { id: "price_tm", unit_amount: 1900, currency: "usd" } }] }, latest_invoice: { amount_due: 0, currency: "usd", payment_intent: null }, pending_setup_intent: { client_secret: "seti_secret" } });
+      if (u.startsWith("https://api.stripe.com/v1/subscriptions/sub_c")) return json({ id: "sub_c", status: "trialing", default_payment_method: card, customer: { id: "cus_c", invoice_settings: { default_payment_method: null } }, items: { data: [{ id: "si_c", price: { id: "price_tm" } }] } });
+      return new Response(JSON.stringify({ error: { message: `unexpected ${u}` } }), { status: 400 });
+    }) as unknown as typeof fetch;
+    const { call, store, app } = await setup({ billing: { secretKey: "sk_test", publishableKey: "pk_test", webhookSecret: "whsec_test", trialDays: 30, prices: { "trainer-monthly": "price_tm" }, webUrl: "https://trainyard.app", fetch: fakeFetch } });
+    const send = async (event: object) => {
+      const payload = JSON.stringify(event);
+      const t = Math.floor(store.now().getTime() / 1000);
+      const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${payload}`).digest("hex")}`;
+      return app.inject({ method: "POST", url: "/v1/webhooks/stripe", payload, headers: { "content-type": "application/json", "stripe-signature": sig } });
+    };
+    const s = await call("POST", "/v1/signups", { ageConfirmed: true, name: "Cy", email: "cy@example.io", plan: "trainer", seats: 1 });
+    const sub = await call("POST", "/v1/billing/subscribe", { signupId: s.body.signup.id, quantity: 1 });
+    // Stripe marks the trial's $0 invoice paid before any card is entered.
+    expect((await send({ type: "invoice.paid", data: { object: { id: "in_0", subscription: "sub_c", amount_paid: 0, customer: "cus_c" } } })).json()).toMatchObject({ awaitingCard: true });
+    expect((await call("POST", "/v1/billing/claim", { purchaseId: sub.body.purchaseId })).body).toEqual({ status: "open" });
+    expect((store.state.workspaces ?? []).some((w) => w.name.startsWith("Cy"))).toBe(false);
+    // The card is saved: now the trial starts.
+    card = "pm_card";
+    expect((await send({ type: "invoice.paid", data: { object: { id: "in_0", subscription: "sub_c", amount_paid: 0, customer: "cus_c" } } })).json()).toEqual({ ok: true });
+    expect((await call("POST", "/v1/billing/claim", { purchaseId: sub.body.purchaseId })).body.status).toBe("paid");
   });
 });
 
@@ -2201,6 +2233,19 @@ describe("planning documents", () => {
     await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2"), t("TY-101", 2, "A1 now ours")] } }, ana);
     expect((await call("GET", `/v1/docs/${key}`, undefined, root)).body.doc.tickets.map((x: { id: string; team: number }) => `${x.id}:${x.team}`).sort()).toEqual(["TY-101:2", "TY-102:2", "TY-103:2"]);
     await call("PUT", `/v1/docs/${key}`, { team: 1, slice: { tickets: [t("TY-101", 1, "A1")] } }, root);
+    // Team 2 asks team 1 for a dependency: it rides as an addition, and team 1's own tickets stay as they are.
+    await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2")], adds: [t("TY-500", 1, "Author index for team 2")] } }, ana);
+    expect((await call("GET", `/v1/docs/${key}`, undefined, root)).body.doc.tickets.map((x: { id: string; team: number }) => `${x.id}:${x.team}`).sort()).toEqual(["TY-101:1", "TY-102:2", "TY-103:2", "TY-500:1"]);
+    // A dependency team 2 needs is team 2's to edit and withdraw, though team 1 delivers it; team 1's own work it cannot touch.
+    const dep = (id: string, team: number, parent: string, title: string, iter: number | null, note?: string) => ({ id, type: "dep", title, parent, team, iter, pts: 0, ...(note ? { note } : {}) });
+    await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2")], adds: [dep("TY-501", 1, "TY-102", "Login API", 2)] } }, ana);
+    await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2")], adds: [dep("TY-501", 1, "TY-102", "Login API ready", 3, "Ask Sam"), t("TY-101", 1, "hijacked")] } }, ana);
+    const d2 = (await call("GET", `/v1/docs/${key}`, undefined, root)).body.doc.tickets;
+    expect(d2.find((x: { id: string }) => x.id === "TY-501")).toMatchObject({ title: "Login API ready", iter: 3, note: "Ask Sam", team: 1 });
+    expect(d2.find((x: { id: string }) => x.id === "TY-101").title).toBe("A1");
+    await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2")], drops: ["TY-501", "TY-101"] } }, ana);
+    expect((await call("GET", `/v1/docs/${key}`, undefined, root)).body.doc.tickets.map((x: { id: string }) => x.id).sort()).toEqual(["TY-101", "TY-102", "TY-103", "TY-500"]);
+    await call("PUT", `/v1/docs/${key}`, { team: 1, slice: { tickets: [t("TY-101", 1, "A1")] } }, root);
     // The ART backlog (team 0) travels with any team's slice: team 1 releases a feature to it, team 2's next save keeps it there.
     await call("PUT", `/v1/docs/${key}`, { team: 1, slice: { tickets: [t("TY-101", 0, "A1 back in the ART backlog")] } }, root);
     await call("PUT", `/v1/docs/${key}`, { team: 2, slice: { tickets: [t("TY-102", 2, "B1 sized"), t("TY-103", 2, "B2"), t("TY-101", 0, "A1 back in the ART backlog")] } }, ana);
@@ -2697,6 +2742,36 @@ describe("platform admins by email", () => {
     expect((await call("GET", "/v1/me", undefined, other)).body.principal.platformAdmin).toBe(false);
     expect((await call("GET", "/v1/admin/workspaces", undefined, other)).status).toBe(403);
     expect((await call("GET", "/v1/me", undefined, other, { "x-trainyard-workspace": platformId })).status).toBe(403);
+  });
+});
+
+describe("platform admin accounts", () => {
+  it("gives a listed admin email without an account a login it can set a password for, and leaves existing accounts alone", async () => {
+    const persistence = new MemoryPersistence<StoreState>();
+    const mailer = new MemoryMailer();
+    const first = await setup({ persistence, bootstrapAdminKey: "boot", billing: { mailer } });
+    await first.call("POST", "/v1/signups", { ageConfirmed: true, name: "Ada", email: "ada@example.io", plan: "practice", password: "ada password here" });
+    // Restart with two admins listed: Ada already has an account, Boss has none.
+    const { call, store } = await setup({ persistence, bootstrapAdminKey: "boot", billing: { mailer }, platformAdminEmails: ["Boss@Example.io", "ada@example.io"] });
+    expect((await call("POST", "/v1/auth/login", { email: "ada@example.io", password: "ada password here" })).status).toBe(200);
+    expect(store.state.users.filter((u) => u.email === "ada@example.io")).toHaveLength(1);
+    const boss = store.state.users.find((u) => u.email === "boss@example.io")!;
+    expect(boss).toMatchObject({ role: "admin" });
+    expect(boss.workspaceId).toBeUndefined();
+    expect(boss.passwordHash).toBeUndefined();
+    // "Forgot your password?" now works for Boss.
+    await call("POST", "/v1/auth/forgot", { email: "boss@example.io" });
+    expect(mailer.sent.at(-1)!.to).toBe("boss@example.io");
+    const code = /\b(\d{6})\b/.exec(mailer.sent.at(-1)!.text)![1]!;
+    const done = await call("POST", "/v1/auth/reset", { email: "boss@example.io", code, password: "boss new password" });
+    expect(done.status).toBe(200);
+    const token = done.body.token as string;
+    expect((await call("GET", "/v1/me", undefined, token)).body.principal.platformAdmin).toBe(true);
+    expect((await call("GET", "/v1/admin/workspaces", undefined, token)).status).toBe(200);
+    // A second restart adds nothing.
+    const again = await setup({ persistence, bootstrapAdminKey: "boot", billing: { mailer }, platformAdminEmails: ["boss@example.io"] });
+    await again.call("GET", "/v1/billing/config");
+    expect(again.store.state.users.filter((u) => u.email === "boss@example.io")).toHaveLength(1);
   });
 });
 

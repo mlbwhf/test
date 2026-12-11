@@ -123,6 +123,7 @@ const DEF: Record<string, any> = {
   org: { a: null, b: null, q0: [], q1: [] },
   flow: { nodes: [], edges: [], sel: null, conn: null },
   theme: { pick: "hc", own: "", krs: null },
+  sth: { themes: [], cur: 0 },
   pc: { pl: { 2: "cost" }, sel: null, chk: false },
   swot: { S: SWOT0.S, W: SWOT0.W, O: SWOT0.O, T: SWOT0.T, pi: null, pe: null, out: { SO: [], ST: [], WO: [], WT: [] } },
   fut: { f: {}, ep: [], nt: "Epic", nn: "", nc: "" },
@@ -147,7 +148,7 @@ const DEF: Record<string, any> = {
 
 /** What is being dragged (one browser at a time): a canvas item, an epic, an idea, an action. */
 let dragPc: number | null = null, dragPk = "", dragSc = "", dragNx = "";
-const K0 = ["vid", "org", "flow", "theme", "pc", "swot", "fut", "mr", "epic", "lbc", "piv", "grd", "disc", "ctx", "pb", "pkb", "wsjf", "met", "tbl", "emi", "pitch", "scope", "chal", "nxt"];
+const K0 = ["vid", "org", "flow", "theme", "sth", "pc", "swot", "fut", "mr", "epic", "lbc", "piv", "grd", "disc", "ctx", "pb", "pkb", "wsjf", "met", "tbl", "emi", "pitch", "scope", "chal", "nxt"];
 const BLANK = { pkm: {}, desc: [], vs: [], tables: [], cvs: [], warn: [], vsBars: [], qs: [], list: [], rows: [], cards: [], items: [], head: [], frames: [], cols: [], tray: [], strat: [], aud3: [], roles: [], sum: [], tags: [], tableChips: [] };
 
 export function lpmModel(c: StudioCtx): Record<string, any> {
@@ -214,6 +215,9 @@ export function lpmModel(c: StudioCtx): Record<string, any> {
       title: th ? th.t : d.own || "Write your own Strategic Theme", ic: th ? th.ic : "✍", rows, pass, need: Math.max(0, 3 - pass), score: pass + " of " + rows.length + " key results pass all three checks", ring: Math.min(100, (pass / 3) * 100), ringC: pass >= 3 ? "#1fb89a" : "#ff6a1f",
       add: () => setD("theme", (x: any) => ({ krs: [...(x.krs || krs), KR("Increase", "", "", "", "", "")] })), loadEx: () => setD("theme", (x: any) => ({ krs: (KR_EX[x.pick] || KR_EX.hc)!.map((r) => ({ ...r })) })) };
   }
+
+  /* Leading SAFe / Implementing SAFe lesson 5: three Strategic Themes, each checked with VRIO and written as an OKR tracked by quarter (studio-views-lpm-themes.tsx draws it). */
+  if (K === "sth") T.sth = { d: D("sth"), set: (p: any) => setD("sth", p), example: cfg.example ?? null, refs: Array.isArray(cfg.refs) ? cfg.refs : [], readOnly: !!c.readOnly };
 
   /* 2-17 portfolio canvas */
   if (K === "pc") {
@@ -473,7 +477,9 @@ export function lpmModel(c: StudioCtx): Record<string, any> {
     T.pitch = { ctx: d.ctx, setCtx: val((v) => setD("pitch", { ctx: v })), aud: d.aud, setAud: val((v) => setD("pitch", { aud: v })),
       frames: PF.map((p, i) => ({ n: i + 1, k: p[0], q: p[1], c: p[2], v: d[p[0]] || "", set: val((v) => setD("pitch", { [p[0]]: v })), wc: ((d[p[0]] || "").trim() ? (d[p[0]] || "").trim().split(/\s+/).length : 0) + " words" })),
       words, time: Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"), bar: Math.min(100, (sec / 180) * 100) + "%", barC: sec > 200 ? "#c8372d" : sec >= 150 ? "#1fb89a" : "#f2b01e", verdict: !words ? "Start writing: the meter estimates speaking time." : sec > 200 ? "Over three minutes: cut to the essentials." : sec >= 150 ? "Right on three minutes." : "Room for one more example or proof point.",
-      aud3: AUD.map((a) => ({ a, go: () => setD("pitch", { aud: a }) })) };
+      aud3: AUD.map((a) => ({ a, go: () => setD("pitch", { aud: a }) })),
+      // The research behind each frame and the story told from it (studio-views-lpm-story.tsx).
+      story: cfg.story ? { title: d.title || "", setTitle: (v: string) => setD("pitch", { title: v }), ctx: d.ctx, aud: d.aud, frames: PF.map((p) => ({ k: p[0], q: p[1], c: p[2], v: d[p[0]] || "", ev: d["ev:" + p[0]] || "", src: d["src:" + p[0]] || "" })), setEv: (k: string, f: "ev" | "src", v: string) => setD("pitch", { [f + ":" + k]: v }), readOnly: !!c.readOnly } : null };
   }
 
   /* workshop: portfolio scope */
