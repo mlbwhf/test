@@ -2532,6 +2532,8 @@ function aa_reg_price_list() {
 		'safe-for-hardware-teams' => array( 870, 999 ),
 		'large-solution'          => array( 1500, 1500 ),   /* owner, 3 Dec 2026: 1,500, nothing crossed out */
 		'ai-native-ready-certification' => array( 1200, 1200 ),   /* AI-Native SAFe Fundamentals: 1,200, owner 4 Dec 2026; replaces the row's 850 */
+		'launching-ai-native-arts' => array( 999, 999 ),   /* owner, 11 Dec 2026: 999, nothing crossed out; replaces the row's 1,450 */
+		'ai-native-foundations'    => array( 1450, 1450 ),   /* owner, 11 Dec 2026: 1,450, no early bird, nothing crossed out; replaces the row's 1,350 */
 	) );
 }
 
@@ -2632,7 +2634,7 @@ function aa_reg_page_prices( $content ) {
 	$all  = aa_reg_courses();
 	if ( $slug === '' || ! isset( $all[ $slug ] ) ) { return $content; }
 	$c = aa_reg_course( $slug );
-	if ( ! is_array( $c ) || empty( $c['price'] ) || ( empty( $c['price_was'] ) && empty( $c['price_full'] ) ) ) { return $content; }
+	if ( ! is_array( $c ) || empty( $c['price'] ) ) { return $content; }
 	$now  = '$' . number_format( (int) $c['price'] );
 	$html = ( ! empty( $c['price_was'] ) ? '<s>$' . number_format( (int) $c['price_was'] ) . '</s> ' : '' ) . $now;
 	$out  = preg_replace_callback( '~(?:<s>[^<]*</s>\s*)?\$[0-9][0-9,]*(?=\s*(?:<span class="mono"|</a>))~', function () use ( $html ) { return $html; }, $content );
