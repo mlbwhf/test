@@ -1333,11 +1333,15 @@ function aa_reg_two_tries( $slug, $course = null ) {
 function aa_reg_lang_note( $slug ) {
 	if ( aa_reg_lang() !== 'fr' ) { return ''; }
 	$english = (array) apply_filters( 'aa_reg_fr_english_material', array( 'rte', 'aspc' ) );
-	return in_array( aa_reg_en_slug( (string) $slug, 'fr' ), $english, true )
+	$note = in_array( aa_reg_en_slug( (string) $slug, 'fr' ), $english, true )
 		? 'Cours en français · supports et examen en anglais'
 		: ( in_array( aa_reg_en_slug( (string) $slug, 'fr' ), (array) apply_filters( 'aa_reg_fr_french_exam', array( 'ai-native-ready-certification' ) ), true )
 			? 'Cours, supports et examen en français'
 			: 'Cours et supports en français' );
+	if ( in_array( aa_reg_en_slug( (string) $slug, 'fr' ), aa_reg_montreal_slugs(), true ) ) {
+		$note .= ' · en ligne ou en présentiel à Montréal';
+	}
+	return $note;
 }
 
 /**
@@ -1944,6 +1948,34 @@ add_action( 'set_object_terms', function ( $post_id, $terms, $tt_ids, $taxonomy 
 	if ( $taxonomy === 'event_category' ) { aa_reg_event_dates_flush( $post_id ); }
 }, 10, 4 );
 
+/**
+ * IN PERSON IN MONTREAL, EVERY OTHER WEEK, ON THE FRENCH AI-NATIVE PAGES
+ * (owner, 12 Dec 2026).
+ *
+ * "For Montreal in person use the alternatives for remote date to fill in the
+ * in-persons." The French pages of these four classes keep the schedule they
+ * have and alternate by week: one week live online, the next in person in
+ * Montreal. The week is counted from a fixed Monday, so a date never changes
+ * sides as earlier dates pass, and it starts with the week of 4 January 2027
+ * so no class already on sale changes format at short notice. The cohort id is
+ * untouched: checkout looks a date up on the English schedule, and the sale
+ * records the format in metadata[delivery].
+ */
+function aa_reg_montreal_slugs() {
+	return (array) apply_filters( 'aa_reg_montreal_slugs', array(
+		'launching-ai-native-arts', 'ai-native-foundations', 'ai-native-change-agent', 'ai-native-ready-certification-2',
+	) );
+}
+function aa_reg_montreal_in_person( $slug, $start ) {
+	if ( aa_reg_lang() !== 'fr' ) { return false; }
+	if ( ! in_array( aa_reg_en_slug( (string) $slug, 'fr' ), aa_reg_montreal_slugs(), true ) ) { return false; }
+	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $start ) ) { return false; }
+	if ( (string) $start < (string) apply_filters( 'aa_reg_montreal_from', '2027-01-04' ) ) { return false; }
+	$tz   = new DateTimeZone( 'America/New_York' );
+	$days = (int) ( new DateTime( '2026-01-05', $tz ) )->diff( new DateTime( $start, $tz ) )->days;
+	return ( (int) floor( $days / 7 ) ) % 2 === 0;
+}
+
 function aa_reg_make( $slug, $course, $start, $slot, $reason = '', $place = null ) {
 	/* Applied before anything is derived from the date: the end date, the
 	   weekday/weekend kind and the holiday note all have to describe where the
@@ -2002,6 +2034,10 @@ function aa_reg_make( $slug, $course, $start, $slot, $reason = '', $place = null
 		$c['placeKey'] = $place['key'];
 		$c['batch']    = $place['label'] . ' · ' . $c['batch'];
 		if ( isset( $place['seats'] ) ) { $c['seats'] = (int) $place['seats']; }
+	} elseif ( aa_reg_montreal_in_person( $slug, $start ) ) {
+		$c['place']     = 'Présentiel · Montréal';
+		$c['in_person'] = 'montreal';
+		$c['batch']     = $c['place'] . ' · ' . $c['batch'];
 	}
 	return $c;
 }
@@ -2554,7 +2590,7 @@ function aa_reg_price_list() {
 		'ase'                     => array( 1799, 2300 ),
 		'arch'                    => array( 1799, 2300 ),
 		'asm'                     => array( 1699, 2000 ),   /* SASM */
-		'ai-native-change-agent'  => array( 2500, 2500 ),   /* Value Architect: 2,399 a month ahead, see aa_reg_early_bird_off() */
+		'ai-native-change-agent'  => array( 2450, 2450 ),   /* Value Architect: 2,450 on every date, owner 12 Dec 2026 (was 2,500, or 2,399 a month ahead) */
 		/* "All two-day classes are 999, crossed to 870." */
 		'sa'                      => array( 870, 999 ),
 		'scrum-master'            => array( 870, 999 ),
@@ -2624,7 +2660,7 @@ function aa_reg_early_bird_off() {
 	return apply_filters( 'aa_reg_early_bird_off', array(
 		'spc'                    => 100,
 		'aspc'                   => 100,
-		'ai-native-change-agent' => 101,
+		/* Value Architect's early bird ended 12 Dec 2026: 2,450 on every date. */
 	) );
 }
 function aa_reg_at_cohort( $course, $start ) {
@@ -3381,7 +3417,7 @@ function aa_reg_row( $course, $c, $is_first, $cur, $prefix = 'aacal' ) {
 	   exactly how it was reported. The city was in data-batch, where only the
 	   JavaScript could see it. */
 	$where = ! empty( $c['place'] )
-		? $c['place']
+		? $c['place'] . ( ! empty( $c['in_person'] ) ? ' · ' . $c['hours'] : '' )
 		: ucfirst( $kind ) . ' · ' . $c['hours'];
 	return '<article class="' . $prefix . '-card' . ( $is_first ? ' is-on' : '' ) . '"'
 	     . ' data-cohort="' . esc_attr( $c['id'] ) . '" data-kind="' . esc_attr( $kind ) . '"'
@@ -5548,6 +5584,14 @@ function aa_reg_checkout( WP_REST_Request $req ) {
 	   to its ad even when the buyer's browser blocks every tag. Read from the
 	   first-party cookie aa_reg_click_capture() sets; see aa_reg_click_source(). */
 	foreach ( aa_reg_click_source() as $ck => $cv ) { $body[ 'metadata[' . $ck . ']' ] = $cv; }
+	/* An in-person Montreal date booked from a French page says so on the
+	   Stripe session, so the registration shows which format was bought. */
+	if ( $buyer_lang === 'fr' ) {
+		aa_reg_lang_override( 'fr' );
+		$in_person = aa_reg_montreal_in_person( $found['slug'], $cohort['start'] );
+		aa_reg_lang_override( '' );
+		if ( $in_person ) { $body['metadata[delivery]'] = 'in-person-montreal'; }
+	}
 	foreach ( array_merge( array( 'origin', 'course', 'cohort' ), aa_reg_click_keys() ) as $ck ) {
 		if ( isset( $body[ 'metadata[' . $ck . ']' ] ) ) { $body[ 'payment_intent_data[metadata][' . $ck . ']' ] = $body[ 'metadata[' . $ck . ']' ]; }
 	}
@@ -6828,6 +6872,7 @@ function aa_reg_record_sale( $s, $eid ) {
 			                                              : wp_generate_password( 32, false, false ),
 			'lang'           => aa_reg_lang_of( $meta ),
 			'origin'         => ! empty( $meta['origin'] ) ? sanitize_text_field( $meta['origin'] ) : '',
+			'delivery'       => ! empty( $meta['delivery'] ) ? sanitize_text_field( $meta['delivery'] ) : '',
 			/* The ad click, kept on the registration too (empty when there was none). */
 			'gclid'          => ! empty( $meta['gclid'] ) ? sanitize_text_field( $meta['gclid'] ) : '',
 			'msclkid'        => ! empty( $meta['msclkid'] ) ? sanitize_text_field( $meta['msclkid'] ) : '',

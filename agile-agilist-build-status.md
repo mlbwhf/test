@@ -14,6 +14,17 @@
 - The course is named "Launching AI-Native SAFe ARTs" everywhere: register row and menu label (snippet), page titles and
   text of 35449 and 41452, mentions on 23807, 41451, 39193 and both career quizzes, and the Main Nav item. Slugs unchanged.
 - Main Nav 213: AI-Native SAFe Fundamentals (27522) and Launching AI-Native SAFe ARTs (37813) moved under Core (38116).
+- Owner, 12 Dec: AI-Native Value Architect is 2,450 in English on every date (the early bird is gone); French stays 2,800.
+- **Montreal in person** (owner: "use the alternatives for remote date to fill in the inpersons"). On the French pages of
+  Launching AI-Native SAFe ARTs, Foundations, Value Architect and Leading the AI-Native Organization, every other week is
+  "Présentiel · Montréal", starting with the week of 4 Jan 2027 (`aa_reg_montreal_in_person()`, weeks counted from Monday
+  5 Jan 2026, even weeks in person; filters `aa_reg_montreal_slugs`, `aa_reg_montreal_from`). Same cohort ids and checkout
+  as the online dates; a French in-person sale carries `metadata[delivery] = in-person-montreal` on the Stripe session and
+  `delivery` on the registration. The hero line and the Format fact on pages 34187, 34190, 34193 and 41452 say "en ligne
+  ou en présentiel à Montréal". No venue is shown: none was given.
+- Owner, 12 Dec, on the French SAFe pages: RTE and ASPC are taught in French with English material; the other French
+  classes are taught in French with French material. That is what `aa_reg_lang_note()` already prints, so brief section 3
+  needed no page change. "SPC – En Français" (Eventbrite 1988266583875) is a real class.
 - Web team brief of 12 Dec (ads agent): section 2 is done by the above. Section 1 (Montreal in-person dates on the four
   French AI-Native pages) waits for the dates, venue and hours. Section 3 (which French SAFe pages are taught in French)
   conflicts with the 3 Dec note in `aa_reg_lang_note()` and waits for the owner. Section 4 needs the page paths from Analytics.
