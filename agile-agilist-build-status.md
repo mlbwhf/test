@@ -19,6 +19,10 @@
   is ONE day (owner: "Leading organization is one day"). The table row stays at 1; the lede, the English page 23813
   (six mentions, JSON-LD `P1D`) and the French page 34193 (`data-length` 1, text and excerpt) said two days and
   were corrected.
+- Owner, same day: in French every two-day class is 1,250. `aa_reg_lang_premium()` returns 1,250 for a two-day class on
+  French pages (Spanish and Arabic stay 999); Launching AI-Native ARTs is exempt from that band, so its French 1,250 is in
+  `aa_reg_lang_price_list()` and on page 41452. Left as they were because each has its own confirmed figure: French
+  Foundations 1,800, Value Architect 2,800, Large Solution 1,500, LPM 1,799, SASM 1,699.
 - French Eventbrite listing text and banners for Foundations and Value Architect are in `eventbrite-fr/`. The
   Eventbrite events themselves were not created (no Eventbrite access from this session).
 

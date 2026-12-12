@@ -2512,7 +2512,9 @@ function aa_reg_lang_premium_may_lower( $slug ) {
 function aa_reg_lang_premium( $slug, $days ) {
 	if ( (string) $slug === 'rte' ) { return 2450; }   /* confirmed 2450, not 2650 */
 	$by_days = array(
-		2 => 999,
+		/* French two-day classes are 1,250 (owner, 12 Dec 2026: "in french
+		   everyclass of two days is 1250"); Spanish and Arabic stay at 999. */
+		2 => aa_reg_lang() === 'fr' ? 1250 : 999,
 		3 => 2200,
 		4 => 3150,   /* SPC and ASPC */
 	);
@@ -2585,6 +2587,7 @@ function aa_reg_lang_price_list() {
 			'ai-native-foundations'           => array( 1800, 1800 ),
 			'ai-native-change-agent'          => array( 2800, 2800 ),   /* Value Architect */
 			'ai-native-ready-certification-2' => array( 1800, 1800 ),   /* Leading the AI-Native Organization */
+			'launching-ai-native-arts'        => array( 1250, 1250 ),   /* the French two-day price; exempt from the band, so it is set here */
 		),
 	) );
 }
