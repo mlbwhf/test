@@ -1,5 +1,22 @@
 # Agile Agilist — Build Status & Draft Register
 
+## 2026-12-12 — French AI-Native classes
+
+- Two French course pages added in the mirror template (parent 29281, same slug as English, sources in `pages/fr/`):
+  `/fr/ai-native-ready-certification/` (ID 41451, AI-Native SAFe Fundamentals) and `/fr/launching-ai-native-arts/`
+  (ID 41452). With `/fr/ai-native-foundations/` (34187), `/fr/ai-native-change-agent/` (34190) and
+  `/fr/ai-native-ready-certification-2/` (34193) all five AI-Native classes now have a French page. Each says
+  "Cours et supports en français" (hero line from `aa_reg_lang_note()`).
+- Register snippet 32391: French AI-Native dates are no longer capped at one a month (`aa_reg_per_month()`, fr 0 for
+  the five slugs). A mirror page that names no days now inherits the table's cadence instead of a Monday default
+  (`aa_reg_derived_course()`), so French dates are the English cadence dates and checkout can find them.
+  French-only prices in `aa_reg_lang_price_list()`: Foundations 1,800, Value Architect 2,800, Leading the AI-Native
+  Organization 1,800, no early bird; checkout charges them when the buyer comes from a `/fr/` page. Fundamentals
+  (1,200) and Launching AI-Native ARTs (999) are the same in both languages.
+- Page data: 34187 `data-price` 1800 and `data-length` 2 (it said 1 day), 34190 `data-price` 2800, 34193 `data-price` 1800.
+- Not done: French copies of the Eventbrite AI-Native listings and banner (no Eventbrite access from this session).
+  Open: the English table gives Leading the AI-Native Organization 1 day while both its pages say 2 days.
+
 ## 2026-12-11 — prices, exam attempts, career quizzes, and assessments for Trainyard
 
 - **Prices** (register snippet 32391, `aa_reg_price_list()`): Launching AI-Native ARTs 999, AI-Native Foundations 1,450,

@@ -1500,10 +1500,14 @@ function aa_reg_per_month( $slug, $lang = null ) {
 		   twice, because we are the only partner running them in French. */
 		'spc'  => array( 'es' => 1, 'ar' => 1 ),
 		'aspc' => array( 'es' => 1, 'ar' => 1 ),
-		/* AI-Native is monthly everywhere. */
-		'ai-native-foundations'           => array( 'fr' => 1, 'es' => 1, 'ar' => 1 ),
-		'ai-native-change-agent'          => array( 'fr' => 1, 'es' => 1, 'ar' => 1 ),
-		'ai-native-ready-certification-2' => array( 'fr' => 1, 'es' => 1, 'ar' => 1 ),
+		/* AI-Native is monthly in Spanish and Arabic. French runs on the English
+		   schedule, uncapped (owner, 12 Dec 2026: "make the frequency similar to
+		   the frequency of AI native courses in English"). 0 is "no cap". */
+		'ai-native-ready-certification'   => array( 'fr' => 0 ),
+		'launching-ai-native-arts'        => array( 'fr' => 0 ),
+		'ai-native-foundations'           => array( 'fr' => 0, 'es' => 1, 'ar' => 1 ),
+		'ai-native-change-agent'          => array( 'fr' => 0, 'es' => 1, 'ar' => 1 ),
+		'ai-native-ready-certification-2' => array( 'fr' => 0, 'es' => 1, 'ar' => 1 ),
 	);
 
 	if ( isset( $by_course[ $slug ][ $lang ] ) ) { return (int) $by_course[ $slug ][ $lang ]; }
@@ -2192,7 +2196,11 @@ function aa_reg_derived_course( $slug ) {
 			'price'    => $cfg['price'],
 			'days'     => $cfg['days'],
 			'weeks'    => 26,
-			'cadence'  => $cfg['dows'] ? $cfg['dows'] : array( array( 'dow' => 'Mon', 'slot' => 'morning' ) ),
+			/* Empty unless the page names its days, so the merge below keeps
+			   the table's cadence. A Monday default here overrode it, and a
+			   French page then offered dates the English schedule does not
+			   have, which checkout refuses. */
+			'cadence'  => $cfg['dows'] ? $cfg['dows'] : '',
 			/* aa_reg_t() rather than literals: these render on the /fr/, /es/
 			   and /ar/ mirrors too, where two English words in the proof row
 			   were the last untranslated thing in the hero. */
@@ -2242,6 +2250,8 @@ function aa_reg_derived_course( $slug ) {
 		if ( empty( $merged['proof'] ) || ! is_array( $merged['proof'] ) ) {
 			$merged['proof'] = array();
 		}
+
+		if ( empty( $merged['cadence'] ) ) { $merged['cadence'] = array( array( 'dow' => 'Mon', 'slot' => 'morning' ) ); }
 
 		$cache[ $key ] = $merged;
 		break;
@@ -2560,6 +2570,25 @@ function aa_reg_price_list() {
 }
 
 /**
+ * PRICES SET FOR ONE LANGUAGE (owner, 12 Dec 2026).
+ *
+ * "AI native the foundation is 1800 USD. The value architect is 2800 and the
+ * leaders is 1800 ... This is only French language prices." A row here wins
+ * over the list above on that language's pages and at its checkout, which
+ * resolves the buyer's language from the page they came from. No early bird
+ * and nothing crossed out: the figure is the price on every date.
+ */
+function aa_reg_lang_price_list() {
+	return apply_filters( 'aa_reg_lang_price_list', array(
+		'fr' => array(
+			'ai-native-foundations'           => array( 1800, 1800 ),
+			'ai-native-change-agent'          => array( 2800, 2800 ),   /* Value Architect */
+			'ai-native-ready-certification-2' => array( 1800, 1800 ),   /* Leading the AI-Native Organization */
+		),
+	) );
+}
+
+/**
  * EARLY BIRD: BOOK A MONTH AHEAD FOR THE LOWER PRICE (owner, 27 Nov 2026).
  *
  * "This discount applies if you book a month before the class -- apply this to
@@ -2678,6 +2707,14 @@ function aa_reg_price( $slug, $course ) {
 	if ( isset( $list[ (string) $slug ] ) ) {
 		$course['price']     = (int) $list[ (string) $slug ][0];
 		$course['price_was'] = (int) $list[ (string) $slug ][1];
+	}
+
+	$lang_list = aa_reg_lang_price_list();
+	$lang_now  = aa_reg_lang();
+	if ( isset( $lang_list[ $lang_now ][ (string) $slug ] ) ) {
+		$course['price']     = (int) $lang_list[ $lang_now ][ (string) $slug ][0];
+		$course['price_was'] = (int) $lang_list[ $lang_now ][ (string) $slug ][1];
+		unset( $course['early_off'] );
 	}
 
 	if ( aa_reg_lang() !== 'en' && ! empty( $course['price'] ) && ! empty( $course['days'] )
