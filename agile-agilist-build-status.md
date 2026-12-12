@@ -1,5 +1,17 @@
 # Agile Agilist — Build Status & Draft Register
 
+## 2026-12-12 — which track each AI course belongs to (owner)
+
+- SAFe certifications (Core): AI-Native SAFe Fundamentals (`ai-native-ready-certification`, no ads needed) and Launching
+  AI-Native ARTs (`launching-ai-native-arts`, must have ads). AI-Native: AI-Native Foundations, AI-Native Value Architect,
+  Leading the AI-Native Organization. Scaled Agile's pages: `/certification/ai-native-safe-fundamentals/`,
+  `/certification/launching-ai-native-arts/`, `/certification/ai-native-foundations/`,
+  `/certification/ai-native-value-architect/`, `/certification/ai-native-leading/`.
+- Register snippet 32391: `aa_training_courses()` and `aa_reg_track_codes()` moved the two courses from `ai-native` to the
+  SAFe roles track; `aa_reg_menu_safe_ai_split()` moves them from the Training menu's AI-Native category to Core through
+  the `aa_mm_categories` filter. The two pages keep their URLs under `/training/ai-native/` (ad landing pages), so their
+  breadcrumbs still say AI-Native.
+
 ## 2026-12-12 — French AI-Native classes
 
 - Two French course pages added in the mirror template (parent 29281, same slug as English, sources in `pages/fr/`):

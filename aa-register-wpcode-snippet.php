@@ -8204,6 +8204,30 @@ function aa_training_salary_note() {
 
 
 
+/**
+ * THE TRAINING MENU FOLLOWS THE SAME SPLIT (owner, 12 Dec 2026).
+ *
+ * AI-Native SAFe Fundamentals and Launching AI-Native ARTs are SAFe
+ * certifications and sit under Core; the AI-Native category keeps AI-Native
+ * Foundations, Value Architect and Leading the AI-Native Organization. The menu
+ * snippet owns the list, so this moves the two slugs through its own filter.
+ */
+function aa_reg_menu_safe_ai_split( $cats ) {
+	if ( ! is_array( $cats ) ) { return $cats; }
+	$move = array( 'ai-native-ready-certification', 'launching-ai-native-arts' );
+	foreach ( $cats as $i => $c ) {
+		if ( ! is_array( $c ) || empty( $c['id'] ) || ! isset( $c['courses'] ) || ! is_array( $c['courses'] ) ) { continue; }
+		if ( $c['id'] === 'ai' ) {
+			$cats[ $i ]['courses'] = array_values( array_diff( $c['courses'], $move ) );
+			$cats[ $i ]['desc']    = 'The AI-Native track: AI-Native Foundations, Value Architect and Leading the AI-Native Organization.';
+		} elseif ( $c['id'] === 'core' ) {
+			$cats[ $i ]['courses'] = array_values( array_unique( array_merge( $c['courses'], $move ) ) );
+		}
+	}
+	return $cats;
+}
+add_filter( 'aa_mm_categories', 'aa_reg_menu_safe_ai_split', 20 );
+
 /** Which courses belong to which track. Slugs, resolved through aa_reg_course(). */
 function aa_training_courses( $cat ) {
 	$map = array(
@@ -8212,11 +8236,14 @@ function aa_training_courses( $cat ) {
 		   safe-industry on 29 Oct 2026 at the client's direction. ARCH also
 		   stays in adv-safe above; nobody asked to take it out of there. */
 		'safe-roles'    => array( 'sa', 'scrum-master', 'popm', 'asm', 'devops', 'team-practitioner', 'bo',
-		                          'arch', 'ase' ),
+		                          'arch', 'ase',
+		                          /* AI-Native SAFe Fundamentals and Launching AI-Native ARTs are SAFe
+		                             certifications (owner, 12 Dec 2026); they left the AI-Native list below. */
+		                          'ai-native-ready-certification', 'launching-ai-native-arts' ),
 		/* Launching AI-Native ARTs added 1 Nov 2026: its page was live but it was
 		   missing from this list, so the training page never showed it. */
-		'ai-native'     => array( 'ai-native-ready-certification', 'ai-native-foundations', 'ai-native-change-agent',
-		                          'ai-native-ready-certification-2', 'launching-ai-native-arts' ),
+		'ai-native'     => array( 'ai-native-foundations', 'ai-native-change-agent',
+		                          'ai-native-ready-certification-2' ),
 		/* THESE TWO USED TO TAKE THEIR LIST FROM THE PAGE'S OWN CHILDREN.
 		   That works in English, where the queried page is the English track
 		   page and its children are the course pages. It fails everywhere else:
@@ -11154,7 +11181,7 @@ function aa_reg_role_map() {
  */
 function aa_reg_track_codes() {
 	return array(
-		'safe'          => array( 'SA', 'SSM', 'POPM', 'SASM', 'SDP', 'SP', 'BO', 'ARCH', 'ASE' ),
+		'safe'          => array( 'SA', 'SSM', 'POPM', 'SASM', 'SDP', 'SP', 'BO', 'ARCH', 'ASE', 'AINSF', 'ARTL' ),
 		'adv-safe'      => array( 'RTE', 'LSSP', 'SPC', 'ASPC', 'APM', 'LPM', 'ARCH' ),
 		'safe-industry' => array( 'SHWA', 'SHWP', 'SA-Gov' ),
 		/* ARTL WAS MISSING HERE, which is why Launching AI-Native ARTs appeared
@@ -11162,7 +11189,7 @@ function aa_reg_track_codes() {
 		   aa_reg_courses() for the launch -- so it generated cohorts, priced
 		   correctly and sold -- but a course only shows up in a track listing
 		   if its code is in this array, and nothing cross-checks the two. */
-		'ai-native'     => array( 'AINSF', 'AINF', 'AINVA', 'AINORG', 'ARTL' ),
+		'ai-native'     => array( 'AINF', 'AINVA', 'AINORG' ),
 		/* THE MICRO-CREDENTIAL PAGE HAD NO SET AND FELL BACK TO THE HUB'S
 		   DEFAULT -- Scrum Master, Product Owner, RTE, Agile Coach, the same
 		   four the hub shows everybody. Its own four badges split two ways:
