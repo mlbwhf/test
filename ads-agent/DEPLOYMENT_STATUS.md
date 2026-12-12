@@ -138,3 +138,7 @@ Files: `proposals/2026-12-08_rollback.md`, `proposals/2026-12-08_chrome-work-ord
   Pause "AI-Native Foundations" in Certifications - Français (its ad says English). "À Montréal / présentiel"
   headlines are held until the /fr/ pages show in-person Montreal dates. Files: `proposals/2026-12_ai-native-fr-montreal*`,
   `proposals/2026-12-12_chrome-work-order_ai-native-fr-montreal.md`, `scripts/build_ai_native_fr_montreal.py`.
+- **12 Dec, owner course line-up:** AI-Native SAFe Fundamentals = SAFe core, **no ads** (pause its ad group in AI-Native -
+  Virtual, both accounts; enforced via `no_ads_courses`). Launching AI-Native SAFe ARTs = SAFe core, **must have ads**.
+  AI-Native line = Foundations, Value Architect, Leading. Montreal campaign is now 4 ad groups / 13 keywords.
+  Web team brief: `proposals/2026-12-12_web-team-brief_montreal-ai-native.md`.

@@ -39,15 +39,8 @@ GROUPS = {
         [("formation ai native", "phrase"), ("certification ai native", "phrase"),
          ("formation ia montréal", "phrase"),
          ("formation intelligence artificielle montréal", "phrase")]),
-    "AI-Native SAFe Fundamentals": (FR + "ai-native-ready-certification/", "Formation", "SAFe-IA",
-        ["AI-Native SAFe Fundamentals", "Certification SAFe et IA", "Un langage commun pour l'IA",
-         "Une journée, sans prérequis", "Le point d'entrée AI-Native", FRH, FMT, EXAM, PP],
-        ["Les concepts clés, le langage commun et le modèle opérationnel de l'IA à l'échelle.",
-         "Une journée, sans prérequis. Cours, supports et examen en français.",
-         PREP, DATES],
-        [("ai native safe", "phrase"), ("safe ia", "phrase"), ("formation safe ia", "phrase")]),
-    "Launching AI-Native ARTs": (FR + "launching-ai-native-arts/", "Formation", "ART-Leader",
-        ["Launching AI-Native ARTs", "Certification ART Leader", "Lancez un ART avec l'IA",
+    "Launching AI-Native SAFe ARTs": (FR + "launching-ai-native-arts/", "Formation", "ART-Leader",
+        ["Launching AI-Native SAFe ARTs", "Certification ART Leader", "Lancez un ART avec l'IA",
          "Relancez votre ART", "12 facteurs clés de succès", "Formateur SPC/ASPC agréé",
          FRH, FMT, EXAM, PP],
         ["Devenez ART Leader : un moteur d'exécution porté par l'IA, en deux jours.",
@@ -77,11 +70,15 @@ NEGATIVES = ["gratuit", "gratuite", "pdf", "emploi", "offre d'emploi", "salaire"
              "chatgpt gratuit", "micro-certification", "microcertification", "micro certification",
              "ia gratuite"]
 CHECK_DATES = [datetime.date(2026, 12, 12), datetime.date(2027, 2, 15)]
+# Owner 12 Dec: AI-Native SAFe Fundamentals is a SAFe core course with NO ads; Launching AI-Native
+# SAFe ARTs (SAFe core) MUST have ads; Foundations / Value Architect / Leading are the AI-Native line.
 
 
 def main() -> int:
     rules = config.load_rules()
     bad, ads, kws, sections, n = [], [], [], [], 0
+    no_ads = set(rules["owner_directives"].get("no_ads_courses", []))
+    bad += [f"{ag}: owner said no ads for this course" for ag in GROUPS if ag in no_ads]
     for ag, (url, p1, p2, heads, descs, keywords) in GROUPS.items():
         ok, why = validate_final_url(url, rules, language="fr")
         if not ok:
@@ -132,13 +129,17 @@ def main() -> int:
 
     md = f"""# "{CAMPAIGN}": DRAFT for owner approval (12 Dec)
 
-**Owner (12 Dec):** "add AI-Native French campaign, focus on Montreal". All 5 AI-Native courses are
+**Owner (12 Dec):** "add AI-Native French campaign, focus on Montreal". All AI-Native courses are
 **taught in French**, **live online and in person**.
 
 **What's in it:** {len(GROUPS)} ad groups, {len(GROUPS)} ads ({n} strings checked), {n_kw} keywords
 (phrase only), {len(NEGATIVES)} negatives. **Nothing is applied yet.**
 
-**Validated:** every final URL is an approved `/fr/` page (all 5 load, with December dates). Every
+**Course line-up (owner, 12 Dec):** SAFe Certifications, core: *AI-Native SAFe Fundamentals* (**no
+ads**) and *Launching AI-Native SAFe ARTs* (**must have ads**). AI-Native: *AI-Native Foundations*,
+*AI-Native Value Architect*, *Leading the AI-Native Organization*. So this campaign has 4 ad groups.
+
+**Validated:** every final URL is an approved `/fr/` page (all load, with December dates). Every
 string passes the copy rules: character limits; no "garantie de réussite" or "remboursé"; "Partenaire
 SAFe Platinum", never "Gold"; no prices; no offer wording.
 

@@ -1,12 +1,16 @@
 # "AI-Native - Français (Montréal)": DRAFT for owner approval (12 Dec)
 
-**Owner (12 Dec):** "add AI-Native French campaign, focus on Montreal". All 5 AI-Native courses are
+**Owner (12 Dec):** "add AI-Native French campaign, focus on Montreal". All AI-Native courses are
 **taught in French**, **live online and in person**.
 
-**What's in it:** 5 ad groups, 5 ads (86 strings checked), 16 keywords
+**What's in it:** 4 ad groups, 4 ads (69 strings checked), 13 keywords
 (phrase only), 20 negatives. **Nothing is applied yet.**
 
-**Validated:** every final URL is an approved `/fr/` page (all 5 load, with December dates). Every
+**Course line-up (owner, 12 Dec):** SAFe Certifications, core: *AI-Native SAFe Fundamentals* (**no
+ads**) and *Launching AI-Native SAFe ARTs* (**must have ads**). AI-Native: *AI-Native Foundations*,
+*AI-Native Value Architect*, *Leading the AI-Native Organization*. So this campaign has 4 ad groups.
+
+**Validated:** every final URL is an approved `/fr/` page (all load, with December dates). Every
 string passes the copy rules: character limits; no "garantie de réussite" or "remboursé"; "Partenaire
 SAFe Platinum", never "Gold"; no prices; no offer wording.
 
@@ -63,36 +67,13 @@ Keywords: `"formation ai native"`, `"certification ai native"`, `"formation ia m
 | 3 | Examen inclus, avec préparation à l'examen et accompagnement. | 61 |
 | 4 | Cours et supports en français, en ligne ou en présentiel. Voir les dates. | 73 |
 
-### AI-Native SAFe Fundamentals
-Final URL https://agile-agilist.com/fr/ai-native-ready-certification/ · Display path `/Formation/SAFe-IA`  
-Keywords: `"ai native safe"`, `"safe ia"`, `"formation safe ia"`
-
-| # | Titre | Car. |
-|---|---|---|
-| 1 | AI-Native SAFe Fundamentals | 27 |
-| 2 | Certification SAFe et IA | 24 |
-| 3 | Un langage commun pour l'IA | 27 |
-| 4 | Une journée, sans prérequis | 27 |
-| 5 | Le point d'entrée AI-Native | 27 |
-| 6 | Cours en français | 17 |
-| 7 | En ligne ou en présentiel | 25 |
-| 8 | Examen inclus | 13 |
-| 9 | Partenaire SAFe Platinum | 24 |
-
-| # | Description | Car. |
-|---|---|---|
-| 1 | Les concepts clés, le langage commun et le modèle opérationnel de l'IA à l'échelle. | 83 |
-| 2 | Une journée, sans prérequis. Cours, supports et examen en français. | 67 |
-| 3 | Examen inclus, avec préparation à l'examen et accompagnement. | 61 |
-| 4 | Cours et supports en français, en ligne ou en présentiel. Voir les dates. | 73 |
-
-### Launching AI-Native ARTs
+### Launching AI-Native SAFe ARTs
 Final URL https://agile-agilist.com/fr/launching-ai-native-arts/ · Display path `/Formation/ART-Leader`  
 Keywords: `"launching ai native arts"`, `"art leader safe"`, `"certification art leader"`
 
 | # | Titre | Car. |
 |---|---|---|
-| 1 | Launching AI-Native ARTs | 24 |
+| 1 | Launching AI-Native SAFe ARTs | 29 |
 | 2 | Certification ART Leader | 24 |
 | 3 | Lancez un ART avec l'IA | 23 |
 | 4 | Relancez votre ART | 18 |

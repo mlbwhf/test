@@ -164,6 +164,10 @@ owner_directives:
     retire_conversion_actions:        # must not count as conversions in any ad account
     - Eventbrite Click - Register
     - Corsizio Registration - AI-Native
+  no_ads_courses: [AI-Native SAFe Fundamentals]   # owner 2026-12-12: SAFe core course, no ads (any language)
+  course_lineup:                    # owner 2026-12-12 (names as Scaled Agile uses them)
+    safe_core: [AI-Native SAFe Fundamentals, Launching AI-Native SAFe ARTs]   # Launching MUST have ads
+    ai_native: [AI-Native Foundations, AI-Native Value Architect, Leading the AI-Native Organization]
   budget_policy:                    # owner 2026-12-08
     new_campaigns_get_added_budget: true   # a new campaign/course gets NEW money; never cut another class's budget to fund it
     start_new_small: true                  # start small, judge on clicks + website registrations, then scale
