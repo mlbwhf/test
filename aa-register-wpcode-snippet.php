@@ -493,7 +493,7 @@ function aa_reg_courses() {
 			'name'     => 'Leading the AI-Native Organization',
 			'eyebrow'  => 'Live online · Executive workshop',
 			'h1'       => 'Leading the AI-Native Organization.',
-			'lede'     => 'A two-day executive cohort capped at twelve senior leaders — CEOs, COOs, CTOs, CAIOs — designing the AI-Native operating model, with six months of follow-up coaching included.',
+			'lede'     => 'A one-day executive cohort capped at twelve senior leaders — CEOs, COOs, CTOs, CAIOs — designing the AI-Native operating model, with six months of follow-up coaching included.',
 			'url'      => '/training/ai-native/ai-native-ready-certification-2/',
 			'crumb'    => 'AI-Native',
 			'currency' => 'usd',
@@ -502,9 +502,9 @@ function aa_reg_courses() {
 			   sale code leaves this course alone (see aa_reg_sale_apply()). */
 			'price'    => 1450,
 			'price_was' => 1500,
-			/* TWO DAYS (owner, 12 Dec 2026), as the page's lede and chip say.
-			   It was 1 here, which printed single-day dates. */
-			'days'     => 2,
+			/* ONE DAY (owner, 12 Dec 2026: "Leading organization is one day").
+			   The lede and both pages said two days and were corrected then. */
+			'days'     => 1,
 			'weeks'    => 52,
 			'proof'    => array( 'Six months coaching', 'Exam fee included' ),
 			/* EVERY WEDNESDAY, asked for on 3 Nov 2026, "so it will fall

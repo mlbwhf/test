@@ -16,7 +16,9 @@
 - Page data: 34187 `data-price` 1800 and `data-length` 2 (it said 1 day), 34190 `data-price` 2800, 34193 `data-price` 1800.
 - Owner, same day: the French AI-Native SAFe Fundamentals exam is in French (page 41451 and the hero line say
   "Cours, supports et examen en français", filter `aa_reg_fr_french_exam`), and Leading the AI-Native Organization
-  is 2 days (the table row said 1; it still starts on Wednesdays, so it now runs Wednesday and Thursday).
+  is ONE day (owner: "Leading organization is one day"). The table row stays at 1; the lede, the English page 23813
+  (six mentions, JSON-LD `P1D`) and the French page 34193 (`data-length` 1, text and excerpt) said two days and
+  were corrected.
 - French Eventbrite listing text and banners for Foundations and Value Architect are in `eventbrite-fr/`. The
   Eventbrite events themselves were not created (no Eventbrite access from this session).
 
