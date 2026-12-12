@@ -679,9 +679,9 @@ function aa_reg_courses() {
 		   so it never collides with Foundations, Value Architect or AINORG. */
 		'launching-ai-native-arts' => array(
 			'code'     => 'ARTL',
-			'name'     => 'Launching AI-Native ARTs',
+			'name'     => 'Launching AI-Native SAFe ARTs',
 			'eyebrow'  => 'Live online · SAFe ART Leader certification',
-			'h1'       => 'Launching AI-Native ARTs.',
+			'h1'       => 'Launching AI-Native SAFe ARTs.',
 			'lede'     => 'Become an ART Leader as you turn your Lean-Agile foundation into an engine for AI-driven execution. Two days, live online, exam included.',
 			'url'      => '/training/ai-native/launching-ai-native-arts/',
 			'crumb'    => 'AI-Native',
@@ -8227,6 +8227,13 @@ function aa_reg_menu_safe_ai_split( $cats ) {
 	return $cats;
 }
 add_filter( 'aa_mm_categories', 'aa_reg_menu_safe_ai_split', 20 );
+/* The course's full name, as Scaled Agile writes it (owner, 12 Dec 2026). */
+add_filter( 'aa_mm_overrides', function ( $o ) {
+	if ( is_array( $o ) && isset( $o['launching-ai-native-arts'] ) && is_array( $o['launching-ai-native-arts'] ) ) {
+		$o['launching-ai-native-arts'][0] = 'Launching AI-Native SAFe ARTs';
+	}
+	return $o;
+}, 20 );
 
 /** Which courses belong to which track. Slugs, resolved through aa_reg_course(). */
 function aa_training_courses( $cat ) {
@@ -11431,7 +11438,7 @@ function aa_reg_cert_table() {
 		'AINF' => array( 'AI-Native Foundations',             '/training/ai-native/ai-native-foundations/' ),
 		'AINVA'=> array( 'AI-Native Value Architect',         '/training/ai-native/ai-native-change-agent/' ),
 		'AINORG'=>array( 'Leading the AI-Native Organization','/training/ai-native/ai-native-ready-certification-2/' ),
-		'ARTL' => array( 'Launching AI-Native ARTs',          '/training/ai-native/launching-ai-native-arts/' ),
+		'ARTL' => array( 'Launching AI-Native SAFe ARTs',     '/training/ai-native/launching-ai-native-arts/' ),
 		'AINSF'=> array( 'AI-Native SAFe Fundamentals',       '/training/ai-native/ai-native-ready-certification/' ),
 	);
 }

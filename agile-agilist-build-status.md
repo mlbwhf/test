@@ -11,6 +11,12 @@
   SAFe roles track; `aa_reg_menu_safe_ai_split()` moves them from the Training menu's AI-Native category to Core through
   the `aa_mm_categories` filter. The two pages keep their URLs under `/training/ai-native/` (ad landing pages), so their
   breadcrumbs still say AI-Native.
+- The course is named "Launching AI-Native SAFe ARTs" everywhere: register row and menu label (snippet), page titles and
+  text of 35449 and 41452, mentions on 23807, 41451, 39193 and both career quizzes, and the Main Nav item. Slugs unchanged.
+- Main Nav 213: AI-Native SAFe Fundamentals (27522) and Launching AI-Native SAFe ARTs (37813) moved under Core (38116).
+- Web team brief of 12 Dec (ads agent): section 2 is done by the above. Section 1 (Montreal in-person dates on the four
+  French AI-Native pages) waits for the dates, venue and hours. Section 3 (which French SAFe pages are taught in French)
+  conflicts with the 3 Dec note in `aa_reg_lang_note()` and waits for the owner. Section 4 needs the page paths from Analytics.
 
 ## 2026-12-12 — French AI-Native classes
 
