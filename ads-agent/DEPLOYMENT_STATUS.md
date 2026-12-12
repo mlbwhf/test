@@ -133,3 +133,8 @@ Files: `proposals/2026-12-08_rollback.md`, `proposals/2026-12-08_chrome-work-ord
   So Google AI-Native - Virtual CA$18 is correct (keep it). Microsoft Virtual goes back to US$12, since Innovation was
   added on top there. Innovation stays small (CA$5 / US$3.49). Follow-up for Chrome: Microsoft Virtual 15 -> 12;
   pause Google SAFe Roles (DSA); check that the 4 phrase keywords arrived in Microsoft.
+- **12 Dec: AI-Native - Français (Montréal) drafted** (owner). All 5 AI-Native courses are taught in French, online and
+  in person. 5 ad groups / 16 phrase keywords / 20 negatives, Montréal + 40 km, French, CA$5/day ADDED budget.
+  Pause "AI-Native Foundations" in Certifications - Français (its ad says English). "À Montréal / présentiel"
+  headlines are held until the /fr/ pages show in-person Montreal dates. Files: `proposals/2026-12_ai-native-fr-montreal*`,
+  `proposals/2026-12-12_chrome-work-order_ai-native-fr-montreal.md`, `scripts/build_ai_native_fr_montreal.py`.

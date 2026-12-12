@@ -129,6 +129,11 @@ owner_directives:
     - remboursement
     # (4 Dec, owner: many classes ARE taught in French; ads may say "sessions en français",
     #  and the /fr/ pages must show which dates are French-taught)
+    french_delivery:                  # who is taught in French (ads may only claim French for these)
+      safe: [RTE, ASPC]               # owner 2026-12-08; every other SAFe course is taught in English
+      ai_native: [AI-Native Foundations, AI-Native SAFe Fundamentals, Launching AI-Native ARTs,
+                  AI-Native Value Architect, Leading the AI-Native Organization]   # owner 2026-12-12
+      ai_native_formats: [live online, in person (Montreal)]                        # owner 2026-12-12
     approved_support_phrase: exam prep and support
     approved_support_phrase_fr: préparation à l'examen et accompagnement
     no_cad_pricing_for_us: true       # no CAD / CA$ in copy served to US audiences
@@ -199,6 +204,12 @@ owner_directives:
       aspc: https://agile-agilist.com/fr/aspc/
       spc: https://agile-agilist.com/fr/spc/
       ai_native_foundations: https://agile-agilist.com/fr/ai-native-foundations/
+      # AI-Native - Français (Montréal), owner 2026-12-12: all 5 AI-Native courses taught in French,
+      # live online AND in person (Montreal)
+      ai_native_safe_fundamentals: https://agile-agilist.com/fr/ai-native-ready-certification/
+      launching_ai_native_arts: https://agile-agilist.com/fr/launching-ai-native-arts/
+      ai_native_value_architect: https://agile-agilist.com/fr/ai-native-change-agent/
+      leading_ai_native_org: https://agile-agilist.com/fr/ai-native-ready-certification-2/
     safe_prefixes:                    # stable course pages live under these
     - https://agile-agilist.com/training/safe/
     - https://agile-agilist.com/training/adv-safe/
