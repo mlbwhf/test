@@ -14,8 +14,11 @@
   Organization 1,800, no early bird; checkout charges them when the buyer comes from a `/fr/` page. Fundamentals
   (1,200) and Launching AI-Native ARTs (999) are the same in both languages.
 - Page data: 34187 `data-price` 1800 and `data-length` 2 (it said 1 day), 34190 `data-price` 2800, 34193 `data-price` 1800.
-- Not done: French copies of the Eventbrite AI-Native listings and banner (no Eventbrite access from this session).
-  Open: the English table gives Leading the AI-Native Organization 1 day while both its pages say 2 days.
+- Owner, same day: the French AI-Native SAFe Fundamentals exam is in French (page 41451 and the hero line say
+  "Cours, supports et examen en français", filter `aa_reg_fr_french_exam`), and Leading the AI-Native Organization
+  is 2 days (the table row said 1; it still starts on Wednesdays, so it now runs Wednesday and Thursday).
+- French Eventbrite listing text and banners for Foundations and Value Architect are in `eventbrite-fr/`. The
+  Eventbrite events themselves were not created (no Eventbrite access from this session).
 
 ## 2026-12-11 — prices, exam attempts, career quizzes, and assessments for Trainyard
 

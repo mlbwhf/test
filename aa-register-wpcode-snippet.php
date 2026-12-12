@@ -502,10 +502,9 @@ function aa_reg_courses() {
 			   sale code leaves this course alone (see aa_reg_sale_apply()). */
 			'price'    => 1450,
 			'price_was' => 1500,
-			/* WAS 1. The page calls it a two-day executive cohort in its own
-			   lede and its chip, and the note at the top of this block says the
-			   same. */
-			'days'     => 1,
+			/* TWO DAYS (owner, 12 Dec 2026), as the page's lede and chip say.
+			   It was 1 here, which printed single-day dates. */
+			'days'     => 2,
 			'weeks'    => 52,
 			'proof'    => array( 'Six months coaching', 'Exam fee included' ),
 			/* EVERY WEDNESDAY, asked for on 3 Nov 2026, "so it will fall
@@ -1336,7 +1335,9 @@ function aa_reg_lang_note( $slug ) {
 	$english = (array) apply_filters( 'aa_reg_fr_english_material', array( 'rte', 'aspc' ) );
 	return in_array( aa_reg_en_slug( (string) $slug, 'fr' ), $english, true )
 		? 'Cours en français · supports et examen en anglais'
-		: 'Cours et supports en français';
+		: ( in_array( aa_reg_en_slug( (string) $slug, 'fr' ), (array) apply_filters( 'aa_reg_fr_french_exam', array( 'ai-native-ready-certification' ) ), true )
+			? 'Cours, supports et examen en français'
+			: 'Cours et supports en français' );
 }
 
 /**
