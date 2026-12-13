@@ -26,8 +26,7 @@
     "ebook": { variant: "Ebook", ship: "", price: 9.99 },
     "audiobook": { variant: "Audiobook", ship: "", price: 19.99 },
     // team orders (Stripe Payment Links, 10+ copies; quantity comes from the team form)
-    "team-full": { variant: "Team copies, signed paperback", ship: "", price: 25 },
-    "team-deposit": { variant: "Team copies, 50% deposit", ship: "", price: 12.5 },
+    "team-full": { variant: "Team copies, signed paperback", ship: "", price: 29 },
   };
 
   function teamCopies() {
@@ -105,7 +104,7 @@
     var pay = f["pay-method"] || "";
     push("generate_lead", { lead_source: "team order form", book: f.book || BOOK, format: pay || f.format || "",
       copies: f.copies || "1" });
-    var team = /deposit/i.test(pay) ? "team-deposit" : /in full/i.test(pay) ? "team-full" : null;
+    var team = /by card/i.test(pay) ? "team-full" : null;
     if (team) {                                    // card choice → Stripe opens next
       try { localStorage.setItem("tc_team_copies", f.copies || "10"); } catch (_) {}
       var items = [item(team)];
