@@ -535,7 +535,12 @@ function aa_sv_send_email( $rec, $reminder = false ) {
 	if ( ! $mail ) { return false; }
 	$html = function () { return 'text/html'; };
 	add_filter( 'wp_mail_content_type', $html );
-	$ok = wp_mail( $rec['email'], $mail['subject'], $mail['html'], array( 'Reply-To: ' . aa_sv_settings()['notify'] ) );
+	/* From and Reply-To are the training mailbox (owner, 12 Dec 2026). The From
+	   only takes effect once WP Mail SMTP stops forcing info@ and learn@ is a
+	   "send mail as" address of the connected Gmail account; until then the
+	   message still leaves as info@, with replies going to learn@. */
+	$from = apply_filters( 'aa_sv_from', 'learn@agile-agilist.com' );
+	$ok = wp_mail( $rec['email'], $mail['subject'], $mail['html'], array( 'From: Agile Agilist <' . $from . '>', 'Reply-To: ' . $from ) );
 	remove_filter( 'wp_mail_content_type', $html );
 	return (bool) $ok;
 }

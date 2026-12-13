@@ -25,6 +25,11 @@
 - Owner, 12 Dec, on the French SAFe pages: RTE and ASPC are taught in French with English material; the other French
   classes are taught in French with French material. That is what `aa_reg_lang_note()` already prints, so brief section 3
   needed no page change. "SPC – En Français" (Eventbrite 1988266583875) is a real class.
+- Survey snippet 38156 (`snippets/survey/aa-survey.php`): the attendee survey and its reminder now carry From and Reply-To
+  learn@agile-agilist.com (filter `aa_sv_from`). WP Mail SMTP still forces info@ as the From address (Gmail mailer,
+  `from_email_force` on), so until learn@ is a send-as address of that Gmail account and the force is off, the email
+  leaves as info@ with replies going to learn@. The live snippet differs from the repo copy in other lines (booking link,
+  organizer handling); only this line was changed on both.
 - Web team brief of 12 Dec (ads agent): section 2 is done by the above. Section 1 (Montreal in-person dates on the four
   French AI-Native pages) waits for the dates, venue and hours. Section 3 (which French SAFe pages are taught in French)
   conflicts with the 3 Dec note in `aa_reg_lang_note()` and waits for the owner. Section 4 needs the page paths from Analytics.
