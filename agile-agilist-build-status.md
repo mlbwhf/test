@@ -157,3 +157,29 @@ Preview links are login-required (you must be logged into wp-admin). Full form:
 - **Assessments band / hub:** add an "AI Readiness Report" card linking to report-ai.org (additive, one link).
 - **llms.txt:** add report-ai.org under "Assessments & Tools".
 - No DNS/subdomain/iframe changes. Track outbound clicks in GTM. See `report-ai-integration-plan.md`.
+
+## 2026-12-13 — Assessments: a level per dimension, actions and recommended items
+
+Owner showed the Scaled Agile "Grows" pages (Core / Intermediate / Advanced per dimension) and asked
+for the same from our assessments and the signed-in experience.
+
+- **Shared assessment script** (pages 15923 agile, 15444 AI, 15972 product, 25032 innovation; one
+  identical inline script that also carries Mutation Readiness). Source of the addition:
+  `pages/assessments/grow/grow-block.js`; `patch.py` holds the five edits; the script as live is
+  `assessment-app.live.js`; `test.js` runs every assessment headless.
+  - Level per dimension from its own score: Core under 50%, Intermediate 50–79%, Advanced 80%+.
+  - New results panel "Your level and next actions, by dimension", lowest dimension first: two
+    actions for the level, then a three-step path (Core, Intermediate, Advanced) with the classes,
+    assessments and services we recommend at each step, the student's step highlighted.
+  - 31 dimensions × 3 levels written. Items are our own pages only; no Scaled Agile resources copied.
+  - Result saved in the browser (`localStorage aa_results`) and, for a signed-in student, sent to
+    the site. The results page reopens from the saved copy.
+- **Register snippet 32391**: `aa_reg_assess_*` and two endpoints, `aa/v1/student/assessment` (save)
+  and `aa/v1/student/assessments` (read), both tied to the student dashboard sign-in
+  (`aa_sp_current`). Latest result per assessment plus the last six totals, stored per email in an
+  option `aa_assess_<md5>`. Levels are recomputed on the server. **Needs Update in WPCode.**
+- **My classes page 40823**: block `pages/my-classes/results-block.html` under the shortcode. Shows
+  each result with the level per dimension, the first actions and a link to the full results.
+  Works from the browser copy now; follows the student across devices once the snippet is updated.
+- Not covered: `/assessments/agile-maturity/` (own script) and `/assessments/mutation-readiness/`
+  (question-bank page) still show their old results. Trainyard hosting is still not started.

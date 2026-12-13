@@ -12024,4 +12024,102 @@ function aa_reg_gap_append( $content ) {
 }
 add_filter( 'the_content', 'aa_reg_gap_append', 12 );
 
+/* ------------------------------------------------------------------ assessment results
+   Owner, 13 Dec 2026: an assessment gives each dimension a level (Core, Intermediate,
+   Advanced) and the actions needed for it. A signed-in student's latest result for each
+   assessment is kept with their email, so the class dashboard shows it on any device.
+   The sign-in is the student dashboard's own (aa_sp_current, in the site plugin). */
+function aa_reg_assess_ids() {
+	return array( 'agile-assessment', 'ai-assessment', 'product-management-assessment', 'innovation-framework', 'mutation-readiness' );
+}
+function aa_reg_assess_key( $email ) {
+	return 'aa_assess_' . md5( strtolower( trim( (string) $email ) ) );
+}
+function aa_reg_assess_text( $v, $max ) {
+	return mb_substr( sanitize_text_field( is_scalar( $v ) ? (string) $v : '' ), 0, (int) $max );
+}
+function aa_reg_assess_level( $score, $max ) {
+	$p = $max > 0 ? $score / $max : 0;
+	return $p >= 0.8 ? 'a' : ( $p >= 0.5 ? 'i' : 'c' );
+}
+/** One posted result, reduced to the fields we keep. Empty array when it is not a result. */
+function aa_reg_assess_clean( $in ) {
+	if ( ! is_array( $in ) || empty( $in['id'] ) || ! in_array( $in['id'], aa_reg_assess_ids(), true ) ) { return array(); }
+	if ( empty( $in['d'] ) || ! is_array( $in['d'] ) ) { return array(); }
+	$dims = array();
+	foreach ( array_slice( array_values( $in['d'] ), 0, 12 ) as $d ) {
+		if ( ! is_array( $d ) || empty( $d['i'] ) ) { continue; }
+		$m      = max( 1, min( 100, (int) ( isset( $d['m'] ) ? $d['m'] : 0 ) ) );
+		$s      = max( 0, min( $m, (int) ( isset( $d['s'] ) ? $d['s'] : 0 ) ) );
+		$dims[] = array(
+			'i' => substr( sanitize_key( $d['i'] ), 0, 12 ),
+			'n' => aa_reg_assess_text( isset( $d['n'] ) ? $d['n'] : '', 60 ),
+			's' => $s,
+			'm' => $m,
+			'l' => aa_reg_assess_level( $s, $m ),
+		);
+	}
+	if ( ! $dims ) { return array(); }
+	$next = array();
+	if ( ! empty( $in['next'] ) && is_array( $in['next'] ) ) {
+		foreach ( array_slice( array_values( $in['next'] ), 0, 3 ) as $n ) {
+			if ( ! is_array( $n ) || empty( $n['t'] ) ) { continue; }
+			$l      = isset( $n['l'] ) && in_array( $n['l'], array( 'c', 'i', 'a' ), true ) ? $n['l'] : 'c';
+			$next[] = array( 'n' => aa_reg_assess_text( isset( $n['n'] ) ? $n['n'] : '', 60 ), 'l' => $l, 't' => aa_reg_assess_text( $n['t'], 90 ) );
+		}
+	}
+	$now = (int) round( microtime( true ) * 1000 );
+	$ts  = isset( $in['ts'] ) ? (int) $in['ts'] : 0;
+	if ( $ts < 1767225600000 || $ts > $now + 60000 ) { $ts = $now; }   /* before 2026 or in the future: use now */
+	$url = isset( $in['url'] ) && is_string( $in['url'] ) && preg_match( '#^/[a-z0-9\-/]{0,120}$#', $in['url'] ) ? $in['url'] : '/assessments/' . $in['id'] . '/';
+	$max = max( 1, min( 1000, (int) ( isset( $in['max'] ) ? $in['max'] : 0 ) ) );
+	return array(
+		'id'     => (string) $in['id'],
+		'title'  => aa_reg_assess_text( isset( $in['title'] ) ? $in['title'] : '', 80 ),
+		'total'  => max( 0, min( $max, (int) ( isset( $in['total'] ) ? $in['total'] : 0 ) ) ),
+		'max'    => $max,
+		'band'   => aa_reg_assess_text( isset( $in['band'] ) ? $in['band'] : '', 60 ),
+		'bandId' => substr( sanitize_key( isset( $in['bandId'] ) ? $in['bandId'] : '' ), 0, 40 ),
+		'ts'     => $ts,
+		'url'    => $url,
+		'd'      => $dims,
+		'next'   => $next,
+	);
+}
+function aa_reg_assess_get( $email ) {
+	$all = get_option( aa_reg_assess_key( $email ), array() );
+	return is_array( $all ) ? $all : array();
+}
+/** Save one result for a student; keeps the last six totals per assessment as a trend. */
+function aa_reg_assess_save( $email, $rec ) {
+	$all  = aa_reg_assess_get( $email );
+	$hist = isset( $all[ $rec['id'] ]['h'] ) && is_array( $all[ $rec['id'] ]['h'] ) ? $all[ $rec['id'] ]['h'] : array();
+	$last = $hist ? end( $hist ) : null;
+	if ( ! $last || (int) $last[0] !== (int) $rec['ts'] ) { $hist[] = array( (int) $rec['ts'], (int) $rec['total'] ); }
+	$rec['h']          = array_slice( $hist, -6 );
+	$all[ $rec['id'] ] = $rec;
+	update_option( aa_reg_assess_key( $email ), $all, false );
+	return $all;
+}
+add_action( 'rest_api_init', function () {
+	$who = function () {
+		if ( function_exists( 'aa_sp_nocache' ) ) { aa_sp_nocache(); }
+		return function_exists( 'aa_sp_current' ) ? (string) aa_sp_current() : '';
+	};
+	$open = array( 'methods' => 'POST', 'permission_callback' => '__return_true' );
+	register_rest_route( 'aa/v1', '/student/assessment', $open + array( 'callback' => function ( WP_REST_Request $r ) use ( $who ) {
+		$email = $who();
+		if ( $email === '' ) { return new WP_REST_Response( array( 'ok' => false ), 401 ); }
+		$rec = aa_reg_assess_clean( $r->get_json_params() );
+		if ( ! $rec ) { return new WP_REST_Response( array( 'ok' => false ), 400 ); }
+		aa_reg_assess_save( $email, $rec );
+		return new WP_REST_Response( array( 'ok' => true ), 200 );
+	} ) );
+	register_rest_route( 'aa/v1', '/student/assessments', $open + array( 'callback' => function () use ( $who ) {
+		$email = $who();
+		if ( $email === '' ) { return new WP_REST_Response( array( 'ok' => false ), 401 ); }
+		return new WP_REST_Response( array( 'ok' => true, 'results' => (object) aa_reg_assess_get( $email ) ), 200 );
+	} ) );
+} );
+
 endif;

@@ -1,0 +1,68 @@
+<!-- wp:html -->
+<section class="aa-spr" id="aa-spr" hidden aria-labelledby="aa-spr-h">
+<p class="aa-spr__eye">My assessments</p>
+<h2 class="aa-spr__h" id="aa-spr-h">Your level and next actions</h2>
+<p class="aa-spr__lede">Each assessment gives every dimension a level, Core, Intermediate or Advanced, and the actions needed to move up.</p>
+<div data-spr-body></div>
+</section>
+<style id="aa-spr-css">
+.aa-spr{--ink:#0B2E35;--teal:#0E8074;--line:#DCEAEA;--mute:#5E7378;max-width:860px;margin:0 auto;padding:0 16px 64px;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.aa-spr *{box-sizing:border-box}
+.aa-spr__eye{font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0}
+.aa-spr__h{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 8px;color:var(--ink)}
+.aa-spr__lede{margin:0 0 20px;color:var(--mute)}
+.aa-spr__card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);padding:22px;margin:0 0 18px}
+.aa-spr__card h3{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;margin:0 0 4px;color:var(--ink)}
+.aa-spr__score{margin:0;font-weight:600}
+.aa-spr__sub{font:600 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.aa-spr__dims{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.aa-spr__dims li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.aa-spr__dims li>span:first-child{min-width:0}
+.aa-spr__dims li>span:last-child{flex:none;white-space:nowrap}
+.aa-spr__dims small{color:var(--mute);font-size:13px;margin-right:8px;white-space:nowrap}
+.aa-spr__lv{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.aa-spr__next{margin:0;padding-left:20px}
+.aa-spr__next li{margin-bottom:6px;font-size:15px}
+.aa-spr__next b{font-weight:600}
+.aa-spr__links{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.aa-spr__links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 16px;border:1px solid var(--line);background:#F8FCFC;color:var(--ink);font-weight:600;text-decoration:none;border-radius:2px;font-size:15px}
+.aa-spr__links a:hover{border-color:var(--teal);color:var(--teal)}
+.aa-spr__links a.is-main{background:var(--ink);border-color:var(--ink);color:#fff}
+.aa-spr__links a.is-main:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+</style>
+<script id="aa-spr-js">(function(){var root=document.getElementById('aa-spr');if(!root)return;var body=root.querySelector('[data-spr-body]');
+var LV={c:['Core','#92400E','#FEF3C7'],i:['Intermediate','#1E40AF','#DBEAFE'],a:['Advanced','#166534','#DCFCE7']};
+var IDS=['agile-assessment','ai-assessment','product-management-assessment','innovation-framework','mutation-readiness'];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function chip(l){var L=LV[l]||LV.c,s=el('span','aa-spr__lv',L[0]);s.style.color=L[1];s.style.background=L[2];return s;}
+function local(){try{var o=JSON.parse(localStorage.getItem('aa_results')||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function keep(o){try{localStorage.setItem('aa_results',JSON.stringify(o));}catch(e){}}
+function ok(r){return r&&IDS.indexOf(r.id)>-1&&r.d&&r.d.length;}
+function path(r){return (typeof r.url==='string'&&/^\/[a-z0-9\-\/]*$/.test(r.url))?r.url:'/assessments/'+r.id+'/';}
+function link(l,u,main){var li=el('li'),a=el('a',main?'is-main':'');a.href=u;a.appendChild(el('span','',l));a.appendChild(el('span','','⟶'));li.appendChild(a);return li;}
+function draw(all){while(body.firstChild)body.removeChild(body.firstChild);
+ var ids=Object.keys(all).filter(function(k){return ok(all[k]);}).sort(function(a,b){return (all[b].ts||0)-(all[a].ts||0);});
+ if(!ids.length){root.hidden=true;return;}
+ ids.forEach(function(k){var r=all[k],card=el('article','aa-spr__card');
+  card.appendChild(el('h3','',r.title||k));
+  var when=r.ts?new Date(r.ts).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';
+  card.appendChild(el('p','aa-spr__score',r.total+' out of '+r.max+(r.band?' · '+r.band:'')+(when?' · '+when:'')));
+  if(r.h&&r.h.length>1){var p=r.h[r.h.length-2][1],df=r.total-p;card.appendChild(el('p','aa-spr__lede',(df>0?'Up '+df:(df<0?'Down '+(-df):'No change'))+' since your previous result ('+p+').'));}
+  card.appendChild(el('p','aa-spr__sub','Level by dimension'));
+  var ul=el('ul','aa-spr__dims');
+  r.d.slice().sort(function(a,b){return (a.s/a.m)-(b.s/b.m);}).forEach(function(d){var li=el('li');li.appendChild(el('span','',d.n));var rt=el('span');rt.appendChild(el('small','',d.s+' / '+d.m));rt.appendChild(chip(d.l));li.appendChild(rt);ul.appendChild(li);});
+  card.appendChild(ul);
+  if(r.next&&r.next.length){card.appendChild(el('p','aa-spr__sub','Actions needed first'));var ol=el('ol','aa-spr__next');
+   r.next.forEach(function(n){var li=el('li');li.appendChild(el('b','',n.t));li.appendChild(document.createTextNode(' · '+n.n+' ('+(LV[n.l]||LV.c)[0]+')'));ol.appendChild(li);});card.appendChild(ol);}
+  var ls=el('ul','aa-spr__links');ls.appendChild(link('See every action and the recommended classes',path(r)+'#/results/'+r.id,true));ls.appendChild(link('Take it again',path(r)+'#/run/'+r.id,false));card.appendChild(ls);
+  body.appendChild(card);});
+ root.hidden=false;}
+function post(p,d){return fetch('/wp-json/aa/v1/student/'+p,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(d||{})}).then(function(r){return r.ok?r.json():null;});}
+var mine=local();draw(mine);
+post('assessments').then(function(j){if(!j||!j.ok)return;var srv=j.results||{},out={},k;
+ for(k in mine){if(ok(mine[k]))out[k]=mine[k];}
+ for(k in srv){if(ok(srv[k])&&(!out[k]||(srv[k].ts||0)>=(out[k].ts||0)))out[k]=srv[k];}
+ for(k in out){if(!srv[k]||(out[k].ts||0)>(srv[k].ts||0))post('assessment',out[k]);}
+ keep(out);draw(out);},function(){});
+})();</script>
+<!-- /wp:html -->
