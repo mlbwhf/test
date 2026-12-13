@@ -342,7 +342,7 @@ var hutk=(document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/)||[])[1];
 var ctx={pageUri:location.href,pageName:'Two Chasms books - notify pre-order | '+book};if(hutk)ctx.hutk=hutk;
 fetch('https://api.hsforms.com/submissions/v3/integration/submit/46316757/c6f0d4c1-d233-4875-9b0c-4528cda02237',
 {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:ctx})})
-.then(function(r){if(!r.ok)throw r;f.innerHTML='<p class="notify__done"><b>You\u2019re on the list.</b> We\u2019ll email '+email.replace(/[<>&"]/g,'')+' when pre-orders open.</p>';})
+.then(function(r){if(!r.ok)throw r;(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',lead_source:'books_notify',book:book});f.innerHTML='<p class="notify__done"><b>You\u2019re on the list.</b> We\u2019ll email '+email.replace(/[<>&"]/g,'')+' when pre-orders open.</p>';})
 .catch(function(){btn.disabled=false;msg.innerHTML='That didn\u2019t go through. Try again, or email <a href="mailto:info@agile-agilist.com?subject=Notify%20me%20%E2%80%94%20Two%20Chasms%20books">info@agile-agilist.com</a>.';});});})();
 </script>
 """
