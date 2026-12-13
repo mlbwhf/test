@@ -17,7 +17,7 @@
     "tag": [
       {
         "tagId": "20",
-        "name": "Google Tag - GA4 (no page_view; Site Kit sends it)",
+        "name": "Google Tag - GA4 - no page view (Site Kit sends it)",
         "type": "googtag",
         "parameter": [
           {
@@ -56,7 +56,7 @@
       },
       {
         "tagId": "25",
-        "name": "Book tracking script (dataLayer funnel)",
+        "name": "Book tracking script - dataLayer funnel",
         "type": "html",
         "parameter": [
           {
@@ -79,7 +79,7 @@
       },
       {
         "tagId": "21",
-        "name": "GA4 Event - book ecommerce (list, checkout, purchase)",
+        "name": "GA4 Event - book ecommerce",
         "type": "gaawe",
         "parameter": [
           {
@@ -133,7 +133,7 @@
       },
       {
         "tagId": "23",
-        "name": "GA4 Event - generate_lead (pre-order form)",
+        "name": "GA4 Event - generate_lead - pre-order form",
         "type": "gaawe",
         "parameter": [
           {
@@ -222,7 +222,7 @@
       },
       {
         "tagId": "24",
-        "name": "GA4 Event - cta_click (Pre-order)",
+        "name": "GA4 Event - cta_click - Pre-order",
         "type": "gaawe",
         "parameter": [
           {

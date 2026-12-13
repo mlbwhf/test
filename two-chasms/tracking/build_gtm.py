@@ -50,17 +50,21 @@ def ga4_event(tid, name, event, trig, names=(), ecommerce=False):
 script = (HERE / "book-tracking.js").read_text()
 assert "{{" not in script, "GTM would read {{…}} in the script as a variable"
 tags = [
-    {"tagId": "20", "name": "Google Tag - GA4 (no page_view; Site Kit sends it)", "type": "googtag",
+    {"tagId": "20", "name": "Google Tag - GA4 - no page view (Site Kit sends it)", "type": "googtag",
      "parameter": [T("tagId", "{{Const - GA4 Measurement ID}}"),
                    table("configSettingsTable", [("send_page_view", "false")])],
      "firingTriggerId": [INIT_ALL_PAGES], "tagFiringOption": "ONCE_PER_EVENT"},
-    {"tagId": "25", "name": "Book tracking script (dataLayer funnel)", "type": "html",
+    {"tagId": "25", "name": "Book tracking script - dataLayer funnel", "type": "html",
      "parameter": [T("html", "<script>\n" + script + "</script>"), B("supportDocumentWrite", False)],
      "firingTriggerId": [ALL_PAGES], "tagFiringOption": "ONCE_PER_LOAD"},
-    ga4_event(21, "GA4 Event - book ecommerce (list, checkout, purchase)", "{{Event}}", 10, ("book",), ecommerce=True),
-    ga4_event(23, "GA4 Event - generate_lead (pre-order form)", "generate_lead", 12, ("lead_source", "book", "format", "copies")),
-    ga4_event(24, "GA4 Event - cta_click (Pre-order)", "cta_click", 13, ("cta_location", "cta_text", "page_path")),
+    ga4_event(21, "GA4 Event - book ecommerce", "{{Event}}", 10, ("book",), ecommerce=True),
+    ga4_event(23, "GA4 Event - generate_lead - pre-order form", "generate_lead", 12, ("lead_source", "book", "format", "copies")),
+    ga4_event(24, "GA4 Event - cta_click - Pre-order", "cta_click", 13, ("cta_location", "cta_text", "page_path")),
 ]
+
+import re
+for o in tags + triggers + variables:   # GTM rejects names with ; , / and similar
+    assert re.fullmatch(r"[A-Za-z0-9 _()-]+", o["name"]), o["name"]
 
 ids = {"accountId": "6198042426", "containerId": "0"}
 container = {
