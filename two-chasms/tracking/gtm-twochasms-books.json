@@ -2,13 +2,14 @@
   "exportFormatVersion": 2,
   "exportTime": "2026-12-13 00:00:00",
   "containerVersion": {
-    "accountId": "0",
+    "accountId": "6198042426",
     "containerId": "0",
     "containerVersionId": "0",
     "container": {
-      "accountId": "0",
+      "accountId": "6198042426",
       "containerId": "0",
       "name": "twochasms.com",
+      "publicId": "GTM-MR8KCB5T",
       "usageContext": [
         "WEB"
       ]
@@ -16,25 +17,69 @@
     "tag": [
       {
         "tagId": "20",
-        "name": "Google Tag - GA4 (twochasms.com)",
+        "name": "Google Tag - GA4 (no page_view; Site Kit sends it)",
         "type": "googtag",
         "parameter": [
           {
             "type": "TEMPLATE",
             "key": "tagId",
             "value": "{{Const - GA4 Measurement ID}}"
+          },
+          {
+            "type": "LIST",
+            "key": "configSettingsTable",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "send_page_view"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "false"
+                  }
+                ]
+              }
+            ]
           }
         ],
         "firingTriggerId": [
           "2147479573"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
-        "accountId": "0",
+        "accountId": "6198042426",
+        "containerId": "0"
+      },
+      {
+        "tagId": "25",
+        "name": "Book tracking script (dataLayer funnel)",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>\n/* Two Chasms — book ordering funnel → dataLayer (GTM-MR8KCB5T → GA4 G-YY041SN973).\n * Shipped inside the GTM container as the Custom HTML tag \"Book tracking script\" (build_gtm.py),\n * so nothing has to be installed on WordPress. Can also be loaded site-wide on its own.\n *\n * Events (GA4 recommended names where one exists):\n *   cta_click        Pre-order / Reserve buttons → /pre-order/          {cta_location, cta_text}\n *   view_item_list   /pre-order/ page with the edition buttons          ecommerce.items = all editions\n *   begin_checkout   click on a Stripe edition button (tcc_buy&sku=…)   ecommerce.items = that edition\n *   purchase         return from Stripe with ?session_id=cs_…            ecommerce.transaction_id = session id\n *   generate_lead    Contact Form 7 \"Reserve my copy\" sent (team copies) {lead_source, format, copies}\n */\n(function () {\n  \"use strict\";\n  if (window.__tcBookTracking) return;           // load once even if included twice\n  window.__tcBookTracking = true;\n  var dl = (window.dataLayer = window.dataLayer || []);\n\n  var CURRENCY = \"USD\";\n  var BOOK = \"The Innovation Playground\";\n  // Live editions on /pre-order/ (prices in USD, shipping and tax excluded)\n  var SKUS = {\n    \"hardcover-ca\": { variant: \"Signed hardcover\", ship: \"CA\", price: 49 },\n    \"hardcover-us\": { variant: \"Signed hardcover\", ship: \"US\", price: 49 },\n    \"paperback-ca\": { variant: \"Signed paperback\", ship: \"CA\", price: 29 },\n    \"paperback-us\": { variant: \"Signed paperback\", ship: \"US\", price: 29 },\n    \"ebook\": { variant: \"Ebook\", ship: \"\", price: 9.99 },\n    \"audiobook\": { variant: \"Audiobook\", ship: \"\", price: 19.99 },\n  };\n\n  function item(sku, i) {\n    var s = SKUS[sku] || { variant: sku || \"unknown\", ship: \"\", price: 0 };\n    var it = { item_id: sku || \"unknown\", item_name: BOOK, item_brand: \"Two Chasms\", item_category: \"Book\",\n      item_variant: s.variant, price: s.price, quantity: 1, affiliation: \"twochasms.com\" };\n    if (s.ship) it.item_category2 = \"Ships to \" + s.ship;\n    if (i != null) { it.index = i; it.item_list_name = \"Pre-order editions\"; }\n    return it;\n  }\n  function push(evt, params, items, ecom) {\n    if (items) dl.push({ ecommerce: null });      // clear the previous ecommerce object (GA4 guidance)\n    var o = { event: evt }, k;\n    for (k in params || {}) o[k] = params[k];\n    if (items) {\n      o.ecommerce = { currency: CURRENCY, items: items };\n      for (k in ecom || {}) o.ecommerce[k] = ecom[k];\n    }\n    dl.push(o);\n  }\n  function value(items) { return items.reduce(function (a, i) { return a + i.price * i.quantity; }, 0); }\n  function skuOf(a) {\n    if (!/[?&]action=tcc_buy(&|$)/.test(a.search || \"\")) return null;\n    var m = /[?&]sku=([^&]+)/.exec(a.search);\n    return m ? decodeURIComponent(m[1]) : \"unknown\";\n  }\n\n  function onReady() {\n    // edition list\n    var seen = {}, list = [];\n    Array.prototype.forEach.call(document.querySelectorAll(\"a[href*='action=tcc_buy']\"), function (a) {\n      var sku = skuOf(a);\n      if (sku && !seen[sku]) { seen[sku] = 1; list.push(item(sku, list.length)); }\n    });\n    if (list.length) push(\"view_item_list\", { book: BOOK }, list, { item_list_id: \"pre-order\", item_list_name: \"Pre-order editions\" });\n\n    // return from Stripe Checkout\n    var q = new URLSearchParams(location.search), sid = q.get(\"session_id\") || \"\";\n    if (/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)) {\n      var key = \"tc_purchase_\" + sid, dup = false;\n      try { dup = !!localStorage.getItem(key); localStorage.setItem(key, \"1\"); } catch (_) {}\n      if (!dup) {\n        var items = [item(q.get(\"sku\"))];\n        push(\"purchase\", { book: BOOK }, items, { transaction_id: sid, value: value(items), affiliation: \"twochasms.com\" });\n      }\n    }\n  }\n\n  // clicks: one delegated listener in the capture phase\n  document.addEventListener(\"click\", function (e) {\n    var a = e.target.closest && e.target.closest(\"a\");\n    if (!a) return;\n    var sku = skuOf(a);\n    if (sku) {\n      var items = [item(sku)];\n      push(\"begin_checkout\", { book: BOOK }, items, { value: value(items) });\n      return;\n    }\n    if (/^\\/pre-order\\/?$/.test(a.pathname || \"\") && a.hostname === location.hostname) {\n      push(\"cta_click\", {\n        cta_location: a.closest(\".masthead, header\") ? \"masthead\" : a.closest(\"footer, .colophon\") ? \"footer\" : \"page\",\n        cta_text: (a.textContent || \"\").trim().slice(0, 60),\n        page_path: location.pathname,\n      });\n    }\n  }, true);\n\n  // Contact Form 7: team / reserve form actually sent\n  document.addEventListener(\"wpcf7mailsent\", function (e) {\n    var f = {};\n    ((e.detail && e.detail.inputs) || []).forEach(function (i) { f[i.name] = i.value; });\n    push(\"generate_lead\", { lead_source: \"pre-order form\", book: f.book || BOOK, format: f.format || \"\", copies: f.copies || \"1\" });\n  });\n\n  if (document.readyState === \"loading\") document.addEventListener(\"DOMContentLoaded\", onReady);\n  else onReady();\n})();\n</script>"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "supportDocumentWrite",
+            "value": "false"
+          }
+        ],
+        "firingTriggerId": [
+          "2147479553"
+        ],
+        "tagFiringOption": "ONCE_PER_LOAD",
+        "accountId": "6198042426",
         "containerId": "0"
       },
       {
         "tagId": "21",
-        "name": "GA4 Event - Book funnel (ecommerce)",
+        "name": "GA4 Event - book ecommerce (list, checkout, purchase)",
         "type": "gaawe",
         "parameter": [
           {
@@ -83,96 +128,12 @@
           "10"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
-        "accountId": "0",
-        "containerId": "0"
-      },
-      {
-        "tagId": "22",
-        "name": "GA4 Event - retailer_click (Amazon/KDP)",
-        "type": "gaawe",
-        "parameter": [
-          {
-            "type": "TEMPLATE",
-            "key": "eventName",
-            "value": "retailer_click"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "measurementIdOverride",
-            "value": "{{Const - GA4 Measurement ID}}"
-          },
-          {
-            "type": "BOOLEAN",
-            "key": "sendEcommerceData",
-            "value": "true"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "getEcommerceDataFrom",
-            "value": "dataLayer"
-          },
-          {
-            "type": "LIST",
-            "key": "eventSettingsTable",
-            "list": [
-              {
-                "type": "MAP",
-                "map": [
-                  {
-                    "type": "TEMPLATE",
-                    "key": "parameter",
-                    "value": "retailer"
-                  },
-                  {
-                    "type": "TEMPLATE",
-                    "key": "parameterValue",
-                    "value": "{{DLV - retailer}}"
-                  }
-                ]
-              },
-              {
-                "type": "MAP",
-                "map": [
-                  {
-                    "type": "TEMPLATE",
-                    "key": "parameter",
-                    "value": "book"
-                  },
-                  {
-                    "type": "TEMPLATE",
-                    "key": "parameterValue",
-                    "value": "{{DLV - book}}"
-                  }
-                ]
-              },
-              {
-                "type": "MAP",
-                "map": [
-                  {
-                    "type": "TEMPLATE",
-                    "key": "parameter",
-                    "value": "link_url"
-                  },
-                  {
-                    "type": "TEMPLATE",
-                    "key": "parameterValue",
-                    "value": "{{DLV - link_url}}"
-                  }
-                ]
-              }
-            ]
-          }
-        ],
-        "firingTriggerId": [
-          "11"
-        ],
-        "tagFiringOption": "ONCE_PER_EVENT",
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0"
       },
       {
         "tagId": "23",
-        "name": "GA4 Event - generate_lead (notify me)",
+        "name": "GA4 Event - generate_lead (pre-order form)",
         "type": "gaawe",
         "parameter": [
           {
@@ -218,6 +179,36 @@
                     "value": "{{DLV - book}}"
                   }
                 ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "format"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - format}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "copies"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - copies}}"
+                  }
+                ]
               }
             ]
           }
@@ -226,7 +217,7 @@
           "12"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0"
       },
       {
@@ -284,12 +275,12 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameter",
-                    "value": "link_url"
+                    "value": "page_path"
                   },
                   {
                     "type": "TEMPLATE",
                     "key": "parameterValue",
-                    "value": "{{DLV - link_url}}"
+                    "value": "{{DLV - page_path}}"
                   }
                 ]
               }
@@ -300,14 +291,14 @@
           "13"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0"
       }
     ],
     "trigger": [
       {
         "triggerId": "10",
-        "name": "CE - ecommerce funnel",
+        "name": "CE - book ecommerce",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
@@ -321,36 +312,12 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "^(view_item_list|select_item|begin_checkout|purchase)$"
+                "value": "^(view_item_list|begin_checkout|purchase)$"
               }
             ]
           }
         ],
-        "accountId": "0",
-        "containerId": "0"
-      },
-      {
-        "triggerId": "11",
-        "name": "CE - retailer_click",
-        "type": "CUSTOM_EVENT",
-        "customEventFilter": [
-          {
-            "type": "EQUALS",
-            "parameter": [
-              {
-                "type": "TEMPLATE",
-                "key": "arg0",
-                "value": "{{_event}}"
-              },
-              {
-                "type": "TEMPLATE",
-                "key": "arg1",
-                "value": "retailer_click"
-              }
-            ]
-          }
-        ],
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0"
       },
       {
@@ -374,7 +341,7 @@
             ]
           }
         ],
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0"
       },
       {
@@ -398,7 +365,7 @@
             ]
           }
         ],
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0"
       }
     ],
@@ -411,38 +378,14 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "G-XXXXXXXXXX"
+            "value": "G-YY041SN973"
           }
         ],
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0"
       },
       {
         "variableId": "2",
-        "name": "DLV - retailer",
-        "type": "v",
-        "parameter": [
-          {
-            "type": "INTEGER",
-            "key": "dataLayerVersion",
-            "value": "2"
-          },
-          {
-            "type": "BOOLEAN",
-            "key": "setDefaultValue",
-            "value": "false"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "name",
-            "value": "retailer"
-          }
-        ],
-        "accountId": "0",
-        "containerId": "0"
-      },
-      {
-        "variableId": "3",
         "name": "DLV - book",
         "type": "v",
         "parameter": [
@@ -462,35 +405,11 @@
             "value": "book"
           }
         ],
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0"
       },
       {
-        "variableId": "4",
-        "name": "DLV - link_url",
-        "type": "v",
-        "parameter": [
-          {
-            "type": "INTEGER",
-            "key": "dataLayerVersion",
-            "value": "2"
-          },
-          {
-            "type": "BOOLEAN",
-            "key": "setDefaultValue",
-            "value": "false"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "name",
-            "value": "link_url"
-          }
-        ],
-        "accountId": "0",
-        "containerId": "0"
-      },
-      {
-        "variableId": "5",
+        "variableId": "3",
         "name": "DLV - cta_location",
         "type": "v",
         "parameter": [
@@ -510,11 +429,11 @@
             "value": "cta_location"
           }
         ],
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0"
       },
       {
-        "variableId": "6",
+        "variableId": "4",
         "name": "DLV - cta_text",
         "type": "v",
         "parameter": [
@@ -534,11 +453,35 @@
             "value": "cta_text"
           }
         ],
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0"
       },
       {
-        "variableId": "7",
+        "variableId": "5",
+        "name": "DLV - page_path",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "page_path"
+          }
+        ],
+        "accountId": "6198042426",
+        "containerId": "0"
+      },
+      {
+        "variableId": "6",
         "name": "DLV - lead_source",
         "type": "v",
         "parameter": [
@@ -558,37 +501,85 @@
             "value": "lead_source"
           }
         ],
-        "accountId": "0",
+        "accountId": "6198042426",
+        "containerId": "0"
+      },
+      {
+        "variableId": "7",
+        "name": "DLV - format",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "format"
+          }
+        ],
+        "accountId": "6198042426",
+        "containerId": "0"
+      },
+      {
+        "variableId": "8",
+        "name": "DLV - copies",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "copies"
+          }
+        ],
+        "accountId": "6198042426",
         "containerId": "0"
       }
     ],
     "builtInVariable": [
       {
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0",
         "type": "PAGE_URL",
         "name": "Page URL"
       },
       {
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0",
         "type": "PAGE_HOSTNAME",
         "name": "Page Hostname"
       },
       {
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0",
         "type": "PAGE_PATH",
         "name": "Page Path"
       },
       {
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0",
         "type": "REFERRER",
         "name": "Referrer"
       },
       {
-        "accountId": "0",
+        "accountId": "6198042426",
         "containerId": "0",
         "type": "EVENT",
         "name": "Event"

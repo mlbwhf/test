@@ -1,130 +1,103 @@
-/* Two Chasms — book ordering funnel → dataLayer (GTM / GA4).
- * Load site-wide, after the GTM container snippet (WPCode: "Site wide footer", or inline in the masthead).
+/* Two Chasms — book ordering funnel → dataLayer (GTM-MR8KCB5T → GA4 G-YY041SN973).
+ * Shipped inside the GTM container as the Custom HTML tag "Book tracking script" (build_gtm.py),
+ * so nothing has to be installed on WordPress. Can also be loaded site-wide on its own.
  *
- * Funnel events pushed (GA4 recommended names where one exists):
- *   cta_click        Pre-order buttons (masthead, home)            {cta_location, cta_text}
- *   view_item_list   /books page loaded                            ecommerce.items = both books
- *   select_item      a book's Notify / Buy button clicked          ecommerce.items = that book
- *   retailer_click   outbound click to Amazon / KDP                {retailer, book, link_url} + ecommerce
- *   begin_checkout   click to our own Stripe checkout              ecommerce (value, currency, items)
- *   purchase         thank-you page after Stripe (cs_ session id)  ecommerce (transaction_id = Stripe session)
- *   generate_lead    pushed by the /books notify form itself (build_pages.py) {lead_source, book}
- *
- * Buy buttons: any <a> to amazon.* / amzn.to / buy.stripe.com is picked up automatically.
- * For exact data, mark them up:  <a href="…" data-buy data-book="mutation-age" data-format="ebook">
+ * Events (GA4 recommended names where one exists):
+ *   cta_click        Pre-order / Reserve buttons → /pre-order/          {cta_location, cta_text}
+ *   view_item_list   /pre-order/ page with the edition buttons          ecommerce.items = all editions
+ *   begin_checkout   click on a Stripe edition button (tcc_buy&sku=…)   ecommerce.items = that edition
+ *   purchase         return from Stripe with ?session_id=cs_…            ecommerce.transaction_id = session id
+ *   generate_lead    Contact Form 7 "Reserve my copy" sent (team copies) {lead_source, format, copies}
  */
 (function () {
   "use strict";
+  if (window.__tcBookTracking) return;           // load once even if included twice
+  window.__tcBookTracking = true;
   var dl = (window.dataLayer = window.dataLayer || []);
 
-  // ---- catalogue: fill in prices once they are set (used for value on begin_checkout / purchase)
   var CURRENCY = "USD";
-  var BOOKS = {
-    "innovation-playground": { item_name: "The Innovation Playground", price: 0 },
-    "mutation-age": { item_name: "The Mutation Age", price: 0 },
+  var BOOK = "The Innovation Playground";
+  // Live editions on /pre-order/ (prices in USD, shipping and tax excluded)
+  var SKUS = {
+    "hardcover-ca": { variant: "Signed hardcover", ship: "CA", price: 49 },
+    "hardcover-us": { variant: "Signed hardcover", ship: "US", price: 49 },
+    "paperback-ca": { variant: "Signed paperback", ship: "CA", price: 29 },
+    "paperback-us": { variant: "Signed paperback", ship: "US", price: 29 },
+    "ebook": { variant: "Ebook", ship: "", price: 9.99 },
+    "audiobook": { variant: "Audiobook", ship: "", price: 19.99 },
   };
-  var BY_NAME = {};
-  Object.keys(BOOKS).forEach(function (id) { BY_NAME[BOOKS[id].item_name.toLowerCase()] = id; });
 
-  function bookId(v) {
-    if (!v) return null;
-    v = String(v).trim();
-    if (BOOKS[v]) return v;
-    return BY_NAME[v.toLowerCase()] || null;
-  }
-  function item(id, extra) {
-    var b = BOOKS[id], it = { item_id: id, item_name: b.item_name, item_brand: "Two Chasms",
-      item_category: "Book", price: b.price, quantity: 1 };
-    for (var k in extra || {}) if (extra[k] != null && extra[k] !== "") it[k] = extra[k];
+  function item(sku, i) {
+    var s = SKUS[sku] || { variant: sku || "unknown", ship: "", price: 0 };
+    var it = { item_id: sku || "unknown", item_name: BOOK, item_brand: "Two Chasms", item_category: "Book",
+      item_variant: s.variant, price: s.price, quantity: 1, affiliation: "twochasms.com" };
+    if (s.ship) it.item_category2 = "Ships to " + s.ship;
+    if (i != null) { it.index = i; it.item_list_name = "Pre-order editions"; }
     return it;
   }
-  function push(evt, params, items, ecomExtra) {
-    if (items) dl.push({ ecommerce: null }); // clear the previous ecommerce object (GA4 guidance)
-    var o = { event: evt };
-    for (var k in params || {}) o[k] = params[k];
+  function push(evt, params, items, ecom) {
+    if (items) dl.push({ ecommerce: null });      // clear the previous ecommerce object (GA4 guidance)
+    var o = { event: evt }, k;
+    for (k in params || {}) o[k] = params[k];
     if (items) {
       o.ecommerce = { currency: CURRENCY, items: items };
-      for (var e in ecomExtra || {}) o.ecommerce[e] = ecomExtra[e];
+      for (k in ecom || {}) o.ecommerce[k] = ecom[k];
     }
     dl.push(o);
   }
-  function sum(items) { return items.reduce(function (a, i) { return a + (i.price || 0) * (i.quantity || 1); }, 0); }
-  function bookFor(el) {
-    var host = el.closest("[data-book]");
-    var id = bookId(el.getAttribute("data-book")) || (host && bookId(host.getAttribute("data-book")));
-    if (id) return id;
-    var card = el.closest(".book"), h = card && card.querySelector("h2");
-    if (h) for (var n in BY_NAME) if (h.textContent.toLowerCase().indexOf(n) === 0) return BY_NAME[n];
-    return null;
-  }
-  function retailerOf(a) {
-    var r = a.getAttribute("data-retailer");
-    if (r) return r;
-    var h = a.hostname || "";
-    if (/(^|\.)amazon\.|(^|\.)amzn\.to$/.test(h)) return "amazon";
-    if (/(^|\.)buy\.stripe\.com$|(^|\.)checkout\.stripe\.com$/.test(h)) return "stripe";
-    return null;
+  function value(items) { return items.reduce(function (a, i) { return a + i.price * i.quantity; }, 0); }
+  function skuOf(a) {
+    if (!/[?&]action=tcc_buy(&|$)/.test(a.search || "")) return null;
+    var m = /[?&]sku=([^&]+)/.exec(a.search);
+    return m ? decodeURIComponent(m[1]) : "unknown";
   }
 
-  // ---- /books: list view
   function onReady() {
-    if (document.querySelector(".tc .books")) {
-      var items = Object.keys(BOOKS).map(function (id, i) { return item(id, { index: i, item_list_name: "Books page" }); });
-      push("view_item_list", {}, items, { item_list_id: "books", item_list_name: "Books page" });
+    // edition list
+    var seen = {}, list = [];
+    Array.prototype.forEach.call(document.querySelectorAll("a[href*='action=tcc_buy']"), function (a) {
+      var sku = skuOf(a);
+      if (sku && !seen[sku]) { seen[sku] = 1; list.push(item(sku, list.length)); }
+    });
+    if (list.length) push("view_item_list", { book: BOOK }, list, { item_list_id: "pre-order", item_list_name: "Pre-order editions" });
+
+    // return from Stripe Checkout
+    var q = new URLSearchParams(location.search), sid = q.get("session_id") || "";
+    if (/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)) {
+      var key = "tc_purchase_" + sid, dup = false;
+      try { dup = !!localStorage.getItem(key); localStorage.setItem(key, "1"); } catch (_) {}
+      if (!dup) {
+        var items = [item(q.get("sku"))];
+        push("purchase", { book: BOOK }, items, { transaction_id: sid, value: value(items), affiliation: "twochasms.com" });
+      }
     }
-    thankYou();
   }
 
-  // ---- clicks (one delegated listener, capture phase so it runs before navigation)
+  // clicks: one delegated listener in the capture phase
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a");
     if (!a) return;
-    var text = (a.textContent || "").trim().slice(0, 60);
-
-    // Pre-order CTAs
-    if (a.matches(".mh-cta, [data-cta]") || (/\/books\/?$/.test(a.pathname || "") && /pre-?order/i.test(text))) {
+    var sku = skuOf(a);
+    if (sku) {
+      var items = [item(sku)];
+      push("begin_checkout", { book: BOOK }, items, { value: value(items) });
+      return;
+    }
+    if (/^\/pre-order\/?$/.test(a.pathname || "") && a.hostname === location.hostname) {
       push("cta_click", {
-        cta_location: a.getAttribute("data-cta") || (a.closest(".masthead") ? "masthead" : a.closest(".tc") ? "page" : "other"),
-        cta_text: text, link_url: a.href,
+        cta_location: a.closest(".masthead, header") ? "masthead" : a.closest("footer, .colophon") ? "footer" : "page",
+        cta_text: (a.textContent || "").trim().slice(0, 60),
+        page_path: location.pathname,
       });
-      return;
-    }
-
-    var id = bookFor(a), retailer = retailerOf(a);
-    var fmt = { item_variant: a.getAttribute("data-format") };
-
-    // Buy: Amazon / KDP (outbound)
-    if (retailer && retailer !== "stripe") {
-      var ri = id ? [item(id, { affiliation: retailer, item_variant: fmt.item_variant })] : null;
-      push("retailer_click", { retailer: retailer, book: id ? BOOKS[id].item_name : "unknown", link_url: a.href },
-        ri, ri ? { value: sum(ri) } : null);
-      return;
-    }
-    // Buy: own Stripe checkout
-    if (retailer === "stripe") {
-      var si = id ? [item(id, { affiliation: "twochasms.com", item_variant: fmt.item_variant })] : [];
-      push("begin_checkout", { book: id ? BOOKS[id].item_name : "unknown" }, si, { value: sum(si) });
-      return;
-    }
-    // Notify-me buttons on a book card
-    if (id && a.hasAttribute("data-book")) {
-      push("select_item", {}, [item(id, { item_list_name: "Books page" })], { item_list_id: "books", item_list_name: "Books page" });
     }
   }, true);
 
-  // ---- thank-you page after Stripe Checkout / Payment Link
-  // Set the Stripe success / confirmation URL to:
-  //   https://twochasms.com/books/thank-you/?book=<book-id>&format=<ebook|hardcover>&session_id={CHECKOUT_SESSION_ID}
-  function thankYou() {
-    var q = new URLSearchParams(location.search), sid = q.get("session_id") || "";
-    if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)) return;          // only real Stripe Checkout sessions
-    var key = "tc_purchase_" + sid;
-    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch (_) { /* fire anyway */ }
-    var id = bookId(q.get("book"));
-    var items = id ? [item(id, { affiliation: "twochasms.com", item_variant: q.get("format") })] : [];
-    push("purchase", { book: id ? BOOKS[id].item_name : "unknown" }, items,
-      { transaction_id: sid, value: sum(items), affiliation: "twochasms.com" });
-  }
+  // Contact Form 7: team / reserve form actually sent
+  document.addEventListener("wpcf7mailsent", function (e) {
+    var f = {};
+    ((e.detail && e.detail.inputs) || []).forEach(function (i) { f[i.name] = i.value; });
+    push("generate_lead", { lead_source: "pre-order form", book: f.book || BOOK, format: f.format || "", copies: f.copies || "1" });
+  });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onReady);
   else onReady();
