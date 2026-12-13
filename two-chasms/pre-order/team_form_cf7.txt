@@ -1,0 +1,25 @@
+<!-- Contact Form 7 → form 64 ("Reserve my copy") → Form tab. Replace the whole template with this. -->
+<div class="tf">
+<p class="tf-lead">Ordering ten or more for a team, a leadership offsite or a client programme? Team copies are signed paperbacks, ship together after the January 19, 2027 launch, and include the Innovation Matrix facilitation guide.</p>
+
+<label>Your name<br>[text* your-name autocomplete:name]</label>
+<label>Work email<br>[email* your-email autocomplete:email]</label>
+<label>Organization<br>[text your-org autocomplete:organization]</label>
+<label>Role<br>[text your-role]</label>
+
+<label>How many copies?<br>[number* copies min:10 max:5000 placeholder "10"]</label>
+<label>Ship to<br>[select* ship-to "Canada" "United States" "Somewhere else (we will quote shipping)"]</label>
+
+<fieldset><legend>How would you like to pay?</legend>
+[radio pay-method use_label_element default:1 "Pay in full now by card" "Pay a 50% deposit now, the rest before shipping" "Send my organization an invoice (purchase order)"]
+</fieldset>
+
+<label>Anything we should know? (optional)<br>[textarea notes x3 placeholder "Delivery date, split shipments, a note to sign in the books…"]</label>
+
+[hidden book "The Innovation Playground"]
+
+[acceptance launch-news optional] Email me launch news and new workshops. Optional; unsubscribe anytime. [/acceptance]
+
+[submit "Request team copies"]
+<p class="tf-fine">Card payments open Stripe's secure checkout in a new tab. Invoices are sent within one business day.</p>
+</div>

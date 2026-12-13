@@ -1,0 +1,26 @@
+Contact Form 7 → form 64 → Mail tab
+
+To:       info@agile-agilist.com
+Subject:  Team copies: [copies] × The Innovation Playground ([pay-method]) from [your-org]
+Body:
+Name:         [your-name]
+Email:        [your-email]
+Organization: [your-org]
+Role:         [your-role]
+Copies:       [copies]
+Ship to:      [ship-to]
+Payment:      [pay-method]
+Launch news:  [launch-news]
+Notes:
+[notes]
+
+Mail (2) → auto-reply to [your-email] (turn on "Use Mail (2)"):
+Subject:  Your team copies of The Innovation Playground
+Body:
+Hi [your-name],
+
+Thanks for your request for [copies] copies. You chose: [pay-method].
+If you picked a card payment, checkout opened in a new tab; if it did not, reply to this email and we will send a payment link.
+If you asked for an invoice, it will arrive within one business day.
+
+Mark Saymen · Two Chasms

@@ -1,0 +1,21 @@
+<!-- Custom HTML block placed right after the team form on /pre-order/.
+     After Contact Form 7 confirms the request, card choices open the matching Stripe Payment Link
+     with the buyer's email pre-filled. Replace the two PAYMENT_LINK_… URLs once the links exist. -->
+<script>
+(function(){
+  var LINKS = {
+    full: "PAYMENT_LINK_TEAM_FULL",       // https://buy.stripe.com/…  $25/copy, 10–249 copies
+    deposit: "PAYMENT_LINK_TEAM_DEPOSIT"  // https://buy.stripe.com/…  $12.50/copy deposit
+  };
+  document.addEventListener("wpcf7mailsent", function(e){
+    var f = {}; ((e.detail && e.detail.inputs) || []).forEach(function(i){ f[i.name] = i.value; });
+    if (!f["pay-method"] || !f.copies) return;
+    var key = /deposit/i.test(f["pay-method"]) ? "deposit" : /in full/i.test(f["pay-method"]) ? "full" : null;
+    if (!key || LINKS[key].indexOf("https://") !== 0) return;          // invoice: nothing to open
+    var url = LINKS[key] + "?prefilled_email=" + encodeURIComponent(f["your-email"] || "") +
+              "&client_reference_id=team-" + encodeURIComponent(f.copies);
+    var w = window.open(url, "_blank", "noopener");
+    if (!w) location.href = url;                                       // pop-up blocked: same tab
+  });
+})();
+</script>

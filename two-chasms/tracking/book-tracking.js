@@ -25,12 +25,18 @@
     "paperback-us": { variant: "Signed paperback", ship: "US", price: 29 },
     "ebook": { variant: "Ebook", ship: "", price: 9.99 },
     "audiobook": { variant: "Audiobook", ship: "", price: 19.99 },
+    // team orders (Stripe Payment Links, 10+ copies; quantity comes from the team form)
+    "team-full": { variant: "Team copies, signed paperback", ship: "", price: 25 },
+    "team-deposit": { variant: "Team copies, 50% deposit", ship: "", price: 12.5 },
   };
 
+  function teamCopies() {
+    try { return Math.max(10, parseInt(localStorage.getItem("tc_team_copies"), 10) || 10); } catch (_) { return 10; }
+  }
   function item(sku, i) {
     var s = SKUS[sku] || { variant: sku || "unknown", ship: "", price: 0 };
     var it = { item_id: sku || "unknown", item_name: BOOK, item_brand: "Two Chasms", item_category: "Book",
-      item_variant: s.variant, price: s.price, quantity: 1, affiliation: "twochasms.com" };
+      item_variant: s.variant, price: s.price, quantity: /^team-/.test(sku || "") ? teamCopies() : 1, affiliation: "twochasms.com" };
     if (s.ship) it.item_category2 = "Ships to " + s.ship;
     if (i != null) { it.index = i; it.item_list_name = "Pre-order editions"; }
     return it;
@@ -96,7 +102,15 @@
   document.addEventListener("wpcf7mailsent", function (e) {
     var f = {};
     ((e.detail && e.detail.inputs) || []).forEach(function (i) { f[i.name] = i.value; });
-    push("generate_lead", { lead_source: "pre-order form", book: f.book || BOOK, format: f.format || "", copies: f.copies || "1" });
+    var pay = f["pay-method"] || "";
+    push("generate_lead", { lead_source: "team order form", book: f.book || BOOK, format: pay || f.format || "",
+      copies: f.copies || "1" });
+    var team = /deposit/i.test(pay) ? "team-deposit" : /in full/i.test(pay) ? "team-full" : null;
+    if (team) {                                    // card choice → Stripe opens next
+      try { localStorage.setItem("tc_team_copies", f.copies || "10"); } catch (_) {}
+      var items = [item(team)];
+      push("begin_checkout", { book: BOOK }, items, { value: value(items) });
+    }
   });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onReady);
