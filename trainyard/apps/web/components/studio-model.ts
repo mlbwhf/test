@@ -60,6 +60,8 @@ const ART_Q = ["What problems do you see?", "How would you, the RTE, act if you 
 const ART_COLS = ["Iteration 1.1", "Iteration 1.2", "Iteration 1.3", "Iteration 1.4", "Iteration 1.5 (IP)", "PI 2 >>>"];
 
 /** The board kinds drawn from the design. */
+// SAFe events and activities that build trust, with where they sit on the clean Big Picture (percent).
+const TRUST_SPOTS: [string, number, number][] = [["PI Planning", 56.4, 80.5], ["System Demo", 67.3, 80.8], ["Inspect & Adapt", 90.2, 80.8], ["Iteration Review & Retro", 61.4, 72.3], ["IP Iteration", 85.2, 73.7], ["Business Owners at PI Planning", 16.5, 34.7], ["Customer feedback", 86.5, 50.3]];
 export const STUDIO_KINDS = new Set(["talk", "quad", "check", "connect", "trust", "bound", "next", "vsm", "ba", "rca", "metrics", "ctx", "accel", "wheel", "evt", "kanban", "pitch", "disc", "bv", "roam", "art"]);
 
 export function studioModel(c: StudioCtx): Record<string, any> {
@@ -157,30 +159,49 @@ export function studioModel(c: StudioCtx): Record<string, any> {
 
   if (c.kind === "connect") {
     const types: string[][] = cfg.types ?? CTYPES;
-    const cl = list<Item>("conn"), ctype = (ui.ctype as number | undefined) ?? 0, hov = ui.hov as [number, number] | undefined;
+    const cl = list<Item>("conn"), ctype = (ui.ctype as number | undefined) ?? 0;
     const ty = (i: number) => types[i] ?? types[0]!;
     const line = (i: number) => ({ col: ty(i)[1], dash: ty(i)[2] ?? "none", cap: ty(i)[2] === "1 14" ? "round" : "butt", io: ty(i)[0] === "Input/Output" ? "url(#conn-io)" : undefined });
-    const route = (x: number, y: number) => `M786 408 V${y < 440 ? 440 : 455} H${x} V${y}`;
+    // The clean Big Picture (big-picture.png, 1368 x 850). Lines leave the RTE, under its label.
+    // Points saved before it (on the 1600 x 900 example slide) are moved onto it: same picture, 1.205x larger.
+    const W = 1368, H = 850;
+    const pt = (p: Item): [number, number] => (p.v === 2 ? [p.x, p.y] : [Math.round(667 + (p.x - 786) * 1.205), Math.round(307 + (p.y - 385) * 1.205)]);
+    const route = (x: number, y: number) => `M667 352 V${y < 373 ? 373 : 391} H${x} V${y}`;
     const at = (e: React.MouseEvent): [number, number] => {
       const r = (e.currentTarget as Element).getBoundingClientRect();
-      return [Math.round(((e.clientX - r.left) / r.width) * 1600), Math.round(((e.clientY - r.top) / r.height) * 900)];
+      return [Math.round(((e.clientX - r.left) / r.width) * W), Math.round(((e.clientY - r.top) / r.height) * H)];
     };
+    const editing = ui.cedit as string | null | undefined;
     v.conn = {
       count: cl.length,
       clear: () => cl.length && op({ key: "conn", op: "remove", id: cl[cl.length - 1]!.id }),
       click: (e: React.MouseEvent) => {
-        const [x, y] = at(e);
-        op({ key: "conn", op: "push", value: { x, y, type: ctype, note: "" } });
+        if ((e.target as Element).closest?.("[data-conn-label]")) return;
+        const [x, y] = at(e), k = "c" + Date.now().toString(36);
+        op({ key: "conn", op: "push", value: { k, x, y, v: 2, type: ctype, note: "" } });
+        setUi({ cedit: k });
       },
-      move: (e: React.MouseEvent) => setUi({ hov: at(e) }),
-      leave: () => setUi({ hov: undefined }),
-      ghost: hov ? [{ d: route(hov[0], hov[1]), x: hov[0], y: hov[1], ...line(ctype) }] : [],
-      lines: cl.map((p, i) => ({ d: route(p.x, p.y), x: p.x, y: p.y, ty: p.y + 9, n: i + 1, ...line(p.type) })),
+      lines: cl.map((p, i) => {
+        const [x, y] = pt(p);
+        return { d: route(x, y), x, y, ty: y + 9, n: i + 1, ...line(p.type) };
+      }),
+      // The description on the picture, next to where the line ends.
+      labels: cl.map((p, i) => {
+        const [x, y] = pt(p), right = x < W * 0.62;
+        return {
+          id: p.id, n: i + 1, note: p.note as string, ...line(p.type), l: (x / W) * 100 + "%", t: (y / H) * 100 + "%", right, editing: !!editing && (editing === p.id || editing === p.k),
+          edit: () => setUi({ cedit: p.id }),
+          done: (value: string) => {
+            if (value !== p.note) op({ key: "conn", op: "update", id: p.id, value: { note: value } });
+            setUi({ cedit: null });
+          },
+        };
+      }),
       items: cl.map((p, i) => ({
-        n: i + 1, type: ty(p.type)[0], note: p.note, ...line(p.type),
+        id: p.id, n: i + 1, type: ty(p.type)[0], note: p.note, ...line(p.type),
         cycle: () => op({ key: "conn", op: "update", id: p.id, value: { type: (p.type + 1) % types.length } }),
         del: () => op({ key: "conn", op: "remove", id: p.id }),
-        save: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => op({ key: "conn", op: "update", id: p.id, value: { note: e.target.value } }),
+        save: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => e.target.value !== p.note && op({ key: "conn", op: "update", id: p.id, value: { note: e.target.value } }),
       })),
       desc: ty(ctype)[3] ?? "",
       sel: line(ctype),
@@ -514,9 +535,17 @@ export function studioModel(c: StudioCtx): Record<string, any> {
       },
       click: (e: React.MouseEvent) => {
         const r = (e.currentTarget as Element).getBoundingClientRect();
-        op({ key: "pins", op: "push", value: { x: Math.round(((e.clientX - r.left) / r.width) * 1000) / 10, y: Math.round(((e.clientY - r.top) / r.height) * 1000) / 10, label: "", why: "" } });
+        op({ key: "pins", op: "push", value: { x: Math.round(((e.clientX - r.left) / r.width) * 1000) / 10, y: Math.round(((e.clientY - r.top) / r.height) * 1000) / 10, v: 2, label: "", why: "" } });
       },
-      pins: pins.map((p, i) => ({ n: i + 1, x: p.x + "%", y: p.y + "%", bg: PC[i % 5] })),
+      // Pins are percentages of the clean Big Picture; pins saved on the old example slide are moved onto it.
+      pins: pins.map((p, i) => {
+        const [x, y] = p.v === 2 ? [p.x, p.y] : [((667 + (p.x * 16 - 786) * 1.205) / 1368) * 100, ((307 + (p.y * 9 - 385) * 1.205) / 850) * 100];
+        return { n: i + 1, x: x + "%", y: y + "%", bg: PC[i % 5], label: p.label as string };
+      }),
+      quick: TRUST_SPOTS.map(([t, x, y]) => {
+        const on = pins.some((p) => p.label === t);
+        return { t, on, go: () => !on && op({ key: "pins", op: "push", value: { x, y, v: 2, label: t, why: "" } }) };
+      }),
       items: pins.map((p, i) => ({
         n: i + 1, bg: PC[i % 5], label: p.label, why: p.why, lk: p.id + "l" + p.label, wk: p.id + "w" + p.why, rowBg: pk === i ? "#fff3d0" : "#fffaf0", starBg: pk === i ? "#ffb627" : "#fff",
         saveLabel: (e: React.FocusEvent<HTMLInputElement>) => e.target.value !== p.label && op({ key: "pins", op: "update", id: p.id, value: { label: e.target.value } }),
