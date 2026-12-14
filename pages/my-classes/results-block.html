@@ -32,7 +32,7 @@
 </style>
 <script id="aa-spr-js">(function(){var root=document.getElementById('aa-spr');if(!root)return;var body=root.querySelector('[data-spr-body]');
 var LV={c:['Core','#92400E','#FEF3C7'],i:['Intermediate','#1E40AF','#DBEAFE'],a:['Advanced','#166534','#DCFCE7']};
-var IDS=['agile-assessment','ai-assessment','product-management-assessment','innovation-framework','mutation-readiness'],CAREER=['career-selector','career-compass'];
+var IDS=['agile-assessment','ai-assessment','product-management-assessment','innovation-framework','mutation-readiness','agile-maturity'],CAREER=['career-selector','career-compass'];
 function known(r){return r&&(IDS.indexOf(r.id)>-1||CAREER.indexOf(r.id)>-1);}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function chip(l){var L=LV[l]||LV.c,s=el('span','aa-spr__lv',L[0]);s.style.color=L[1];s.style.background=L[2];return s;}
@@ -55,7 +55,7 @@ function draw(all){while(body.firstChild)body.removeChild(body.firstChild);
   card.appendChild(ul);
   if(r.next&&r.next.length){card.appendChild(el('p','aa-spr__sub','Actions needed first'));var ol=el('ol','aa-spr__next');
    r.next.forEach(function(n){var li=el('li');li.appendChild(el('b','',n.t));li.appendChild(document.createTextNode(' · '+n.n+' ('+(LV[n.l]||LV.c)[0]+')'));ol.appendChild(li);});card.appendChild(ol);}
-  var ls=el('ul','aa-spr__links');ls.appendChild(link('See every action and the recommended classes',path(r)+'#/results/'+r.id,true));ls.appendChild(link('Take it again',path(r)+'#/run/'+r.id,false));card.appendChild(ls);
+  var ls=el('ul','aa-spr__links');ls.appendChild(link('See every action and the recommended classes','/my-results/#'+r.id,true));ls.appendChild(link('Take it again',path(r)+(r.id==='agile-maturity'?'':'#/run/'+r.id),false));card.appendChild(ls);
   body.appendChild(card);});
  root.hidden=false;}
 function post(p,d){return fetch('/wp-json/aa/v1/student/'+p,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(d||{})}).then(function(r){return r.ok?r.json():null;});}

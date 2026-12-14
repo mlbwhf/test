@@ -85,7 +85,8 @@ var DEFS=[
  {id:'ai-assessment',tab:'AI Maturity',title:'AI Maturity & Readiness Assessment',url:'/assessments/ai-assessment/',blurb:'Eight dimensions, from strategy and data to governance and value.'},
  {id:'product-management-assessment',tab:'Product Management',title:'Product Management Maturity Assessment',url:'/assessments/product-management-assessment/',blurb:'Six dimensions of discovery, strategy, empowerment and outcomes.'},
  {id:'innovation-framework',tab:'Innovation',title:'Innovation Framework Assessment',url:'/assessments/innovation-framework/',blurb:'The five principles underneath every innovation initiative.'},
- {id:'mutation-readiness',tab:'Mutation Readiness',title:'Mutation Readiness Assessment',url:'/assessments/innovation-framework/',blurb:'Six capabilities an organization needs to adapt in the AI age.'},
+ {id:'mutation-readiness',tab:'Mutation Readiness',title:'Mutation Readiness Assessment',url:'/assessments/mutation-readiness/',blurb:'Six capabilities an organization needs to adapt in the AI age.'},
+ {id:'agile-maturity',tab:'Agile Maturity',title:'Agile Maturity Assessment',url:'/assessments/agile-maturity/',own:1,blurb:'Four dimensions on a five-stage journey from Absent to Flying.'},
  {id:'career-selector',tab:'Career Selector',title:'Career Selector',url:'/cert-recommender/',career:1,blurb:'Six questions that map your role and goals to a certification journey.'},
  {id:'career-compass',tab:'Career Compass',title:'Career Compass',url:'/career-compass/',career:1,blurb:'What kind of work you are built for, and the certification path that fits it.'}];
 var all={},tab=null,who='';
@@ -131,7 +132,7 @@ function panelAssess(d,r){var path=okPath(r.url)?r.url:d.url;
   acts.appendChild(card);});
  if(!any&&r.next&&r.next.length){var card=el('div','aad-card aad-act');card.appendChild(el('p','aad-k','Actions needed first'));var ol=el('ol');r.next.forEach(function(n){ol.appendChild(el('li','',n.t+' · '+n.n+' ('+(LV[n.l]||LV.c)[0]+')'));});card.appendChild(ol);acts.appendChild(card);}
  elPanel.appendChild(acts);
- var bs=el('div','aad-btns');bs.appendChild(btn('See the full growth path, level by level',path+'#/results/'+r.id,true));bs.appendChild(btn('Take it again',path+'#/run/'+r.id,false));
+ var bs=el('div','aad-btns');if(d.own){bs.appendChild(btn('Take it again',d.url,true));}else{bs.appendChild(btn('See the full growth path, level by level',path+'#/results/'+r.id,true));bs.appendChild(btn('Take it again',path+'#/run/'+r.id,false));}
  var pr=el('button','aad-btn','Print or save as PDF');pr.type='button';pr.addEventListener('click',function(){window.print();});bs.appendChild(pr);elPanel.appendChild(bs);}
 function panelCareer(d,r){elPanel.appendChild(el('h2','aad-h2',d.title));elPanel.appendChild(el('p','aad-meta','Taken '+day(r.ts)+'.'));
  var c=el('div','aad-card');c.appendChild(el('p','aad-k','Your result'));c.appendChild(el('p','aad-band',r.head||''));if(r.sub)c.appendChild(el('p','aad-trend',r.sub));elPanel.appendChild(c);
@@ -139,7 +140,7 @@ function panelCareer(d,r){elPanel.appendChild(el('h2','aad-h2',d.title));elPanel
  r.steps.forEach(function(s){var li=el('li'),w=el('div'),a=el('a','',s.n);a.href=okPath(s.u)?s.u:'/training/';w.appendChild(a);if(s.r)w.appendChild(el('small','',s.r));li.appendChild(w);ol.appendChild(li);});elPanel.appendChild(ol);
  var bs=el('div','aad-btns');bs.appendChild(btn('Take it again',d.url,true));elPanel.appendChild(bs);}
 function panelEmpty(d){var w=el('div','aad-empty');w.appendChild(el('h2','aad-h2',d.title));w.appendChild(el('p','aad-meta','Not taken yet.'));w.appendChild(el('p','',d.blurb));var bs=el('div','aad-btns');
- bs.appendChild(btn(d.career?'Start':'Take the assessment',d.career?d.url:d.url+'#/run/'+d.id,true));w.appendChild(bs);elPanel.appendChild(w);}
+ bs.appendChild(btn(d.career?'Start':'Take the assessment',(d.career||d.own)?d.url:d.url+'#/run/'+d.id,true));w.appendChild(bs);elPanel.appendChild(w);}
 function pick(id){tab=id;try{history.replaceState(null,'','#'+id);}catch(e){}draw();}
 function draw(){var taken=DEFS.filter(function(d){return has(d.id);}).sort(function(a,b){return (all[b.id].ts||0)-(all[a.id].ts||0);});
  if(!tab||!def(tab)){var h=location.hash.replace('#','');tab=def(h)?h:(taken.length?taken[0].id:DEFS[0].id);}

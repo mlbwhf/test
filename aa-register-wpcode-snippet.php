@@ -12030,7 +12030,7 @@ add_filter( 'the_content', 'aa_reg_gap_append', 12 );
    assessment is kept with their email, so the class dashboard shows it on any device.
    The sign-in is the student dashboard's own (aa_sp_current, in the site plugin). */
 function aa_reg_assess_ids() {
-	return array( 'agile-assessment', 'ai-assessment', 'product-management-assessment', 'innovation-framework', 'mutation-readiness' );
+	return array( 'agile-assessment', 'ai-assessment', 'product-management-assessment', 'innovation-framework', 'mutation-readiness', 'agile-maturity' );
 }
 function aa_reg_assess_key( $email ) {
 	return 'aa_assess_' . md5( strtolower( trim( (string) $email ) ) );

@@ -213,3 +213,19 @@ with placeholder numbers (kept as `pages/my-results/29391-mockup-2026-07-19.html
 - ".aareg-inline, .aahero-inline": HubSpot's own capture of the registration form, named after
   its CSS classes. Rename in HubSpot (Forms → Actions → Rename). HubSpot documents no per-form
   opt-out.
+
+### 2026-12-14 — Levels, actions and items on every assessment
+
+Owner: "this dashboard change and result from assessment should be applied to all assessment".
+
+- **QBank engine, WPCode snippet 30856** (`aa-qbank-engine-wpcode-snippet.js`, live == repo): same
+  five edits as the inline pages, block from `pages/assessments/grow/grow-block.engine.js`. This is
+  what runs `/assessments/mutation-readiness/` (25033) and any translated page. The panel and
+  the level labels are English, so they are switched off under /fr/, /es/ and /ar/; results
+  are still saved. **Needs Update in WPCode.**
+- **Agile Maturity, page 28785** (`pages/assessments/maturity/`): stages 1–2 Core, 3 Intermediate,
+  4–5 Advanced; each dimension shows the level, "Actions needed to reach <next stage>" (the
+  model's own next-stage descriptors) and recommended classes; saved as `agile-maturity`.
+- Dashboard 29391 has an Agile Maturity tab; register snippet 32391 accepts `agile-maturity`.
+- Not done: draft page 39322 (AI-Native ART Readiness Check, unpublished); French and Spanish
+  wording for levels, actions and items.
