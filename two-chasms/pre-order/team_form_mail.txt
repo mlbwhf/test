@@ -1,6 +1,6 @@
 Contact Form 7 → "Pre-order sign-up" (form 64) → Mail tab
 
-To:       info@agile-agilist.com
+To:       [_site_admin_email] (WordPress admin email, unchanged)
 Subject:  Team copies: [copies] × The Innovation Playground ([pay-method]) from [your-org]
 Body:
 Name:         [your-name]

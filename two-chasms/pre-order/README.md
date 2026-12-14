@@ -1,8 +1,8 @@
 # Team orders (10+ copies), /pre-order/
 
-Draft, not live. Files:
+Installed on twochasms.com (CF7 form 64 + page 71) on 2026-12-14. Files:
 - `team_form_cf7.txt`: replaces Contact Form 7 form 64 ("Reserve my copy").
-- `team_form_mail.txt`: Mail to info@agile-agilist.com + auto-reply to the buyer.
+- `team_form_mail.txt`: Mail to the WordPress admin email + auto-reply to the buyer.
 - `team_form_redirect.html`: after the form is sent, opens the matching Stripe Payment Link (email pre-filled).
 
 ## Stripe (account Agile-Agilist CA, live), created
