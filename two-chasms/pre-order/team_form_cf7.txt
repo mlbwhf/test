@@ -1,7 +1,4 @@
-<!-- Contact Form 7 → form 64 ("Reserve my copy") → Form tab. Replace the whole template with this. -->
-<div class="tf">
-<p class="tf-lead">Ordering ten or more for a team, a leadership offsite or a client programme? Team copies are signed paperbacks at $29 each with shipping to Canada or the US included, ship together after the January 19, 2027 launch, and include the Innovation Matrix facilitation guide.</p>
-
+<!-- Contact Form 7 → Contact → Contact Forms → "Pre-order sign-up" (form 64) → Form tab. Replace the whole template with this. -->
 <label>Your name<br>[text* your-name autocomplete:name]</label>
 <label>Work email<br>[email* your-email autocomplete:email]</label>
 <label>Organization<br>[text your-org autocomplete:organization]</label>
@@ -22,4 +19,3 @@
 
 [submit "Request team copies"]
 <p class="tf-fine">Card payments open Stripe's secure checkout in a new tab. Invoices are sent within one business day.</p>
-</div>
