@@ -1966,6 +1966,10 @@ function aa_reg_montreal_slugs() {
 		'launching-ai-native-arts', 'ai-native-foundations', 'ai-native-change-agent', 'ai-native-ready-certification-2',
 	) );
 }
+/** Where the in-person Montreal classes run (owner, 14 Dec 2026). */
+function aa_reg_montreal_venue() {
+	return (string) apply_filters( 'aa_reg_montreal_venue', '2020, boulevard Robert-Bourassa, Montréal (QC) H3A 2A5' );
+}
 function aa_reg_montreal_in_person( $slug, $start ) {
 	if ( aa_reg_lang() !== 'fr' ) { return false; }
 	if ( ! in_array( aa_reg_en_slug( (string) $slug, 'fr' ), aa_reg_montreal_slugs(), true ) ) { return false; }
@@ -2037,6 +2041,7 @@ function aa_reg_make( $slug, $course, $start, $slot, $reason = '', $place = null
 	} elseif ( aa_reg_montreal_in_person( $slug, $start ) ) {
 		$c['place']     = 'Présentiel · Montréal';
 		$c['in_person'] = 'montreal';
+		$c['venue']     = aa_reg_montreal_venue();
 		$c['batch']     = $c['place'] . ' · ' . $c['batch'];
 	}
 	return $c;
@@ -3417,7 +3422,7 @@ function aa_reg_row( $course, $c, $is_first, $cur, $prefix = 'aacal' ) {
 	   exactly how it was reported. The city was in data-batch, where only the
 	   JavaScript could see it. */
 	$where = ! empty( $c['place'] )
-		? $c['place'] . ( ! empty( $c['in_person'] ) ? ' · ' . $c['hours'] : '' )
+		? $c['place'] . ( ! empty( $c['in_person'] ) ? ' · ' . $c['hours'] . ( ! empty( $c['venue'] ) ? ' · ' . $c['venue'] : '' ) : '' )
 		: ucfirst( $kind ) . ' · ' . $c['hours'];
 	return '<article class="' . $prefix . '-card' . ( $is_first ? ' is-on' : '' ) . '"'
 	     . ' data-cohort="' . esc_attr( $c['id'] ) . '" data-kind="' . esc_attr( $kind ) . '"'
@@ -5590,7 +5595,7 @@ function aa_reg_checkout( WP_REST_Request $req ) {
 		aa_reg_lang_override( 'fr' );
 		$in_person = aa_reg_montreal_in_person( $found['slug'], $cohort['start'] );
 		aa_reg_lang_override( '' );
-		if ( $in_person ) { $body['metadata[delivery]'] = 'in-person-montreal'; }
+		if ( $in_person ) { $body['metadata[delivery]'] = 'in-person-montreal'; $body['metadata[venue]'] = aa_reg_montreal_venue(); }
 	}
 	foreach ( array_merge( array( 'origin', 'course', 'cohort' ), aa_reg_click_keys() ) as $ck ) {
 		if ( isset( $body[ 'metadata[' . $ck . ']' ] ) ) { $body[ 'payment_intent_data[metadata][' . $ck . ']' ] = $body[ 'metadata[' . $ck . ']' ]; }

@@ -229,3 +229,17 @@ Owner: "this dashboard change and result from assessment should be applied to al
 - Dashboard 29391 has an Agile Maturity tab; register snippet 32391 accepts `agile-maturity`.
 - Not done: draft page 39322 (AI-Native ART Readiness Check, unpublished); French and Spanish
   wording for levels, actions and items.
+
+### 2026-12-14 — Owner answers, follow-ups sent, Montreal venue
+
+- Montreal venue (owner): 2020, boulevard Robert-Bourassa, Montréal (QC) H3A 2A5, downtown.
+  `aa_reg_montreal_venue()`; shown on in-person date cards, sent to Stripe as `metadata[venue]`;
+  Format line on French pages 34187, 34190, 34193, 41452 names it. Snippet 32391 needs Update.
+- French Foundations 1,800 / VA 2,800 confirmed by owner.
+- WP Mail SMTP "Force From Email" turned off (14 Dec) so the survey's learn@ sender can apply
+  once learn@ is a Gmail "Send mail as" alias on info@. Other mail keeps info@ (default From).
+- Follow-ups sent from info@ (owner go-ahead): ASM checkout lead, Terry (Shell), Kannaiah
+  (RTE Dec 16–18), Reggie, Quentin, chetnaramdoss, Ariana, Aida (cc Mark, John), Agile
+  Certification Academy. Not sent: Mark Rajpal (owner: skip SPC trainer).
+- Daniel Scheit invoice AA-INV-2026-1214-01, USD 2,819.06, sent as an HTML invoice in the email
+  (PDF attachments are refused by the Gmail connector here). Source `invoices/`.
