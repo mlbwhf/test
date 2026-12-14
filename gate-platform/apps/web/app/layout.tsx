@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./fonts.css";
 import "./globals.css";
 import { GoogleTag } from "@/components/consent";
+import { tagScript } from "@/lib/analytics";
 
 // Brand type: Bricolage Grotesque for display, Instrument Sans for body, IBM Plex Mono for
 // money, dates and labels. Served from /fonts (app/fonts.css), so builds need no network.
@@ -23,6 +24,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        {/* The Google tag, in the page source. It decides for itself where it may run (lib/analytics.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: tagScript() }} />
+      </head>
       <body>
         {children}
         <GoogleTag />
