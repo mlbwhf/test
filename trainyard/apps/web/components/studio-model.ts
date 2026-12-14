@@ -47,10 +47,12 @@ const CTYPES: [string, string, string, string][] = [
 // type, where the line ends (x, y), where its description sits (x, y, side), and the course's wording.
 const CONN_EX: [number, number, number, number, number, boolean][] = [
   [0, 229, 356, 246, 396, true],
-  [1, 515, 612, 492, 652, false],
-  [3, 772, 670, 792, 598, true],
-  [2, 1262, 670, 1250, 506, false],
+  [1, 515, 612, 492, 618, false],
+  [3, 772, 670, 792, 640, true],
+  [2, 1262, 670, 1242, 640, false],
 ];
+// The one word on each example, as on the slide; the full description shows on hover.
+const EX_WORD = ["Communicates", "Collaborates", "Facilitates", "Gathers"];
 const BOARDS = [
   { c: [["M1", 986, 269], ["D1", 380, 373], ["D2", 580, 375], ["F1", 781, 325], ["F2", 781, 423], ["F6", 986, 471], ["F3", 544, 522], ["F5", 987, 569], ["D3", 380, 614], ["D4", 581, 614], ["F4", 782, 616]], l: ["M945 269 C 870 268 830 285 795 305", "M608 374 C 690 372 740 360 775 343", "M608 374 C 670 375 680 395 682 402 C 690 425 730 423 756 423", "M808 422 C 900 420 975 385 987 295", "M380 395 C 385 480 450 520 518 522", "M408 614 C 490 612 540 590 546 545", "M580 397 C 590 520 680 616 756 616", "M580 397 C 600 450 680 510 760 530 C 840 555 900 568 960 568", "M581 592 C 585 540 620 515 680 517 C 740 518 775 490 782 445"] },
   { c: [["M1", 782, 269], ["F6", 380, 324], ["F1", 581, 324], ["F3", 782, 324], ["F5", 984, 324], ["D2", 638, 423], ["D1", 380, 471], ["F4", 843, 469], ["D7", 984, 471], ["D4", 581, 520], ["F2", 638, 569], ["D6", 984, 569], ["D3", 517, 616], ["D5", 730, 616], ["F7", 984, 616]], l: ["M740 269 C 650 270 600 285 581 303", "M581 346 C 585 372 625 365 638 400", "M581 346 C 560 390 470 395 430 400 C 400 405 385 430 380 449", "M782 346 C 780 440 700 510 608 520", "M984 346 C 990 385 1040 390 1042 430 C 1042 455 1030 468 1010 471", "M984 493 C 980 510 930 515 928 545 C 928 565 945 568 958 569", "M843 491 C 840 560 800 612 757 616", "M545 616 C 600 612 635 605 638 591"] },
@@ -181,7 +183,7 @@ export function studioModel(c: StudioCtx): Record<string, any> {
     };
     const editing = ui.cedit as string | null | undefined;
     const showEx = ui.cex !== false;
-    const ex = CONN_EX.map(([t, x, y, lx, ly, right], i) => ({ t, x, y, lx, ly, right, note: ty(t)[3] ?? "", n: "ABCD"[i] }));
+    const ex = CONN_EX.map(([t, x, y, lx, ly, right], i) => ({ t, x, y, lx, ly, right, note: EX_WORD[t] ?? ty(t)[0], full: ty(t)[3] ?? "", n: "ABCD"[i] }));
     v.conn = {
       showEx,
       toggleEx: () => setUi({ cex: !showEx }),
@@ -191,7 +193,7 @@ export function studioModel(c: StudioCtx): Record<string, any> {
         setUi({ cex: false });
       },
       exLines: showEx ? ex.map((e) => ({ d: route(e.x, e.y), x: e.x, y: e.y, n: e.n, ...line(e.t) })) : [],
-      exLabels: showEx ? ex.map((e) => ({ id: "ex" + e.n, n: e.n, note: e.note, ...line(e.t), l: (e.lx / W) * 100 + "%", t: (e.ly / H) * 100 + "%", right: e.right, example: true })) : [],
+      exLabels: showEx ? ex.map((e) => ({ id: "ex" + e.n, n: e.n, note: e.note, full: e.full, ...line(e.t), l: (e.lx / W) * 100 + "%", t: (e.ly / H) * 100 + "%", right: e.right, example: true })) : [],
       count: cl.length,
       clear: () => cl.length && op({ key: "conn", op: "remove", id: cl[cl.length - 1]!.id }),
       click: (e: React.MouseEvent) => {

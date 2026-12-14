@@ -30,8 +30,8 @@ function ConnLabel({ c }: { c: any }) {
     <div data-conn-label style={{ position: "absolute", left: c.l, top: c.t, width: 0, height: 0, zIndex: c.editing ? 3 : 2 }} onClick={(e) => e.stopPropagation()}>
       <div style={{ position: "absolute", top: -14, ...side, width: "max-content", maxWidth: 230, lineHeight: 1.3 }}>
         {c.example ? (
-          <div style={{ background: "#fff", border: `2px solid ${c.col}`, borderLeftWidth: 6, borderRadius: 6, padding: "4px 8px", font: `600 12px/1.3 ${SANS}`, color: "#0d1815", maxWidth: 210, boxShadow: "2px 2px 0 #0d181855" }}>
-            <span style={{ font: "800 11px Syne", color: c.col, marginRight: 6 }}>EXAMPLE {c.n}</span>
+          <div title={c.full} style={{ background: "#fff", border: `2px solid ${c.col}`, borderLeftWidth: 6, borderRadius: 6, padding: "4px 9px", font: `800 14px/1.3 ${SANS}`, color: "#0d1815", boxShadow: "2px 2px 0 #0d181855", cursor: "help" }}>
+            <span style={{ font: "800 11px Syne", color: c.col, marginRight: 6 }}>{c.n}</span>
             {c.note}
           </div>
         ) : c.editing ? (
@@ -39,7 +39,7 @@ function ConnLabel({ c }: { c: any }) {
             ref={ref}
             defaultValue={c.note}
             rows={2}
-            placeholder="What connects the RTE and this? Enter to save"
+            placeholder="One word for this connection (e.g. Communicates). Enter to save"
             aria-label={`Description of connection ${c.n}`}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
