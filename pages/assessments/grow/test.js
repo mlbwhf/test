@@ -20,8 +20,8 @@ for(const mode of ['low','mid','high','mixed','na']){
     const res=JSON.parse(g.sessionStorage.getItem('aa_result'));
     const saved=JSON.parse(g.localStorage.getItem('aa_results'))[id];
     const chk=(c,m)=>{if(!c){bad++;console.log('FAIL',mode,id,m);}};
-    chk(html.includes('Your level and next actions, by dimension'),'panel');
-    chk((html.match(/class="aa-grow-card"/g)||[]).length===a.dimensions.length,'cards');
+    chk(html.includes('Your growth plan'),'panel');
+    chk((html.match(/class="aa-gp-card/g)||[]).length===a.dimensions.length,'cards');
     chk(!/undefined|NaN|\[object/.test(html),'junk in html');
     a.dimensions.forEach(d=>{const G=T.AA_GROW[id][d.id];chk(G,'no grow '+d.id);['c','i','a'].forEach(k=>{chk(G[k].do.length===2&&G[k].do.every(x=>x.split('|').length===2&&x.split('|')[1].trim()),'do '+d.id+k);chk(G[k].it.length>=2&&G[k].it.every(q=>T.AA_ITEMS[q]),'items '+d.id+k);});
       const exp=T.aaLevel(res.dimScores[d.id],a.perDimMax);const sv=saved.d.find(x=>x.i===d.id);chk(sv&&sv.l===exp&&sv.s===res.dimScores[d.id],'saved level '+d.id);});
@@ -29,7 +29,7 @@ for(const mode of ['low','mid','high','mixed','na']){
     if(want)chk(saved.d.every(x=>x.l===want),'expected all '+want+' got '+saved.d.map(x=>x.l+x.s).join(','));
     chk(saved.next.length===Math.min(3,a.dimensions.length)&&saved.next.every(n=>n.t&&n.n),'next');
     // restore path: clear the session copy, the page must rebuild from the saved record
-    g.sessionStorage.removeItem('aa_result');const again=T.renderResults(id);chk(again.includes('aa-grow-card')&&again.includes(res.band.name),'restore');
+    g.sessionStorage.removeItem('aa_result');const again=T.renderResults(id);chk(again.includes('aa-gp-card')&&again.includes(res.band.name),'restore');
     if(mode==='mixed'&&id==='agile-assessment'){fs.writeFileSync(process.argv[3],html);console.log(saved.d.map(x=>x.n+': '+x.s+'/'+x.m+' '+x.l).join(' | '));console.log(JSON.stringify(saved.next));}
   }
 }

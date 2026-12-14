@@ -5563,6 +5563,8 @@ function aa_reg_checkout( WP_REST_Request $req ) {
 		'cancel_url'           => $return . '#aacal-form',
 		'customer_email'       => $email,
 		'client_reference_id'  => $cohort['id'],
+		/* Owner, 14 Dec 2026: individual discount codes (Stripe promotion codes) can be entered at checkout. */
+		'allow_promotion_codes' => apply_filters( 'aa_reg_allow_promotion_codes', true ) ? 'true' : 'false',
 		'line_items[0][quantity]'                              => $seats,
 		'line_items[0][price_data][currency]'                  => strtolower( $course['currency'] ),
 		'line_items[0][price_data][unit_amount]'               => $unit,
