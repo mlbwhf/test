@@ -29,7 +29,12 @@ function ConnLabel({ c }: { c: any }) {
   return (
     <div data-conn-label style={{ position: "absolute", left: c.l, top: c.t, width: 0, height: 0, zIndex: c.editing ? 3 : 2 }} onClick={(e) => e.stopPropagation()}>
       <div style={{ position: "absolute", top: -14, ...side, width: "max-content", maxWidth: 230, lineHeight: 1.3 }}>
-        {c.editing ? (
+        {c.example ? (
+          <div style={{ background: "#fff", border: `2px solid ${c.col}`, borderLeftWidth: 6, borderRadius: 6, padding: "4px 8px", font: `600 12px/1.3 ${SANS}`, color: "#0d1815", maxWidth: 210, boxShadow: "2px 2px 0 #0d181855" }}>
+            <span style={{ font: "800 11px Syne", color: c.col, marginRight: 6 }}>EXAMPLE {c.n}</span>
+            {c.note}
+          </div>
+        ) : c.editing ? (
           <textarea
             ref={ref}
             defaultValue={c.note}
@@ -80,7 +85,17 @@ export function ConnectBoardView({ v }: { v: any }) {
           <span>The RTE {cn.desc.charAt(0).toLowerCase() + cn.desc.slice(1)}</span>
         </div>
       ) : null}
-      {label("2 · CLICK ANYTHING ON THE BIG PICTURE · A LINE RUNS FROM THE RTE · WRITE WHAT CONNECTS THEM")}
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+        {label("2 · CLICK ANYTHING ON THE BIG PICTURE · A LINE RUNS FROM THE RTE · WRITE WHAT CONNECTS THEM")}
+        <button onClick={cn.toggleEx} style={{ cursor: "pointer", marginLeft: "auto", padding: "4px 12px", borderRadius: 8, border: "1.5px solid #0d1815", background: cn.showEx ? "#ffd37a" : "#fff", font: `700 12px ${SANS}` }}>
+          {cn.showEx ? "Hide the examples" : "Show the examples"}
+        </button>
+        {cn.showEx ? (
+          <button onClick={cn.useEx} title="Copy the four examples into your connections, to edit or remove" style={{ cursor: "pointer", padding: "4px 12px", borderRadius: 8, border: "1.5px solid #0d1815", background: "#fff", font: `700 12px ${SANS}` }}>
+            Start from the examples
+          </button>
+        ) : null}
+      </div>
       <div onClick={cn.click} style={{ position: "relative", border: "2px solid #0d1815", borderRadius: 8, cursor: "crosshair", background: "#fff", lineHeight: 0 }}>
         <img src="/courses/rte/big-picture.png" alt="SAFe Big Picture" draggable={false} style={{ width: "100%", display: "block", userSelect: "none", borderRadius: 6 }} />
         <svg viewBox="0 0 1368 850" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
@@ -90,6 +105,14 @@ export function ConnectBoardView({ v }: { v: any }) {
               <path d="M0 0 L10 5 L0 10 z" fill="#e29a00" stroke="#0d1815" strokeWidth="1" />
             </marker>
           </defs>
+          {(cn.exLines || []).map((c: any) => (
+            <g key={"ex" + c.n} opacity=".9">
+              <path d={c.d} fill="none" stroke="#fff" strokeWidth="10" strokeLinejoin="round" />
+              <path d={c.d} fill="none" stroke={c.col} strokeWidth="5" strokeLinejoin="round" strokeDasharray={c.dash} strokeLinecap={c.cap} markerStart={c.io ? "url(#conn-io2)" : undefined} />
+              <path d={`M${c.x} ${c.y} m-14 -14 h28 v28 h-28 z`} fill="#fff" stroke={c.col} strokeWidth="4" />
+              <text x={c.x} y={c.y + 7} textAnchor="middle" fontSize="19" fontWeight="800" fill={c.col} fontFamily="Syne">{c.n}</text>
+            </g>
+          ))}
           {(cn.lines || []).map((c: any, i: number) => (
             <g key={i}>
               <path d={c.d} fill="none" stroke="#fff" strokeWidth="10" strokeLinejoin="round" />
@@ -100,6 +123,9 @@ export function ConnectBoardView({ v }: { v: any }) {
           ))}
           <circle cx="667" cy="312" r="34" fill="none" stroke="#0d1815" strokeWidth="4.5" strokeDasharray="8 7" />
         </svg>
+        {(cn.exLabels || []).map((c: any) => (
+          <ConnLabel key={c.id} c={c} />
+        ))}
         {(cn.labels || []).map((c: any) => (
           <ConnLabel key={c.id} c={c} />
         ))}
