@@ -40,6 +40,25 @@ export function OvsBoard({ config, st, op, readOnly }: BoardProps) {
   const chosen = types.find((t) => t.id === pick);
   const save = (v: Vsi | null) => op({ key: "vsi", op: "set", value: v });
 
+  // A class that brings its own case (SAFe for Architects: TTC's Autonomous Delivery Program) skips
+  // the type question and starts from that value stream, steps and example systems in place.
+  const seed = config.seed && typeof config.seed === "object" ? (config.seed as Vsi) : null;
+  if (!vsi && seed) {
+    return (
+      <section className="ovs-q" aria-label="The case's operational value stream">
+        <span className="ovs-q-k">THE CASE</span>
+        <h3>{seed.name}</h3>
+        {seed.description ? <p className="ovs-q-sub">{seed.description}</p> : null}
+        <p className="ovs-q-sub">Steps: {seed.steps.map((x) => x.name).join(" → ")}</p>
+        <div className="ovs-q-go">
+          <button className="btn primary" disabled={readOnly} onClick={() => save({ ...seed, updatedAt: new Date().toISOString() })}>
+            Open the value stream ▸
+          </button>
+        </div>
+      </section>
+    );
+  }
+
   if (!vsi) {
     const start = (example: boolean) => {
       if (!chosen || readOnly) return;

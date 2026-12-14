@@ -15,6 +15,7 @@ import { CLASS_PARTS } from "./class-parts.js";
 import { emptyBoard, instantiate, type Board, type BoardNode, type Frame } from "./boards.js";
 import { addActivities, boardRevision, type ActivitySpec, type CoursePack } from "./activities.js";
 import { RTE_COURSE } from "./courses/rte.js";
+import { ARCH_COURSE } from "./courses/arch.js";
 import { LEADING_SAFE_COURSE } from "./courses/leading-safe.js";
 import { SPC_COURSE } from "./courses/spc.js";
 import { POPM_COURSE } from "./courses/popm.js";
@@ -731,6 +732,16 @@ const RAW_CLASSES: ClassSpec[] = [
     // The course's exercises, listed (the board itself is built from `course`).
     lessons: RTE_COURSE.map((l) => ({ title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),
     course: RTE_COURSE,
+  },
+  {
+    id: "arch",
+    name: "SAFe for Architects (ARCH)",
+    short: "ARCH",
+    blurb: "SAFe for Architects 6.0, ten lessons with Terrific Transport Corporation (TTC) as the running case: every exercise of the classroom and group templates, from Agile architecture and DevOps to mapping TTC's value stream, NFRs, Enablers on the PI Roadmaps, WSJF, the architecture briefing, ROAM and the Epic hypothesis.",
+    days: 3,
+    welcome: ["Quick agenda", "Icebreaker"],
+    lessons: ARCH_COURSE.map((l) => ({ title: l.title, exercises: l.activities.map((a): Exercise => ({ kind: "slide", title: `${a.kind}: ${a.title}`, body: "", minutes: (a.prepare ?? 0) + (a.share ?? 0) })) })),
+    course: ARCH_COURSE,
   },
   // The Two Chasms Framework (courses/two-chasms.ts): the sixteen workshops from twochasms.com, and
   // the three Innovation Framework certifications, each run on a use case from The Innovation Playground.

@@ -104,7 +104,7 @@ export const LPM_WORKSHOP_SECTIONS: LpmLesson[] = [
 
 
 /** The exercise as a Class Studio activity: the board's setup carries everything the template reads. */
-function activity(e: LpmExercise, shared: string): ActivitySpec {
+export function lpmActivity(e: LpmExercise, shared: string): ActivitySpec {
   const { id, kind, type, p, s, dur, page, steps, note, title, ...rest } = e;
   const side = [{ title: "Slide", text: /^\d/.test(page) && page.includes("-") ? `Slide ${page}` : /^\d+$/.test(page) ? `Page ${page}` : page, instructorOnly: true }];
   if (note) side.push({ title: "Trainer note", text: note, instructorOnly: true });
@@ -125,7 +125,7 @@ function activity(e: LpmExercise, shared: string): ActivitySpec {
 // The class ends with the Getting Started with LPM workshop's working sections; the workshop is
 // also its own class (below) for when it runs on its own day.
 export const LPM_COURSE: { title: string; activities: ActivitySpec[] }[] = [
-  ...LPM_LESSONS.map((l) => ({ title: l.t, activities: l.ex.map((e) => activity(e, "lpm")) })),
-  ...LPM_WORKSHOP_SECTIONS.filter((l) => l.ex.length).map((l) => ({ title: `Workshop: ${l.t}`, activities: l.ex.map((e) => activity(e, "lpm")) })),
+  ...LPM_LESSONS.map((l) => ({ title: l.t, activities: l.ex.map((e) => lpmActivity(e, "lpm")) })),
+  ...LPM_WORKSHOP_SECTIONS.filter((l) => l.ex.length).map((l) => ({ title: `Workshop: ${l.t}`, activities: l.ex.map((e) => lpmActivity(e, "lpm")) })),
 ];
-export const LPM_WORKSHOP_COURSE: { title: string; activities: ActivitySpec[] }[] = LPM_WORKSHOP_SECTIONS.map((l) => ({ title: l.t, activities: l.ex.map((e) => activity(e, "lpm-ws")) }));
+export const LPM_WORKSHOP_COURSE: { title: string; activities: ActivitySpec[] }[] = LPM_WORKSHOP_SECTIONS.map((l) => ({ title: l.t, activities: l.ex.map((e) => lpmActivity(e, "lpm-ws")) }));
