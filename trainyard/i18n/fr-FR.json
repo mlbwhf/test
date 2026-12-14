@@ -3435,7 +3435,7 @@
   "fr": " », et ont demandé à l’équipe de le passer en non engagé. L’équipe estime que cette fonction apporte un enabler d’architecture essentiel pour tout l’ART. Elle est visiblement déçue et inquiète qu’un élément technique important soit si mal classé.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:488",
+  "where": "apps/web/components/studio-views.tsx:491",
   "note": "'critical architectural enablement' rendered with glossary 'enabler'"
  },
  "; {0}% of the time has passed": {
@@ -3646,7 +3646,7 @@
   "fr": ". Chaîne de pourquoi existante :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:583",
+  "where": "apps/web/components/studio-model.ts:613",
   "note": "LLM prompt fragment."
  },
  ". Exploring again replaces the unchosen ones.": {
@@ -3659,7 +3659,7 @@
   "fr": ". Donnez les 2 causes probables suivantes de cette chaîne, chacune en moins de 12 mots, une par ligne, sans numérotation.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:583",
+  "where": "apps/web/components/studio-model.ts:613",
   "note": "LLM prompt fragment."
  },
  ". Is that a gap?": {
@@ -3727,7 +3727,7 @@
   "fr": ". Proposez 3 idées d’amélioration concrètes qu’un train de livraison agile pourrait essayer, chacune en moins de 14 mots, une par ligne, sans numérotation.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:700",
+  "where": "apps/web/components/studio-model.ts:730",
   "note": "LLM prompt fragment."
  },
  ". Switch tables with the GROUP chips at the top. The table budget is split equally between its members.": {
@@ -3741,7 +3741,7 @@
   "fr": ". Ces défauts de conception nous ont obligés à rappeler les véhicules et à consacrer trois mois aux matériaux, à la refonte et aux tests. Nous avons livré en retard, payé de lourdes pénalités et perdu en crédibilité auprès du client.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:279"
+  "where": "apps/web/components/studio-views.tsx:282"
  },
  ". The green band is 2 to 3 minutes at": {
   "fr": ". La bande verte correspond à 2 à 3 minutes à",
@@ -4226,7 +4226,7 @@
   "fr": "‹ Tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:545"
+  "where": "apps/web/components/studio-views.tsx:548"
  },
  "‹ CLASS": {
   "fr": "‹ FORMATION",
@@ -4245,14 +4245,14 @@
   "fr": " ». Principale cause racine :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:700",
+  "where": "apps/web/components/studio-model.ts:730",
   "note": "LLM prompt fragment."
  },
  "\". Branch:": {
   "fr": " ». Branche :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:583",
+  "where": "apps/web/components/studio-model.ts:613",
   "note": "LLM prompt fragment; spacing at fragment edges to check."
  },
  "\"{0}\" and \"{1}\" are in the same iteration.": {
@@ -4602,7 +4602,7 @@
   "fr": "« Nous n’y voyons pas beaucoup de valeur métier pour l’instant », a déclaré le vice-président Produit.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:489"
+  "where": "apps/web/components/studio-views.tsx:492"
  },
  "“We know what we have to do, so we don’t need every single team member to spend so much time talking about it.”": {
   "fr": "« Nous savons ce que nous avons à faire ; nous n’avons donc pas besoin que chaque membre de l’équipe passe autant de temps à en parler. »",
@@ -4971,7 +4971,7 @@
   "fr": ") · APPUYEZ SUR ★ POUR EN CHOISIR UNE POUR L’ÉTAPE 3",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:102"
+  "where": "apps/web/components/studio-views.tsx:105"
  },
  ") and highest (": {
   "fr": "",
@@ -5026,7 +5026,7 @@
   "fr": "). Quel changement le ferait progresser d’un point ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:480",
+  "where": "apps/web/components/studio-model.ts:501",
   "note": "Fragment; check concatenation."
  },
  "[ competitor, current solution or non-existing solution ]": {
@@ -5527,7 +5527,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:122"
+  "where": "apps/web/components/studio-model.ts:124"
  },
  "{0} of {1} came back": {
   "fr": "",
@@ -5691,7 +5691,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:558"
+  "where": "apps/web/components/studio-views.tsx:561"
  },
  "{0} team(s) have iterations with no capacity set.": {
   "fr": "",
@@ -6395,13 +6395,13 @@
   "fr": "• Toutes les nouvelles idées sont bienvenues",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Benefit hypothesis": {
   "fr": "• Hypothèse de bénéfice",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Benefit hypothesis • Calculate WSJF • WIP limited": {
   "fr": "• Hypothèse de bénéfice • Calcul du WSJF • WIP limité",
@@ -6413,19 +6413,19 @@
   "fr": "• Hypothèse de bénéfice évaluée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Calculate WSJF": {
   "fr": "• Calculer le WSJF",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Continuous WSJF": {
   "fr": "• WSJF en continu",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Cut spec-to-validated-change-cycle time from 5 days to 1.5": {
   "fr": "",
@@ -6443,7 +6443,7 @@
   "fr": "• Fonctionnalités approuvées par la gestion de produit",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Features approved by Product Management • Continuous WSJF • WIP limited": {
   "fr": "• Fonctionnalités approuvées par la gestion de produit • WSJF continu • WIP limité",
@@ -6455,7 +6455,7 @@
   "fr": "• Fonctionnalités décomposées en récits",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Features decomposed into stories • Teams define, build, and validate the solution • WIP limited": {
   "fr": "• Fonctionnalités décomposées en récits • Les équipes définissent, construisent et valident la solution • WIP limité",
@@ -6467,19 +6467,19 @@
   "fr": "• Fonctionnalités démontrées et approuvées par la gestion de produit",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Features deployed to production, sometimes toggled off": {
   "fr": "• Fonctionnalités déployées en production, parfois désactivées",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Features integrated and deployed to staging": {
   "fr": "• Fonctionnalités intégrées et déployées en préproduction",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Features integrated and deployed to staging • Features demoed and approved by Product Management • WIP limited": {
   "fr": "• Fonctionnalités intégrées et déployées en préproduction • Fonctionnalités démontrées et approuvées par la gestion de produit • WIP limité",
@@ -6491,7 +6491,7 @@
   "fr": "• Fonctionnalités mises en service auprès des clients progressivement ou d’un seul coup",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Features released to customers incrementally or all at once • Benefit hypothesis evaluated • WIP limited": {
   "fr": "• Fonctionnalités mises en service pour les clients de façon incrémentale ou en une seule fois • Hypothèse de bénéfice évaluée • WIP limité",
@@ -6503,7 +6503,7 @@
   "fr": "• Terminer les tests de déploiement des fonctionnalités",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• Finish deployment testing of features • Features deployed to production, sometimes toggled off • WIP limited": {
   "fr": "• Finalisation des tests de déploiement des fonctionnalités • Fonctionnalités déployées en production, parfois désactivées • WIP limité",
@@ -6533,7 +6533,7 @@
   "fr": "• Règles",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:435"
+  "where": "apps/web/components/studio-views.tsx:438"
  },
  "• Raise agent-change first-pass acceptance from 40% to 70%": {
   "fr": "",
@@ -6569,13 +6569,13 @@
   "fr": "• Les équipes définissent, construisent et valident la solution",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "• WIP limited": {
   "fr": "• WIP limité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281 apps/web/components/studio-model.ts:281 apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302 apps/web/components/studio-model.ts:302 apps/web/components/studio-model.ts:302"
  },
  "← → move between tickets · Esc to fold it back up": {
   "fr": "← → passer d’un ticket à l’autre · Échap pour le replier",
@@ -6605,7 +6605,7 @@
   "fr": "← Retour à cette étape",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:662"
+  "where": "apps/web/components/studio-model.ts:692"
  },
  "← Canvases": {
   "fr": "",
@@ -6667,6 +6667,12 @@
   "phase": "3",
   "where": "apps/web/app/classes/[id]/page.tsx:61"
  },
+ "↑ ART PERFORMANCE AND TRUST": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:222"
+ },
  "↑ commit": {
   "fr": "↑ engager",
   "status": "draft",
@@ -6707,13 +6713,13 @@
   "fr": "↻ Réimporter",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:234"
+  "where": "apps/web/components/studio-views.tsx:237"
  },
  "↻ Re-import 1 + 3": {
   "fr": "↻ Réimporter 1 + 3",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:277"
+  "where": "apps/web/components/studio-views.tsx:280"
  },
  "⇡ Promote": {
   "fr": "⇡ Promouvoir",
@@ -6859,6 +6865,12 @@
   "phase": "1",
   "where": "apps/web/components/planning-views.tsx:55"
  },
+ "+ add a description": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:55"
+ },
  "+ add a measure": {
   "fr": "",
   "status": "new",
@@ -6924,7 +6936,7 @@
   "fr": "+ Ajouter un groupe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:745"
+  "where": "apps/web/components/studio-model.ts:775"
  },
  "+ Add role": {
   "fr": "+ Ajouter un rôle",
@@ -6936,7 +6948,7 @@
   "fr": "+ Ajouter une ligne",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:745"
+  "where": "apps/web/components/studio-model.ts:775"
  },
  "+ add, Enter": {
   "fr": "+ ajouter, Entrée",
@@ -6972,7 +6984,7 @@
   "fr": "+ carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:433"
+  "where": "apps/web/components/studio-views.tsx:436"
  },
  "+ Card": {
   "fr": "+ Carte",
@@ -7104,13 +7116,13 @@
   "fr": "+ idée, Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:236"
+  "where": "apps/web/components/studio-views.tsx:239"
  },
  "+ idea, press Enter": {
   "fr": "+ idée, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:286"
+  "where": "apps/web/components/studio-views.tsx:289"
  },
  "+ key result": {
   "fr": "",
@@ -7188,7 +7200,7 @@
   "fr": "+ opportunité, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-rte.tsx:36 apps/web/components/studio-views.tsx:205"
+  "where": "apps/web/components/studio-views-rte.tsx:36 apps/web/components/studio-views.tsx:208"
  },
  "+ option, Enter": {
   "fr": "+ option, Entrée",
@@ -7242,13 +7254,13 @@
   "fr": "+ action du RTE, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:109"
+  "where": "apps/web/components/rte-boards.tsx:183 apps/web/components/studio-views.tsx:112"
  },
  "+ scenario, press Enter": {
   "fr": "+ scénario, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:128"
+  "where": "apps/web/components/studio-views.tsx:131"
  },
  "+ share it, Enter": {
   "fr": "+ partagez-le, Entrée",
@@ -7296,7 +7308,7 @@
   "fr": "+ post-it, Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-rte.tsx:54"
+  "where": "apps/web/components/rte-boards.tsx:290 apps/web/components/studio-views-rte.tsx:54"
  },
  "+ sticky, press Enter": {
   "fr": "+ post-it, appuyez sur Entrée",
@@ -7642,7 +7654,7 @@
   "fr": "▲ Voter ·",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:268"
+  "where": "apps/web/components/studio-views.tsx:271"
  },
  "▶ Play a round with the team": {
   "fr": "",
@@ -7666,7 +7678,7 @@
   "fr": "▼ POURQUOI ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:265 apps/web/components/studio-views.tsx:269"
+  "where": "apps/web/components/studio-views.tsx:268 apps/web/components/studio-views.tsx:272"
  },
  "▼ worsening": {
   "fr": "",
@@ -7690,7 +7702,7 @@
   "fr": "◆ VOTRE ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-rte.ts:123"
+  "where": "apps/web/components/rte-boards.tsx:228 apps/web/components/studio-model-rte.ts:123"
  },
  "◇ Market event": {
   "fr": "◇ Événement de marché",
@@ -7726,7 +7738,7 @@
   "fr": "★ Top 3 des votes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:238 apps/web/components/studio-views.tsx:296"
+  "where": "apps/web/components/studio-views.tsx:241 apps/web/components/studio-views.tsx:299"
  },
  "⚙ Enabler": {
   "fr": "⚙ Enabler",
@@ -7901,19 +7913,19 @@
   "fr": "✦ Suggérer",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:667"
+  "where": "apps/web/components/studio-model.ts:697"
  },
  "✦ Suggest ideas": {
   "fr": "✦ Suggérer des idées",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:688"
+  "where": "apps/web/components/studio-model.ts:718"
  },
  "⤡ Back to full board": {
   "fr": "⤡ Retour au tableau complet",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:218"
+  "where": "apps/web/components/studio-views.tsx:221"
  },
  "⤢ Open": {
   "fr": "⤢ Ouvrir",
@@ -7937,7 +7949,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:49"
+  "where": "apps/web/components/studio-views.tsx:52"
  },
  "📈 Predictability": {
   "fr": "📈 Prévisibilité",
@@ -7961,7 +7973,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:49"
+  "where": "apps/web/components/studio-views.tsx:52"
  },
  "🚩 Challenge here": {
   "fr": "🚩 Difficulté ici",
@@ -8202,7 +8214,7 @@
   "fr": "1 · INDIVIDUELLEMENT, NOTEZ CHAQUE COMPÉTENCE (1–5) À PARTIR DE VOTRE CAHIER D’EXERCICES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:193"
+  "where": "apps/web/components/studio-views.tsx:196"
  },
  "1 · No confidence": {
   "fr": "1 · Aucune confiance",
@@ -8214,7 +8226,7 @@
   "fr": "1 · UNE AMÉLIORATION DE LA FAÇON DONT VOTRE ART DÉLIVRE DE LA VALEUR",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:143"
+  "where": "apps/web/components/studio-views.tsx:146"
  },
  "1 · Operational steps": {
   "fr": "",
@@ -8256,7 +8268,7 @@
   "fr": "1 · CHOISISSEZ UN TYPE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:72"
+  "where": "apps/web/components/rte-boards.tsx:68 apps/web/components/studio-views.tsx:75"
  },
  "1 · Satisfy the customer through early and continuous delivery": {
   "fr": "1 · Satisfaire le client en livrant tôt et régulièrement",
@@ -8268,7 +8280,7 @@
   "fr": "1 · CHOISISSEZ LES MÉTRIQUES DE FLUX QUI APPORTERAIENT LE PLUS DE VALEUR À VOTRE ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:313"
+  "where": "apps/web/components/studio-views.tsx:316"
  },
  "1 · Transformation canvas": {
   "fr": "",
@@ -8276,11 +8288,17 @@
   "phase": "2",
   "where": "apps/web/components/board-components.tsx:37"
  },
+ "1 · WHICH SAFe EVENTS AND ACTIVITIES BUILD TRUST? TAP ONE, OR CLICK ANYWHERE ON THE BIG PICTURE": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:141"
+ },
  "1 · WHICH SAFe EVENTS AND ACTIVITIES HELP ESTABLISH TRUST? 2 · CLICK THEM ON THE BIG PICTURE AND SAY WHY": {
   "fr": "1 · QUELS ÉVÉNEMENTS ET ACTIVITÉS SAFe AIDENT À ÉTABLIR LA CONFIANCE ? 2 · CLIQUEZ DESSUS DANS LE BIG PICTURE ET EXPLIQUEZ POURQUOI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:99"
+  "where": "apps/web/components/studio-views.tsx:102"
  },
  "1 · Who are we empathizing with?": {
   "fr": "1 · Avec qui faisons-nous preuve d’empathie ?",
@@ -8298,7 +8316,7 @@
   "fr": "1 / span 2",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:349",
+  "where": "apps/web/components/studio-model.ts:370",
   "note": "not UI text (CSS grid value)"
  },
  "1 / WHAT FOR": {
@@ -8395,7 +8413,7 @@
   "fr": "1. Énoncé initial du problème",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:233 apps/web/components/studio-views.tsx:276"
+  "where": "apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:279"
  },
  "1. VERDICT — PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP": {
   "fr": "",
@@ -8675,11 +8693,17 @@
   "phase": "1",
   "where": "apps/web/components/canvas-editor.tsx:702"
  },
+ "2 · CLICK ANYTHING ON THE BIG PICTURE · A LINE RUNS FROM THE RTE · WRITE WHAT CONNECTS THEM": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:83"
+ },
  "2 · CLICK ANYTHING ON THE BIG PICTURE TO ROUTE A LINE FROM THE RTE": {
   "fr": "2 · CLIQUEZ SUR N’IMPORTE QUEL ÉLÉMENT DU BIG PICTURE POUR TRACER UN LIEN DEPUIS LE RTE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:74",
+  "where": "apps/web/components/studio-views.tsx:77",
   "note": "'Big Picture' kept in English (SAFe usage)"
  },
  "2 · Click anything on the picture to route a line from the RTE": {
@@ -8698,13 +8722,13 @@
   "fr": "2 · FAITES GLISSER CHAQUE RISQUE SUR LE TABLEAU DES RISQUES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:513"
+  "where": "apps/web/components/studio-views.tsx:516"
  },
  "2 · HOW DOES YOUR ART KANBAN SUPPORT VISUALIZING THESE METRICS? WHAT ADJUSTMENTS WOULD HELP YOU SEE OR TRACK FLOW MORE EFFECTIVELY?": {
   "fr": "2 · COMMENT VOTRE KANBAN D’ART AIDE-T-IL À VISUALISER CES MÉTRIQUES ? QUELS AJUSTEMENTS VOUS AIDERAIENT À VOIR OU À SUIVRE LE FLUX PLUS EFFICACEMENT ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:320"
+  "where": "apps/web/components/studio-views.tsx:323"
  },
  "2 · Make decisions": {
   "fr": "",
@@ -8728,7 +8752,7 @@
   "fr": "2 · PARTAGEZ LES OPPORTUNITÉS D’AMÉLIORATION QUE VOUS AVEZ IDENTIFIÉES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-rte.tsx:33 apps/web/components/studio-views.tsx:203"
+  "where": "apps/web/components/studio-views-rte.tsx:33 apps/web/components/studio-views.tsx:206"
  },
  "2 · Solutions": {
   "fr": "",
@@ -8770,7 +8794,7 @@
   "fr": "2 · QUELS VALEURS, PRINCIPES OU PRATIQUES SAFe VOUS GUIDERONT ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:144"
+  "where": "apps/web/components/studio-views.tsx:147"
  },
  "2 / WHEN AND DETAILS": {
   "fr": "",
@@ -8836,7 +8860,7 @@
   "fr": "2. Analyse des causes racines",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:235 apps/web/components/studio-views.tsx:240"
+  "where": "apps/web/components/studio-views.tsx:238 apps/web/components/studio-views.tsx:243"
  },
  "2. Upskill Relentlessly": {
   "fr": "",
@@ -8914,14 +8938,14 @@
   "fr": "3 · Comment le RTE peut-il agir pour renforcer encore la confiance dans « ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:107",
+  "where": "apps/web/components/rte-boards.tsx:176 apps/web/components/studio-views.tsx:110",
   "note": "Fragment; closing » must be in the following text."
  },
  "3 · HOW WOULD YOU FACILITATE IT? FOCUS ON HOW YOU FIND THE SOLUTION IN PI PLANNING, NOT WHAT THE SOLUTION IS": {
   "fr": "3 · COMMENT LE FACILITERIEZ-VOUS ? CONCENTREZ-VOUS SUR LA MANIÈRE DE TROUVER LA SOLUTION EN PI PLANNING, PAS SUR LA SOLUTION ELLE-MÊME",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:523"
+  "where": "apps/web/components/studio-views.tsx:526"
  },
  "3 · Identify epics": {
   "fr": "",
@@ -8958,7 +8982,13 @@
   "fr": "3 · EXPLIQUEZ POURQUOI C’EST IMPORTANT (",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:85"
+  "where": "apps/web/components/studio-views.tsx:88"
+ },
+ "3 · Tap ★ on one activity, then capture how the RTE can increase the trust built in it. 4 · Be prepared to share with the class.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:187"
  },
  "3 · What do they see?": {
   "fr": "3 · Que voient-ils ?",
@@ -8982,7 +9012,7 @@
   "fr": "3 · VOTRE PREMIÈRE ÉTAPE DANS LES 30 PROCHAINS JOURS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:148"
+  "where": "apps/web/components/studio-views.tsx:151"
  },
  "3 a month": {
   "fr": "",
@@ -9036,7 +9066,7 @@
   "fr": "3. Principale cause racine",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:237 apps/web/components/studio-views.tsx:287"
+  "where": "apps/web/components/studio-views.tsx:240 apps/web/components/studio-views.tsx:290"
  },
  "3. How much of your work follows repeatable steps or rules?": {
   "fr": "",
@@ -9228,7 +9258,7 @@
   "fr": "4. Reformuler le problème",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:234 apps/web/components/studio-views.tsx:277"
+  "where": "apps/web/components/studio-views.tsx:237 apps/web/components/studio-views.tsx:280"
  },
  "4. SHARED CONCERNS — risks identified across more than one lens": {
   "fr": "",
@@ -9354,7 +9384,7 @@
   "fr": "5. Imaginer des solutions",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:283"
+  "where": "apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:286"
  },
  "5. CONDITIONS BEFORE PILOT — specific controls, tests, consultation, evidence, or design changes": {
   "fr": "",
@@ -9498,7 +9528,7 @@
   "fr": "6. Identifier les éléments du carnet d’amélioration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:238 apps/web/components/studio-views.tsx:296"
+  "where": "apps/web/components/studio-views.tsx:241 apps/web/components/studio-views.tsx:299"
  },
  "6. OWNERS — who must resolve each condition": {
   "fr": "",
@@ -10952,7 +10982,7 @@
   "fr": "Action",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcome-planning/page.tsx:1076 apps/web/app/(app)/outcome-planning/page.tsx:1137 apps/web/components/studio-model.ts:393",
+  "where": "apps/web/app/(app)/outcome-planning/page.tsx:1076 apps/web/app/(app)/outcome-planning/page.tsx:1137 apps/web/components/studio-model.ts:414",
   "note": "check: may be a value"
  },
  "ACTION": {
@@ -11098,13 +11128,13 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:49"
+  "where": "apps/web/components/studio-views.tsx:52"
  },
  "activities and events of the whole train": {
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:49"
+  "where": "apps/web/components/studio-views.tsx:52"
  },
  "Activities and tasks across the top, stories sliced into releases below.": {
   "fr": "",
@@ -11424,13 +11454,13 @@
   "fr": "Ajouter une colonne à la fin",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:437 apps/web/components/studio-views.tsx:437"
+  "where": "apps/web/components/studio-views.tsx:440 apps/web/components/studio-views.tsx:440"
  },
  "Add a column here": {
   "fr": "Ajouter une colonne ici",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:420 apps/web/components/studio-views.tsx:420"
+  "where": "apps/web/components/studio-views.tsx:423 apps/web/components/studio-views.tsx:423"
  },
  "Add a connection with the site URL and a token.": {
   "fr": "",
@@ -11490,7 +11520,7 @@
   "fr": "Ajoutez une note pour le groupe, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:88 apps/web/components/studio-views-lsa.tsx:94"
+  "where": "apps/web/components/studio-model.ts:90 apps/web/components/studio-views-lsa.tsx:94"
  },
  "Add a note per team; Needs help flags the checkpoint for the RTE.": {
   "fr": "",
@@ -11574,7 +11604,7 @@
   "fr": "Ajoutez une étape, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:492"
+  "where": "apps/web/components/studio-views.tsx:495"
  },
  "Add a sticky, press Enter": {
   "fr": "Ajoutez un post-it, appuyez sur Entrée",
@@ -12073,7 +12103,7 @@
   "fr": "Notes supplémentaires",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:349"
+  "where": "apps/web/components/studio-model.ts:370"
  },
  "Additional potential features": {
   "fr": "Autres fonctionnalités potentielles",
@@ -12145,14 +12175,14 @@
   "fr": "Traité ; le risque n’est plus une préoccupation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:251",
+  "where": "apps/web/components/studio-model.ts:272",
   "note": "ROAM: Resolved."
  },
  "Addresses the wrong problem": {
   "fr": "Traite le mauvais problème",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:404"
+  "where": "apps/web/components/studio-model.ts:425"
  },
  "Addressing ART PI risks": {
   "fr": "Traiter les risques du PI de l’ART",
@@ -12915,6 +12945,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/two-chasms.ts:141"
  },
+ "Agreements stick, teams help each other": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:199"
+ },
  "Ahead of first PI Outcome Planning": {
   "fr": "",
   "status": "new",
@@ -13268,7 +13304,7 @@
   "fr": "L’IA est utile ici mais nécessite une revue humaine",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:488"
+  "where": "apps/web/components/studio-model.ts:509"
  },
  "AI Maturity & Readiness Assessment, with an advisory call": {
   "fr": "",
@@ -13346,7 +13382,7 @@
   "fr": "L’IA ne doit pas être utilisée ici",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:488"
+  "where": "apps/web/components/studio-model.ts:509"
  },
  "AI Solution": {
   "fr": "",
@@ -13942,7 +13978,7 @@
   "fr": "LES SIX RISQUES SONT TRIÉS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:260"
+  "where": "apps/web/components/studio-model.ts:281"
  },
  "All slides": {
   "fr": "Toutes les diapositives",
@@ -14559,7 +14595,7 @@
   "fr": "Anatomie d’un problème bien défini : pensez au « quoi », au « quand », au « où » et à l’« impact »",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:278"
+  "where": "apps/web/components/studio-views.tsx:281"
  },
  "Anchor AI to Business Value": {
   "fr": "",
@@ -14571,7 +14607,7 @@
   "fr": "et aligner",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:366",
+  "where": "apps/web/components/studio-model.ts:387",
   "note": "Fragment (line 2)."
  },
  "and attach it to an AI your organization allows. Then copy the prompt below, paste it into the same conversation, and send it. If the tool cannot accept the file, use Option 3.": {
@@ -14584,7 +14620,7 @@
   "fr": "et les dépendances",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:366",
+  "where": "apps/web/components/studio-model.ts:387",
   "note": "Fragment (line 2)."
  },
  "and iteration": {
@@ -14609,7 +14645,7 @@
   "fr": "et les équipes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:366",
+  "where": "apps/web/components/studio-model.ts:387",
   "note": "Fragment (line 2)."
  },
  "and the": {
@@ -14820,7 +14856,7 @@
   "fr": "Antilopes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:208"
+  "where": "apps/web/components/studio-model.ts:229"
  },
  "Antelopes": {
   "fr": "Antilopes",
@@ -15025,7 +15061,7 @@
   "fr": "Appliquer une cadence ; synchroniser avec la planification inter-domaines",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493"
+  "where": "apps/web/components/studio-model.ts:514"
  },
  "Apply capacity allocation": {
   "fr": "Appliquer l’allocation de capacité",
@@ -15055,7 +15091,7 @@
   "fr": "Appliquer la pensée systémique",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493"
+  "where": "apps/web/components/studio-model.ts:514"
  },
  "Apply the 7 Success Factors to Real Challenges (12 min)": {
   "fr": "",
@@ -15199,7 +15235,7 @@
   "fr": "archi. système",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:208",
+  "where": "apps/web/components/studio-model.ts:229",
   "note": "Second line of \"Needs Sys / Arch Help\"; see previous item."
  },
  "Architect Sync": {
@@ -15660,7 +15696,7 @@
   "fr": "Événement de l’ART :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:398"
+  "where": "apps/web/components/studio-views.tsx:401"
  },
  "ART events feel like overhead": {
   "fr": "Les événements de l’ART sont perçus comme une surcharge",
@@ -16653,7 +16689,7 @@
   "fr": "EN PLÉNIÈRE, TRAVAILLEZ CHAQUE STADE DE TUCKMAN · AJOUTEZ DES POST-IT DANS CHAQUE CASE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-rte.tsx:48"
+  "where": "apps/web/components/rte-boards.tsx:247 apps/web/components/studio-views-rte.tsx:48"
  },
  "As a commentator, I can remove a comment at any time, so that I can reconsider how I participate and have more control over my privacy.": {
   "fr": "En tant que commentateur, je peux supprimer un commentaire à tout moment, afin de reconsidérer ma participation et de mieux contrôler ma vie privée.",
@@ -17802,7 +17838,7 @@
   "fr": "Assumer la variabilité ; préserver les options",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493"
+  "where": "apps/web/components/studio-model.ts:514"
  },
  "Assumptions": {
   "fr": "Hypothèses",
@@ -17989,7 +18025,7 @@
   "fr": "Participants et ordre du jour",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:358"
+  "where": "apps/web/components/studio-model.ts:379"
  },
  "Attention Audit": {
   "fr": "",
@@ -18721,7 +18757,7 @@
   "fr": "Baser les jalons sur une évaluation objective des systèmes fonctionnels",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493"
+  "where": "apps/web/components/studio-model.ts:514"
  },
  "Base: repeat contacts halved and the busy season handled without temporary hires.": {
   "fr": "",
@@ -18920,7 +18956,7 @@
   "fr": "Ours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:1244 apps/web/components/studio-model.ts:208"
+  "where": "apps/web/components/popm-boards.tsx:1244 apps/web/components/studio-model.ts:229"
  },
  "Bears · Sensor management": {
   "fr": "Ours · Gestion des capteurs",
@@ -19455,13 +19491,13 @@
   "fr": "Tableau ›",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:546"
+  "where": "apps/web/components/studio-views.tsx:549"
  },
  "Board #": {
   "fr": "Tableau n°",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:203",
+  "where": "apps/web/components/studio-model.ts:224",
   "note": "Concatenated with a number in code; check spacing."
  },
  "Board as imported": {
@@ -19672,7 +19708,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:430"
+  "where": "apps/web/components/studio-model.ts:451"
  },
  "bought.": {
   "fr": "",
@@ -19720,7 +19756,7 @@
   "fr": "TROUVEZ DES CAUSES SUR LES ARÊTES · UTILISEZ LES CINQ POURQUOI · ▲ POUR VOTER",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:630"
+  "where": "apps/web/components/studio-model.ts:660"
  },
  "Brainstorm solutions": {
   "fr": "Proposer des solutions en remue-méninges",
@@ -20235,7 +20271,7 @@
   "fr": "Construire de manière incrémentale avec des cycles d’apprentissage rapides et intégrés",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493"
+  "where": "apps/web/components/studio-model.ts:514"
  },
  "Build long-lived teams and trains around the flow of value to the customer, not around functions.": {
   "fr": "Constituez des équipes et des trains pérennes autour du flux de valeur vers le client, pas autour des fonctions.",
@@ -20538,7 +20574,7 @@
   "fr": "Évaluation de l’agilité métier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:195 packages/core/src/courses/aspc.ts:119"
+  "where": "apps/web/components/studio-views.tsx:198 packages/core/src/courses/aspc.ts:119"
  },
  "Business agility assessments": {
   "fr": "Évaluations de l’agilité métier",
@@ -20732,11 +20768,17 @@
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:55"
  },
+ "Business Owners at PI Planning": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:64"
+ },
  "Business Owners have assigned a value of 2 to the PI Objective “": {
   "fr": "Les Business Owners ont attribué une valeur de 2 à l’objectif de PI « ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:488"
+  "where": "apps/web/components/studio-views.tsx:491"
  },
  "Business Owners have assigned a value of 2 to the PI Objective “Reduce GPS signal loss by 25%,” and they have requested that the team move the objective to uncommitted. The team believes this function provides a critical architectural enablement for the entire ART. The team is clearly disappointed and concerned that an important technical item is ranked so low. “We just don’t see much business value in it now,” said the Vice President of Product.": {
   "fr": "Les Business Owners ont attribué une valeur de 2 à l’objectif de PI « Réduire de 25 % les pertes de signal GPS » et ont demandé à l’équipe de déplacer cet objectif parmi les objectifs non engagés. L’équipe estime que cette fonction constitue un élément habilitant d’architecture essentiel pour l’ensemble de l’ART. L’équipe est manifestement déçue et s’inquiète qu’un élément technique important soit classé si bas. « Nous n’y voyons tout simplement pas beaucoup de valeur métier pour l’instant », a déclaré le vice-président aux produits.",
@@ -21105,7 +21147,7 @@
   "fr": "Encadré, p. ex. Délai : ~90 jours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:168"
+  "where": "apps/web/components/studio-views.tsx:171"
  },
  "Cameras": {
   "fr": "",
@@ -21666,7 +21708,7 @@
   "fr": "Cartes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:114"
+  "where": "apps/web/components/studio-model.ts:116"
  },
  "cards ·": {
   "fr": "cartes ·",
@@ -21950,37 +21992,37 @@
   "fr": "CAUSE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:670"
+  "where": "apps/web/components/studio-model.ts:700"
  },
  "CAUSE 0": {
   "fr": "CAUSE 0",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:611"
+  "where": "apps/web/components/studio-model.ts:641"
  },
  "Cause 1…": {
   "fr": "Cause 1…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:611 apps/web/components/studio-model.ts:650"
+  "where": "apps/web/components/studio-model.ts:641 apps/web/components/studio-model.ts:680"
  },
  "CAUSE TICKETS · EACH ARROW IS A “WHY?” · VOTE ON EACH TICKET BY ITSELF": {
   "fr": "TICKETS DE CAUSE · CHAQUE FLÈCHE EST UN « POURQUOI ? » · VOTEZ SUR CHAQUE TICKET SÉPARÉMENT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:259"
+  "where": "apps/web/components/studio-views.tsx:262"
  },
  "Causes": {
   "fr": "Causes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:657 packages/core/src/templates.ts:521"
+  "where": "apps/web/components/studio-model.ts:687 packages/core/src/templates.ts:521"
  },
  "causes ·": {
   "fr": "causes ·",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:659"
+  "where": "apps/web/components/studio-model.ts:689"
  },
  "Causes 2": {
   "fr": "",
@@ -22232,7 +22274,7 @@
   "fr": "Changer le type",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:86"
+  "where": "apps/web/components/rte-boards.tsx:123 apps/web/components/studio-views.tsx:89"
  },
  "Change WIP limits": {
   "fr": "",
@@ -22655,7 +22697,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:440"
+  "where": "apps/web/components/studio-model.ts:461"
  },
  "Choose a lens": {
   "fr": "",
@@ -22715,19 +22757,19 @@
   "fr": "Choisir un événement de l’ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:399"
+  "where": "apps/web/components/studio-views.tsx:402"
  },
  "Choose an event first": {
   "fr": "Choisissez d’abord un événement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:356"
+  "where": "apps/web/components/studio-model.ts:377"
  },
  "Choose an event…": {
   "fr": "Choisissez un événement…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:399"
+  "where": "apps/web/components/studio-views.tsx:402"
  },
  "Choose as the strongest signal": {
   "fr": "",
@@ -22739,7 +22781,7 @@
   "fr": "Choisir pour l’étape 3",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:106"
+  "where": "apps/web/components/rte-boards.tsx:170 apps/web/components/studio-views.tsx:109"
  },
  "Choose New on a canvas type, or prefill a development value stream or ART canvas from an identification.": {
   "fr": "",
@@ -22811,7 +22853,7 @@
   "fr": "Choisissez-en un…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:359"
+  "where": "apps/web/components/studio-views.tsx:362"
  },
  "Choose or build a course": {
   "fr": "",
@@ -23359,7 +23401,7 @@
   "fr": "CLIQUEZ SUR UNE CATÉGORIE POUR LA METTRE EN AVANT · LES POINTS GROSSISSENT AVEC LES VOTES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:240"
+  "where": "apps/web/components/studio-views.tsx:243"
  },
  "CLICK A CELL TO ADD": {
   "fr": "CLIQUEZ SUR UNE CELLULE POUR AJOUTER",
@@ -23443,7 +23485,7 @@
   "fr": "CLIQUEZ SUR UN RAYON DE LA ROUE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:378"
+  "where": "apps/web/components/studio-model.ts:399"
  },
  "Click a spot on the picture, then pick its type": {
   "fr": "Cliquez à un endroit de l’image, puis choisissez son type",
@@ -23611,7 +23653,7 @@
   "fr": "Cliquez pour remettre dans le bac",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:521"
+  "where": "apps/web/components/studio-views.tsx:524"
  },
  "Click to select, click again to type": {
   "fr": "",
@@ -23773,7 +23815,7 @@
   "fr": "Coacher les leaders",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:366",
+  "where": "apps/web/components/studio-model.ts:387",
   "note": "Fragment (line 1)."
  },
  "Coach Scrum Masters/Team Coaches on conflict": {
@@ -23848,6 +23890,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model-lsa.ts:30"
  },
+ "Coaching": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:198"
+ },
  "Coaching AI Adoption": {
   "fr": "",
   "status": "course",
@@ -23914,6 +23962,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/login/page.tsx:86"
+ },
+ "Cohesion": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:199"
  },
  "Collaborate with the team.": {
   "fr": "Collaborez avec l’équipe.",
@@ -24004,7 +24058,7 @@
   "fr": "Nom de la colonne",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:427"
+  "where": "apps/web/components/studio-views.tsx:430"
  },
  "Columns of the blueprint": {
   "fr": "Colonnes du plan directeur",
@@ -24211,7 +24265,7 @@
   "fr": "Communiquer",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:366",
+  "where": "apps/web/components/studio-model.ts:387",
   "note": "Fragment (line 1)."
  },
  "Communicate commitment ↑": {
@@ -24736,11 +24790,23 @@
   "phase": "2",
   "where": "apps/web/components/kpi-board.tsx:275"
  },
+ "Conflict": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:198"
+ },
  "Conflict over priorities and dependencies": {
   "fr": "Conflits sur les priorités et les dépendances",
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model-rte.ts:34"
+ },
+ "Conflict, pushback, testing limits": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:198"
  },
  "Conflicting views of value": {
   "fr": "Visions contradictoires de la valeur",
@@ -25028,7 +25094,7 @@
   "fr": "LIENS)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:85",
+  "where": "apps/web/components/studio-views.tsx:88",
   "note": "Fragment after a number: '(N LIENS)'"
  },
  "Connector": {
@@ -25642,13 +25708,13 @@
   "fr": "Copier le carnet",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:706"
+  "where": "apps/web/components/studio-model.ts:736"
  },
  "Copy current-state map": {
   "fr": "Copier la cartographie de l’état actuel",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:163"
+  "where": "apps/web/components/studio-views.tsx:166"
  },
  "Copy for your AI thinking buddy": {
   "fr": "Copier pour votre partenaire de réflexion IA",
@@ -25823,7 +25889,7 @@
   "fr": "Valeurs fondamentales",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:145"
+  "where": "apps/web/components/studio-views.tsx:148"
  },
  "Corrected in version": {
   "fr": "",
@@ -26998,7 +27064,7 @@
   "fr": "Retours clients",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-aart.ts:25"
+  "where": "apps/web/components/studio-model-aart.ts:25 apps/web/components/studio-model.ts:64"
  },
  "Customer feedback analysis for reviews, surveys, support tickets, and app-store comments.": {
   "fr": "",
@@ -27522,7 +27588,7 @@
   "fr": "Source des données",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/kpi-board.tsx:32 apps/web/components/studio-model.ts:393"
+  "where": "apps/web/components/kpi-board.tsx:32 apps/web/components/studio-model.ts:414"
  },
  "Data sources; viewers are free, up to 5 editors": {
   "fr": "",
@@ -27776,7 +27842,7 @@
   "fr": "Décentraliser la prise de décision",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493 packages/core/src/courses/leading-safe.ts:302"
+  "where": "apps/web/components/studio-model.ts:514 packages/core/src/courses/leading-safe.ts:302"
  },
  "Decentralized decision-making": {
   "fr": "Prise de décision décentralisée",
@@ -27800,7 +27866,7 @@
   "fr": "DÉCIDEZ POUR CHACUN : PEUT ÊTRE MIS EN ŒUVRE, OU MAUVAIS PROBLÈME ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:406"
+  "where": "apps/web/components/studio-model.ts:427"
  },
  "Decide how each is observed without surveillance.": {
   "fr": "",
@@ -28224,7 +28290,7 @@
   "fr": "Délai",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:746"
+  "where": "apps/web/components/studio-model.ts:776"
  },
  "DELAY ·": {
   "fr": "DÉLAI ·",
@@ -28236,19 +28302,19 @@
   "fr": "délai h",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:176"
+  "where": "apps/web/components/studio-views.tsx:179"
  },
  "Delay time": {
   "fr": "Temps d’attente",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:170"
+  "where": "apps/web/components/studio-views.tsx:173"
  },
  "Delay: ~": {
   "fr": "Délai : ~",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:178"
+  "where": "apps/web/components/studio-views.tsx:181"
  },
  "Delayed": {
   "fr": "En retard",
@@ -28261,6 +28327,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/leading-safe.ts:189"
+ },
+ "Delegating": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:200"
  },
  "Delegations logged": {
   "fr": "",
@@ -28357,7 +28429,7 @@
   "fr": "Supprimer le ticket",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:268"
+  "where": "apps/web/components/studio-views.tsx:271"
  },
  "Delete workshop": {
   "fr": "",
@@ -28616,13 +28688,19 @@
   "fr": "Démontrer le réacheminement en temps réel pour éviter les retards (p. ex. accident, travaux)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:498"
+  "where": "apps/web/components/studio-views.tsx:501"
  },
  "Department": {
   "fr": "",
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/value-max.tsx:81 packages/core/src/courses/value-maximization.ts:45"
+ },
+ "Dependence": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:197"
  },
  "Dependencies": {
   "fr": "",
@@ -28745,7 +28823,7 @@
   "fr": "Dépend du contexte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:842 apps/web/components/studio-model.ts:100 apps/web/components/studio-model.ts:100"
+  "where": "apps/web/components/class-board.tsx:842 apps/web/components/studio-model.ts:102 apps/web/components/studio-model.ts:102"
  },
  "Depends on…": {
   "fr": "",
@@ -28787,7 +28865,7 @@
   "fr": "Déploiement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:730 apps/web/components/studio-model.ts:749"
+  "where": "apps/web/components/studio-model.ts:760 apps/web/components/studio-model.ts:779"
  },
  "Deployment Frequency": {
   "fr": "Fréquence de déploiement",
@@ -28805,13 +28883,13 @@
   "fr": "des nouveaux véhicules EMV au",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:279"
+  "where": "apps/web/components/studio-views.tsx:282"
  },
  "Deployment to Production": {
   "fr": "Déploiement en production",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "Deployments increased from 1 – 2 per year to monthly": {
   "fr": "Déploiements passés de 1 ou 2 par année à un par mois",
@@ -29101,7 +29179,7 @@
   "fr": "Déterminer la capacité de l’équipe ou décider qui porte une dépendance",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:488"
+  "where": "apps/web/components/studio-model.ts:509"
  },
  "Develop a solution to allow TTC customers to purchase supplemental insurance for packages.": {
   "fr": "Concevoir une solution permettant aux clients de TTC d’acheter une assurance complémentaire pour leurs colis.",
@@ -29578,6 +29656,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:461"
+ },
+ "Directing": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:197"
  },
  "Director, Global Education": {
   "fr": "",
@@ -30268,7 +30352,7 @@
   "fr": "En cours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:321 apps/web/components/planning-pages.tsx:818 apps/web/components/studio-views.tsx:238",
+  "where": "apps/web/components/landing.tsx:321 apps/web/components/planning-pages.tsx:818 apps/web/components/studio-views.tsx:241",
   "note": "check: may be a value (board column)"
  },
  "Doing · WIP 3": {
@@ -30281,7 +30365,7 @@
   "fr": "Dauphins",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:208"
+  "where": "apps/web/components/studio-model.ts:229"
  },
  "Domain expert": {
   "fr": "",
@@ -30336,7 +30420,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:124"
+  "where": "apps/web/components/studio-model.ts:126"
  },
  "Done. You will use this list in the next activity.": {
   "fr": "Terminé. Vous utiliserez cette liste dans la prochaine activité.",
@@ -30366,13 +30450,13 @@
   "fr": "VOTE PAR POINTS · LA CASE 3 CLASSE PAR PARETO · REFORMULEZ LE PROBLÈME DANS LA CASE 4",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:630"
+  "where": "apps/web/components/studio-model.ts:660"
  },
  "Dot vote on the causes from your fishbone": {
   "fr": "Votez par points sur les causes de votre diagramme d’Ishikawa",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:282"
+  "where": "apps/web/components/studio-views.tsx:285"
  },
  "Dot voting": {
   "fr": "Vote par gommettes",
@@ -30390,7 +30474,7 @@
   "fr": "Double-cliquez pour supprimer",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:432"
+  "where": "apps/web/components/studio-views.tsx:435"
  },
  "Down": {
   "fr": "",
@@ -31500,7 +31584,7 @@
   "fr": "Aigles",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:1244 apps/web/components/studio-model.ts:208"
+  "where": "apps/web/components/popm-boards.tsx:1244 apps/web/components/studio-model.ts:229"
  },
  "Earlier": {
   "fr": "Plus tôt",
@@ -31640,6 +31724,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/canvas-editor.tsx:657 apps/web/components/canvas-editor.tsx:1207"
+ },
+ "Edit the description": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:52"
  },
  "Editing here changes the feature on the Writing features board too.": {
   "fr": "Une modification ici change aussi la fonctionnalité sur le tableau Rédaction des fonctionnalités.",
@@ -31915,7 +32005,7 @@
   "fr": "Les nouvelles capacités de l’IA peuvent enrichir la façon dont les ART planifient, construisent, testent et apprennent, mais elles doivent être gérées avec soin. Les ART doivent définir et partager des limites pour ces outils afin d’en garantir un usage responsable.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:121 packages/core/src/courses/rte.ts:466"
+  "where": "apps/web/components/studio-views.tsx:124 packages/core/src/courses/rte.ts:466"
  },
  "Emerging AI capabilities can augment how ARTs plan, build, test, and learn, but must be managed carefully. ARTs must develop and socialize boundaries for these tools to ensure responsible usage. Step 1: In your group, discuss scenarios where AI could be used with human review, and where it should not be used Step 2: Be prepared to share with the class": {
   "fr": "",
@@ -32409,19 +32499,19 @@
   "fr": "Agrandir",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:233 apps/web/components/studio-views.tsx:234 apps/web/components/studio-views.tsx:235"
+  "where": "apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:237 apps/web/components/studio-views.tsx:238"
  },
  "Enlarge this box": {
   "fr": "Agrandir cette zone",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:233 apps/web/components/studio-views.tsx:234 apps/web/components/studio-views.tsx:235"
+  "where": "apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:237 apps/web/components/studio-views.tsx:238"
  },
  "ENLARGED · EDIT HERE, THE FULL BOARD UPDATES LIVE": {
   "fr": "AGRANDI · MODIFIEZ ICI, LE TABLEAU COMPLET SE MET À JOUR EN DIRECT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:630"
+  "where": "apps/web/components/studio-model.ts:660"
  },
  "Enroll households in shared health challenges throughout the year:": {
   "fr": "",
@@ -32577,7 +32667,7 @@
   "fr": "Environnement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:52 apps/web/components/studio-model.ts:633 packages/core/src/inspectadapt.ts:19"
+  "where": "apps/web/components/studio-model.ts:52 apps/web/components/studio-model.ts:663 packages/core/src/inspectadapt.ts:19"
  },
  "Envision the future state": {
   "fr": "",
@@ -33252,7 +33342,7 @@
   "fr": "Événement ou activité (p. ex. PI Planning)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:104"
+  "where": "apps/web/components/rte-boards.tsx:168 apps/web/components/studio-views.tsx:107"
  },
  "EVENT PACKAGES ·": {
   "fr": "",
@@ -33276,7 +33366,7 @@
   "fr": "Événements",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/model/page.tsx:211 apps/web/components/studio-model.ts:208 packages/core/src/courses/aspc.ts:1026"
+  "where": "apps/web/app/(app)/model/page.tsx:211 apps/web/components/studio-model.ts:229 packages/core/src/courses/aspc.ts:1026"
  },
  "Events and contractual obligations on or before a date set outside the ART.": {
   "fr": "",
@@ -33313,6 +33403,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:3069"
+ },
+ "Every ART moves through the stages, and storming is a normal dip before the climb. The RTE’s style moves with it, from directing to delegating.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:254"
  },
  "Every board in the workspace: from templates, blank whiteboards, classes and imports.": {
   "fr": "",
@@ -33814,7 +33910,7 @@
   "fr": "EXEMPLE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:126"
+  "where": "apps/web/components/studio-views.tsx:129"
  },
  "example (": {
   "fr": "",
@@ -33832,7 +33928,7 @@
   "fr": "Exemple de tableau de planification d’ART n°",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:202",
+  "where": "apps/web/components/studio-model.ts:223",
   "note": "Concatenated with a number in code; check spacing after « n° »."
  },
  "Example Business Metrics": {
@@ -33905,7 +34001,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:353"
+  "where": "apps/web/components/studio-views.tsx:356"
  },
  "Example Revenue Goals": {
   "fr": "Exemples d’objectifs de revenus",
@@ -33929,7 +34025,7 @@
   "fr": "Exemple :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/ovs-board.tsx:74 apps/web/components/studio-views.tsx:281"
+  "where": "apps/web/components/ovs-board.tsx:74 apps/web/components/studio-views.tsx:284"
  },
  "Example: a seven-person team (3 developers, 2 testers, PO, SM). Exclude the SM/Team Coach, PO and vacation time: 5 x 8 = 40 points per iteration.": {
   "fr": "Exemple : une équipe de sept personnes (3 développeurs, 2 testeurs, PO, SM). Excluez le SM/Team Coach, le PO et les vacances : 5 x 8 = 40 points par itération.",
@@ -33989,7 +34085,7 @@
   "fr": "EXEMPLES POUR SUSCITER DES IDÉES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lpm.tsx:207 apps/web/components/studio-views.tsx:473"
+  "where": "apps/web/components/studio-views-lpm.tsx:207 apps/web/components/studio-views.tsx:476"
  },
  "Examples:": {
   "fr": "Exemples :",
@@ -34400,7 +34496,7 @@
   "fr": "Exploration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:796 apps/web/components/studio-model.ts:730 apps/web/components/studio-model.ts:749",
+  "where": "apps/web/components/planning-pages.tsx:796 apps/web/components/studio-model.ts:760 apps/web/components/studio-model.ts:779",
   "note": "check: may be a value"
  },
  "Exploration enabler": {
@@ -34666,7 +34762,7 @@
   "fr": "Animer",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:43 apps/web/components/studio-model.ts:366"
+  "where": "apps/web/components/studio-model.ts:43 apps/web/components/studio-model.ts:387"
  },
  "Facilitate conflict in the open, not in hallways": {
   "fr": "Faciliter les conflits ouvertement, pas dans les couloirs",
@@ -34750,7 +34846,7 @@
   "fr": "Animateurs, participants, durée et cadence",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:358"
+  "where": "apps/web/components/studio-model.ts:379"
  },
  "Factor": {
   "fr": "",
@@ -34846,7 +34942,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:430"
+  "where": "apps/web/components/studio-model.ts:451"
  },
  "Faster issue resolution": {
   "fr": "Résolution plus rapide des problèmes",
@@ -35304,7 +35400,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:430"
+  "where": "apps/web/components/studio-model.ts:451"
  },
  "Fewer security breaches": {
   "fr": "Moins d’atteintes à la sécurité",
@@ -35468,7 +35564,7 @@
   "fr": "REMPLISSEZ LES CASES, LE TEMPS DE TRAITEMENT, LE DÉLAI AVANT CHAQUE ÉTAPE ET LE %C&A. LES DÉLAIS DE PLUS DE 40 H ET LES %C&A INFÉRIEURS À 80 SONT SIGNALÉS AUTOMATIQUEMENT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:744",
+  "where": "apps/web/components/studio-model.ts:774",
   "note": "%C&A (percent complete and accurate) kept in English."
  },
  "Filter by Classes, Whiteboards and templates, or Imported.": {
@@ -35841,7 +35937,7 @@
   "fr": "PREMIÈRE ÉTAPE (30 PROCHAINS JOURS)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:150"
+  "where": "apps/web/components/studio-views.tsx:153"
  },
  "First step.": {
   "fr": "Première étape.",
@@ -35889,7 +35985,7 @@
   "fr": "Analyse des causes racines en arête de poisson (Ishikawa). Problème : « ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:583",
+  "where": "apps/web/components/studio-model.ts:613",
   "note": "LLM prompt fragment; quotes paired with item p1-5-56. AI will answer in French."
  },
  "Fishbone: why does the ART miss its PI objectives?": {
@@ -36173,7 +36269,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:360"
+  "where": "apps/web/components/studio-views.tsx:363"
  },
  "Flow Coach": {
   "fr": "",
@@ -36198,7 +36294,7 @@
   "fr": "Efficacité du flux",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:393 apps/web/components/studio-model.ts:746 apps/web/lib/examples.ts:79"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:393 apps/web/components/studio-model.ts:776 apps/web/lib/examples.ts:79"
  },
  "Flow Efficiency": {
   "fr": "Efficacité du flux",
@@ -36222,13 +36318,13 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:358"
+  "where": "apps/web/components/studio-views.tsx:361"
  },
  "Flow metric for problem {0}": {
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/accel-board.tsx:39 apps/web/components/studio-views.tsx:359"
+  "where": "apps/web/components/accel-board.tsx:39 apps/web/components/studio-views.tsx:362"
  },
  "Flow metric…": {
   "fr": "",
@@ -36416,7 +36512,7 @@
   "fr": "Mettre cette catégorie en avant",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:250"
+  "where": "apps/web/components/studio-views.tsx:253"
  },
  "Focus: hide the menu (F)": {
   "fr": "Concentration : masquer le menu (F)",
@@ -36815,7 +36911,7 @@
   "fr": "Favoriser l’amélioration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:366",
+  "where": "apps/web/components/studio-model.ts:387",
   "note": "Fragment of \"Foster relentless [improvement]\"; French needs the noun on line 1, check line 2 (likely \"improvement\" elsewhere) for « continue »."
  },
  "Fostering engagement": {
@@ -37795,7 +37891,7 @@
   "fr": "Conseils généraux",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:358"
+  "where": "apps/web/components/studio-model.ts:379"
  },
  "General public, suburban areas near CARS distribution hubs": {
   "fr": "Grand public, banlieues situées près des centres de distribution de CARS",
@@ -38538,7 +38634,7 @@
   "fr": "Nom du groupe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:168"
+  "where": "apps/web/components/studio-views.tsx:171"
  },
  "Group rows by column (optional)": {
   "fr": "",
@@ -38550,7 +38646,7 @@
   "fr": "REGROUPEZ LES ÉTAPES (EXPLORATION · INTÉGRATION · DÉPLOIEMENT), RÉDUISEZ LES DÉLAIS ET NOMMEZ LA SOLUTION DANS CHAQUE ENCADRÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:744"
+  "where": "apps/web/components/studio-model.ts:774"
  },
  "GROUP WALL ·": {
   "fr": "MUR DU GROUPE ·",
@@ -38637,6 +38733,12 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/outcomes.ts:332"
+ },
+ "Growing a team of teams": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:253"
  },
  "Growing others": {
   "fr": "Faire grandir les autres",
@@ -38726,7 +38828,7 @@
   "fr": "GUIDÉ PAR",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:150"
+  "where": "apps/web/components/studio-views.tsx:153"
  },
  "Guided product tour": {
   "fr": "",
@@ -39832,7 +39934,7 @@
   "fr": "Comment le RTE peut-il soutenir le développement des capacités DevOps ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:349"
+  "where": "apps/web/components/studio-model.ts:370"
  },
  "How can you apply your strengths to overcome present and potential threats?": {
   "fr": "Comment appliquer vos forces pour surmonter les menaces actuelles et potentielles ?",
@@ -40246,7 +40348,7 @@
   "fr": "Comment le RTE sait que l’événement a réussi",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:358"
+  "where": "apps/web/components/studio-model.ts:379"
  },
  "How the workflow changes": {
   "fr": "",
@@ -40516,7 +40618,7 @@
   "fr": "Comment utiliseriez-vous les résultats pour améliorer le flux ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:393"
+  "where": "apps/web/components/studio-model.ts:414"
  },
  "How would you, the RTE, act if you could see these on the ART planning board at the end of Day 1 in PI Planning?": {
   "fr": "En tant que RTE, comment agiriez-vous si vous voyiez ces éléments sur le tableau de planification de l’ART à la fin du jour 1 du PI Planning ?",
@@ -40726,7 +40828,7 @@
   "fr": "Je veux améliorer…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:143"
+  "where": "apps/web/components/studio-views.tsx:146"
  },
  "I will assign": {
   "fr": "Je répartis moi-même",
@@ -40810,7 +40912,7 @@
   "fr": "Idées",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:657 packages/core/src/templates.ts:94 packages/core/src/templates.ts:109"
+  "where": "apps/web/components/studio-model.ts:687 packages/core/src/templates.ts:94 packages/core/src/templates.ts:109"
  },
  "Ideas · GMs · NSOs": {
   "fr": "Idées · DG · NSO",
@@ -41276,7 +41378,7 @@
   "fr": "Iguanes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:208"
+  "where": "apps/web/components/studio-model.ts:229"
  },
  "Image recognition system": {
   "fr": "Système de reconnaissance d’images",
@@ -41306,7 +41408,7 @@
   "fr": "Impact",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:619 apps/web/components/studio-views.tsx:280"
+  "where": "apps/web/components/problem-statement.tsx:40 apps/web/components/problem-statement.tsx:40 apps/web/components/studio-model.ts:649"
  },
  "Impact on sales, distribution, deployment and support": {
   "fr": "Impact sur les ventes, la distribution, le déploiement et le support",
@@ -41330,7 +41432,7 @@
   "fr": "Impact :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:281 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
+  "where": "apps/web/components/studio-views.tsx:284 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
  },
  "Impacts": {
   "fr": "Impacts",
@@ -41760,7 +41862,7 @@
   "fr": "AMÉLIORATION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:150"
+  "where": "apps/web/components/studio-views.tsx:153"
  },
  "Improvement actions": {
   "fr": "",
@@ -42001,7 +42103,7 @@
   "fr": "En cours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:280",
+  "where": "apps/web/components/studio-model.ts:301",
   "note": "check: may be a value (Kanban column)."
  },
  "In progress (WIP 3)": {
@@ -42068,7 +42170,7 @@
   "fr": "lors du déploiement d’",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:279",
+  "where": "apps/web/components/studio-views.tsx:282",
   "note": "Split sentence (underlined parts): pieces reordered so they read in order: lors du déploiement d'|octobre|des nouveaux véhicules EMV au"
  },
  "in the account menu. Every paid plan starts with a free 30-day trial and a reminder 7 days before the first charge; within your first paid month you can claim your money back there yourself. See": {
@@ -42141,7 +42243,7 @@
   "fr": "Dans les 30 prochains jours, je vais…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:148"
+  "where": "apps/web/components/studio-views.tsx:151"
  },
  "in the sky": {
   "fr": "dans le ciel",
@@ -42171,7 +42273,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:430"
+  "where": "apps/web/components/studio-model.ts:451"
  },
  "in this quarter": {
   "fr": "",
@@ -43152,7 +43254,7 @@
   "fr": "Inspecter et adapter",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-rte.ts:41 packages/core/src/canvases.ts:650 packages/core/src/courses/aspc-reference.ts:280"
+  "where": "apps/web/components/studio-model-rte.ts:41 apps/web/components/studio-model.ts:64 packages/core/src/canvases.ts:650"
  },
  "Inspect & Adapt event": {
   "fr": "",
@@ -43334,7 +43436,7 @@
   "fr": "Intégration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/compare/[tool]/page.tsx:29 apps/web/components/compare-tool.tsx:46 apps/web/components/studio-model.ts:730"
+  "where": "apps/web/app/compare/[tool]/page.tsx:29 apps/web/components/compare-tool.tsx:46 apps/web/components/studio-model.ts:760"
  },
  "INTEGRATION": {
   "fr": "",
@@ -43479,6 +43581,12 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/ainative.ts:579"
+ },
+ "Interdependence": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:200"
  },
  "Intermediate: examples, data, interaction, steps, reasoning?": {
   "fr": "Intermédiaire : exemples, données, interaction, étapes, raisonnement ?",
@@ -43771,6 +43879,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/ado-bar.tsx:25 apps/web/components/planning-pages.tsx:576 apps/web/components/studio-model-rte.ts:41"
+ },
+ "IP Iteration": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:64"
  },
  "IP iteration · Inspect & Adapt": {
   "fr": "",
@@ -44332,6 +44446,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model-rte.ts:41 packages/core/src/frameworks.ts:101"
+ },
+ "Iteration Review & Retro": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:64"
  },
  "Iteration review and system demo": {
   "fr": "Revue d’itération et démonstration du système",
@@ -45657,13 +45777,13 @@
   "fr": "Intégration et développement de grandes solutions (LSID)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:461"
+  "where": "apps/web/components/studio-model.ts:482"
  },
  "Large Solution Integration|and Development (LSID)": {
   "fr": "Intégration et développement|de grandes solutions (LSID)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:461"
+  "where": "apps/web/components/studio-model.ts:482"
  },
  "Last activity": {
   "fr": "Dernière activité",
@@ -46038,7 +46158,7 @@
   "fr": "Leadership et culture (L&C)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:461"
+  "where": "apps/web/components/studio-model.ts:482"
  },
  "Leadership and stakeholders turn decisions needed and risks into confirmed decisions and actions, each with an owner.": {
   "fr": "",
@@ -46056,7 +46176,7 @@
   "fr": "Leadership et|culture (L&C)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:461",
+  "where": "apps/web/components/studio-model.ts:482",
   "note": "Acronym kept; | kept as line-break marker."
  },
  "Leadership mindset": {
@@ -46323,7 +46443,7 @@
   "fr": "Gestion de portefeuille Lean (LPM)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:461 packages/core/src/class-meta.ts:13 packages/core/src/classes.ts:706"
+  "where": "apps/web/components/studio-model.ts:482 packages/core/src/class-meta.ts:13 packages/core/src/classes.ts:706"
  },
  "Lean Portfolio Management funds the value stream against this outcome.": {
   "fr": "",
@@ -46341,7 +46461,7 @@
   "fr": "Gestion de portefeuille|Lean (LPM)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:461"
+  "where": "apps/web/components/studio-model.ts:482"
  },
  "Lean thinking": {
   "fr": "Pensée Lean",
@@ -46557,7 +46677,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:430"
+  "where": "apps/web/components/studio-model.ts:451"
  },
  "Legal": {
   "fr": "",
@@ -46683,7 +46803,7 @@
   "fr": "Moins de planification préalable",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:25"
+  "where": "apps/web/components/studio-views.tsx:28"
  },
  "Less pre-planning · negative": {
   "fr": "Moins de pré-planification · négatif",
@@ -46913,13 +47033,13 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:47"
+  "where": "apps/web/components/studio-views.tsx:50"
  },
  "level ·": {
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:44"
+  "where": "apps/web/components/studio-views.tsx:47"
  },
  "level for": {
   "fr": "",
@@ -47015,7 +47135,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:430"
+  "where": "apps/web/components/studio-model.ts:451"
  },
  "Limited ART board": {
   "fr": "",
@@ -47837,13 +47957,13 @@
   "fr": "%C&A le plus bas",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:746"
+  "where": "apps/web/components/studio-model.ts:776"
  },
  "Lowest score:": {
   "fr": "Score le plus bas :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:480"
+  "where": "apps/web/components/studio-model.ts:501"
  },
  "Lowest value at stake for both markets together:": {
   "fr": "Valeur en jeu la plus faible pour les deux marchés réunis :",
@@ -48215,7 +48335,7 @@
   "fr": "Faire circuler la valeur sans interruption",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493"
+  "where": "apps/web/components/studio-model.ts:514"
  },
  "Make your agent accessible to others:": {
   "fr": "",
@@ -48251,7 +48371,7 @@
   "fr": "Gérer l’ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:366"
+  "where": "apps/web/components/studio-model.ts:387"
  },
  "Manage ART PI risks": {
   "fr": "Gérer les risques du PI de l’ART",
@@ -48269,7 +48389,7 @@
   "fr": "Gérer les risques",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:366",
+  "where": "apps/web/components/studio-model.ts:387",
   "note": "Fragment (line 1 of a wheel label)."
  },
  "Manage subscription": {
@@ -49199,7 +49319,7 @@
   "fr": "FUSIONNER",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:321"
+  "where": "apps/web/components/studio-model.ts:342"
  },
  "Message": {
   "fr": "",
@@ -49361,7 +49481,7 @@
   "fr": "Jalon / événement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-views.tsx:377 apps/web/components/studio-views.tsx:551"
+  "where": "apps/web/components/planning-views.tsx:377 apps/web/components/studio-views.tsx:554"
  },
  "Milestone or event": {
   "fr": "Jalon ou événement",
@@ -49446,7 +49566,7 @@
   "fr": "Jalons/",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:208",
+  "where": "apps/web/components/studio-model.ts:229",
   "note": "Fragment (likely \"Milestones/Events\" split across lines)."
  },
  "min instead of": {
@@ -49513,7 +49633,7 @@
   "fr": "minmax(0,1fr) minmax(0,1fr)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:681",
+  "where": "apps/web/components/studio-model.ts:711",
   "note": "not UI text (CSS grid value)."
  },
  "Minute": {
@@ -49923,7 +50043,7 @@
   "fr": "Plus de préplanification",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:13"
+  "where": "apps/web/components/studio-views.tsx:16"
  },
  "More pre-planning · negative": {
   "fr": "Plus de pré-planification · négatif",
@@ -50145,13 +50265,13 @@
   "fr": "Déplacer à gauche",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:423"
+  "where": "apps/web/components/studio-views.tsx:426"
  },
  "Move right": {
   "fr": "Déplacer à droite",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:423"
+  "where": "apps/web/components/studio-views.tsx:426"
  },
  "Move the TTC Epics through the states, tune WIP limits and policies, and note what you would change.": {
   "fr": "Faites passer les épopées de TTC d’un état à l’autre, ajustez les limites de WIP et les politiques, et notez ce que vous changeriez.",
@@ -50284,19 +50404,19 @@
   "fr": "Doit être en place",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:840 apps/web/components/studio-model.ts:10 apps/web/components/studio-model.ts:100"
+  "where": "apps/web/components/class-board.tsx:840 apps/web/components/studio-model.ts:10 apps/web/components/studio-model.ts:102"
  },
  "Must be in place · Desirable · Maybe, depends on context · Not required": {
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:117"
+  "where": "apps/web/components/studio-model.ts:119"
  },
  "Must be in place · Not needed · Depends on context": {
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:117"
+  "where": "apps/web/components/studio-model.ts:119"
  },
  "Must be in place · Should be in place · Maybe, depends on context · Do not need to be in place": {
   "fr": "",
@@ -50314,7 +50434,7 @@
   "fr": "DOIT ÊTRE EN PLACE ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:118"
+  "where": "apps/web/components/studio-model.ts:120"
  },
  "Mutation": {
   "fr": "",
@@ -50362,7 +50482,7 @@
   "fr": "Mon engagement · à revoir",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:149"
+  "where": "apps/web/components/studio-views.tsx:152"
  },
  "My concerns": {
   "fr": "Mes préoccupations",
@@ -50928,7 +51048,7 @@
   "fr": "Besoin d’aide",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:208",
+  "where": "apps/web/components/studio-model.ts:229",
   "note": "Fragment: \"Needs Sys\" + \"Arch Help\" are two lines of one sticky; French word order needs the split moved (\"Besoin d'aide\" / \"archi. système\"). Check rendering."
  },
  "Needs Sys Arch help": {
@@ -50947,7 +51067,7 @@
   "fr": "Besoin d’aide UX",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:208"
+  "where": "apps/web/components/studio-model.ts:229"
  },
  "Needs validation": {
   "fr": "À valider",
@@ -50959,7 +51079,7 @@
   "fr": "Négatif",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:23 packages/core/src/courses/aspc.ts:464",
+  "where": "apps/web/components/studio-views.tsx:26 packages/core/src/courses/aspc.ts:464",
   "note": "check: may be a value"
  },
  "Negotiable": {
@@ -51111,7 +51231,7 @@
   "fr": "Nouvelle colonne",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:297"
+  "where": "apps/web/components/studio-model.ts:318"
  },
  "New community platform": {
   "fr": "",
@@ -51734,7 +51854,7 @@
   "fr": "Aucune cause pour l’instant. Ajoutez-en à l’étape d’analyse des causes racines.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:282"
+  "where": "apps/web/components/studio-views.tsx:285"
  },
  "No change in week-4 participation across 2,000 households; the badge is noise.": {
   "fr": "",
@@ -52745,7 +52865,7 @@
   "fr": "Pas nécessaire",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:841 apps/web/components/studio-model.ts:100 apps/web/components/studio-model.ts:100"
+  "where": "apps/web/components/class-board.tsx:841 apps/web/components/studio-model.ts:102 apps/web/components/studio-model.ts:102"
  },
  "NOT ON IT · FEATURES": {
   "fr": "ABSENT · FONCTIONNALITÉS",
@@ -52927,13 +53047,13 @@
   "fr": "non formulé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:700"
+  "where": "apps/web/components/studio-model.ts:730"
  },
  "not stated yet": {
   "fr": "pas encore formulé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:583"
+  "where": "apps/web/components/studio-model.ts:613"
  },
  "Not sure, discuss": {
   "fr": "",
@@ -52969,7 +53089,7 @@
   "fr": "Pas encore rédigé. Revenez à « S’accorder sur le problème ».",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:663",
+  "where": "apps/web/components/studio-model.ts:693",
   "note": "Step name must match its own translation elsewhere."
  },
  "Not yet": {
@@ -52994,13 +53114,13 @@
   "fr": "pas encore votée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:700"
+  "where": "apps/web/components/studio-model.ts:730"
  },
  "Not yet written": {
   "fr": "Pas encore rédigé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:498 apps/web/components/studio-model.ts:498"
+  "where": "apps/web/components/studio-model.ts:519 apps/web/components/studio-model.ts:519"
  },
  "Not yet: close the critical gaps first": {
   "fr": "",
@@ -53313,7 +53433,7 @@
   "fr": "Rien de plus ne peut être fait ; s’il survient, la mise en service pourrait être compromise",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:251",
+  "where": "apps/web/components/studio-model.ts:272",
   "note": "ROAM: Accepted."
  },
  "Nothing more can be done. If the risk occurs, the release may be compromised.": {
@@ -53471,7 +53591,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:440"
+  "where": "apps/web/components/studio-model.ts:461"
  },
  "Now click the scenarios that fit “{0}”. Click the type again when you are done.": {
   "fr": "Cliquez maintenant sur les scénarios qui correspondent à « {0} ». Cliquez de nouveau sur le type lorsque vous avez terminé.",
@@ -53766,7 +53886,7 @@
   "fr": "Objectifs du PI 1",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214 apps/web/components/studio-views-lsa.tsx:238 apps/web/components/studio-views.tsx:495"
+  "where": "apps/web/components/studio-views-lsa.tsx:214 apps/web/components/studio-views-lsa.tsx:238 apps/web/components/studio-views.tsx:498"
  },
  "Objectives for the PI": {
   "fr": "Objectifs du PI",
@@ -53875,7 +53995,7 @@
   "fr": "octobre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:279"
+  "where": "apps/web/components/studio-views.tsx:282"
  },
  "October 27, 2026": {
   "fr": "",
@@ -53930,14 +54050,14 @@
   "fr": "SUR 6",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:378",
+  "where": "apps/web/components/studio-model.ts:399",
   "note": "Fragment preceded by a number in code."
  },
  "of 6 done": {
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:439"
+  "where": "apps/web/components/studio-model.ts:460"
  },
  "of 6 matched ·": {
   "fr": "sur 6 associés ·",
@@ -53950,7 +54070,7 @@
   "fr": "RISQUES SUR 6 RESTENT À TRIER",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:260",
+  "where": "apps/web/components/studio-model.ts:281",
   "note": "Fragment preceded by a number in code (\"{n} OF 6 RISKS STILL TO SORT\"); word order may need a template."
  },
  "of employees worldwide were engaged at work in 2024, down from 23% the year before.": {
@@ -54331,7 +54451,7 @@
   "fr": "Sur la voie de garage",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:141"
+  "where": "apps/web/components/studio-model.ts:143"
  },
  "ON THIS ROADMAP": {
   "fr": "SUR CETTE FEUILLE DE ROUTE",
@@ -54427,7 +54547,7 @@
   "fr": "UN TABLEAU À LA FOIS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:542"
+  "where": "apps/web/components/studio-views.tsx:545"
  },
  "One board for every horizon. Drop cards from the collection onto an ART lane, stretch them across PIs, pin milestones, then zoom to the three-PI plan and commit what you can.": {
   "fr": "Un seul tableau pour tous les horizons. Déposez des cartes de la collection sur un couloir d’ART, étendez-les sur plusieurs PI, épinglez des jalons, puis zoomez sur le plan à trois PI et engagez-vous sur ce que vous pouvez.",
@@ -54524,7 +54644,7 @@
   "fr": "UNE IDÉE PAR POST-IT · DISCUTEZ · REGROUPEZ PAR AFFINITÉ · VOTE PAR POINTS · LES MEILLEURES IDÉES REMPLISSENT LA CASE 6",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:630"
+  "where": "apps/web/components/studio-model.ts:660"
  },
  "One idea, challenge or fact per hexagon. Put the ones that belong together side by side, and write why for the connections that matter.": {
   "fr": "",
@@ -55017,7 +55137,7 @@
   "fr": "Ouvrez une zone avec ⤢ pour l’agrandir. Les modifications s’affichent ici en direct.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:235"
+  "where": "apps/web/components/studio-views.tsx:238"
  },
  "Open any class, board or template and look around: nothing here can be changed.": {
   "fr": "",
@@ -55987,7 +56107,7 @@
   "fr": "S’organiser autour de la valeur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493"
+  "where": "apps/web/components/studio-model.ts:514"
  },
  "Organize Around Value": {
   "fr": "S’organiser autour de la valeur",
@@ -57711,7 +57831,7 @@
   "fr": "Collez ou saisissez un enseignement tiré du document",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:407"
+  "where": "apps/web/components/studio-model.ts:428"
  },
  "Paste template JSON here": {
   "fr": "Collez le JSON du modèle ici",
@@ -58657,7 +58777,7 @@
   "fr": "PI Planning",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-rte.ts:39 apps/web/components/studio-model-rte.ts:41 apps/web/components/studio-model.ts:366"
+  "where": "apps/web/components/studio-model-rte.ts:39 apps/web/components/studio-model-rte.ts:41 apps/web/components/studio-model.ts:64"
  },
  "PI PLANNING": {
   "fr": "",
@@ -58887,7 +59007,7 @@
   "fr": "CHOISISSEZ 1 À 2 ENSEIGNEMENTS DU DOCUMENT · SAISISSEZ CHACUN ET APPUYEZ SUR ENTRÉE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:406",
+  "where": "apps/web/components/studio-model.ts:427",
   "note": "\"insight\" = enseignement; handout = document."
  },
  "Pick 3 factors to get the prompt and the questions for each.": {
@@ -58900,7 +59020,7 @@
   "fr": "Choisissez 3 idées avec ☆ dans la zone 5.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:238"
+  "where": "apps/web/components/studio-views.tsx:241"
  },
  "Pick a card from the deck, then click an animal.": {
   "fr": "Choisissez une carte dans la pioche, puis cliquez sur un animal.",
@@ -59112,7 +59232,7 @@
   "fr": "Choisissez au moins une métrique pour en noter l’objectif, la source de données et l’action.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:315"
+  "where": "apps/web/components/studio-views.tsx:318"
  },
  "Pick avatar component": {
   "fr": "Choisir le composant d’avatar",
@@ -59136,13 +59256,13 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:124"
+  "where": "apps/web/components/studio-model.ts:126"
  },
  "Pick for the backlog (max 3)": {
   "fr": "Retenir pour le carnet (3 max.)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:285"
+  "where": "apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:288"
  },
  "Pick one AI idea circulating in your organization right now. Who are its Champion and Decision Maker — by name? If you can't name them, that's your first discovery question.": {
   "fr": "",
@@ -59287,7 +59407,7 @@
   "fr": "Choisissez les 3 meilleures idées avec ☆ dans la zone 5, ou appuyez sur « ★ Top 3 des votes ».",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:298"
+  "where": "apps/web/components/studio-views.tsx:301"
  },
  "Pick three recent signals; date when each was first seen and when it was decided.": {
   "fr": "",
@@ -60159,6 +60279,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model-rte.ts:33"
  },
+ "Polite, unsure, waiting to be told": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:197"
+ },
  "political subtext, what’s not there, the feel of the room": {
   "fr": "",
   "status": "new",
@@ -60169,7 +60295,7 @@
   "fr": "Qualité insuffisante",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:178"
+  "where": "apps/web/components/studio-views.tsx:181"
  },
  "Poorly coordinated testing across hardware-software boundaries. Unclear ownership of validation requirements.": {
   "fr": "Tests mal coordonnés aux frontières entre le matériel et le logiciel. Responsabilité floue des exigences de validation.",
@@ -60580,7 +60706,7 @@
   "fr": "Positif",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:15 packages/core/src/courses/aspc.ts:464",
+  "where": "apps/web/components/studio-views.tsx:18 packages/core/src/courses/aspc.ts:464",
   "note": "check: may be a value."
  },
  "Post job": {
@@ -60683,7 +60809,7 @@
   "fr": "Pratiques qui vous guideront (par exemple ART Sync, préparation du PI Planning, mesures de flux)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:147"
+  "where": "apps/web/components/studio-views.tsx:150"
  },
  "Practices we have": {
   "fr": "Pratiques que nous avons",
@@ -61358,7 +61484,7 @@
   "fr": "Principes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:146 packages/core/src/courses/two-chasms.ts:183"
+  "where": "apps/web/components/studio-views.tsx:149 packages/core/src/courses/two-chasms.ts:183"
  },
  "Print or save as PDF": {
   "fr": "",
@@ -61514,7 +61640,7 @@
   "fr": "Problème",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:614 apps/web/components/studio-model.ts:657"
+  "where": "apps/web/components/studio-model.ts:644 apps/web/components/studio-model.ts:687"
  },
  "PROBLEM": {
   "fr": "",
@@ -61538,7 +61664,7 @@
   "fr": "PROBLÈME À RÉSOUDRE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:219"
+  "where": "apps/web/components/studio-views.tsx:222"
  },
  "Problem-solving workshop": {
   "fr": "Atelier de résolution de problèmes",
@@ -61568,7 +61694,7 @@
   "fr": "Problème : « ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:700",
+  "where": "apps/web/components/studio-model.ts:730",
   "note": "LLM prompt fragment; quotes paired with item p1-5-107."
  },
  "Problems": {
@@ -61599,7 +61725,7 @@
   "fr": "Processus",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:52 apps/web/components/studio-model.ts:633 apps/web/components/studio-model.ts:746",
+  "where": "apps/web/components/studio-model.ts:52 apps/web/components/studio-model.ts:663 apps/web/components/studio-model.ts:776",
   "note": "Fishbone branch label."
  },
  "Process (5–7 high-level steps)": {
@@ -61684,7 +61810,7 @@
   "fr": "Temps de traitement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:170"
+  "where": "apps/web/components/studio-views.tsx:173"
  },
  "Processed by Stripe on this page. Month by month, no yearly commitment to start; switch to yearly later from Plan &amp; billing. Cancel any time there. Card details go to Stripe only. By continuing you agree to the": {
   "fr": "",
@@ -61865,14 +61991,14 @@
   "fr": "Flux de développement de produit (PDF)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:461",
+  "where": "apps/web/components/studio-model.ts:482",
   "note": "Acronym PDF kept; may confuse with the file format."
  },
  "Product Development|Flow (PDF)": {
   "fr": "Flux de développement|de produit (PDF)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:461"
+  "where": "apps/web/components/studio-model.ts:482"
  },
  "Product engineering": {
   "fr": "",
@@ -62831,7 +62957,7 @@
   "fr": "Objet",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/rooms/page.tsx:74 apps/web/components/studio-model.ts:358 apps/web/components/studio-model.ts:393",
+  "where": "apps/web/app/(app)/rooms/page.tsx:74 apps/web/components/studio-model.ts:379 apps/web/components/studio-model.ts:414",
   "note": "Purpose: « Finalité » also possible"
  },
  "Purpose and fit": {
@@ -63007,7 +63133,7 @@
   "fr": "QUESTION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:119"
+  "where": "apps/web/components/studio-model.ts:121"
  },
  "Question 1": {
   "fr": "",
@@ -63560,7 +63686,7 @@
   "fr": "RESTITUTION : COMMENCEZ PAR LE PROBLÈME D’ORIGINE, TERMINEZ PAR LES ÉLÉMENTS DU CARNET",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:630"
+  "where": "apps/web/components/studio-model.ts:660"
  },
  "Read the answer. If a different factor fits you better, tell the AI and get a new action.": {
   "fr": "",
@@ -63819,13 +63945,13 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:129"
+  "where": "apps/web/components/studio-model.ts:131"
  },
  "Ready to roll: {0} must be, {1} desirable, {2} maybe, {3} not required. Be ready to explain every Maybe.": {
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:128"
+  "where": "apps/web/components/studio-model.ts:130"
  },
  "Ready to roll: {0} must be, {1} should be, {2} maybe, {3} do not need. Be ready to explain every Maybe.": {
   "fr": "",
@@ -64188,7 +64314,7 @@
   "fr": "Réduire de 25 % les pertes de signal GPS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:58 apps/web/components/studio-views.tsx:488"
+  "where": "apps/web/components/studio-model.ts:58 apps/web/components/studio-views.tsx:491"
  },
  "Reduce operational costs": {
   "fr": "Réduire les coûts d’exploitation",
@@ -64861,7 +64987,7 @@
   "fr": "Mise en production",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:818 apps/web/components/studio-model.ts:281 packages/core/src/kanban.ts:65",
+  "where": "apps/web/components/planning-pages.tsx:818 apps/web/components/studio-model.ts:302 packages/core/src/kanban.ts:65",
   "note": "check: may be a value (Kanban column)"
  },
  "Releasing (WIP 2)": {
@@ -64880,7 +65006,7 @@
   "fr": "Amélioration continue",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lpm.ts:109 apps/web/components/studio-model.ts:493",
+  "where": "apps/web/components/studio-model-lpm.ts:109 apps/web/components/studio-model.ts:514",
   "note": "\"Relentless Improvement\" pillar; check official SAFe fr term."
  },
  "Relentless improvement in team, ART and portfolio performance": {
@@ -64979,7 +65105,7 @@
   "fr": "Retirer un vote",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:268 apps/web/components/studio-views.tsx:285"
+  "where": "apps/web/components/studio-views.tsx:271 apps/web/components/studio-views.tsx:288"
  },
  "Remove all comments": {
   "fr": "Supprimer tous les commentaires",
@@ -64991,7 +65117,7 @@
   "fr": "Supprimer la colonne",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:424"
+  "where": "apps/web/components/studio-views.tsx:427"
  },
  "Remove comment": {
   "fr": "Supprimer un commentaire",
@@ -65045,7 +65171,7 @@
   "fr": "Supprimer le groupe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:168"
+  "where": "apps/web/components/studio-views.tsx:171"
  },
  "Remove impediment": {
   "fr": "Supprimer l’obstacle",
@@ -65099,7 +65225,7 @@
   "fr": "Supprimer l’étape",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:174"
+  "where": "apps/web/components/studio-views.tsx:177"
  },
  "Remove the last table (it must be empty)": {
   "fr": "Supprimer la dernière table (elle doit être vide)",
@@ -65123,7 +65249,7 @@
   "fr": "Supprimer ce lien",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:86"
+  "where": "apps/web/components/rte-boards.tsx:128 apps/web/components/studio-views.tsx:89"
  },
  "Remove this customization": {
   "fr": "Supprimer cette personnalisation",
@@ -65588,7 +65714,7 @@
   "fr": "Réinitialiser le tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:548"
+  "where": "apps/web/components/studio-views.tsx:551"
  },
  "Reset template": {
   "fr": "Réinitialiser le modèle",
@@ -65606,7 +65732,7 @@
   "fr": "Revenir à l’exemple",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:416"
+  "where": "apps/web/components/studio-views.tsx:419"
  },
  "Reset to the class order": {
   "fr": "Rétablir l’ordre de la formation",
@@ -65679,7 +65805,7 @@
   "fr": "Respect des personnes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493"
+  "where": "apps/web/components/studio-model.ts:514"
  },
  "Respect the timeboxes": {
   "fr": "Respectez les timebox",
@@ -65745,7 +65871,7 @@
   "fr": "RESPONSABILITÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:378"
+  "where": "apps/web/components/studio-model.ts:399"
  },
  "Responsible": {
   "fr": "Responsable",
@@ -65788,7 +65914,7 @@
   "fr": "Reformuler",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:657"
+  "where": "apps/web/components/studio-model.ts:687"
  },
  "Restate the new problem": {
   "fr": "Reformuler le nouveau problème",
@@ -66976,7 +67102,13 @@
   "fr": "RTE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:300 apps/web/components/site-nav.tsx:41 apps/web/components/studio-views.tsx:378"
+  "where": "apps/web/components/landing.tsx:300 apps/web/components/site-nav.tsx:41 apps/web/components/studio-views.tsx:381"
+ },
+ "RTE:": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:264"
  },
  "Rule": {
   "fr": "",
@@ -67336,7 +67468,7 @@
   "fr": "SAFe Big Picture",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:198 apps/web/components/studio-views.tsx:76 apps/web/components/studio-views.tsx:100",
+  "where": "apps/web/components/rte-boards.tsx:85 apps/web/components/rte-boards.tsx:150 apps/web/components/studio-views-lsa.tsx:198",
   "note": "Product/diagram name kept in English."
  },
  "SAFe Business Owner": {
@@ -67530,7 +67662,7 @@
   "fr": "Peut être mis en œuvre directement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:404"
+  "where": "apps/web/components/studio-model.ts:425"
  },
  "SAFe transformation goals": {
   "fr": "Objectifs de la transformation SAFe",
@@ -68929,6 +69061,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model-lsa.ts:32"
  },
+ "Self-organizing, high trust, predictable": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:200"
+ },
  "Self-serve demo": {
   "fr": "",
   "status": "new",
@@ -70026,7 +70164,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:430"
+  "where": "apps/web/components/studio-model.ts:451"
  },
  "Shorter than two minutes": {
   "fr": "Moins de deux minutes",
@@ -70110,7 +70248,7 @@
   "fr": "Afficher le tableau complet",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:662"
+  "where": "apps/web/components/studio-model.ts:692"
  },
  "Show idea prompts": {
   "fr": "Afficher les pistes d’idées",
@@ -70850,7 +70988,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:430"
+  "where": "apps/web/components/studio-model.ts:451"
  },
  "Smallest thing that tests the hypothesis": {
   "fr": "La plus petite chose qui teste l’hypothèse",
@@ -71202,7 +71340,7 @@
   "fr": "Quelqu’un en a pris la responsabilité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:251",
+  "where": "apps/web/components/studio-model.ts:272",
   "note": "ROAM: Owned."
  },
  "Someone has taken responsibility.": {
@@ -71288,7 +71426,7 @@
   "fr": "Trier le tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:114"
+  "where": "apps/web/components/studio-model.ts:116"
  },
  "Sort by rating": {
   "fr": "Trier par note",
@@ -71612,7 +71750,7 @@
   "fr": "SCINDER",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:321"
+  "where": "apps/web/components/studio-model.ts:342"
  },
  "SPLIT BY VALUE STREAM": {
   "fr": "RÉPARTITION PAR FLUX DE VALEUR",
@@ -72324,7 +72462,7 @@
   "fr": "PART DU TABLEAU D’EXEMPLE · RENOMMEZ, FIXEZ LES LIMITES DE WIP, RÉDIGEZ LES RÈGLES, APPUYEZ SUR + ENTRE DEUX COLONNES POUR EN AJOUTER UNE, FAITES GLISSER LES CARTES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:415"
+  "where": "apps/web/components/studio-views.tsx:418"
  },
  "State": {
   "fr": "",
@@ -75846,7 +75984,7 @@
   "fr": "Critères de réussite",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:358 packages/core/src/canvases.ts:53"
+  "where": "apps/web/components/studio-model.ts:379 packages/core/src/canvases.ts:53"
  },
  "Success factor": {
   "fr": "Facteur de succès",
@@ -75942,7 +76080,7 @@
   "fr": "Suggérer des causes probables avec l’IA",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:229 apps/web/components/studio-views.tsx:251 apps/web/components/studio-views.tsx:262"
+  "where": "apps/web/components/studio-views.tsx:232 apps/web/components/studio-views.tsx:254 apps/web/components/studio-views.tsx:265"
  },
  "Suggest ROAM": {
   "fr": "",
@@ -76170,7 +76308,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/courses/kpis.ts:25 packages/core/src/valuestreams.ts:220"
+  "where": "apps/web/components/rte-boards.tsx:199 packages/core/src/courses/kpis.ts:25 packages/core/src/valuestreams.ts:220"
  },
  "Supporting frequent system-level integration, including the System Demo": {
   "fr": "",
@@ -76452,7 +76590,7 @@
   "fr": "Synthétiser les données de l’enquête sur la santé des équipes avant l’I&A",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:488"
+  "where": "apps/web/components/studio-model.ts:509"
  },
  "Sys Arch": {
   "fr": "Arch. système",
@@ -76531,7 +76669,7 @@
   "fr": "Démonstration du système",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-rte.ts:41 apps/web/components/studio-model.ts:56 packages/core/src/courses/aspc-reference.ts:279"
+  "where": "apps/web/components/studio-model-rte.ts:41 apps/web/components/studio-model.ts:56 apps/web/components/studio-model.ts:64"
  },
  "system prompt": {
   "fr": "",
@@ -76780,7 +76918,7 @@
   "fr": "Adopter une vision économique",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493",
+  "where": "apps/web/components/studio-model.ts:514",
   "note": "SAFe principle; official fr-ca wording."
  },
  "Take another look at individual results. If anything has changed your mind, update your evaluation.": {
@@ -76969,7 +77107,7 @@
   "fr": "Tarentules",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:208"
+  "where": "apps/web/components/studio-model.ts:229"
  },
  "Target": {
   "fr": "",
@@ -77239,7 +77377,7 @@
   "fr": "Agilité technique et d’équipe (TTA)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:461"
+  "where": "apps/web/components/studio-model.ts:482"
  },
  "Team and Technical Agility Self Assessment": {
   "fr": "Autoévaluation de l’agilité technique et d’équipe",
@@ -77251,7 +77389,7 @@
   "fr": "Agilité technique|et d’équipe (TTA)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:461"
+  "where": "apps/web/components/studio-model.ts:482"
  },
  "Team B · delays": {
   "fr": "Équipe B · délais",
@@ -80411,7 +80549,7 @@
   "fr": "Le RTE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:73"
+  "where": "apps/web/components/rte-boards.tsx:80 apps/web/components/studio-views.tsx:76"
  },
  "The RTE and ART events": {
   "fr": "Le RTE et les événements de l’ART",
@@ -80537,7 +80675,7 @@
   "fr": "LE SCÉNARIO",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:333 apps/web/components/studio-views.tsx:486"
+  "where": "apps/web/components/studio-views.tsx:336 apps/web/components/studio-views.tsx:489"
  },
  "The score is honest by design: desirable items do not count towards readiness, so a train cannot look ready by finishing the easy things.": {
   "fr": "",
@@ -80826,7 +80964,7 @@
   "fr": "L’équipe a un plan pour s’ajuster si nécessaire",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:251",
+  "where": "apps/web/components/studio-model.ts:272",
   "note": "ROAM: Mitigated."
  },
  "The team has answered all of it.": {
@@ -81134,7 +81272,7 @@
   "fr": "TOUT LE TABLEAU SUR UNE PAGE · TRAVAILLEZ LES CASES DANS N’IMPORTE QUEL ORDRE, LES CASES 3 ET 6 SE REMPLISSENT À PARTIR DES VOTES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:630"
+  "where": "apps/web/components/studio-model.ts:660"
  },
  "The whole council": {
   "fr": "",
@@ -82091,7 +82229,7 @@
   "fr": "trois problèmes de conception importants",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:279"
+  "where": "apps/web/components/studio-views.tsx:282"
  },
  "THREE STEPS": {
   "fr": "",
@@ -82133,7 +82271,7 @@
   "fr": "Thrills Amusement Park",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:279"
+  "where": "apps/web/components/studio-views.tsx:282"
  },
  "Thriving in the digital age with business agility": {
   "fr": "Prospérer à l’ère numérique grâce à l’agilité métier",
@@ -82169,7 +82307,7 @@
   "fr": "Tout au long de cette formation, vous avez découvert différentes façons d’intégrer l’IA dans votre travail quotidien de RTE. Que voulez-vous mettre en œuvre à votre retour dans votre rôle ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:140 packages/core/src/courses/rte.ts:476"
+  "where": "apps/web/components/studio-views.tsx:143 packages/core/src/courses/rte.ts:476"
  },
  "Throughout this course, you’ve learned about various ways to integrate AI into your daily work as an RTE. What do you want to implement when you return to your role? Step 1: Identify one improvement you want to make in how your ART delivers value Step 2: Decide which SAFe value(s), principle(s), or practice(s) will guide your approach Step 3: Determine the first step you will take in the next 30 days to start making this improvement Step 4: Be prepared to share with the class": {
   "fr": "",
@@ -82254,6 +82392,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/two-chasms.ts:244"
+ },
+ "TIME AS A TEAM OF TEAMS →": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:223"
  },
  "time criticality": {
   "fr": "",
@@ -82437,7 +82581,7 @@
   "fr": "Conseils",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:358"
+  "where": "apps/web/components/studio-model.ts:379"
  },
  "Title": {
   "fr": "Titre",
@@ -82789,7 +82933,7 @@
   "fr": "Outils",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/harbor-story.tsx:71 apps/web/components/studio-model.ts:52 apps/web/components/studio-model.ts:633"
+  "where": "apps/web/components/harbor-story.tsx:71 apps/web/components/studio-model.ts:52 apps/web/components/studio-model.ts:663"
  },
  "Tools (comma separated)": {
   "fr": "",
@@ -82814,13 +82958,13 @@
   "fr": "Cause principale",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:657"
+  "where": "apps/web/components/studio-model.ts:687"
  },
  "TOP CAUSE ·": {
   "fr": "CAUSE PRINCIPALE ·",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:614"
+  "where": "apps/web/components/studio-model.ts:644"
  },
  "Top five": {
   "fr": "",
@@ -83134,7 +83278,7 @@
   "fr": "FORMATEUR · DÉPLACEZ LES TICKETS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:222"
+  "where": "apps/web/components/studio-model.ts:243"
  },
  "Trainer and Academy start with a free 30-day trial: you enter a card, nothing is charged, we email you when the trial starts and again 7 days before the first charge, and you can cancel before the trial ends from Plan & billing. After the trial it is month by month. If the first paid month does not convince you, claim the money back yourself from Plan & billing within 30 days of that charge: the charge is refunded, the subscription ends, and your workspace stays on the free plan with everything kept. Yearly billing is a switch you can make after the first month.": {
   "fr": "",
@@ -83459,7 +83603,7 @@
   "fr": "Transparence",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493"
+  "where": "apps/web/components/studio-model.ts:514"
  },
  "Transport": {
   "fr": "Transport",
@@ -83550,7 +83694,7 @@
   "fr": "ACTIVITÉS QUI CRÉENT LA CONFIANCE (",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:102"
+  "where": "apps/web/components/studio-views.tsx:105"
  },
  "Trust: pay and get it": {
   "fr": "Confiance : payer et recevoir",
@@ -83844,7 +83988,7 @@
   "fr": "Deux enseignements sélectionnés. Retirez-en un pour en changer.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:407"
+  "where": "apps/web/components/studio-model.ts:428"
  },
  "Two kinds of curated data: what powers product development, and what powers the products. Four qualities, scored 0–5; the score shows wherever an output depends on the asset.": {
   "fr": "",
@@ -83892,7 +84036,7 @@
   "fr": "Plan d’un pitch de deux minutes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:349"
+  "where": "apps/web/components/studio-model.ts:370"
  },
  "Two-way sync": {
   "fr": "",
@@ -84106,7 +84250,7 @@
   "fr": "Objectifs non engagés",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:497"
+  "where": "apps/web/components/studio-views.tsx:500"
  },
  "Uncommitted objectives and features": {
   "fr": "",
@@ -84256,7 +84400,7 @@
   "fr": "Annuler le dernier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/canvas-editor.tsx:1255 apps/web/components/studio-views.tsx:85 apps/web/components/studio-views.tsx:102"
+  "where": "apps/web/components/canvas-editor.tsx:1255 apps/web/components/rte-boards.tsx:118 apps/web/components/rte-boards.tsx:163"
  },
  "Undo: Ctrl+Z (Cmd+Z on a Mac) undoes your most recent edit": {
   "fr": "Annuler : Ctrl+Z (Cmd+Z sur Mac) annule votre dernière modification",
@@ -84274,7 +84418,7 @@
   "fr": "Licornes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:1244 apps/web/components/studio-model.ts:208"
+  "where": "apps/web/components/popm-boards.tsx:1244 apps/web/components/studio-model.ts:229"
  },
  "Unicorns · Vehicle control": {
   "fr": "Licornes · Contrôle du véhicule",
@@ -84407,7 +84551,7 @@
   "fr": "Libérer la motivation intrinsèque des travailleurs du savoir",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:493"
+  "where": "apps/web/components/studio-model.ts:514"
  },
  "Unlocking Portfolio Flow": {
   "fr": "Débloquer le flux du portefeuille",
@@ -85384,7 +85528,7 @@
   "fr": "Validation en préproduction",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:281"
+  "where": "apps/web/components/studio-model.ts:302"
  },
  "Validating on staging (WIP 3)": {
   "fr": "",
@@ -86059,7 +86203,7 @@
   "fr": "LECTURE SEULE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:222"
+  "where": "apps/web/components/studio-model.ts:243"
  },
  "View uncommented": {
   "fr": "Voir les livres non commentés",
@@ -86198,7 +86342,7 @@
   "fr": "Voter pour ce ticket",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:268"
+  "where": "apps/web/components/studio-views.tsx:271"
  },
  "Vote on the most inspiring": {
   "fr": "Votez pour la plus inspirante",
@@ -86216,19 +86360,19 @@
   "fr": "Votez sur les pourquoi dans la zone 2. Le Pareto les classe ici automatiquement.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:289"
+  "where": "apps/web/components/studio-views.tsx:292"
  },
  "Vote on the whys. The Pareto fills in here.": {
   "fr": "Votez sur les pourquoi. Le Pareto se remplit ici.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:237"
+  "where": "apps/web/components/studio-views.tsx:240"
  },
  "Vote up": {
   "fr": "Voter pour",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:231 apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:254"
+  "where": "apps/web/components/studio-views.tsx:234 apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:257"
  },
  "Votes": {
   "fr": "Votes",
@@ -86620,7 +86764,7 @@
   "fr": "Nous n’avions pas la capacité de mesurer ou de tester la charge électrique complète des véhicules en conditions réelles d’exploitation.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:281 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
+  "where": "apps/web/components/studio-views.tsx:284 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
  },
  "We did not have the ability to measure or test the full electrical load on vehicles in real operating conditions. Impact: We had to upgrade the deployed power distribution system beyond what was specified. Major cost and schedule overrun.": {
   "fr": "",
@@ -86638,7 +86782,7 @@
   "fr": "Nous avons découvert",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:279"
+  "where": "apps/web/components/studio-views.tsx:282"
  },
  "We do not know the cost of each analysis cycle.": {
   "fr": "",
@@ -86698,7 +86842,7 @@
   "fr": "Nous avons dû renforcer le système de distribution électrique déployé au-delà de ce qui était spécifié. Fort dépassement des coûts et des délais.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:281 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
+  "where": "apps/web/components/studio-views.tsx:284 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
  },
  "We have approved AI access and Insight Hub, our current feedback tool. We also have licenses and built-in analysis features that we are not using.": {
   "fr": "",
@@ -87627,6 +87771,18 @@
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:247"
  },
+ "What connects the RTE and this?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:127"
+ },
+ "What connects the RTE and this? Enter to save": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:37"
+ },
  "What could be a potential solution for the specific problems?": {
   "fr": "Quelle pourrait être une solution aux problèmes identifiés ?",
   "status": "draft",
@@ -87913,7 +88069,7 @@
   "fr": "Qu’est-ce qui circule entre le RTE et cet élément ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:86"
+  "where": "apps/web/components/studio-views.tsx:89"
  },
  "What frustrates you?": {
   "fr": "Qu’est-ce qui vous frustre ?",
@@ -87925,13 +88081,13 @@
   "fr": "Ce qui entre et ce qui sort",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:358"
+  "where": "apps/web/components/studio-model.ts:379"
  },
  "What goes wrong, or happens if it is canceled": {
   "fr": "Ce qui peut mal tourner, ou ce qui se passe s’il est annulé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:358"
+  "where": "apps/web/components/studio-model.ts:379"
  },
  "What happened, who made it happen, and why it matters": {
   "fr": "Ce qui s’est passé, qui l’a rendu possible et pourquoi c’est important",
@@ -87943,7 +88099,7 @@
   "fr": "Que s’est-il passé ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:619"
+  "where": "apps/web/components/studio-model.ts:649"
  },
  "What happens": {
   "fr": "",
@@ -88237,7 +88393,7 @@
   "fr": "Quelle est la première cause ? Saisissez, puis cliquez ailleurs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:668"
+  "where": "apps/web/components/studio-model.ts:698"
  },
  "What is the potential impact on sales, distribution, deployment and support?": {
   "fr": "Quel est l’impact potentiel sur les ventes, la distribution, le déploiement et le support ?",
@@ -88389,6 +88545,12 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:922"
  },
+ "WHAT IT LOOKS LIKE · RTE STYLE": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/rte-boards.tsx:259"
+ },
  "what it needs, e.g. Payment API ready": {
   "fr": "ce dont elle a besoin, p. ex. API de paiement prête",
   "status": "draft",
@@ -88489,7 +88651,7 @@
   "fr": "Quelles métriques utiliserez-vous pour étayer votre pitch ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:349"
+  "where": "apps/web/components/studio-model.ts:370"
  },
  "What might determine who should attend a given portfolio sync?": {
   "fr": "Qu’est-ce qui pourrait déterminer qui devrait participer à une synchro du portefeuille donnée ?",
@@ -88699,7 +88861,7 @@
   "fr": "À quelle question cette métrique vous aide-t-elle à répondre ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:393"
+  "where": "apps/web/components/studio-model.ts:414"
  },
  "What questions must be answered to determine whether a pivot, pause, or continued investment in Green Compass is warranted?": {
   "fr": "À quelles questions faut-il répondre pour déterminer si un pivot, une pause ou la poursuite de l’investissement dans Green Compass est justifié ?",
@@ -88735,7 +88897,7 @@
   "fr": "Quel ROAM, pourquoi, et comment le faciliteriez-vous ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:528"
+  "where": "apps/web/components/studio-views.tsx:531"
  },
  "What RTE behaviors or activities can help the ART grow as a team of teams and progress to the next stage?": {
   "fr": "Quels comportements ou activités du RTE peuvent aider l’ART à grandir comme équipe d’équipes et à passer au stade suivant ?",
@@ -89131,7 +89293,7 @@
   "fr": "Quel a été l’impact ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:619"
+  "where": "apps/web/components/studio-model.ts:649"
  },
  "What was the main blocker — stakeholder conflict, missing skills, low adoption, unclear ownership — and what did it cost?": {
   "fr": "",
@@ -89347,7 +89509,7 @@
   "fr": "Que se passera-t-il si les capacités DevOps ne sont pas développées ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:349"
+  "where": "apps/web/components/studio-model.ts:370"
  },
  "What will surprise this audience": {
   "fr": "",
@@ -89587,7 +89749,7 @@
   "fr": "Quand cela s’est-il produit ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:619"
+  "where": "apps/web/components/studio-model.ts:649"
  },
  "When did your organization chase the loudest ask instead of the strongest signal? What signal got ignored?": {
   "fr": "",
@@ -89659,7 +89821,7 @@
   "fr": "Où",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:3046 apps/web/components/studio-model.ts:619 apps/web/components/studio-views.tsx:280"
+  "where": "apps/web/components/popm-boards.tsx:3046 apps/web/components/studio-model.ts:649 apps/web/components/studio-views.tsx:283"
  },
  "Where AI helps": {
   "fr": "Là où l’IA aide",
@@ -89701,7 +89863,7 @@
   "fr": "Où pourriez-vous collecter ces données (par exemple, dans un outil, un rapport ou un tableau) ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:393"
+  "where": "apps/web/components/studio-model.ts:414"
  },
  "Where could your teams keep several options open instead of committing early?": {
   "fr": "Où vos équipes pourraient-elles garder plusieurs options ouvertes plutôt que de s’engager tôt ?",
@@ -89713,7 +89875,7 @@
   "fr": "Où cela s’est-il produit ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:619"
+  "where": "apps/web/components/studio-model.ts:649"
  },
  "Where did planning feel hardest or most time-consuming?": {
   "fr": "À quel moment la planification vous a-t-elle semblé la plus difficile ou la plus longue ?",
@@ -90229,7 +90391,7 @@
   "fr": "Quelle responsabilité serait la plus difficile dans votre organisation ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:379"
+  "where": "apps/web/components/studio-model.ts:400"
  },
  "Which SAFe discipline are you most curious about?": {
   "fr": "Quelle discipline de SAFe suscite le plus votre curiosité ?",
@@ -90751,13 +90913,13 @@
   "fr": "Pourquoi",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:3007 apps/web/components/popm-boards.tsx:3047 apps/web/components/studio-model.ts:611"
+  "where": "apps/web/components/popm-boards.tsx:3007 apps/web/components/popm-boards.tsx:3047 apps/web/components/studio-model.ts:641"
  },
  "WHY": {
   "fr": "POURQUOI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:670"
+  "where": "apps/web/components/studio-model.ts:700"
  },
  "Why “outcome-driven” flow?": {
   "fr": "Pourquoi un flux « axé sur les résultats » ?",
@@ -90805,7 +90967,7 @@
   "fr": "Pourquoi cela arrive-t-il ? Saisissez, puis cliquez ailleurs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:668"
+  "where": "apps/web/components/studio-model.ts:698"
  },
  "Why is Academy priced per train?": {
   "fr": "",
@@ -90835,7 +90997,7 @@
   "fr": "Pourquoi il existe et pourquoi il compte pour le RTE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:358"
+  "where": "apps/web/components/studio-model.ts:379"
  },
  "Why it helps": {
   "fr": "Pourquoi c’est utile",
@@ -91015,13 +91177,13 @@
   "fr": "Pourquoi aiderait-il à établir la confiance ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:105"
+  "where": "apps/web/components/rte-boards.tsx:169 apps/web/components/studio-views.tsx:108"
  },
  "Why would this be hard for you? Press Enter": {
   "fr": "Pourquoi serait-ce difficile pour vous ? Appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:386"
+  "where": "apps/web/components/studio-views.tsx:389"
  },
  "Why, How, What: The Golden Circle": {
   "fr": "",
@@ -91033,7 +91195,7 @@
   "fr": "Pourquoi ? Quel contexte manque-t-il au widget ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:341"
+  "where": "apps/web/components/studio-views.tsx:344"
  },
  "Widest gap": {
   "fr": "",
@@ -91106,7 +91268,7 @@
   "fr": "Limite de WIP",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:426"
+  "where": "apps/web/components/studio-views.tsx:429"
  },
  "WIP limit of {0}, 0 for none": {
   "fr": "",
@@ -91318,7 +91480,7 @@
   "fr": "Travail",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:2664 apps/web/components/studio-model.ts:52 apps/web/components/studio-model.ts:633"
+  "where": "apps/web/components/popm-boards.tsx:2664 apps/web/components/studio-model.ts:52 apps/web/components/studio-model.ts:663"
  },
  "Work Artifact": {
   "fr": "Artefact de travail",
@@ -91378,7 +91540,7 @@
   "fr": "TRAVAILLEZ EN GROUPE · ÉCRIVEZ LE PROBLÈME DANS LA CASE 1 (QUOI · QUAND · OÙ · IMPACT)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:630"
+  "where": "apps/web/components/studio-model.ts:660"
  },
  "work item": {
   "fr": "élément de travail",
@@ -92987,7 +93149,7 @@
   "fr": "LES ÉTAPES DE VOTRE GROUPE POUR LE RÉSOUDRE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:490"
+  "where": "apps/web/components/studio-views.tsx:493"
  },
  "Your home for SAFe practice after class: LPM resources, the exam, the community and the Getting Started with LPM workshop.": {
   "fr": "Votre espace pour pratiquer SAFe après la formation : ressources LPM, examen, communauté et atelier Getting Started with LPM.",
@@ -93096,7 +93258,7 @@
   "fr": "Le widget d’IA de votre organisation a analysé les données de métriques de flux de votre PI 3 et a produit un rapport de synthèse et des recommandations. Il lui manque toutefois un élément de contexte opérationnel essentiel : au milieu du PI 3, trois équipes ont été réaffectées pendant deux itérations pour traiter une faille de sécurité urgente. Le travail prévu sur les fonctionnalités s’est arrêté et des travaux de correction non planifiés l’ont remplacé. Le risque a bien été résolu, mais les métriques reflètent un ART fonctionnant dans des conditions très inhabituelles.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:333"
+  "where": "apps/web/components/studio-views.tsx:336"
  },
  "Your own": {
   "fr": "",
