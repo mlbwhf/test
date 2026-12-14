@@ -12042,8 +12042,54 @@ function aa_reg_assess_level( $score, $max ) {
 	$p = $max > 0 ? $score / $max : 0;
 	return $p >= 0.8 ? 'a' : ( $p >= 0.5 ? 'i' : 'c' );
 }
+function aa_reg_assess_path( $u, $fallback ) {
+	return is_string( $u ) && preg_match( '#^/[a-z0-9\-/]{0,120}$#', $u ) ? $u : $fallback;
+}
+/** Up to $n short strings. */
+function aa_reg_assess_list( $in, $n = 2, $max = 90 ) {
+	$out = array();
+	foreach ( array_slice( is_array( $in ) ? array_values( $in ) : array(), 0, $n ) as $v ) {
+		$v = aa_reg_assess_text( $v, $max );
+		if ( $v !== '' ) { $out[] = $v; }
+	}
+	return $out;
+}
+/** Recommended items for a level: [ type, title, path on this site ]. */
+function aa_reg_assess_items( $in ) {
+	$out = array();
+	foreach ( array_slice( is_array( $in ) ? array_values( $in ) : array(), 0, 4 ) as $it ) {
+		if ( ! is_array( $it ) || count( $it ) < 3 ) { continue; }
+		$it = array_values( $it );
+		$u  = aa_reg_assess_path( $it[2], '' );
+		if ( $u === '' ) { continue; }
+		$out[] = array( aa_reg_assess_text( $it[0], 14 ), aa_reg_assess_text( $it[1], 80 ), $u );
+	}
+	return $out;
+}
+/** A career quiz result (Career Selector, Career Compass): a headline and the steps of the journey. */
+function aa_reg_assess_career( $in ) {
+	$steps = array();
+	foreach ( array_slice( isset( $in['steps'] ) && is_array( $in['steps'] ) ? array_values( $in['steps'] ) : array(), 0, 5 ) as $s ) {
+		if ( ! is_array( $s ) || empty( $s['n'] ) ) { continue; }
+		$steps[] = array( 'n' => aa_reg_assess_text( $s['n'], 90 ), 'r' => aa_reg_assess_text( isset( $s['r'] ) ? $s['r'] : '', 60 ), 'u' => aa_reg_assess_path( isset( $s['u'] ) ? $s['u'] : '', '/training/' ) );
+	}
+	if ( ! $steps ) { return array(); }
+	$now = (int) round( microtime( true ) * 1000 );
+	$ts  = isset( $in['ts'] ) ? (int) $in['ts'] : 0;
+	if ( $ts < 1767225600000 || $ts > $now + 60000 ) { $ts = $now; }
+	return array(
+		'id'    => (string) $in['id'],
+		'title' => $in['id'] === 'career-compass' ? 'Career Compass' : 'Career Selector',
+		'ts'    => $ts,
+		'url'   => $in['id'] === 'career-compass' ? '/career-compass/' : '/cert-recommender/',
+		'head'  => aa_reg_assess_text( isset( $in['head'] ) ? $in['head'] : '', 90 ),
+		'sub'   => aa_reg_assess_text( isset( $in['sub'] ) ? $in['sub'] : '', 160 ),
+		'steps' => $steps,
+	);
+}
 /** One posted result, reduced to the fields we keep. Empty array when it is not a result. */
 function aa_reg_assess_clean( $in ) {
+	if ( is_array( $in ) && isset( $in['id'] ) && in_array( $in['id'], array( 'career-selector', 'career-compass' ), true ) ) { return aa_reg_assess_career( $in ); }
 	if ( ! is_array( $in ) || empty( $in['id'] ) || ! in_array( $in['id'], aa_reg_assess_ids(), true ) ) { return array(); }
 	if ( empty( $in['d'] ) || ! is_array( $in['d'] ) ) { return array(); }
 	$dims = array();
@@ -12057,6 +12103,8 @@ function aa_reg_assess_clean( $in ) {
 			's' => $s,
 			'm' => $m,
 			'l' => aa_reg_assess_level( $s, $m ),
+			'a' => aa_reg_assess_list( isset( $d['a'] ) ? $d['a'] : array() ),
+			'it' => aa_reg_assess_items( isset( $d['it'] ) ? $d['it'] : array() ),
 		);
 	}
 	if ( ! $dims ) { return array(); }
@@ -12095,7 +12143,7 @@ function aa_reg_assess_save( $email, $rec ) {
 	$all  = aa_reg_assess_get( $email );
 	$hist = isset( $all[ $rec['id'] ]['h'] ) && is_array( $all[ $rec['id'] ]['h'] ) ? $all[ $rec['id'] ]['h'] : array();
 	$last = $hist ? end( $hist ) : null;
-	if ( ! $last || (int) $last[0] !== (int) $rec['ts'] ) { $hist[] = array( (int) $rec['ts'], (int) $rec['total'] ); }
+	if ( isset( $rec['total'] ) && ( ! $last || (int) $last[0] !== (int) $rec['ts'] ) ) { $hist[] = array( (int) $rec['ts'], (int) $rec['total'] ); }
 	$rec['h']          = array_slice( $hist, -6 );
 	$all[ $rec['id'] ] = $rec;
 	update_option( aa_reg_assess_key( $email ), $all, false );
@@ -12118,7 +12166,7 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( 'aa/v1', '/student/assessments', $open + array( 'callback' => function () use ( $who ) {
 		$email = $who();
 		if ( $email === '' ) { return new WP_REST_Response( array( 'ok' => false ), 401 ); }
-		return new WP_REST_Response( array( 'ok' => true, 'results' => (object) aa_reg_assess_get( $email ) ), 200 );
+		return new WP_REST_Response( array( 'ok' => true, 'email' => $email, 'results' => (object) aa_reg_assess_get( $email ) ), 200 );
 	} ) );
 } );
 

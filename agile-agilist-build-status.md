@@ -183,3 +183,33 @@ for the same from our assessments and the signed-in experience.
   Works from the browser copy now; follows the student across devices once the snippet is updated.
 - Not covered: `/assessments/agile-maturity/` (own script) and `/assessments/mutation-readiness/`
   (question-bank page) still show their old results. Trainyard hosting is still not started.
+
+### 2026-12-13/14 — "My results" dashboard made real
+
+Owner: "remember we have dashboards for logged in". Page 29391 `/my-results/` was a draft mock-up
+with placeholder numbers (kept as `pages/my-results/29391-mockup-2026-07-19.html`).
+
+- **Page 29391 published** from `pages/my-results/29391-my-results.html`, noindex. Seven tabs: the
+  five assessments, Career Selector, Career Compass. Per assessment: score, band, real trend from
+  earlier results, radar, level by dimension, actions needed and recommended items per dimension,
+  link to the full growth path. No benchmarks or percentiles: we have no data for them.
+- Saved results now carry each dimension's two actions and its recommended items
+  (`grow-block.js`, live on 15923 / 15444 / 15972 / 25032).
+- Career Selector (28611) and Career Compass (28615) save their result (headline + journey steps).
+- Register snippet 32391: `aa_reg_assess_list/items/career/path`; the read endpoint returns the
+  signed-in email. **Still needs Update in WPCode** — until then the dashboard works from the
+  browser copy only and shows "saved on this device only".
+- My classes block links to the dashboard and no longer drops career results when merging.
+- Sign-in is the class email link on `/my-classes/`. There is no open registration for people
+  who have not bought a class; the mock-up's "Register free" has no system behind it.
+
+### HubSpot notification names (owner screenshots, 13 Dec)
+
+- "Mutation Readiness Assessment … on Checkout started — Advanced Scrum Master": the checkout
+  telemetry snippet (38186) posts to HubSpot form c6f0d4c1-…, the one form every site lead uses
+  (assessments, team quote, ART check, innovation register, checkout). Its HubSpot name is
+  "Mutation Readiness Assessment". Fix is a rename in HubSpot, or a dedicated form whose ID goes
+  in option `aa_ct_settings[hs_form]` (no code change).
+- ".aareg-inline, .aahero-inline": HubSpot's own capture of the registration form, named after
+  its CSS classes. Rename in HubSpot (Forms → Actions → Rename). HubSpot documents no per-form
+  opt-out.

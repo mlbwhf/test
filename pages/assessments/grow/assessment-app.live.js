@@ -680,13 +680,13 @@ function aaGrowHtml(a,result){
   }).join('');
   const key=['c','i','a'].map(k=>'<span>'+aaChip(k)+' '+(k==='c'?'under 50%':(k==='i'?'50% to 79%':'80% and over'))+'</span>').join('');
   return '<div class="aa-panel aa-grow" style="margin-bottom:22px"><h3>Your level and next actions, by dimension</h3>'
-    +'<p class="aa-grow-sum">Each dimension has its own level, set by your score in it: '+parts.join(', ')+'. Lowest first, so start at the top of this list. Under each one: what to do now, and the classes and assessments we recommend at each level.</p>'
+    +'<p class="aa-grow-sum">Each dimension has its own level, set by your score in it: '+parts.join(', ')+'. Lowest first, so start at the top of this list. Under each one: what to do now, and the classes and assessments we recommend at each level. <a href="/my-results/" style="font-weight:600;color:#0170B9;white-space:nowrap">Open my results dashboard &rarr;</a></p>'
     +'<div class="aa-grow-key">'+key+'</div><div class="aa-grow-grid">'+cards+'</div></div>';
 }
 function aaSaveResult(a,result){
   try{
     const g=AA_GROW[a.id]||{};
-    const dims=a.dimensions.map(d=>{const s=result.dimScores[d.id]||0;return {i:d.id,n:d.name,s:s,m:a.perDimMax,l:aaLevel(s,a.perDimMax)};});
+    const dims=a.dimensions.map(d=>{const s=result.dimScores[d.id]||0;const l=aaLevel(s,a.perDimMax);const L=g[d.id]&&g[d.id][l];return {i:d.id,n:d.name,s:s,m:a.perDimMax,l:l,a:L?L.do.map(x=>x.split('|')[0]):[],it:L?L.it.map(k=>AA_ITEMS[k]).filter(Boolean):[]};});
     const next=dims.slice().sort((x,y)=>x.s-y.s).slice(0,3).map(d=>{const L=g[d.i]&&g[d.i][d.l];return L?{n:d.n,l:d.l,t:L.do[0].split('|')[0]}:null;}).filter(Boolean);
     const rec={id:a.id,title:a.title,total:result.total,max:result.maxDisplay,band:result.band.name,bandId:result.band.id,ts:result.ts,url:location.pathname,d:dims,next:next};
     const all=JSON.parse(localStorage.getItem('aa_results')||'{}');all[a.id]=rec;localStorage.setItem('aa_results',JSON.stringify(all));

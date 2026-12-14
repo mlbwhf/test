@@ -32,7 +32,8 @@
 </style>
 <script id="aa-spr-js">(function(){var root=document.getElementById('aa-spr');if(!root)return;var body=root.querySelector('[data-spr-body]');
 var LV={c:['Core','#92400E','#FEF3C7'],i:['Intermediate','#1E40AF','#DBEAFE'],a:['Advanced','#166534','#DCFCE7']};
-var IDS=['agile-assessment','ai-assessment','product-management-assessment','innovation-framework','mutation-readiness'];
+var IDS=['agile-assessment','ai-assessment','product-management-assessment','innovation-framework','mutation-readiness'],CAREER=['career-selector','career-compass'];
+function known(r){return r&&(IDS.indexOf(r.id)>-1||CAREER.indexOf(r.id)>-1);}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function chip(l){var L=LV[l]||LV.c,s=el('span','aa-spr__lv',L[0]);s.style.color=L[1];s.style.background=L[2];return s;}
 function local(){try{var o=JSON.parse(localStorage.getItem('aa_results')||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
@@ -60,9 +61,10 @@ function draw(all){while(body.firstChild)body.removeChild(body.firstChild);
 function post(p,d){return fetch('/wp-json/aa/v1/student/'+p,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(d||{})}).then(function(r){return r.ok?r.json():null;});}
 var mine=local();draw(mine);
 post('assessments').then(function(j){if(!j||!j.ok)return;var srv=j.results||{},out={},k;
- for(k in mine){if(ok(mine[k]))out[k]=mine[k];}
- for(k in srv){if(ok(srv[k])&&(!out[k]||(srv[k].ts||0)>=(out[k].ts||0)))out[k]=srv[k];}
+ mine=local();for(k in mine){if(known(mine[k]))out[k]=mine[k];}
+ for(k in srv){if(known(srv[k])&&(!out[k]||(srv[k].ts||0)>=(out[k].ts||0)))out[k]=srv[k];}
  for(k in out){if(!srv[k]||(out[k].ts||0)>(srv[k].ts||0))post('assessment',out[k]);}
  keep(out);draw(out);},function(){});
+var more=el('ul','aa-spr__links');more.appendChild(link('Open my results dashboard','/my-results/',false));root.appendChild(more);
 })();</script>
 <!-- /wp:html -->

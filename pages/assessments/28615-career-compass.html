@@ -359,6 +359,9 @@
     const r = state.scores;
     const arch = ARCHS[r.primary];
     const sec = ARCHS[r.secondary];
+    /* keep the result for the My results dashboard */
+    var _rec={id:'career-compass',title:'Career Compass',ts:Date.now(),url:location.pathname,head:arch.name+' · '+arch.sub,sub:'Second strongest: '+sec.name,steps:arch.path.map(function(k){return {n:CERTS[k].name,r:CERTS[k].role,u:CERTS[k].href};})};
+    try{var _all=JSON.parse(localStorage.getItem('aa_results')||'{}'),_old=_all[_rec.id];if(!_old||_old.head!==_rec.head||JSON.stringify(_old.steps)!==JSON.stringify(_rec.steps)){_all[_rec.id]=_rec;localStorage.setItem('aa_results',JSON.stringify(_all));fetch('/wp-json/aa/v1/student/assessment',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(_rec)}).catch(function(){});}}catch(e){}
     const bars = ['R','I','A','S','E','C'].map(k=>{
       const a = ARCHS[k];
       const pct = Math.round((r.scores[k]/r.total)*100);

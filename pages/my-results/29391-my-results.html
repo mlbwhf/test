@@ -1,0 +1,166 @@
+<!-- wp:html -->
+<div class="aa-dash" id="aa-dash">
+<div class="aad-wrap">
+<p class="aad-eye" data-eye>My results</p>
+<h1 class="aad-h1">Your assessment results.</h1>
+<p class="aad-who" data-who>Loading your results…</p>
+<div class="aad-sum" data-sum></div>
+<div class="aad-tabs" role="tablist" aria-label="Assessments" data-tabs></div>
+<div class="aad-panels" role="tabpanel" data-panel></div>
+<noscript><p>This page needs JavaScript to show your results.</p></noscript>
+</div>
+</div>
+<style id="aa-dash-css">
+.aa-dash{--ink:#0E3A44;--teal:#127E88;--line:#DCEAEA;--mute:#4F6A72;background:#EFF4F4;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.aa-dash *{box-sizing:border-box}
+.aa-dash a{color:inherit}
+.aa-dash .aad-wrap{max-width:1180px;margin:0 auto;padding:30px 30px 70px}
+.aa-dash .aad-eye,.aa-dash .aad-k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0}
+.aa-dash .aad-k{color:var(--mute);margin:0 0 10px}
+.aa-dash .aad-h1{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:8px 0 10px;color:var(--ink)}
+.aa-dash .aad-who{margin:0;color:var(--mute);font-size:15px;max-width:720px}
+.aa-dash .aad-who a{color:var(--teal);font-weight:600}
+.aa-dash .aad-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.aa-dash .aad-mini{display:block;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit}
+.aa-dash .aad-mini:hover{border-color:var(--teal)}
+.aa-dash .aad-mini b{display:block;font-size:14px;line-height:1.3}
+.aa-dash .aad-mini span{display:block;font-size:22px;font-weight:700;margin:4px 0 6px}
+.aa-dash .aad-mini small{color:var(--mute);font-size:12px}
+.aa-dash .aad-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.aa-dash .aad-tab{font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:10px 16px;border-radius:999px;cursor:pointer;background:#fff;color:#3C565E;border:1px solid #C7DEDE}
+.aa-dash .aad-tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.aa-dash .aad-tab:focus-visible,.aa-dash .aad-mini:focus-visible,.aa-dash .aad-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.aa-dash .aad-tab i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1F9D8F;margin-right:7px;vertical-align:middle}
+.aa-dash .aad-panels{margin-top:18px;background:#FBFDFD;border:1px solid var(--line);border-radius:6px;padding:26px 28px;box-shadow:0 20px 50px -36px rgba(14,58,68,.5)}
+.aa-dash .aad-h2{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:28px;line-height:1.15;margin:0 0 4px}
+.aa-dash .aad-meta{margin:0 0 20px;color:var(--mute);font-size:14px}
+.aa-dash .aad-top{display:grid;grid-template-columns:1fr 1.1fr 1.2fr;gap:16px;align-items:start}
+.aa-dash .aad-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0}
+.aa-dash .aad-big{font-size:64px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.aa-dash .aad-big small{font-size:18px;font-weight:600;color:var(--mute);letter-spacing:0}
+.aa-dash .aad-band{margin:10px 0 0;font-weight:600}
+.aa-dash .aad-trend{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.aa-dash .aad-radar{display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
+.aa-dash .aad-lv{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.aa-dash .aad-stand{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.aa-dash .aad-stand li{font-size:14px}
+.aa-dash .aad-stand b{margin:0 6px 0 8px}
+.aa-dash .aad-stand span.n{color:var(--mute)}
+.aa-dash .aad-sec{margin:26px 0 12px;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:22px}
+.aa-dash .aad-rows{display:grid;gap:10px}
+.aa-dash .aad-row{display:grid;grid-template-columns:minmax(120px,240px) 1fr 64px 104px;gap:12px;align-items:center;font-size:14px}
+.aa-dash .aad-bar{height:8px;border-radius:99px;background:#E3EDED;overflow:hidden}
+.aa-dash .aad-bar i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.aa-dash .aad-row .s{text-align:right;font-weight:600;white-space:nowrap}
+.aa-dash .aad-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.aa-dash .aad-act h3{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:15px;font-weight:700;margin:0 0 10px;line-height:1.3}
+.aa-dash .aad-act ol{margin:0 0 4px;padding-left:20px;font-size:14px}
+.aa-dash .aad-act ol li{margin-bottom:5px}
+.aa-dash .aad-items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.aa-dash .aad-items a{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#F8FCFC;font-size:14px;font-weight:600;text-decoration:none}
+.aa-dash .aad-items a:hover{border-color:var(--teal);color:var(--teal)}
+.aa-dash .aad-items span{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.aa-dash .aad-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.aa-dash .aad-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 18px;border:1px solid #C7DEDE;border-radius:2px;background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.aa-dash .aad-btn:hover{border-color:var(--teal);color:var(--teal)}
+.aa-dash .aad-btn.is-main{background:var(--ink);border-color:var(--ink);color:#fff}
+.aa-dash .aad-btn.is-main:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.aa-dash .aad-empty{max-width:560px}
+.aa-dash .aad-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:st}
+.aa-dash .aad-steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.aa-dash .aad-steps li:before{content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+.aa-dash .aad-steps a{font-weight:700;text-decoration:none}
+.aa-dash .aad-steps a:hover{color:var(--teal)}
+.aa-dash .aad-steps small{display:block;color:var(--mute);font-size:13px}
+@media (max-width:1000px){.aa-dash .aad-top{grid-template-columns:1fr}}
+@media (max-width:700px){.aa-dash .aad-wrap{padding:24px 16px 56px}.aa-dash .aad-panels{padding:18px 14px}.aa-dash .aad-row{grid-template-columns:1fr 104px;row-gap:4px}.aa-dash .aad-row .nm{grid-column:1/-1;font-weight:600}.aa-dash .aad-row .s{display:none}.aa-dash .aad-big{font-size:52px}}
+@media print{.aa-dash{background:#fff}.aa-dash .aad-tabs,.aa-dash .aad-sum,.aa-dash .aad-btns,.aa-dash .aad-who{display:none}.aa-dash .aad-panels{border:0;box-shadow:none;padding:0}.aa-dash .aad-card{break-inside:avoid}}
+</style>
+<script id="aa-dash-js">(function(){var root=document.getElementById('aa-dash');if(!root)return;
+function q(s){return root.querySelector(s);}
+var elWho=q('[data-who]'),elSum=q('[data-sum]'),elTabs=q('[data-tabs]'),elPanel=q('[data-panel]'),elEye=q('[data-eye]');
+var LV={c:['Core','#92400E','#FEF3C7','Build the foundations'],i:['Intermediate','#1E40AF','#DBEAFE','Make it consistent'],a:['Advanced','#166534','#DCFCE7','Sustain and extend']};
+var DEFS=[
+ {id:'agile-assessment',tab:'Agile Competency',title:'Agile Competency Assessment',url:'/assessments/agile-assessment/',blurb:'Six dimensions of how your organization leads, delivers and improves.'},
+ {id:'ai-assessment',tab:'AI Maturity',title:'AI Maturity & Readiness Assessment',url:'/assessments/ai-assessment/',blurb:'Eight dimensions, from strategy and data to governance and value.'},
+ {id:'product-management-assessment',tab:'Product Management',title:'Product Management Maturity Assessment',url:'/assessments/product-management-assessment/',blurb:'Six dimensions of discovery, strategy, empowerment and outcomes.'},
+ {id:'innovation-framework',tab:'Innovation',title:'Innovation Framework Assessment',url:'/assessments/innovation-framework/',blurb:'The five principles underneath every innovation initiative.'},
+ {id:'mutation-readiness',tab:'Mutation Readiness',title:'Mutation Readiness Assessment',url:'/assessments/innovation-framework/',blurb:'Six capabilities an organization needs to adapt in the AI age.'},
+ {id:'career-selector',tab:'Career Selector',title:'Career Selector',url:'/cert-recommender/',career:1,blurb:'Six questions that map your role and goals to a certification journey.'},
+ {id:'career-compass',tab:'Career Compass',title:'Career Compass',url:'/career-compass/',career:1,blurb:'What kind of work you are built for, and the certification path that fits it.'}];
+var all={},tab=null,who='';
+function def(id){for(var i=0;i<DEFS.length;i++){if(DEFS[i].id===id)return DEFS[i];}return null;}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
+function chip(l){var L=LV[l]||LV.c,s=el('span','aad-lv',L[0]);s.style.color=L[1];s.style.background=L[2];return s;}
+function day(ts){return ts?new Date(ts).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';}
+function okPath(u){return typeof u==='string'&&/^\/[a-z0-9\-\/]*$/.test(u);}
+function has(id){var r=all[id],d=def(id);if(!r||!d)return false;return d.career?!!(r.steps&&r.steps.length):!!(r.d&&r.d.length);}
+function local(){try{var o=JSON.parse(localStorage.getItem('aa_results')||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function keep(o){try{localStorage.setItem('aa_results',JSON.stringify(o));}catch(e){}}
+function btn(l,u,main){var a=el('a','aad-btn'+(main?' is-main':''));a.href=u;a.appendChild(el('span','',l));a.appendChild(el('span','','⟶'));return a;}
+function svg(t,at){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in at){e.setAttribute(k,at[k]);}return e;}
+function radar(ds){var n=ds.length,cx=200,cy=150,R=100,s=svg('svg',{viewBox:'0 0 400 300','class':'aad-radar',role:'img','aria-label':'Score by dimension'});
+ function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+ function poly(f){return ds.map(function(d,i){return pt(i,R*f(d)).map(function(v){return v.toFixed(1);}).join(',');}).join(' ');}
+ [0.25,0.5,0.75,1].forEach(function(g){s.appendChild(svg('polygon',{points:poly(function(){return g;}),fill:'none',stroke:'#DCEAEA','stroke-width':1}));});
+ s.appendChild(svg('polygon',{points:poly(function(d){return d.m?d.s/d.m:0;}),fill:'rgba(18,126,136,.18)',stroke:'#127E88','stroke-width':2}));
+ ds.forEach(function(d,i){var p=pt(i,R*(d.m?d.s/d.m:0));s.appendChild(svg('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:4,fill:'#127E88',stroke:'#fff','stroke-width':2}));
+  var lp=pt(i,R+16),t=svg('text',{x:lp[0].toFixed(1),y:(lp[1]+4).toFixed(1),'font-size':10,'font-weight':600,fill:'#4F6A72','text-anchor':lp[0]<cx-4?'end':(lp[0]>cx+4?'start':'middle')});t.textContent=String(d.n).split(' ').slice(0,2).join(' ');s.appendChild(t);});
+ return s;}
+function panelAssess(d,r){var path=okPath(r.url)?r.url:d.url;
+ elPanel.appendChild(el('h2','aad-h2',d.title));
+ elPanel.appendChild(el('p','aad-meta','Taken '+day(r.ts)+'. Every dimension has its own level, set by your score in it.'));
+ var top=el('div','aad-top'),c1=el('div','aad-card'),c2=el('div','aad-card'),c3=el('div','aad-card');
+ c1.appendChild(el('p','aad-k','Overall score'));var big=el('div','aad-big',String(r.total));big.appendChild(el('small','',' / '+r.max));c1.appendChild(big);
+ if(r.band)c1.appendChild(el('p','aad-band',r.band));
+ if(r.h&&r.h.length>1){var pv=r.h[r.h.length-2],df=r.total-pv[1];c1.appendChild(el('p','aad-trend',(df>0?'▲ +'+df:(df<0?'▼ '+df:'No change'))+' since '+day(pv[0])+' ('+pv[1]+')'));}else{c1.appendChild(el('p','aad-trend','First result. Take it again later to see your trend.'));}
+ c2.appendChild(el('p','aad-k','Dimension radar'));c2.appendChild(radar(r.d));
+ c3.appendChild(el('p','aad-k','Where you stand'));var st=el('ul','aad-stand');
+ ['c','i','a'].forEach(function(k){var names=r.d.filter(function(x){return x.l===k;}).map(function(x){return x.n;}),li=el('li');li.appendChild(chip(k));li.appendChild(el('b','',String(names.length)));li.appendChild(el('span','n',names.length?names.join(', '):LV[k][3]));st.appendChild(li);});
+ c3.appendChild(st);top.appendChild(c1);top.appendChild(c2);top.appendChild(c3);elPanel.appendChild(top);
+ var sorted=r.d.slice().sort(function(a,b){return (a.s/a.m)-(b.s/b.m);});
+ elPanel.appendChild(el('h3','aad-sec','Level by dimension'));var rows=el('div','aad-rows');
+ sorted.forEach(function(x){var row=el('div','aad-row');row.appendChild(el('div','nm',x.n));var bar=el('div','aad-bar'),f=el('i');f.style.width=Math.round(100*x.s/x.m)+'%';bar.appendChild(f);row.appendChild(bar);row.appendChild(el('div','s',x.s+' / '+x.m));var c=el('div');c.appendChild(chip(x.l));row.appendChild(c);rows.appendChild(row);});
+ elPanel.appendChild(rows);
+ elPanel.appendChild(el('h3','aad-sec','Actions needed and recommended items'));
+ var acts=el('div','aad-acts'),any=false;
+ sorted.forEach(function(x){if(!(x.a&&x.a.length)&&!(x.it&&x.it.length))return;any=true;var card=el('div','aad-card aad-act'),h=el('h3');h.appendChild(el('span','',x.n));h.appendChild(chip(x.l));card.appendChild(h);
+  if(x.a&&x.a.length){card.appendChild(el('p','aad-k','Actions needed'));var ol=el('ol');x.a.forEach(function(t){ol.appendChild(el('li','',t));});card.appendChild(ol);}
+  if(x.it&&x.it.length){card.appendChild(el('p','aad-k','Recommended at this level'));var ul=el('ul','aad-items');x.it.forEach(function(it){if(!it||!okPath(it[2]))return;var li=el('li'),a=el('a');a.href=it[2];a.appendChild(el('span','',it[0]));a.appendChild(document.createTextNode(it[1]));li.appendChild(a);ul.appendChild(li);});card.appendChild(ul);}
+  acts.appendChild(card);});
+ if(!any&&r.next&&r.next.length){var card=el('div','aad-card aad-act');card.appendChild(el('p','aad-k','Actions needed first'));var ol=el('ol');r.next.forEach(function(n){ol.appendChild(el('li','',n.t+' · '+n.n+' ('+(LV[n.l]||LV.c)[0]+')'));});card.appendChild(ol);acts.appendChild(card);}
+ elPanel.appendChild(acts);
+ var bs=el('div','aad-btns');bs.appendChild(btn('See the full growth path, level by level',path+'#/results/'+r.id,true));bs.appendChild(btn('Take it again',path+'#/run/'+r.id,false));
+ var pr=el('button','aad-btn','Print or save as PDF');pr.type='button';pr.addEventListener('click',function(){window.print();});bs.appendChild(pr);elPanel.appendChild(bs);}
+function panelCareer(d,r){elPanel.appendChild(el('h2','aad-h2',d.title));elPanel.appendChild(el('p','aad-meta','Taken '+day(r.ts)+'.'));
+ var c=el('div','aad-card');c.appendChild(el('p','aad-k','Your result'));c.appendChild(el('p','aad-band',r.head||''));if(r.sub)c.appendChild(el('p','aad-trend',r.sub));elPanel.appendChild(c);
+ elPanel.appendChild(el('h3','aad-sec','Your career journey'));var ol=el('ol','aad-steps');
+ r.steps.forEach(function(s){var li=el('li'),w=el('div'),a=el('a','',s.n);a.href=okPath(s.u)?s.u:'/training/';w.appendChild(a);if(s.r)w.appendChild(el('small','',s.r));li.appendChild(w);ol.appendChild(li);});elPanel.appendChild(ol);
+ var bs=el('div','aad-btns');bs.appendChild(btn('Take it again',d.url,true));elPanel.appendChild(bs);}
+function panelEmpty(d){var w=el('div','aad-empty');w.appendChild(el('h2','aad-h2',d.title));w.appendChild(el('p','aad-meta','Not taken yet.'));w.appendChild(el('p','',d.blurb));var bs=el('div','aad-btns');
+ bs.appendChild(btn(d.career?'Start':'Take the assessment',d.career?d.url:d.url+'#/run/'+d.id,true));w.appendChild(bs);elPanel.appendChild(w);}
+function pick(id){tab=id;try{history.replaceState(null,'','#'+id);}catch(e){}draw();}
+function draw(){var taken=DEFS.filter(function(d){return has(d.id);}).sort(function(a,b){return (all[b.id].ts||0)-(all[a.id].ts||0);});
+ if(!tab||!def(tab)){var h=location.hash.replace('#','');tab=def(h)?h:(taken.length?taken[0].id:DEFS[0].id);}
+ elEye.textContent='My results'+(taken.length?' · Updated '+day(all[taken[0].id].ts):'');
+ clear(elWho);
+ if(who){elWho.appendChild(document.createTextNode('Signed in as '+who+'. Your results are saved to your account and follow you to any device.'));}
+ else{elWho.appendChild(document.createTextNode(taken.length?'These results are saved on this device only. ':'You have no results on this device yet. '));var a=el('a','','Sign in on My classes');a.href='/my-classes/';elWho.appendChild(a);elWho.appendChild(document.createTextNode(' with the email you registered with to keep them on every device.'));}
+ clear(elSum);
+ taken.filter(function(d){return !d.career;}).forEach(function(d){var r=all[d.id],b=el('button','aad-mini');b.type='button';b.appendChild(el('b','',d.title));b.appendChild(el('span','',r.total+' / '+r.max));
+  var n={c:0,i:0,a:0};r.d.forEach(function(x){if(n[x.l]!=null)n[x.l]++;});b.appendChild(el('small','',['c','i','a'].filter(function(k){return n[k];}).map(function(k){return n[k]+' '+LV[k][0];}).join(' · ')));
+  b.addEventListener('click',function(){pick(d.id);});elSum.appendChild(b);});
+ clear(elTabs);
+ DEFS.forEach(function(d){var b=el('button','aad-tab');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',d.id===tab?'true':'false');if(has(d.id))b.appendChild(el('i'));b.appendChild(document.createTextNode(d.tab));b.addEventListener('click',function(){pick(d.id);});elTabs.appendChild(b);});
+ clear(elPanel);var d=def(tab);
+ if(!has(tab))panelEmpty(d);else if(d.career)panelCareer(d,all[tab]);else panelAssess(d,all[tab]);}
+function post(p,b){return fetch('/wp-json/aa/v1/student/'+p,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.ok?r.json():null;});}
+all=local();draw();
+post('assessments').then(function(j){if(!j||!j.ok)return;who=typeof j.email==='string'?j.email:'';var srv=j.results||{},out={},k;
+ var cur=local();for(k in cur){if(def(k)&&cur[k]&&cur[k].id===k)out[k]=cur[k];}
+ for(k in srv){if(def(k)&&srv[k]&&(!out[k]||(srv[k].ts||0)>=(out[k].ts||0)))out[k]=srv[k];}
+ for(k in out){if(!srv[k]||(out[k].ts||0)>(srv[k].ts||0))post('assessment',out[k]);}
+ all=out;keep(out);draw();},function(){});
+})();</script>
+<!-- /wp:html -->

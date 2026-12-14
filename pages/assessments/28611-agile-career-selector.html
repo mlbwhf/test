@@ -453,6 +453,9 @@
     const primary = CERTS[r.primary];
     const secondary = CERTS[r.secondary];
     const tertiary = CERTS[r.tertiary];
+    /* keep the result for the My results dashboard */
+    var _rec={id:'career-selector',title:'Career Selector',ts:Date.now(),url:location.pathname,head:(({'ai-first':'AI-Native track','ai-blend':'SAFe + AI-Native track','ai-complement':'SAFe + AI-Native track','foundation-forward':'SAFe foundation track','innovation':'Innovation track'})[r.path]||'Your journey'),sub:'',steps:(r.steps||[r.primary,r.secondary,r.tertiary]).filter(function(k){return CERTS[k];}).map(function(k){return {n:CERTS[k].name,r:CERTS[k].role,u:CERTS[k].href};})};
+    try{var _all=JSON.parse(localStorage.getItem('aa_results')||'{}'),_old=_all[_rec.id];if(!_old||_old.head!==_rec.head||JSON.stringify(_old.steps)!==JSON.stringify(_rec.steps)){_all[_rec.id]=_rec;localStorage.setItem('aa_results',JSON.stringify(_all));fetch('/wp-json/aa/v1/student/assessment',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(_rec)}).catch(function(){});}}catch(e){}
     const whyList = r.why.map(w=>`<li>${w}</li>`).join('');
 
     app.innerHTML = `
