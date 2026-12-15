@@ -213,20 +213,24 @@ export function lsaModel(c: StudioCtx): Record<string, any> {
   }
 
   // ---- features (feat) and their WSJF (wsjf): one shared board
-  type Feat = { t?: string; h?: string; a?: string };
-  const feats = (Array.isArray(S.feat) ? (S.feat as Feat[]) : [{}, {}, {}]);
+  type Feat = { t?: string; h?: string; a?: string; d?: string };
+  // A class can name each card (SAFe for Architects: two Enabler Features and a business Feature);
+  // Leading SAFe keeps three plain features.
+  type Card = { tag?: string; ph?: string; desc?: boolean; hint?: string };
+  const cards: Card[] = Array.isArray(cfg.cards) ? (cfg.cards as Card[]) : [];
+  const feats: Feat[] = Array.isArray(S.feat) ? (S.feat as Feat[]) : cards.length ? cards.map(() => ({})) : [{}, {}, {}];
   if (c.kind === "feat") {
     const setFeat = (i: number, p: Feat) => set("feat", feats.map((x, j) => (j === i ? { ...x, ...p } : x)));
-    v.feat = { cards: feats.map((f, i) => ({ key: "f" + i, n: String(i + 1), t: f.t ?? "", h: f.h ?? "", a: f.a ?? "", st: (e: Blur) => setFeat(i, { t: e.target.value }), sh: (e: Blur) => setFeat(i, { h: e.target.value }), sa: (e: Blur) => setFeat(i, { a: e.target.value }) })) };
+    v.feat = { cards: feats.map((f, i) => ({ key: "f" + i, n: String(i + 1), tag: cards[i]?.tag ?? "F" + (i + 1), tf: cards[i]?.tag ? "16px 'Helvetica Neue',Helvetica,Arial" : "19px Syne", tw: cards[i]?.tag ? "1 1 100%" : "1", ph: cards[i]?.ph ?? "Feature title", hint: cards[i]?.hint ?? "", hintShow: cards[i]?.hint ? "block" : "none", showD: cards[i]?.desc ? "flex" : "none", d: f.d ?? "", sd: (e: Blur) => setFeat(i, { d: e.target.value }), hLab: cards[i]?.tag?.startsWith("Enabler") ? "Enabler benefit hypothesis" : "Feature benefit hypothesis", t: f.t ?? "", h: f.h ?? "", a: f.a ?? "", st: (e: Blur) => setFeat(i, { t: e.target.value }), sh: (e: Blur) => setFeat(i, { h: e.target.value }), sa: (e: Blur) => setFeat(i, { a: e.target.value }) })) };
   }
   if (c.kind === "wsjf") {
     type W = { u?: string; t?: string; r?: string; j?: string };
-    const rows = (Array.isArray(S.wsjf) ? (S.wsjf as W[]) : [{}, {}, {}]);
+    const rows: W[] = Array.isArray(S.wsjf) ? (S.wsjf as W[]) : cards.length ? cards.map(() => ({})) : [{}, {}, {}];
     const setWs = (i: number, p: W) => set("wsjf", rows.map((x, j) => (j === i ? { ...x, ...p } : x)));
     const calc = rows.map((r) => { const ok3 = r.u && r.t && r.r; const cod = ok3 ? +r.u! + +r.t! + +r.r! : null; const w = cod != null && r.j ? cod / +r.j : null; return { cod, w }; });
     const sorted = calc.map((x) => x.w).filter((w): w is number => w != null).sort((a, b) => b - a);
     const cell = (i: number, k: keyof W) => ({ val: rows[i]![k] ?? "", opts: FIB.map((o) => ({ o, sel: rows[i]![k] === o })), blank: !rows[i]![k], set: (e: Ev) => setWs(i, { [k]: e.target.value }) });
-    v.wsjf = { rows: rows.map((_, i) => ({ key: "w" + i, name: feats[i]?.t || `Feature ${i + 1}`, u: cell(i, "u"), t: cell(i, "t"), rr: cell(i, "r"), j: cell(i, "j"), cod: calc[i]!.cod != null ? String(calc[i]!.cod) : "—", wsjf: calc[i]!.w != null ? String(Math.round(calc[i]!.w! * 10) / 10) : "—", rank: calc[i]!.w != null ? "#" + (sorted.indexOf(calc[i]!.w!) + 1) : "", bg: calc[i]!.w != null && sorted.indexOf(calc[i]!.w!) === 0 ? "#cfe8d4" : "#f2f2f2" })) };
+    v.wsjf = { rows: rows.map((_, i) => ({ key: "w" + i, name: feats[i]?.t || cards[i]?.tag || `Feature ${i + 1}`, tag: cards[i]?.tag ?? "", tagShow: cards[i]?.tag ? "block" : "none", u: cell(i, "u"), t: cell(i, "t"), rr: cell(i, "r"), j: cell(i, "j"), cod: calc[i]!.cod != null ? String(calc[i]!.cod) : "—", wsjf: calc[i]!.w != null ? String(Math.round(calc[i]!.w! * 10) / 10) : "—", rank: calc[i]!.w != null ? "#" + (sorted.indexOf(calc[i]!.w!) + 1) : "", bg: calc[i]!.w != null && sorted.indexOf(calc[i]!.w!) === 0 ? "#cfe8d4" : "#f2f2f2" })) };
   }
 
   if (c.kind === "rse") {

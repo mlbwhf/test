@@ -3978,7 +3978,7 @@
   "fr": "· plan provisoire",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:230"
+  "where": "apps/web/components/studio-views-lsa.tsx:232"
  },
  "· emailed": {
   "fr": "· envoyé par e-mail",
@@ -4710,7 +4710,7 @@
   "fr": "(8 par membre à temps plein) moins",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:188"
+  "where": "apps/web/components/studio-views-lsa.tsx:190"
  },
  "(action)": {
   "fr": "(action)",
@@ -6188,13 +6188,13 @@
   "fr": "&#9654; Lancer l’histoire",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:198"
+  "where": "apps/web/components/studio-views-lsa.tsx:200"
  },
  "&larr; Previous team": {
   "fr": "&larr; Équipe précédente",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:230"
+  "where": "apps/web/components/studio-views-lsa.tsx:232"
  },
  "# Trainyard": {
   "fr": "",
@@ -6960,7 +6960,7 @@
   "fr": "+ Ajouter un rôle",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:187"
+  "where": "apps/web/components/studio-views-lsa.tsx:189"
  },
  "+ Add row": {
   "fr": "+ Ajouter une ligne",
@@ -8244,7 +8244,7 @@
   "fr": "1 · CHOISISSEZ LA SIMULATION À LANCER",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "1 · Diverge": {
   "fr": "1 · Diverger",
@@ -9010,7 +9010,7 @@
   "fr": "3 · ATTRIBUEZ LES FONCTIONNALITÉS AUX ÉQUIPES (CHAQUE FONCTIONNALITÉ APPORTE SES RÉCITS UTILISATEUR, DÉTAILS ET ESTIMATIONS)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "3 · Deliver working software frequently": {
   "fr": "3 · Livrer fréquemment un logiciel opérationnel",
@@ -9841,6 +9841,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/templates/page.tsx:332"
+ },
+ "A business Feature from your PI Roadmap": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:156"
  },
  "A capability comparison of PI planning tools: iObeya, Easy Agile, Agile Hive, BigPicture, PIPlanning.io, Miro and Trainyard, by hosting, PI planning support, ART boards, what sits beyond planning, integration and how each is priced.": {
   "fr": "",
@@ -10816,7 +10822,7 @@
   "fr": "Critères d’acceptation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-views.tsx:688 apps/web/components/popm-boards.tsx:922 apps/web/components/studio-views-lsa.tsx:151"
+  "where": "apps/web/components/planning-views.tsx:688 apps/web/components/popm-boards.tsx:922 apps/web/components/studio-views-lsa.tsx:153"
  },
  "Acceptance criteria written with the team at refinement; a definition of ready.": {
   "fr": "",
@@ -10832,7 +10838,7 @@
  },
  "Acceptance criteria: determines whether the implementation is correct and delivers the proposed business benefits": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:87"
  },
@@ -11832,13 +11838,19 @@
   "fr": "Ajoutez un risque ou une dépendance, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "Add a risk or impediment": {
   "fr": "",
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/team-board.tsx:155"
+ },
+ "Add a second Enabler Feature and one business Feature from your ART’s PI Roadmap. All three carry into the WSJF activity.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Add a source": {
   "fr": "",
@@ -11892,7 +11904,7 @@
   "fr": "AJOUTER UN RÉCIT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "Add a story to the team backlog": {
   "fr": "",
@@ -12234,7 +12246,7 @@
   "fr": "Ajoutez des participants à la formation (Participants, en haut à droite) et ils apparaîtront ici.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:325"
+  "where": "apps/web/components/studio-model-lsa.ts:329"
  },
  "ADD TECHNIQUES AS STICKIES · DRAG A CHIP ONTO A BOX, OR CLICK A BOX THEN CLICK CHIPS · ☆ STAR YOUR BEST ONE": {
   "fr": "AJOUTEZ DES TECHNIQUES SUR DES POST-IT · GLISSEZ UNE PASTILLE SUR UNE CASE, OU CLIQUEZ SUR UNE CASE PUIS SUR DES PASTILLES · ☆ MARQUEZ VOTRE MEILLEURE D’UNE ÉTOILE",
@@ -14206,7 +14218,7 @@
   "fr": "Les cinq affichées",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:274"
+  "where": "apps/web/components/studio-model-lsa.ts:278"
  },
  "All five stages described. Now compare: where does your ART skip a stage, or measure outputs instead of outcomes?": {
   "fr": "Les cinq étapes sont décrites. Comparez maintenant : où votre ART saute-t-il une étape, ou mesure-t-il des livrables plutôt que des résultats ?",
@@ -14302,7 +14314,7 @@
   "fr": "TOUS LES RISQUES DES ÉQUIPES ·",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:246"
+  "where": "apps/web/components/studio-views-lsa.tsx:248"
  },
  "All teams and AI agents build from shared intent, specifications, and context data to ensure consistency and traceability": {
   "fr": "",
@@ -15049,6 +15061,12 @@
   "status": "draft",
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:1152"
+ },
+ "Another Enabler from your PI Roadmap": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:155"
  },
  "Another feature": {
   "fr": "Autre fonctionnalité",
@@ -16226,7 +16244,7 @@
   "fr": "Risques et obstacles du PI de l’ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:230"
+  "where": "apps/web/components/studio-views-lsa.tsx:232"
  },
  "ART planning board": {
   "fr": "Tableau de planification de l’ART",
@@ -18226,7 +18244,7 @@
   "fr": "Attribuer à une équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-views.tsx:394 apps/web/components/planning-views.tsx:598 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/planning-views.tsx:394 apps/web/components/planning-views.tsx:598 apps/web/components/studio-views-lsa.tsx:216"
  },
  "Assign vehicle operation times": {
   "fr": "Définir les horaires de fonctionnement",
@@ -18238,7 +18256,7 @@
   "fr": "Attribuées par vous",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:325",
+  "where": "apps/web/components/studio-model-lsa.ts:329",
   "note": "Gender agreement assumes \"équipes\"; check context."
  },
  "ASSIGNED TO · TAP A TEAM TO REASSIGN (STORIES MOVE WITH IT)": {
@@ -18729,7 +18747,7 @@
   "fr": "AV",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:238",
+  "where": "apps/web/components/studio-views-lsa.tsx:240",
   "note": "Actual Value; kept like BV. French would be VR (valeur réelle)."
  },
  "AVA": {
@@ -19743,7 +19761,7 @@
  },
  "Benefit hypothesis: proposed measurable benefit to the end user": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:87"
  },
@@ -20435,6 +20453,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/bright.tsx:298"
+ },
+ "Briefly describe the Enabler": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-views-lsa.tsx:151"
  },
  "Brightside · Inbox Assistant": {
   "fr": "",
@@ -21216,7 +21240,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:88"
+  "where": "packages/core/src/courses/arch.ts:156"
  },
  "Business goals": {
   "fr": "Objectifs d’affaires",
@@ -21367,7 +21391,7 @@
   "fr": "LES BUSINESS OWNERS FIXENT LA VALEUR 1–10 · FAITES GLISSER UN OBJECTIF ENTRE ENGAGÉS ET NON ENGAGÉS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:238"
+  "where": "apps/web/components/studio-views-lsa.tsx:240"
  },
  "Business Owners, Product Management, the RTE, and System Architect are fully aligned on the vision and prepared to lead an AI-Native ART.": {
   "fr": "Les Business Owners, la gestion de produit, le RTE et l’architecte système sont pleinement alignés sur la vision et prêts à diriger un ART natif de l’IA.",
@@ -21452,7 +21476,7 @@
   "fr": "Valeur métier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/kanban-board.tsx:150 apps/web/components/studio-views-lsa.tsx:214 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/kanban-board.tsx:150 apps/web/components/studio-views-lsa.tsx:216 apps/web/components/studio-views-lsa.tsx:216"
  },
  "Business value column": {
   "fr": "Colonne de la valeur métier",
@@ -21990,7 +22014,7 @@
   "fr": "Capacité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:333 apps/web/components/studio-views-lsa.tsx:214 packages/core/src/templates.ts:112"
+  "where": "apps/web/components/studio-model-lsa.ts:337 apps/web/components/studio-views-lsa.tsx:216 packages/core/src/templates.ts:112"
  },
  "Capacity ·": {
   "fr": "",
@@ -22044,7 +22068,7 @@
   "fr": "CAPACITÉ PAR ITÉRATION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:188"
+  "where": "apps/web/components/studio-views-lsa.tsx:190"
  },
  "Capacity set for every iteration (people, allocation, days off)": {
   "fr": "Capacité définie pour chaque itération (personnes, allocation, jours d’absence)",
@@ -23303,7 +23327,7 @@
   "fr": "Choisissez une simulation pour commencer. Les équipes, les fonctionnalités et les récits viennent ensuite.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "Choose a slice, or a row on the right, and move its share. The others adjust so the total stays 100%.": {
   "fr": "Choisissez une pointe, ou une ligne à droite, et déplacez sa part. Les autres s’ajustent pour que le total reste à 100 %.",
@@ -23869,7 +23893,7 @@
   "fr": "Vider toutes les équipes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "Clear for our own": {
   "fr": "Effacer pour le nôtre",
@@ -24211,7 +24235,7 @@
   "fr": "Cliquez pour modifier l’estimation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "Click to edit": {
   "fr": "",
@@ -24229,7 +24253,7 @@
   "fr": "Cliquez pour passer à la colonne suivante, ou faites-le glisser",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "Click to rename": {
   "fr": "Cliquez pour renommer",
@@ -24436,7 +24460,7 @@
   "fr": "SYNCHRO DES COACHS ·",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:230"
+  "where": "apps/web/components/studio-views-lsa.tsx:232"
  },
  "Coach sync at the half: answer the six questions": {
   "fr": "Coach Sync à mi-parcours : répondez aux six questions",
@@ -24456,7 +24480,7 @@
   "fr": "Questions de la synchro des coachs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:222",
+  "where": "apps/web/components/studio-views-lsa.tsx:224",
   "note": "Coach Sync event; could stay in English."
  },
  "Coach Sync: the RTE's checkpoints through the breakouts (Yes · Partly · Not yet · Needs help)": {
@@ -24532,6 +24556,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-views-lpm.tsx:280",
   "note": "CoD (cost of delay) kept as acronym."
+ },
+ "CoD = User-business value + Time criticality + RR/OE value; WSJF = CoD ÷ Job size. Example: 2 + 3 + 4 = 9, 9 ÷ 3 = 3.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "Code": {
   "fr": "",
@@ -24779,7 +24809,7 @@
   "fr": "Engager",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:336 packages/core/src/classes.ts:41 packages/core/src/courses/foundations-companion.ts:1179",
+  "where": "apps/web/components/studio-model-lsa.ts:340 packages/core/src/classes.ts:41 packages/core/src/courses/foundations-companion.ts:1179",
   "note": "check: may be a value (button to mark objective committed)."
  },
  "Commit to Curated Data strategy": {
@@ -24859,7 +24889,7 @@
   "fr": "Engagés :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:238"
+  "where": "apps/web/components/studio-views-lsa.tsx:240"
  },
  "Committed?": {
   "fr": "Engagé ?",
@@ -25331,7 +25361,7 @@
  },
  "Conduct a weighted shortest job first analysis of the three items: CoD = User business value + Time criticality + RR, OE value; WSJF = CoD / Job size.": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:88"
  },
@@ -25997,6 +26027,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:17 packages/core/src/courses/arch.ts:75"
  },
+ "Consumer Solutions ART: Fulfillment API Integration · Fulfillment and Logistics ART: Vehicle Operations API Integration": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:154"
+ },
  "Consumer Solutions ART: Fulfillment API Integration. Fulfillment and Logistics ART: Vehicle Operations API Integration.": {
   "fr": "",
   "status": "course",
@@ -26657,7 +26693,7 @@
   "fr": "Coût du délai (CoD)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:164"
+  "where": "apps/web/components/studio-views-lsa.tsx:166"
  },
  "Cost of delay ÷ job size.": {
   "fr": "",
@@ -26904,7 +26940,7 @@
   "fr": "Compte ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:182"
+  "where": "apps/web/components/studio-views-lsa.tsx:184"
  },
  "Courage": {
   "fr": "Courage",
@@ -29977,7 +30013,7 @@
   "fr": "Développeurs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:326 apps/web/components/studio-model-lsa.ts:246"
+  "where": "apps/web/components/planning-pages.tsx:326 apps/web/components/studio-model-lsa.ts:250"
  },
  "Developing a Transformation Strategy": {
   "fr": "Élaborer une stratégie de transformation",
@@ -30995,6 +31031,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:512"
  },
+ "Do one column at a time. Start by picking the smallest item and giving it a 1. There must be at least one 1 in each column.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:88"
+ },
  "Do one column at a time. Start by picking the smallest item in each column and giving it a 1; size the rest relative to it using 1, 2, 3, 5, 8. Each column must contain at least one 1.": {
   "fr": "Remplissez une colonne à la fois. Commencez par choisir l’élément le plus petit de chaque colonne et attribuez-lui un 1 ; évaluez les autres par rapport à lui à l’aide de 1, 2, 3, 5, 8. Chaque colonne doit contenir au moins un 1.",
   "status": "draft",
@@ -31519,7 +31561,7 @@
   "fr": "Objectifs de PI provisoires",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:230"
+  "where": "apps/web/components/studio-views-lsa.tsx:232"
  },
  "Draft PI Outcome Planning Board presentation": {
   "fr": "",
@@ -32147,6 +32189,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/outcomes/page.tsx:637"
+ },
+ "e.g. Fulfillment API Integration": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:154"
  },
  "e.g. Healthcare episode": {
   "fr": "",
@@ -33227,6 +33275,12 @@
   "phase": "1",
   "where": "apps/web/components/handout-scenarios.ts:47"
  },
+ "Enabler benefit hypothesis": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model-lsa.ts:224"
+ },
  "Enabler canvas": {
   "fr": "Canevas d’enabler",
   "status": "draft",
@@ -33245,9 +33299,15 @@
   "phase": "2",
   "where": "packages/core/src/kanban.ts:66 packages/core/src/templates.ts:105"
  },
+ "Enabler description": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-views-lsa.tsx:151"
+ },
  "Enabler description: briefly describe the Enabler": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:87"
  },
@@ -33267,17 +33327,17 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:88"
+  "where": "packages/core/src/courses/arch.ts:154"
  },
  "Enabler Feature 2": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:88"
+  "where": "packages/core/src/courses/arch.ts:155"
  },
  "Enabler Feature: a short phrase providing name and context": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:87"
  },
@@ -33295,7 +33355,7 @@
  },
  "Enabler worksheet": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:87"
  },
@@ -34212,7 +34272,7 @@
   "fr": "Estimation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/boards/[id]/page.tsx:581 apps/web/components/studio-model-lsa.ts:333 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/app/(app)/boards/[id]/page.tsx:581 apps/web/components/studio-model-lsa.ts:337 apps/web/components/studio-views-lsa.tsx:216"
  },
  "Estimate · business value": {
   "fr": "",
@@ -35535,7 +35595,7 @@
   "fr": "Enabler d’exploration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:343 packages/core/src/cards.ts:38"
+  "where": "apps/web/components/studio-model-lsa.ts:347 packages/core/src/cards.ts:38"
  },
  "Exploration Enabler Prepare prototypes for an A/B test of two different modes of profile creation: a) multipage wizard for entering all data fields or b) a single page with all questions listed": {
   "fr": "Enabler d’exploration : préparer des prototypes pour un test A/B de deux modes de création de profil : a) un assistant sur plusieurs pages pour saisir tous les champs ou b) une seule page avec toutes les questions",
@@ -36082,7 +36142,7 @@
   "fr": "Hypothèse de bénéfice de la fonctionnalité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:150"
+  "where": "apps/web/components/studio-model-lsa.ts:224"
  },
  "Feature canvas": {
   "fr": "Canevas de fonctionnalité",
@@ -36161,7 +36221,7 @@
   "fr": "Titre de la fonctionnalité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:149"
+  "where": "apps/web/components/studio-model-lsa.ts:224"
  },
  "Feature titles carry into the WSJF table.": {
   "fr": "Les titres des fonctionnalités sont repris dans le tableau WSJF.",
@@ -36227,7 +36287,7 @@
   "fr": "FONCTIONNALITÉS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "features ·": {
   "fr": "fonctionnalités ·",
@@ -36444,7 +36504,7 @@
   "fr": "Moins d’équipes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-students.tsx:169 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/class-students.tsx:169 apps/web/components/studio-views-lsa.tsx:216"
  },
  "Fewer/shorter service outages": {
   "fr": "Pannes de service moins nombreuses ou plus courtes",
@@ -36535,7 +36595,7 @@
   "fr": "Remplir avec des exemples",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "Fill in For … our Solution and the elevator pitch writes itself here.": {
   "fr": "Remplissez Pour … notre solution et l’argumentaire éclair s’écrit tout seul ici.",
@@ -37525,7 +37585,7 @@
   "fr": "FOCUS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:260",
+  "where": "apps/web/components/studio-model-lsa.ts:264",
   "note": "Kept FOCUS (also French); alternative « CIBLE »."
  },
  "Focus group": {
@@ -37822,7 +37882,7 @@
   "fr": "pour les absences",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:188"
+  "where": "apps/web/components/studio-views-lsa.tsx:190"
  },
  "For trainers": {
   "fr": "",
@@ -38559,7 +38619,7 @@
  },
  "Fulfillment API Integration": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:87"
  },
@@ -39225,7 +39285,7 @@
   "fr": "Étant donné… lorsque… alors…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:151"
+  "where": "apps/web/components/studio-views-lsa.tsx:153"
  },
  "Giving AI the Right Context: Data & RAG": {
   "fr": "",
@@ -42559,7 +42619,7 @@
   "fr": "Si nous livrons cette fonctionnalité, alors…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:150"
+  "where": "apps/web/components/studio-views-lsa.tsx:152"
  },
  "If we run a small test, who owns what?": {
   "fr": "",
@@ -45662,7 +45722,7 @@
   "fr": "Itération 1.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:332 apps/web/components/studio-model-lsa.ts:351"
+  "where": "apps/web/components/studio-model-lsa.ts:336 apps/web/components/studio-model-lsa.ts:355"
  },
  "Iteration 1.1": {
   "fr": "Itération 1.1",
@@ -47490,7 +47550,7 @@
   "fr": "LEADERSHIP",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:293"
+  "where": "apps/web/components/studio-model-lsa.ts:297"
  },
  "Leadership and Culture": {
   "fr": "Leadership et culture",
@@ -47563,7 +47623,7 @@
   "fr": "Montrer l’exemple : sur quel(s) attribut(s) allez-vous vous concentrer ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:206"
+  "where": "apps/web/components/studio-views-lsa.tsx:208"
  },
  "leading indicators": {
   "fr": "indicateurs avancés",
@@ -49559,7 +49619,7 @@
   "fr": "Maintenance",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:1101 apps/web/components/studio-model-lsa.ts:343 packages/core/src/cards.ts:37"
+  "where": "apps/web/components/popm-boards.tsx:1101 apps/web/components/studio-model-lsa.ts:347 packages/core/src/cards.ts:37"
  },
  "Maintenance: update proximity sensor firmware before field tests.": {
   "fr": "Maintenance : mettre à jour le micrologiciel des capteurs de proximité avant les essais sur le terrain.",
@@ -51060,7 +51120,7 @@
  },
  "minmax(200px,1.6fr) repeat(6,1fr)": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:88"
  },
@@ -51096,7 +51156,7 @@
  },
  "minmax(240px,1fr) 2fr": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:87"
  },
@@ -51537,7 +51597,7 @@
   "fr": "Plus d’équipes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-students.tsx:178 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/class-students.tsx:178 apps/web/components/studio-views-lsa.tsx:216"
  },
  "More than half of the support inbox comes from the same twenty questions.": {
   "fr": "",
@@ -51807,7 +51867,7 @@
   "fr": "Déplacement de {0} : touchez une équipe pour l’y placer.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:325"
+  "where": "apps/web/components/studio-model-lsa.ts:329"
  },
  "Moving a card to an iteration or a team on the PI planning board is written back to Jira.": {
   "fr": "",
@@ -53076,7 +53136,7 @@
   "fr": "Discipline suivante",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:274"
+  "where": "apps/web/components/studio-model-lsa.ts:278"
  },
  "Next level:": {
   "fr": "",
@@ -53136,7 +53196,7 @@
   "fr": "Équipe suivante &rarr;",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:230"
+  "where": "apps/web/components/studio-views-lsa.tsx:232"
  },
  "Next team.": {
   "fr": "Équipe suivante.",
@@ -53251,7 +53311,7 @@
   "fr": "Non",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/compare-tool.tsx:44 apps/web/components/studio-model-lsa.ts:54 apps/web/components/studio-model-lsa.ts:252",
+  "where": "apps/web/components/compare-tool.tsx:44 apps/web/components/studio-model-lsa.ts:54 apps/web/components/studio-model-lsa.ts:256",
   "note": "check: may be a value"
  },
  "No ·": {
@@ -53457,7 +53517,7 @@
   "fr": "Aucune fonctionnalité attribuée. Attribuez-en ci-dessus.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "No features yet.": {
   "fr": "Aucune fonctionnalité pour l’instant.",
@@ -53632,7 +53692,7 @@
   "fr": "Aucun objectif rédigé. Ils se remplissent à partir du tableau de planification.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:230"
+  "where": "apps/web/components/studio-views-lsa.tsx:232"
  },
  "No objectives yet. Add them under Sources, measures &amp; funding.": {
   "fr": "",
@@ -53752,7 +53812,7 @@
   "fr": "Aucun risque enregistré.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:230"
+  "where": "apps/web/components/studio-views-lsa.tsx:232"
  },
  "no risks yet": {
   "fr": "aucun risque pour l’instant",
@@ -55127,7 +55187,7 @@
   "fr": "Touchez maintenant un quadrant pour y placer le risque sélectionné.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:361"
+  "where": "apps/web/components/studio-model-lsa.ts:365"
  },
  "Now that you have discussed with your group, take another look at individual results.": {
   "fr": "Maintenant que vous avez discuté avec votre groupe, jetez un nouveau coup d’œil aux résultats individuels.",
@@ -55247,7 +55307,7 @@
   "fr": "NOMBRE D’ÉQUIPES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "O · INFRASTRUCTURE": {
   "fr": "",
@@ -55337,7 +55397,7 @@
   "fr": "Objectifs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:69 apps/web/components/okrs.tsx:112 apps/web/components/studio-model-lsa.ts:333"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:69 apps/web/components/okrs.tsx:112 apps/web/components/studio-model-lsa.ts:337"
  },
  "OBJECTIVES": {
   "fr": "OBJECTIFS",
@@ -55386,7 +55446,7 @@
   "fr": "Objectifs du PI 1",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214 apps/web/components/studio-views-lsa.tsx:238 apps/web/components/studio-views.tsx:498"
+  "where": "apps/web/components/studio-views-lsa.tsx:216 apps/web/components/studio-views-lsa.tsx:240 apps/web/components/studio-views.tsx:498"
  },
  "Objectives for the PI": {
   "fr": "Objectifs du PI",
@@ -55416,7 +55476,7 @@
   "fr": "objectifs, BV",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:238 apps/web/components/studio-views-lsa.tsx:238",
+  "where": "apps/web/components/studio-views-lsa.tsx:240 apps/web/components/studio-views-lsa.tsx:240",
   "note": "Fragment after a number."
  },
  "Objectives: choose which measures are outcomes (the change you want) and which are KPIs (health), with targets.": {
@@ -55915,7 +55975,7 @@
   "fr": "SUR LE TABLEAU DE L’ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:246"
+  "where": "apps/web/components/studio-views-lsa.tsx:248"
  },
  "On the ART planning board below, features (blue) are strung to the significant dependencies (red) they wait on; milestones and events are orange. Red strings connect a feature or milestone to one or more dependencies; sometimes a dependency has its own dependencies. Mark each issue with a warning triangle, then resolve it: re-sequence, split, or negotiate.": {
   "fr": "Sur le tableau de planification de l’ART ci-dessous, les fonctionnalités (bleu) sont reliées par des fils aux dépendances importantes (rouge) qu’elles attendent ; les jalons et événements sont en orange. Les fils rouges relient une fonctionnalité ou un jalon à une ou plusieurs dépendances ; parfois une dépendance a elle-même des dépendances. Marquez chaque problème d’un triangle d’avertissement, puis résolvez-le : réordonner, découper ou négocier.",
@@ -56366,7 +56426,7 @@
   "fr": "Une histoire, six chapitres. Nous commençons par le leadership et terminons par le leadership.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:198"
+  "where": "apps/web/components/studio-views-lsa.tsx:200"
  },
  "One student": {
   "fr": "Un participant",
@@ -57360,13 +57420,13 @@
   "fr": "OPTION A",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:328"
+  "where": "apps/web/components/studio-model-lsa.ts:332"
  },
  "OPTION B": {
   "fr": "OPTION B",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:328"
+  "where": "apps/web/components/studio-model-lsa.ts:332"
  },
  "Optional time for distributed planning": {
   "fr": "",
@@ -58601,7 +58661,7 @@
   "fr": "Capacité dépassée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:351"
+  "where": "apps/web/components/studio-model-lsa.ts:355"
  },
  "Over three minutes: cut to the essentials.": {
   "fr": "Plus de trois minutes : allez à l’essentiel.",
@@ -60203,7 +60263,7 @@
   "fr": "Objectif de PI",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/link-picker.tsx:13 apps/web/components/planning-pages.tsx:1409 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/link-picker.tsx:13 apps/web/components/planning-pages.tsx:1409 apps/web/components/studio-views-lsa.tsx:216"
  },
  "PI OBJECTIVE": {
   "fr": "OBJECTIF DE PI",
@@ -60628,7 +60688,7 @@
   "fr": "Choisissez une carte dans la pioche, puis cliquez sur un animal.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:238"
+  "where": "apps/web/components/studio-model-lsa.ts:242"
  },
  "Pick a class to teach": {
   "fr": "Choisissez une formation à animer",
@@ -60901,7 +60961,7 @@
   "fr": "Choisissez un ou deux attributs sur lesquels vous concentrer.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:262"
+  "where": "apps/web/components/studio-model-lsa.ts:266"
  },
  "Pick One Tool": {
   "fr": "",
@@ -61836,19 +61896,19 @@
   "fr": "Points",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/capacity-panel.tsx:165 apps/web/components/planning-views.tsx:399 apps/web/components/studio-views-lsa.tsx:182"
+  "where": "apps/web/components/capacity-panel.tsx:165 apps/web/components/planning-views.tsx:399 apps/web/components/studio-views-lsa.tsx:184"
  },
  "POINTS": {
   "fr": "POINTS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1327 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/planning-pages.tsx:1327 apps/web/components/studio-views-lsa.tsx:216"
  },
  "points =": {
   "fr": "points =",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:188"
+  "where": "apps/web/components/studio-views-lsa.tsx:190"
  },
  "Points against each iteration&apos;s capacity": {
   "fr": "",
@@ -62393,7 +62453,7 @@
   "fr": "IMPACT POTENTIEL DANS VOTRE CONTEXTE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:206"
+  "where": "apps/web/components/studio-views-lsa.tsx:208"
  },
  "Potential Issues: what are some potential issues in shifting toward an Agile architecture mindset?": {
   "fr": "",
@@ -62922,7 +62982,7 @@
   "fr": "PRÉSENTATION EN COURS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:349",
+  "where": "apps/web/components/studio-model-lsa.ts:353",
   "note": "Status label; « EN PRÉSENTATION » shorter alternative."
  },
  "Presenting our team & challenge": {
@@ -63741,7 +63801,7 @@
   "fr": "Product Owner",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:326 apps/web/components/studio-model-lsa.ts:246 packages/core/src/classes.ts:825"
+  "where": "apps/web/components/planning-pages.tsx:326 apps/web/components/studio-model-lsa.ts:250 packages/core/src/classes.ts:825"
  },
  "Product Owner (PO)": {
   "fr": "Product Owner (PO)",
@@ -63766,7 +63826,7 @@
   "fr": "Le Product Owner et le Scrum Master/Team Coach sont exclus par défaut.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:188"
+  "where": "apps/web/components/studio-views-lsa.tsx:190"
  },
  "Product Owner role": {
   "fr": "Rôle de Product Owner",
@@ -68834,7 +68894,7 @@
  },
  "RR, OE value": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:88"
  },
@@ -68842,7 +68902,7 @@
   "fr": "Valeur RR/OE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:164"
+  "where": "apps/web/components/studio-views-lsa.tsx:166"
  },
  "RTE": {
   "fr": "RTE",
@@ -69220,7 +69280,7 @@
   "fr": "SAFe Big Picture",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/rte-boards.tsx:100 apps/web/components/rte-boards.tsx:176 apps/web/components/studio-views-lsa.tsx:198",
+  "where": "apps/web/components/rte-boards.tsx:100 apps/web/components/rte-boards.tsx:176 apps/web/components/studio-views-lsa.tsx:200",
   "note": "Product/diagram name kept in English."
  },
  "SAFe Business Owner": {
@@ -69628,7 +69688,7 @@
  },
  "Sample Feature: 2 + 3 + 4 = 9 ÷ 3 = 3": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:88"
  },
@@ -69897,6 +69957,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/popm.ts:179"
+ },
+ "Scale for each parameter: 1, 2, 3, 5, 8, 13, 20. Same WSJF board as Leading SAFe; the titles come from the Define an Enabler Feature activity.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "Scale limitations": {
   "fr": "",
@@ -70185,7 +70251,7 @@
   "fr": "Scrum Master / Team Coach",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:326 apps/web/components/studio-model-lsa.ts:246 packages/core/src/frameworks.ts:90"
+  "where": "apps/web/components/planning-pages.tsx:326 apps/web/components/studio-model-lsa.ts:250 packages/core/src/frameworks.ts:90"
  },
  "Scrum Master/Team Coach (SM/TC)": {
   "fr": "Scrum Master/Team Coach (SM/TC)",
@@ -70780,7 +70846,7 @@
   "fr": "SÉLECTIONNÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:328",
+  "where": "apps/web/components/studio-model-lsa.ts:332",
   "note": "Gender unknown (masc. assumed)."
  },
  "Selected card": {
@@ -72194,13 +72260,13 @@
   "fr": "Mélanger les participants",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "Shuffled": {
   "fr": "Mélangées",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:325",
+  "where": "apps/web/components/studio-model-lsa.ts:329",
   "note": "Gender agreement assumes \"équipes\"; check context."
  },
  "Side by side": {
@@ -73574,7 +73640,7 @@
   "fr": "Spike : évaluer les options",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:372"
+  "where": "apps/web/components/studio-model-lsa.ts:376"
  },
  "Spike: reduce GPS signal loss by 25%": {
   "fr": "Spike : réduire de 25 % la perte de signal GPS",
@@ -74262,7 +74328,7 @@
   "fr": "Début : première discipline",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:274"
+  "where": "apps/web/components/studio-model-lsa.ts:278"
  },
  "Started": {
   "fr": "",
@@ -77423,7 +77489,7 @@
   "fr": "Titre du récit, appuyez sur Entrée (arrive dans le carnet de l’équipe)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/studio-views-lsa.tsx:216"
  },
  "Story writing": {
   "fr": "Rédaction des récits",
@@ -78030,7 +78096,7 @@
   "fr": "Synthèse",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:222"
+  "where": "apps/web/components/studio-views-lsa.tsx:224"
  },
  "Summer peak. Booking flows must be ready by spring.": {
   "fr": "Pic estival. Les parcours de réservation doivent être prêts au printemps.",
@@ -78989,7 +79055,7 @@
   "fr": "TOUCHEZ UNE CELLULE POUR ALTERNER OUI · EN PARTIE · NON POUR CHAQUE ÉQUIPE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:222"
+  "where": "apps/web/components/studio-views-lsa.tsx:224"
  },
  "Tap a cell to cycle Yes, Partly, No for each team.": {
   "fr": "Touchez une cellule pour alterner entre Oui, En partie et Non pour chaque équipe.",
@@ -79008,13 +79074,13 @@
   "fr": "Touchez un risque, puis un quadrant. Ou faites-le glisser.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:361"
+  "where": "apps/web/components/studio-model-lsa.ts:365"
  },
  "Tap a student, then tap a team to move them.": {
   "fr": "Touchez un participant, puis touchez une équipe pour l’y déplacer.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:325"
+  "where": "apps/web/components/studio-model-lsa.ts:329"
  },
  "Tap each card once for every person who showed it.": {
   "fr": "",
@@ -79039,7 +79105,7 @@
   "fr": "Touchez le principe que vous souhaitez le plus appliquer au travail.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:279"
+  "where": "apps/web/components/studio-model-lsa.ts:283"
  },
  "Tarantulas": {
   "fr": "Tarentules",
@@ -79189,7 +79255,7 @@
   "fr": "ÉQUIPE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:791 apps/web/components/planning-pages.tsx:819 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/planning-pages.tsx:791 apps/web/components/planning-pages.tsx:819 apps/web/components/studio-views-lsa.tsx:216"
  },
  "Team · Iteration →": {
   "fr": "Équipe · Itération →",
@@ -79351,7 +79417,7 @@
   "fr": "Carnet de l’équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:1467 apps/web/components/studio-model-lsa.ts:332 apps/web/components/team-board.tsx:177"
+  "where": "apps/web/components/popm-boards.tsx:1467 apps/web/components/studio-model-lsa.ts:336 apps/web/components/team-board.tsx:177"
  },
  "Team backlog · not planned yet": {
   "fr": "",
@@ -79544,7 +79610,7 @@
   "fr": "Membre de l’équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:1351 apps/web/components/planning-pages.tsx:1365 apps/web/components/studio-model-lsa.ts:253"
+  "where": "apps/web/components/planning-pages.tsx:1351 apps/web/components/planning-pages.tsx:1365 apps/web/components/studio-model-lsa.ts:257"
  },
  "Team member X is a bottleneck. They are the only one who can handle critical parts of the implementation for an important Feature that is scheduled for delivery in the Iteration.": {
   "fr": "Le membre d’équipe X est un goulot d’étranglement. Il est le seul à pouvoir gérer des parties critiques de la mise en œuvre d’une fonctionnalité importante prévue pour livraison dans l’itération.",
@@ -80243,7 +80309,7 @@
   "fr": "Testeurs",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:326 apps/web/components/studio-model-lsa.ts:246"
+  "where": "apps/web/components/planning-pages.tsx:326 apps/web/components/studio-model-lsa.ts:250"
  },
  "Testing with guardrails": {
   "fr": "Tester avec les garde-fous",
@@ -81430,7 +81496,7 @@
  },
  "The first line is an example: 2 + 3 + 4 = 9, 9 / 3 = 3.": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:88"
  },
@@ -81817,7 +81883,7 @@
   "fr": "La boucle se referme : le chapitre 6 renvoie au chapitre 2. Le leadership renouvelle l’état d’esprit, et le changement suivant commence.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:198"
+  "where": "apps/web/components/studio-views-lsa.tsx:200"
  },
  "The loop is closed: the group has a change to try for each of the three.": {
   "fr": "La boucle est bouclée : le groupe a un changement à essayer pour chacun des trois.",
@@ -82448,6 +82514,12 @@
   "where": "apps/web/components/canvas-editor.tsx:1112"
  },
  "The reference roadmaps and the sample worksheet are provided in the workbooks.": {
+  "fr": "",
+  "status": "stale",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:87"
+ },
+ "The reference roadmaps and the sample worksheet are provided in the workbooks. The three titles carry into the WSJF table.": {
   "fr": "",
   "status": "course",
   "phase": "course",
@@ -84456,7 +84528,7 @@
   "fr": "Temps dans l’équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:182"
+  "where": "apps/web/components/studio-views-lsa.tsx:184"
  },
  "Time saved / throughput": {
   "fr": "",
@@ -84786,7 +84858,7 @@
   "fr": "À ROAMER (",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:246",
+  "where": "apps/web/components/studio-views-lsa.tsx:248",
   "note": "Verb 'to ROAM'; alternative: À TRAITER EN ROAM (."
  },
  "to say": {
@@ -86238,7 +86310,7 @@
   "fr": "Non affecté",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/readiness/page.tsx:53 apps/web/components/studio-model-lsa.ts:335",
+  "where": "apps/web/app/(app)/readiness/page.tsx:53 apps/web/components/studio-model-lsa.ts:339",
   "note": "check: may be a value"
  },
  "Unblocker": {
@@ -86257,7 +86329,7 @@
   "fr": "Désengager",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:336",
+  "where": "apps/web/components/studio-model-lsa.ts:340",
   "note": "check: may be a value; alternative « Non engagé »."
  },
  "Uncommitted": {
@@ -86296,7 +86368,7 @@
   "fr": "Objectifs non engagés",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-views.tsx:479 apps/web/components/planning-views.tsx:642 apps/web/components/studio-views-lsa.tsx:214"
+  "where": "apps/web/components/planning-views.tsx:479 apps/web/components/planning-views.tsx:642 apps/web/components/studio-views-lsa.tsx:216"
  },
  "Uncommitted Objectives": {
   "fr": "Objectifs non engagés",
@@ -86314,7 +86386,7 @@
   "fr": "Non engagés :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:238"
+  "where": "apps/web/components/studio-views-lsa.tsx:240"
  },
  "Under": {
   "fr": "",
@@ -86741,7 +86813,7 @@
   "fr": "Mettre à niveau le pipeline de build",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:372"
+  "where": "apps/web/components/studio-model-lsa.ts:376"
  },
  "Upgrade eclipse": {
   "fr": "Mettre à jour Eclipse",
@@ -87347,7 +87419,7 @@
  },
  "User business value": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:88"
  },
@@ -87367,7 +87439,7 @@
   "fr": "Récit utilisateur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:811 apps/web/components/studio-model-lsa.ts:343 packages/core/src/cards.ts:36"
+  "where": "apps/web/components/planning-pages.tsx:811 apps/web/components/studio-model-lsa.ts:347 packages/core/src/cards.ts:36"
  },
  "User Story": {
   "fr": "",
@@ -87415,7 +87487,7 @@
   "fr": "Valeur utilisateur-affaires",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:2164 apps/web/components/studio-model-lpm.ts:450 apps/web/components/studio-views-lsa.tsx:164",
+  "where": "apps/web/components/popm-boards.tsx:2164 apps/web/components/studio-model-lpm.ts:450 apps/web/components/studio-views-lsa.tsx:166",
   "note": "WSJF component; SAFe fr may use \"valeur métier/utilisateur\"; check."
  },
  "User-Business Value": {
@@ -87548,7 +87620,7 @@
   "fr": "Jours de congé + jours fériés",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:187"
+  "where": "apps/web/components/studio-views-lsa.tsx:189"
  },
  "Validate": {
   "fr": "Valider",
@@ -88084,7 +88156,7 @@
  },
  "Vehicle Operations API Integration": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:87"
  },
@@ -89965,7 +90037,7 @@
   "fr": "Qu’est-ce qui change si vous dirigez ainsi ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:206"
+  "where": "apps/web/components/studio-views-lsa.tsx:208"
  },
  "What changes in the backlog": {
   "fr": "Ce qui change dans le carnet",
@@ -92721,6 +92793,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:901"
  },
+ "Which Enabler Feature does your ART need, and what will it make possible?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:169"
+ },
  "Which event?": {
   "fr": "Quel événement ?",
   "status": "draft",
@@ -92768,6 +92846,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/lib/pricing.ts:112"
+ },
+ "Which goes first when you divide cost of delay by job size?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:169"
  },
  "Which inputs come from people who are not architects? Do they know you need them?": {
   "fr": "",
@@ -93955,13 +94039,19 @@
  },
  "With your team, choose one business Feature and two Enabler Features from your ART’s PI Roadmap.": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:88"
  },
- "With your team, define the Enabler Feature for your ART using the Enabler worksheet.": {
+ "With your team, define the Enabler Feature for your ART using the Enabler worksheet: name, description, benefit hypothesis and acceptance criteria.": {
   "fr": "",
   "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:87"
+ },
+ "With your team, define the Enabler Feature for your ART using the Enabler worksheet.": {
+  "fr": "",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:87"
  },
@@ -93970,6 +94060,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:80 packages/core/src/courses/arch.ts:81"
+ },
+ "With your team, take the two Enabler Features and the business Feature you defined from your ART’s PI Roadmap.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "Within 30 days of your first paid charge, you can claim a full refund of that charge yourself under": {
   "fr": "",
@@ -93987,7 +94083,7 @@
   "fr": "Dans la capacité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:351"
+  "where": "apps/web/components/studio-model-lsa.ts:355"
  },
  "Within Jira": {
   "fr": "",
@@ -94619,7 +94715,7 @@
   "fr": "Rédigez un objectif de PI, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:214 apps/web/components/studio-views-lsa.tsx:238"
+  "where": "apps/web/components/studio-views-lsa.tsx:216 apps/web/components/studio-views-lsa.tsx:240"
  },
  "Write a simple story in six steps: a realistic entry point ('user finds out about this'), an ideal ending ('user managed to use it successfully'), and the steps between.": {
   "fr": "Écrivez une histoire simple en six étapes : un point d’entrée réaliste (« l’utilisateur découvre le produit »), une fin idéale (« l’utilisateur a réussi à l’utiliser ») et les étapes entre les deux.",
@@ -94715,7 +94811,7 @@
   "fr": "Décrivez l’impact potentiel de chaque attribut ciblé dans votre contexte.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:262"
+  "where": "apps/web/components/studio-model-lsa.ts:266"
  },
  "Write the requirements": {
   "fr": "",
@@ -94829,7 +94925,7 @@
   "fr": "WSJF = (valeur utilisateur-affaires + criticité temporelle + valeur RR/OE) &divide; taille du travail. Le WSJF le plus élevé passe en premier.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:168",
+  "where": "apps/web/components/studio-views-lsa.tsx:170",
   "note": "HTML entity &divide; kept."
  },
  "WSJF = cost of delay ÷ duration. Cost of delay is user-business value + time criticality + risk reduction and/or opportunity enablement; for features, job size stands in for duration (only what is left to do: work already done is a sunk cost). Score with Business Owners, Product Management and the affected teams, one column at a time: give the smallest feature a 1, then size the rest against it on 1, 2, 3, 5, 8, 13, 20. Every column needs at least one 1. Saved once all four are in.": {
@@ -95709,7 +95805,7 @@
  },
  "Your definition": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:87"
  },
@@ -96000,7 +96096,7 @@
   "fr": "Votre choix : principe n° {0}. Touchez-en un autre pour le changer.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lsa.ts:279"
+  "where": "apps/web/components/studio-model-lsa.ts:283"
  },
  "your plan": {
   "fr": "",

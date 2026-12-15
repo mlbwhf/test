@@ -84,8 +84,8 @@ export const ARCH_LESSONS: ArchLesson[] = [
   {
     t: "Preparing Architecture for PI Planning",
     ex: [
-      { id: "a5-1", title: "Activity: Define an Enabler Feature", kind: "tbl", type: "Activity", p: 0, s: 0, page: GRP(15), steps: ["With your team, define the Enabler Feature for your ART using the Enabler worksheet.", "Consumer Solutions ART: Fulfillment API Integration. Fulfillment and Logistics ART: Vehicle Operations API Integration.", "The reference roadmaps and the sample worksheet are provided in the workbooks.", SHARE], note: "", tbl: { cols: ["Enabler worksheet", "Your definition"], rows: ["Enabler Feature: a short phrase providing name and context", "Enabler description: briefly describe the Enabler", "Benefit hypothesis: proposed measurable benefit to the end user", "Acceptance criteria: determines whether the implementation is correct and delivers the proposed business benefits"], w: "minmax(240px,1fr) 2fr", hints: { "Enabler Feature: a short phrase providing name and context": ["Fulfillment API Integration", "Vehicle Operations API Integration"] } } },
-      { id: "a5-2", title: "Activity: WSJF prioritization", kind: "tbl", type: "Activity", p: 0, s: 0, page: GRP(16), steps: ["With your team, choose one business Feature and two Enabler Features from your ART’s PI Roadmap.", "Conduct a weighted shortest job first analysis of the three items: CoD = User business value + Time criticality + RR, OE value; WSJF = CoD / Job size.", "The first line is an example: 2 + 3 + 4 = 9, 9 / 3 = 3.", SHARE], note: "", tbl: { cols: ["Feature", "User business value", "Time criticality", "RR, OE value", "CoD", "Job size", "WSJF"], rows: ["Sample Feature: 2 + 3 + 4 = 9 ÷ 3 = 3", "Business Feature", "Enabler Feature 1", "Enabler Feature 2"], w: "minmax(200px,1.6fr) repeat(6,1fr)" } },
+      { id: "a5-1", title: "Activity: Define an Enabler Feature", kind: "feat", type: "Activity", p: 0, s: 0, page: GRP(15), steps: ["With your team, define the Enabler Feature for your ART using the Enabler worksheet: name, description, benefit hypothesis and acceptance criteria.", "Consumer Solutions ART: Fulfillment API Integration. Fulfillment and Logistics ART: Vehicle Operations API Integration.", "Add a second Enabler Feature and one business Feature from your ART’s PI Roadmap. All three carry into the WSJF activity.", SHARE], note: "The reference roadmaps and the sample worksheet are provided in the workbooks. The three titles carry into the WSJF table." },
+      { id: "a5-2", title: "Activity: WSJF prioritization", kind: "wsjf", type: "Activity", p: 0, s: 0, page: GRP(16), steps: ["With your team, take the two Enabler Features and the business Feature you defined from your ART’s PI Roadmap.", "Do one column at a time. Start by picking the smallest item and giving it a 1. There must be at least one 1 in each column.", "CoD = User-business value + Time criticality + RR/OE value; WSJF = CoD ÷ Job size. Example: 2 + 3 + 4 = 9, 9 ÷ 3 = 3.", SHARE], note: "Scale for each parameter: 1, 2, 3, 5, 8, 13, 20. Same WSJF board as Leading SAFe; the titles come from the Define an Enabler Feature activity." },
       { id: "a5-3", title: "Discussion: Negotiating business and technical priorities", kind: "disc", type: "Discussion", p: 0, s: 0, page: GRP(17), steps: ["In your teams, discuss the three questions.", SHARE], note: "", qs: ["What conversations would you have with Product Management?", "How would you leverage WSJF in this situation?", "What else might you do to ensure the ART has balanced its commitments well across the backlog?"] },
       { id: "a5-4", title: "Activity: Solution Train pre-PI Planning", kind: "disc", type: "Activity", p: 0, s: 0, page: GRP(18), steps: ["Pair with a group on a different ART to develop a Solution Architecture Vision briefing to be delivered during the pre-PI Planning session.", "Consider the four factors. You may use any assets available in the workbook or the handout.", "Be prepared to share your briefing with the class."], note: "", qs: ["Architectural runway needed", "Enablers needed", "Dependencies managed", "Impact to Vision"], cols: 2 },
     ],
@@ -149,6 +149,13 @@ export const TTC_OVS = {
   updatedAt: "2026-01-01T00:00:00.000Z",
 };
 
+/** The three cards of the feature board: two Enabler Features and a business Feature. */
+const ARCH_FEATURE_CARDS = [
+  { tag: "Enabler Feature 1", ph: "e.g. Fulfillment API Integration", desc: true, hint: "Consumer Solutions ART: Fulfillment API Integration · Fulfillment and Logistics ART: Vehicle Operations API Integration" },
+  { tag: "Enabler Feature 2", ph: "Another Enabler from your PI Roadmap", desc: true },
+  { tag: "Business Feature", ph: "A business Feature from your PI Roadmap" },
+];
+
 function archActivity(e: ArchExercise): ActivitySpec {
   const { refs, ...rest } = e;
   const a = lpmActivity(rest, "arch");
@@ -157,6 +164,9 @@ function archActivity(e: ArchExercise): ActivitySpec {
   // The value stream exercises open the value stream identification board on TTC's value stream.
   if (e.kind === "archshare") Object.assign(a, { board: "archshare", config: {} });
   if (e.kind === "archroles") Object.assign(a, { board: "archroles", config: {} });
+  // The Enabler Feature and WSJF activities use the Leading SAFe feature and WSJF boards, sharing
+  // one set of three features so the titles carry into the WSJF table.
+  if (e.kind === "feat" || e.kind === "wsjf") Object.assign(a, { board: e.kind, config: { shared: "arch-features", cards: ARCH_FEATURE_CARDS, prompt: e.kind === "feat" ? "Which Enabler Feature does your ART need, and what will it make possible?" : "Which goes first when you divide cost of delay by job size?" } });
   if (e.kind === "ovs") Object.assign(a, { board: "ovs", config: { stage: e.id === "a3-3" ? 2 : 5, shared: "arch-ttc-ovs", seed: TTC_OVS } });
   if (refs?.length) a.side = [...refs, ...(a.side ?? [])];
   return a;
