@@ -3597,11 +3597,17 @@
   "phase": "2",
   "where": "apps/web/components/vs-identify.tsx:671"
  },
+ "? How it works": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-tour.tsx:58"
+ },
  "? Is that the right one?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:184"
+  "where": "apps/web/components/arch-share.tsx:194"
  },
  "? Unclear": {
   "fr": "? Pas clair",
@@ -3900,7 +3906,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:99"
+  "where": "apps/web/components/arch-share.tsx:109"
  },
  "· about": {
   "fr": "",
@@ -4027,6 +4033,12 @@
   "status": "new",
   "phase": "1",
   "where": "apps/web/components/planning-pages.tsx:1298"
+ },
+ "· how it works ·": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-tour.tsx:70"
  },
  "· how to use": {
   "fr": "",
@@ -4214,7 +4226,7 @@
   "fr": "· en attente",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:99"
+  "where": "apps/web/components/arch-share.tsx:109"
  },
  "· WHERE IT IS NOW": {
   "fr": "· ÉTAT ACTUEL",
@@ -6641,7 +6653,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:98"
+  "where": "apps/web/components/arch-share.tsx:108"
  },
  "← PI planning board": {
   "fr": "",
@@ -7208,6 +7220,12 @@
   "phase": "1",
   "where": "apps/web/components/exercise-boards.tsx:195"
  },
+ "+ on Application Architecture, − on Business Architecture.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:38"
+ },
  "+ opportunity, Enter": {
   "fr": "+ opportunité, Entrée",
   "status": "draft",
@@ -7422,13 +7440,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:148"
+  "where": "apps/web/components/arch-share.tsx:158"
  },
  "+ what I need, Enter": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:110"
+  "where": "apps/web/components/arch-share.tsx:120"
  },
  "+ what we would change, Enter": {
   "fr": "+ ce que nous changerions, Entrée",
@@ -7732,7 +7750,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:36"
+  "where": "apps/web/components/arch-share.tsx:37"
  },
  "◆ YOUR ART": {
   "fr": "◆ VOTRE ART",
@@ -7810,7 +7828,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:35"
+  "where": "apps/web/components/arch-share.tsx:36"
  },
  "⛓ LINKED TO ·": {
   "fr": "⛓ LIÉ À ·",
@@ -7876,13 +7894,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:178"
+  "where": "apps/web/components/arch-share.tsx:188"
  },
  "✓ Every domain has a strength in the group": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:222"
+  "where": "apps/web/components/arch-roles.tsx:232"
  },
  "✓ In place. Nothing to add here.": {
   "fr": "",
@@ -8304,7 +8322,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:64"
+  "where": "apps/web/components/arch-share.tsx:74"
  },
  "1 · Outcomes with real data": {
   "fr": "",
@@ -8376,7 +8394,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:94"
+  "where": "apps/web/components/arch-roles.tsx:104"
  },
  "1 / span 2": {
   "fr": "1 / span 2",
@@ -8788,7 +8806,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:124"
+  "where": "apps/web/components/arch-roles.tsx:134"
  },
  "2 · Converge": {
   "fr": "2 · Converger",
@@ -8854,7 +8872,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:157"
+  "where": "apps/web/components/arch-share.tsx:167"
  },
  "2 · Welcome changing requirements": {
   "fr": "2 · Accueillir positivement les changements de besoins",
@@ -9047,7 +9065,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:182"
+  "where": "apps/web/components/arch-roles.tsx:192"
  },
  "3 · People": {
   "fr": "",
@@ -9300,7 +9318,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:204"
+  "where": "apps/web/components/arch-roles.tsx:214"
  },
  "4 · What do they say?": {
   "fr": "4 · Que disent-ils?",
@@ -11064,7 +11082,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:24 apps/web/components/arch-share.tsx:29"
+  "where": "apps/web/components/arch-roles.tsx:25 apps/web/components/arch-share.tsx:30"
  },
  "Across tables: compare maps — who found voices the case didn't name, and why?": {
   "fr": "",
@@ -11082,7 +11100,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:23 apps/web/components/arch-share.tsx:28"
+  "where": "apps/web/components/arch-roles.tsx:24 apps/web/components/arch-share.tsx:29"
  },
  "Act": {
   "fr": "Agir",
@@ -11760,7 +11778,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:150"
+  "where": "apps/web/components/arch-roles.tsx:160"
  },
  "Add a feature this team works on": {
   "fr": "",
@@ -12276,7 +12294,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:168"
+  "where": "apps/web/components/arch-share.tsx:178"
+ },
+ "Add the inputs your role needs and pick who they come from. When you ask another architect, the request lands in their column under “Asked of you”.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:44"
  },
  "Add the minutes to see the time saved.": {
   "fr": "",
@@ -12325,6 +12349,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/value-streams/page.tsx:144"
+ },
+ "Add what your role delivers to the others. Answer a request from another architect with “I’ll produce it”, and the relay is closed.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:45"
  },
  "Add widget": {
   "fr": "",
@@ -13141,7 +13171,7 @@
   "fr": "Équipes agiles",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:33 packages/core/src/courses/rte.ts:540"
+  "where": "apps/web/components/arch-share.tsx:34 packages/core/src/courses/rte.ts:540"
  },
  "Agile Teams (SM/TCs, POs)": {
   "fr": "Équipes agiles (SM/TC, PO)",
@@ -15348,7 +15378,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:27"
+  "where": "apps/web/components/arch-roles.tsx:28"
  },
  "Application Development Manager": {
   "fr": "Gestionnaire du développement d’applications",
@@ -15656,7 +15686,7 @@
   "fr": "Architecture",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/arch-roles.tsx:151 apps/web/components/planning-pages.tsx:796 apps/web/components/vs-identify.tsx:316",
+  "where": "apps/web/components/arch-roles.tsx:161 apps/web/components/planning-pages.tsx:796 apps/web/components/vs-identify.tsx:316",
   "note": "check: may be a value"
  },
  "Architecture and compliance work that makes features possible.": {
@@ -17527,7 +17557,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:186"
+  "where": "apps/web/components/arch-roles.tsx:196"
  },
  "As an inventory manager, I want automatic reorder triggers when stock drops below threshold so that I don't discover shortages during fulfillment.": {
   "fr": "En tant que gestionnaire des stocks, je veux des déclencheurs de réapprovisionnement automatiques lorsque le stock passe sous le seuil afin de ne pas découvrir de ruptures de stock pendant l’exécution des commandes.",
@@ -17948,7 +17978,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:178"
+  "where": "apps/web/components/arch-share.tsx:188"
  },
  "Ask each other:": {
   "fr": "",
@@ -18081,7 +18111,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:118"
+  "where": "apps/web/components/arch-share.tsx:128"
  },
  "Asks the questions and keeps the conversation open": {
   "fr": "Pose les questions et garde la conversation ouverte",
@@ -18952,7 +18982,7 @@
   "fr": "Retour",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/bright.tsx:125 apps/web/components/harbor-story.tsx:178 apps/web/components/popm-boards.tsx:1630"
+  "where": "apps/web/components/board-tour.tsx:87 apps/web/components/bright.tsx:125 apps/web/components/harbor-story.tsx:178"
  },
  "Back each frame with evidence: a number, a fact, a quote from your context, and where it comes from. Evidence turns an opinion into a case.": {
   "fr": "",
@@ -21180,7 +21210,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:27"
+  "where": "apps/web/components/arch-roles.tsx:28"
  },
  "Business Brief · from your map": {
   "fr": "",
@@ -21342,13 +21372,13 @@
   "fr": "Responsables d’affaires",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/arch-share.tsx:33 apps/web/components/studio-model-lpm.ts:94 apps/web/components/studio-model-lpm.ts:475"
+  "where": "apps/web/components/arch-share.tsx:34 apps/web/components/studio-model-lpm.ts:94 apps/web/components/studio-model-lpm.ts:475"
  },
  "Business Owners and the portfolio: strategy turned into a technology vision": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:23"
+  "where": "apps/web/components/arch-roles.tsx:24"
  },
  "Business Owners are frustrated that planned PI Objectives are rarely achieved even though teams feel productive. The RTE sees mismatched cadence and inconsistent sync practices.": {
   "fr": "Les responsables d’affaires sont frustrés que les objectifs de PI planifiés soient rarement atteints alors que les équipes se sentent productives. Le RTE constate une cadence désalignée et des pratiques de synchronisation incohérentes.",
@@ -23496,6 +23526,12 @@
   "status": "draft",
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:1030"
+ },
+ "Choose the focus": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:42"
  },
  "Choose the KPIs that tell you a value stream or solution is performing: pick from the provided KPIs per type of operational value stream, shape each with a measure, target, data source, frequency and owner, and check it is SMART. A live gauge shows the four to seven KPIs SAFe suggests, the leading and lagging balance and the areas covered (customer behavior, flow, quality, risk), with a KPI guide, references and a prompt for LLM feedback.": {
   "fr": "",
@@ -27874,7 +27910,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:135"
+  "where": "apps/web/components/arch-roles.tsx:145"
  },
  "Customer lens: as a group, write whose outcome each role serves and what they would thank you for.": {
   "fr": "",
@@ -28018,7 +28054,7 @@
   "fr": "Clients",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/arch-share.tsx:33 apps/web/components/studio-model-lpm.ts:69 apps/web/components/vs-identify.tsx:488"
+  "where": "apps/web/components/arch-share.tsx:34 apps/web/components/studio-model-lpm.ts:69 apps/web/components/vs-identify.tsx:488"
  },
  "Customers affected, and how": {
   "fr": "Clients concernés, et de quelle manière",
@@ -28536,8 +28572,8 @@
  "Debrief": {
   "fr": "Bilan",
   "status": "draft",
-  "phase": "course",
-  "where": "packages/core/src/courses/aspc.ts:520 packages/core/src/courses/aspc.ts:819 packages/core/src/courses/foundations-companion.ts:112"
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:46 packages/core/src/courses/aspc.ts:520 packages/core/src/courses/aspc.ts:819"
  },
  "Debrief - Class Discussion": {
   "fr": "",
@@ -31307,7 +31343,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:161"
+  "where": "apps/web/components/arch-roles.tsx:171"
  },
  "Domain expert": {
   "fr": "",
@@ -32176,7 +32212,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:150"
+  "where": "apps/web/components/arch-roles.tsx:160"
  },
  "e.g. fewer handoffs and a clear say in the plan": {
   "fr": "",
@@ -32266,7 +32302,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:150"
+  "where": "apps/web/components/arch-roles.tsx:160"
  },
  "e.g. Swap-acceptance framing A/B test": {
   "fr": "",
@@ -32345,6 +32381,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/components/landing.tsx:46"
+ },
+ "Each column is one SAFe architect role: Enterprise, Solution and System. Split your group so someone wears each hat, and think as that role, not as yourself.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:43"
  },
  "Each column needs at least one 1 (scale 1, 2, 3, 5, 8):": {
   "fr": "Chaque colonne doit contenir au moins un 1 (échelle 1, 2, 3, 5, 8) :",
@@ -33651,7 +33693,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:28"
+  "where": "apps/web/components/arch-share.tsx:29"
  },
  "Enterprise agility enablement": {
   "fr": "Accompagnement de l’agilité d’entreprise",
@@ -33675,7 +33717,7 @@
   "fr": "Architecte d’entreprise",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:23 apps/web/components/arch-share.tsx:28 apps/web/components/arch-share.tsx:33"
+  "where": "apps/web/components/arch-roles.tsx:24 apps/web/components/arch-share.tsx:29 apps/web/components/arch-share.tsx:34"
  },
  "Enterprise Architect article": {
   "fr": "",
@@ -37834,7 +37876,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:138"
+  "where": "apps/web/components/arch-share.tsx:148"
  },
  "For situations that didn't go so well, what can you do differently next time?": {
   "fr": "Pour les situations qui ne se sont pas très bien passées, que pouvez-vous faire différemment la prochaine fois?",
@@ -37852,7 +37894,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:138"
+  "where": "apps/web/components/arch-share.tsx:148"
  },
  "For the business owners who steer the investment and assign business value in planning.": {
   "fr": "",
@@ -37998,6 +38040,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:725"
+ },
+ "Form your team": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:41"
  },
  "Form your team: close the gaps no one covers and pair each − with someone’s +. Place your name in your assigned group for your architecture role.": {
   "fr": "",
@@ -38569,6 +38617,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/board/page.tsx:594 apps/web/app/(app)/board/page.tsx:631"
  },
+ "From: how you architect today. To: how you will work as an Agile architect. Everyone’s shift appears as a card, so the group sees the change together.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:40"
+ },
  "Front camera": {
   "fr": "Caméra avant",
   "status": "draft",
@@ -38989,7 +39043,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:220"
+  "where": "apps/web/components/arch-roles.tsx:230"
  },
  "Gate to leave it": {
   "fr": "",
@@ -39944,7 +39998,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:230"
+  "where": "apps/web/components/arch-roles.tsx:240"
  },
  "Growth areas": {
   "fr": "Axes de croissance",
@@ -42178,7 +42232,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:128"
+  "where": "apps/web/components/arch-share.tsx:138"
  },
  "Icebreaker": {
   "fr": "Brise-glace",
@@ -43829,6 +43883,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:1184"
  },
+ "In your role’s column, tap a domain once for + (a strength), twice for − (where you want to grow), a third time to clear. The initials of everyone who marked a cell show inside it. Add the domains your organization has in the two empty rows.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:38"
+ },
  "In your teams, discuss the three questions.": {
   "fr": "",
   "status": "course",
@@ -44290,7 +44350,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:27"
+  "where": "apps/web/components/arch-roles.tsx:28"
  },
  "Information flow": {
   "fr": "",
@@ -44556,7 +44616,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:92"
+  "where": "apps/web/components/arch-share.tsx:102"
  },
  "Inputs: what they need from others": {
   "fr": "",
@@ -49308,6 +49368,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/leading-safe.ts:132"
  },
+ "Look through the customer’s eyes": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:39"
+ },
  "Look up the balance": {
   "fr": "Consulter le solde",
   "status": "draft",
@@ -50077,7 +50143,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:232"
+  "where": "apps/web/components/arch-roles.tsx:242"
  },
  "Mark a note with ★ and it lines up here for the share-out.": {
   "fr": "Marquez une note d’une ★ et elle s’aligne ici pour le partage.",
@@ -50144,6 +50210,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model-rte.ts:123"
+ },
+ "Mark your domains": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:38"
  },
  "Marked to keep in my action plan": {
   "fr": "Marqué à conserver dans mon plan d’action",
@@ -50245,7 +50317,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:222"
+  "where": "apps/web/components/arch-roles.tsx:232"
  },
  "match the answer key": {
   "fr": "correspondent au corrigé",
@@ -50337,6 +50409,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/bright.tsx:28"
+ },
+ "Maya Chen → Solution Architect.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:37"
  },
  "Maybe": {
   "fr": "",
@@ -52068,7 +52146,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:111"
+  "where": "apps/web/components/arch-roles.tsx:121"
  },
  "My score": {
   "fr": "",
@@ -53712,7 +53790,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:230"
+  "where": "apps/web/components/arch-roles.tsx:240"
  },
  "No one person holds every answer in the completed playbook. Each team member contributes a different part of the evidence, ownership, and decision context.": {
   "fr": "",
@@ -54096,7 +54174,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:214"
+  "where": "apps/web/components/arch-roles.tsx:224"
  },
  "Nobody yet": {
   "fr": "Personne pour l’instant",
@@ -54409,7 +54487,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:161"
+  "where": "apps/web/components/arch-roles.tsx:171"
  },
  "Not named yet": {
   "fr": "",
@@ -58605,6 +58683,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/ai-native-value-architect.ts:85"
  },
+ "outline-color .2s": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-tour.tsx:36"
+ },
  "Output": {
   "fr": "",
   "status": "new",
@@ -59025,13 +59109,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:226"
+  "where": "apps/web/components/arch-roles.tsx:236"
  },
  "pair with": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:230"
+  "where": "apps/web/components/arch-roles.tsx:240"
  },
  "Pair with a group on a different ART to develop a Solution Architecture Vision briefing to be delivered during the pre-PI Planning session.": {
   "fr": "",
@@ -60975,7 +61059,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:70"
+  "where": "apps/web/components/arch-share.tsx:80"
  },
  "Pick the connection type": {
   "fr": "Choisir le type de connexion",
@@ -61090,6 +61174,12 @@
   "status": "stale",
   "phase": "2",
   "where": "apps/web/components/compare-tool.tsx:77"
+ },
+ "Pick what the class is improving: Delivery Speed or Solution Quality. The prompts on every hat change with it.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:42"
  },
  "Pick what to add, then click a cell: a milestone, a release or an outcome checkpoint lands in that row and PI. Click a row header to rename the outcome or change its ambition. Features never appear here, by design.": {
   "fr": "Choisissez quoi ajouter, puis cliquez sur une cellule : un jalon, une livraison ou un point d’étape de résultat se place dans cette ligne et ce PI. Cliquez sur un en-tête de ligne pour renommer le résultat ou changer son ambition. Les fonctionnalités n’apparaissent jamais ici, à dessein.",
@@ -63576,7 +63666,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:33"
+  "where": "apps/web/components/arch-share.tsx:34"
  },
  "Product / solution vision": {
   "fr": "",
@@ -67360,7 +67450,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:172"
+  "where": "apps/web/components/arch-share.tsx:182"
  },
  "Requests between architects that no one picked up show in the debrief: a good place to start the class discussion.": {
   "fr": "",
@@ -68491,6 +68581,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/users/page.tsx:105"
  },
+ "Role identification": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:101"
+ },
  "Role key \"{0}\" is used twice.": {
   "fr": "",
   "status": "new",
@@ -68501,7 +68597,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:192"
+  "where": "apps/web/components/arch-roles.tsx:202"
  },
  "Role-Based Prompt (Contextualize Output)": {
   "fr": "",
@@ -68537,7 +68633,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:207"
+  "where": "apps/web/components/arch-roles.tsx:217"
  },
  "Roles that produce the inputs": {
   "fr": "",
@@ -68916,7 +69012,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:33"
+  "where": "apps/web/components/arch-share.tsx:34"
  },
  "RTE:": {
   "fr": "",
@@ -71799,6 +71895,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:143"
  },
+ "Shared architecture responsibility": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:71"
+ },
  "Shared data platform team": {
   "fr": "Équipe de la plateforme de données partagée",
   "status": "draft",
@@ -71845,7 +71947,7 @@
   "fr": "Services partagés",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/arch-share.tsx:33 apps/web/components/studio-model.ts:38 packages/core/src/canvases.ts:537"
+  "where": "apps/web/components/arch-share.tsx:34 apps/web/components/studio-model.ts:38 packages/core/src/canvases.ts:537"
  },
  "Shared services and system team needs raised": {
   "fr": "Besoins en services partagés et en équipe système signalés",
@@ -72571,7 +72673,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:25 apps/web/components/arch-share.tsx:30"
+  "where": "apps/web/components/arch-roles.tsx:26 apps/web/components/arch-share.tsx:31"
  },
  "SIPOC": {
   "fr": "",
@@ -72698,6 +72800,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:1107"
+ },
+ "Skip": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-tour.tsx:83"
  },
  "Skip to content": {
   "fr": "",
@@ -72978,7 +73086,7 @@
   "fr": "Solution",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/arch-share.tsx:29 apps/web/components/studio-model-lpm.ts:69 apps/web/components/studio-model-lpm.ts:418"
+  "where": "apps/web/components/arch-share.tsx:30 apps/web/components/studio-model-lpm.ts:69 apps/web/components/studio-model-lpm.ts:418"
  },
  "Solution · 6 PIs": {
   "fr": "Solution · 6 PI",
@@ -73026,7 +73134,13 @@
   "fr": "Architecte de solution",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:24 apps/web/components/arch-share.tsx:29 apps/web/components/arch-share.tsx:33"
+  "where": "apps/web/components/arch-roles.tsx:25 apps/web/components/arch-share.tsx:30 apps/web/components/arch-share.tsx:34"
+ },
+ "Solution Architect needs “NFRs for the new API” from the System Architect.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:44"
  },
  "Solution Architects": {
   "fr": "",
@@ -73961,7 +74075,7 @@
   "fr": "Début",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:453 apps/web/components/class-board.tsx:348 apps/web/components/class-board.tsx:652",
+  "where": "apps/web/app/(app)/outcomes/page.tsx:453 apps/web/components/board-tour.tsx:91 apps/web/components/class-board.tsx:348",
   "note": "Start: noun assumed (date/column); could be verb « Démarrer »"
  },
  "START": {
@@ -74307,6 +74421,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/bright.tsx:146"
+ },
+ "Start with you": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:37"
  },
  "Start with: who owns the data or documents that nobody claims?": {
   "fr": "",
@@ -78116,7 +78236,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:33 packages/core/src/courses/two-chasms.ts:161 packages/core/src/templates.ts:130"
+  "where": "apps/web/components/arch-share.tsx:34 packages/core/src/courses/two-chasms.ts:161 packages/core/src/templates.ts:130"
  },
  "Suppliers / internal systems / people": {
   "fr": "",
@@ -78597,7 +78717,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:912 apps/web/app/(app)/outcomes/page.tsx:1006 apps/web/components/arch-share.tsx:30"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:912 apps/web/app/(app)/outcomes/page.tsx:1006 apps/web/components/arch-share.tsx:31"
  },
  "System A": {
   "fr": "",
@@ -78615,7 +78735,7 @@
   "fr": "Architecte système",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:25 apps/web/components/arch-share.tsx:30 apps/web/components/arch-share.tsx:33"
+  "where": "apps/web/components/arch-roles.tsx:26 apps/web/components/arch-share.tsx:31 apps/web/components/arch-share.tsx:34"
  },
  "System Architect help": {
   "fr": "Aide de l’architecte système",
@@ -78687,7 +78807,7 @@
   "fr": "Équipe système",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/arch-share.tsx:33 apps/web/components/studio-model.ts:38 packages/core/src/canvases.ts:536"
+  "where": "apps/web/components/arch-share.tsx:34 apps/web/components/studio-model.ts:38 packages/core/src/canvases.ts:536"
  },
  "System team composition": {
   "fr": "Composition de l’équipe système",
@@ -79003,7 +79123,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:182"
+  "where": "apps/web/components/arch-share.tsx:192"
  },
  "Talk to an advisor ↗": {
   "fr": "",
@@ -79051,7 +79171,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:125"
+  "where": "apps/web/components/arch-roles.tsx:135"
  },
  "TAP A CELL TO CYCLE YES · PARTLY · NO FOR EACH TEAM": {
   "fr": "TOUCHEZ UNE CELLULE POUR ALTERNER OUI · EN PARTIE · NON POUR CHAQUE ÉQUIPE",
@@ -79973,7 +80093,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:27"
+  "where": "apps/web/components/arch-roles.tsx:28"
  },
  "Technical assets": {
   "fr": "Actifs techniques",
@@ -80420,7 +80540,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:106"
+  "where": "apps/web/components/arch-roles.tsx:116"
  },
  "Thaw": {
   "fr": "",
@@ -80711,7 +80831,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:25"
+  "where": "apps/web/components/arch-roles.tsx:26"
  },
  "The ARTs have very tightly coupled work with dependencies across them": {
   "fr": "Les ART ont des travaux très étroitement couplés, avec des dépendances entre eux",
@@ -81231,6 +81351,12 @@
   "phase": "2",
   "where": "apps/web/components/vs-identify.tsx:259"
  },
+ "The customer lens row asks whose outcome each role serves. Rewrite each cell as a group: who would thank this architect, and for what?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:39"
+ },
  "The customer or user you chose": {
   "fr": "",
   "status": "new",
@@ -81278,6 +81404,12 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/ainative.ts:291"
+ },
+ "The debrief shows where the inputs come from, which requests between architects are still open, and the questions to discuss before you share with the class.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:46"
  },
  "the decision as made, with who made it": {
   "fr": "",
@@ -82909,7 +83041,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:24"
+  "where": "apps/web/components/arch-roles.tsx:25"
  },
  "The specification is marked for review after an intent change; clear the review first.": {
   "fr": "",
@@ -84099,6 +84231,12 @@
   "phase": "2",
   "where": "apps/web/components/bright.tsx:300 apps/web/components/bright.tsx:540"
  },
+ "This panel builds itself from the marks: the roles in the group, the domains no one covers (gaps), and who can help whom (each − paired with someone’s +). Use it to agree your team, then share it with the class.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:41"
+ },
  "This part is led from the room. Capture what matters here.": {
   "fr": "",
   "status": "new",
@@ -84945,7 +85083,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:184"
+  "where": "apps/web/components/arch-roles.tsx:194"
  },
  "Today,": {
   "fr": "",
@@ -85834,6 +85972,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/leading-safe.ts:664"
  },
+ "Try it:": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/board-tour.tsx:74"
+ },
  "Try next": {
   "fr": "À essayer ensuite",
   "status": "draft",
@@ -86241,6 +86385,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model-lpm.ts:73"
+ },
+ "Type your name and press “That’s me”, then pick the SAFe architect role closest to the one you play today. Everyone in your group does the same on this one shared board.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:37"
  },
  "Type your name first": {
   "fr": "",
@@ -88774,7 +88924,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:167"
+  "where": "apps/web/components/arch-roles.tsx:177"
  },
  "Wants, needs, hopes and dreams.": {
   "fr": "Envies, besoins, espoirs et rêves.",
@@ -89389,6 +89539,12 @@
   "status": "draft",
   "phase": "1",
   "where": "packages/core/src/canvases.ts:92"
+ },
+ "Wear the three hats": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:43"
  },
  "Web": {
   "fr": "",
@@ -90299,11 +90455,23 @@
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:1228"
  },
+ "What do you need, and from whom?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:44"
+ },
  "What do you need?": {
   "fr": "De quoi avez-vous besoin?",
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:494"
+ },
+ "What do you produce?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:45"
  },
  "What does it take to get there, in money and attention?": {
   "fr": "Que faut-il pour y arriver, en argent et en attention?",
@@ -92115,7 +92283,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:186"
+  "where": "apps/web/components/arch-share.tsx:196"
  },
  "What would the likely outcome be without input from architects?": {
   "fr": "",
@@ -92637,7 +92805,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:160"
+  "where": "apps/web/components/arch-share.tsx:170"
  },
  "where the material is in Trainyard (a link or a description precise enough for us to find it);": {
   "fr": "",
@@ -92859,7 +93027,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:185"
+  "where": "apps/web/components/arch-share.tsx:195"
  },
  "Which internal and/or external customers are affected, and how?": {
   "fr": "Quels clients internes et/ou externes sont concernés, et de quelle manière?",
@@ -92955,7 +93123,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:184"
+  "where": "apps/web/components/arch-share.tsx:194"
  },
  "Which SAFe discipline are you most curious about?": {
   "fr": "Quelle discipline de SAFe suscite le plus votre curiosité?",
@@ -93357,7 +93525,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:107"
+  "where": "apps/web/components/arch-share.tsx:117"
  },
  "Who receives the value: internal, external or both": {
   "fr": "",
@@ -93501,7 +93669,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-roles.tsx:136"
+  "where": "apps/web/components/arch-roles.tsx:146"
  },
  "Whose perspective": {
   "fr": "Le point de vue de qui",
@@ -94887,6 +95055,12 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:2763"
  },
+ "Write your role shift": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:40"
+ },
  "Write your role shift: how you architect today, and how you will work as an Agile architect.": {
   "fr": "",
   "status": "course",
@@ -95521,13 +95695,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:29"
+  "where": "apps/web/components/arch-share.tsx:30"
  },
  "You make many systems work as one solution. How do you make sure the pieces fit and the whole stays reliable?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:29"
+  "where": "apps/web/components/arch-share.tsx:30"
  },
  "You must be at least 16 and able to enter a contract; Trainyard is not for children, and sign-up asks you to confirm your age. If we learn that an account belongs to someone under 16, we close it and delete its information. If you sign up for a company or another organisation, you confirm you may bind it to these terms, and &quot;you&quot; means that organisation. The person who creates a workspace (the owner) is responsible for who they invite and how the workspace is used.": {
   "fr": "",
@@ -95587,13 +95761,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:28"
+  "where": "apps/web/components/arch-share.tsx:29"
  },
  "You set the technology strategy for the whole portfolio. Which standards keep every solution sound without slowing it down?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:28"
+  "where": "apps/web/components/arch-share.tsx:29"
  },
  "You Shape the Activation Test": {
   "fr": "",
@@ -95629,13 +95803,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:30"
+  "where": "apps/web/components/arch-share.tsx:31"
  },
  "You work with one ART’s teams every day. What runway do they need so they never stop to wait for architecture?": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/arch-share.tsx:30"
+  "where": "apps/web/components/arch-share.tsx:31"
  },
  "You:": {
   "fr": "Vous :",
@@ -95966,7 +96140,7 @@
   "fr": "Votre nom",
   "status": "draft",
   "phase": "3",
-  "where": "apps/web/components/arch-roles.tsx:104 apps/web/components/arch-roles.tsx:104 apps/web/components/landing.tsx:805"
+  "where": "apps/web/components/arch-roles.tsx:114 apps/web/components/arch-roles.tsx:114 apps/web/components/landing.tsx:805"
  },
  "Your name, email address and company when you sign up or are invited; a password if you choose one (stored only as a salted scrypt hash, never in readable form); your role in the workspace; and a one-time code we email you to confirm your address.": {
   "fr": "",

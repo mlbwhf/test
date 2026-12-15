@@ -10,6 +10,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { BoardProps } from "@/components/exercise-boards";
+import { BoardTour, type TourStep } from "@/components/board-tour";
 
 type Mark = "+" | "-";
 interface Person {
@@ -31,6 +32,14 @@ const SANS = "'Helvetica Neue',Helvetica,Arial";
 const MONO = "600 11px 'JetBrains Mono'";
 const label = (t: string, c = "#4d5a52") => <span style={{ font: MONO, letterSpacing: ".08em", color: c, textTransform: "uppercase" }}>{t}</span>;
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("") || "?";
+
+const TOUR: TourStep[] = [
+  { target: "you", title: "Start with you", text: "Type your name and press “That’s me”, then pick the SAFe architect role closest to the one you play today. Everyone in your group does the same on this one shared board.", tryIt: "Maya Chen → Solution Architect." },
+  { target: "sheet", title: "Mark your domains", text: "In your role’s column, tap a domain once for + (a strength), twice for − (where you want to grow), a third time to clear. The initials of everyone who marked a cell show inside it. Add the domains your organization has in the two empty rows.", tryIt: "+ on Application Architecture, − on Business Architecture." },
+  { target: "lens", title: "Look through the customer’s eyes", text: "The customer lens row asks whose outcome each role serves. Rewrite each cell as a group: who would thank this architect, and for what?" },
+  { target: "shift", title: "Write your role shift", text: "From: how you architect today. To: how you will work as an Agile architect. Everyone’s shift appears as a card, so the group sees the change together." },
+  { target: "team", title: "Form your team", text: "This panel builds itself from the marks: the roles in the group, the domains no one covers (gaps), and who can help whom (each − paired with someone’s +). Use it to agree your team, then share it with the class." },
+];
 
 export function ArchRolesBoard({ st, op, readOnly }: BoardProps) {
   const [me, setMe] = useState("");
@@ -88,9 +97,10 @@ export function ArchRolesBoard({ st, op, readOnly }: BoardProps) {
   );
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16, font: `500 14px ${SANS}`, color: INK }}>
+    <div data-tour-scope="arch-roles" style={{ display: "flex", flexDirection: "column", gap: 16, font: `500 14px ${SANS}`, color: INK }}>
+      <BoardTour id="arch-roles" title="Role identification" steps={TOUR} />
       {/* who am I */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", border: `2px solid ${INK}`, borderRadius: 10, background: "#fffaf0", padding: "12px 14px", boxShadow: `3px 3px 0 ${INK}` }}>
+      <div data-tour="you" style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", border: `2px solid ${INK}`, borderRadius: 10, background: "#fffaf0", padding: "12px 14px", boxShadow: `3px 3px 0 ${INK}` }}>
         {label("1 · You")}
         {me ? (
           <b style={{ font: "800 16px Syne" }}>
@@ -118,7 +128,7 @@ export function ArchRolesBoard({ st, op, readOnly }: BoardProps) {
       </div>
 
       {/* the worksheet */}
-      <div style={{ overflowX: "auto" }}>
+      <div data-tour="sheet" style={{ overflowX: "auto" }}>
         <div style={{ minWidth: 760, display: "grid", gridTemplateColumns: "minmax(170px,1fr) repeat(3,minmax(190px,1.3fr))", border: `2px solid ${INK}`, borderRadius: 10, overflow: "hidden", background: "#fff" }}>
           <div style={{ padding: 12, background: "#f4f1e8", borderRight: `2px solid ${INK}`, borderBottom: `2px solid ${INK}`, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 4 }}>
             {label("2 · Common domains")}
@@ -131,7 +141,7 @@ export function ArchRolesBoard({ st, op, readOnly }: BoardProps) {
             </div>
           ))}
           {/* customer lens */}
-          <div style={{ padding: "10px 12px", background: "#fff3c4", borderRight: `2px solid ${INK}`, borderBottom: `2px solid ${INK}` }}>
+          <div data-tour="lens" style={{ padding: "10px 12px", background: "#fff3c4", borderRight: `2px solid ${INK}`, borderBottom: `2px solid ${INK}` }}>
             <b style={{ font: "800 14px Syne" }}>Customer lens</b>
             <div style={{ font: `500 12px/1.35 ${SANS}`, color: "#4d5a52" }}>Whose outcome does this role serve? What would they thank you for?</div>
           </div>
@@ -178,7 +188,7 @@ export function ArchRolesBoard({ st, op, readOnly }: BoardProps) {
       </div>
 
       {/* role shift */}
-      <div style={{ border: `2px solid ${INK}`, borderRadius: 10, background: "#fffaf0", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10 }}>
+      <div data-tour="shift" style={{ border: `2px solid ${INK}`, borderRadius: 10, background: "#fffaf0", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10 }}>
         {label("3 · My role shift: from traditional to Agile architect")}
         <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 10, alignItems: "center" }}>
           <textarea key={"f" + me + (mine.from ?? "")} defaultValue={mine.from ?? ""} disabled={!me || readOnly} placeholder="Today I… (e.g. hand over a big design up front)" rows={2} onBlur={(e) => e.target.value !== (mine.from ?? "") && setMine({ from: e.target.value })} style={{ all: "unset", boxSizing: "border-box", width: "100%", background: "#eceae4", borderRadius: 8, padding: "8px 10px", font: `500 14px/1.35 ${SANS}`, whiteSpace: "pre-wrap" }} />
@@ -200,7 +210,7 @@ export function ArchRolesBoard({ st, op, readOnly }: BoardProps) {
       </div>
 
       {/* team formation */}
-      <div style={{ border: `2px solid ${INK}`, borderRadius: 10, background: "#fff", boxShadow: `4px 4px 0 ${INK}`, overflow: "hidden" }}>
+      <div data-tour="team" style={{ border: `2px solid ${INK}`, borderRadius: 10, background: "#fff", boxShadow: `4px 4px 0 ${INK}`, overflow: "hidden" }}>
         <div style={{ background: "#ffd37a", borderBottom: `2px solid ${INK}`, padding: "10px 14px", font: "800 16px Syne" }}>4 · Team formation</div>
         <div style={{ padding: "12px 14px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,240px),1fr))", gap: 14 }}>
           <div>

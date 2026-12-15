@@ -9,6 +9,7 @@
 
 import { useState } from "react";
 import type { BoardProps } from "@/components/exercise-boards";
+import { BoardTour, type TourStep } from "@/components/board-tour";
 
 interface Item {
   id: string;
@@ -37,6 +38,14 @@ const FOCUS = {
 };
 const label = (t: string, c = "#4d5a52") => <span style={{ font: MONO, letterSpacing: ".08em", color: c, textTransform: "uppercase" }}>{t}</span>;
 
+const TOUR: TourStep[] = [
+  { target: "focus", title: "Choose the focus", text: "Pick what the class is improving: Delivery Speed or Solution Quality. The prompts on every hat change with it." },
+  { target: "hats", title: "Wear the three hats", text: "Each column is one SAFe architect role: Enterprise, Solution and System. Split your group so someone wears each hat, and think as that role, not as yourself." },
+  { target: "inputs", title: "What do you need, and from whom?", text: "Add the inputs your role needs and pick who they come from. When you ask another architect, the request lands in their column under “Asked of you”.", tryIt: "Solution Architect needs “NFRs for the new API” from the System Architect." },
+  { target: "outputs", title: "What do you produce?", text: "Add what your role delivers to the others. Answer a request from another architect with “I’ll produce it”, and the relay is closed." },
+  { target: "debrief", title: "Debrief", text: "The debrief shows where the inputs come from, which requests between architects are still open, and the questions to discuss before you share with the class." },
+];
+
 export function ArchShareBoard({ st, op, readOnly }: BoardProps) {
   const focus = st.focus === "quality" ? "quality" : st.focus === "speed" ? "speed" : null;
   const items = (Array.isArray(st.items) ? st.items : []) as Item[];
@@ -58,9 +67,10 @@ export function ArchShareBoard({ st, op, readOnly }: BoardProps) {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16, font: `500 14px ${SANS}`, color: INK }}>
+    <div data-tour-scope="arch-share" style={{ display: "flex", flexDirection: "column", gap: 16, font: `500 14px ${SANS}`, color: INK }}>
+      <BoardTour id="arch-share" title="Shared architecture responsibility" steps={TOUR} />
       {/* focus */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", border: `2px solid ${INK}`, borderRadius: 10, background: focus ? FOCUS[focus].bg : "#fffaf0", padding: "12px 14px", boxShadow: `3px 3px 0 ${INK}` }}>
+      <div data-tour="focus" style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", border: `2px solid ${INK}`, borderRadius: 10, background: focus ? FOCUS[focus].bg : "#fffaf0", padding: "12px 14px", boxShadow: `3px 3px 0 ${INK}` }}>
         {label("1 · Our focus")}
         {(["speed", "quality"] as const).map((f) => (
           <button key={f} disabled={readOnly} onClick={() => op({ key: "focus", op: "set", value: f })} style={{ cursor: "pointer", padding: "8px 16px", borderRadius: 99, border: `2px solid ${INK}`, background: focus === f ? FOCUS[f].col : "#fff", color: focus === f ? "#fff" : INK, font: `800 15px ${SANS}`, boxShadow: focus === f ? `2px 2px 0 ${INK}` : "none" }}>
@@ -71,7 +81,7 @@ export function ArchShareBoard({ st, op, readOnly }: BoardProps) {
       </div>
 
       {/* the three hats */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: 14 }}>
+      <div data-tour="hats" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: 14 }}>
         {ROLES.map((r, ri) => {
           const ins = items.filter((i) => i.role === ri && i.lane === "in");
           const outs = items.filter((i) => i.role === ri && i.lane === "do");
@@ -88,7 +98,7 @@ export function ArchShareBoard({ st, op, readOnly }: BoardProps) {
               </div>
 
               {/* inputs */}
-              <div style={{ padding: "10px 12px", borderBottom: `2px dashed ${INK}55`, display: "flex", flexDirection: "column", gap: 6 }}>
+              <div data-tour={ri === 0 ? "inputs" : undefined} style={{ padding: "10px 12px", borderBottom: `2px dashed ${INK}55`, display: "flex", flexDirection: "column", gap: 6 }}>
                 {label("Inputs · I need")}
                 {ins.map((i) => (
                   <div key={i.id} style={{ background: "#fff", border: `1.5px solid ${INK}`, borderRadius: 6, padding: "6px 8px", font: `600 13.5px/1.3 ${SANS}`, display: "flex", gap: 6, alignItems: "flex-start" }}>
@@ -134,7 +144,7 @@ export function ArchShareBoard({ st, op, readOnly }: BoardProps) {
               ) : null}
 
               {/* architecture */}
-              <div style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
+              <div data-tour={ri === 0 ? "outputs" : undefined} style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
                 {label(`Architecture · I do or produce${focus ? (focus === "speed" ? " for speed" : " for quality") : ""}`)}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {outs.map((o, k) => (
@@ -153,7 +163,7 @@ export function ArchShareBoard({ st, op, readOnly }: BoardProps) {
       </div>
 
       {/* debrief */}
-      <div style={{ border: `2px solid ${INK}`, borderRadius: 10, background: "#fff", overflow: "hidden" }}>
+      <div data-tour="debrief" style={{ border: `2px solid ${INK}`, borderRadius: 10, background: "#fff", overflow: "hidden" }}>
         <div style={{ background: "#ffd37a", borderBottom: `2px solid ${INK}`, padding: "10px 14px", font: "800 16px Syne" }}>2 · The flow between roles</div>
         <div style={{ padding: "12px 14px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,260px),1fr))", gap: 14 }}>
           <div>
