@@ -394,7 +394,15 @@ const OvsBoard = dynamic(() => import("@/components/ovs-board").then((m) => m.Ov
 // The KPI scorecard (Implementing SAFe lesson 13), in its own bundle.
 const KpiBoard = dynamic(() => import("@/components/kpi-board").then((m) => m.KpiBoard), { ssr: false, loading: () => <div className="faint" style={{ padding: 24 }}>Loading the scorecard…</div> });
 
+// SAFe for Architects lesson 1: the role identification worksheet and team formation.
+const ArchRolesBoard = dynamic(() => import("@/components/arch-roles").then((m) => m.ArchRolesBoard), { ssr: false, loading: () => <div className="faint" style={{ padding: 24 }}>Loading the worksheet…</div> });
+
+// SAFe for Architects lesson 1: shared architecture responsibility, a relay between the three architects.
+const ArchShareBoard = dynamic(() => import("@/components/arch-share").then((m) => m.ArchShareBoard), { ssr: false, loading: () => <div className="faint" style={{ padding: 24 }}>Loading the board…</div> });
+
 export function ExerciseBoard(props: BoardProps & { kind: string }) {
+  if (props.kind === "archroles") return <ArchRolesBoard {...props} />;
+  if (props.kind === "archshare") return <ArchShareBoard {...props} />;
   if (props.kind === "kpi") return <KpiBoard {...props} />;
   if (props.kind === "ovs") return <OvsBoard {...props} />;
   if (PI_ROOM_KINDS.has(props.kind)) return <PiRoomEmbed boardId={props.board.id} trainer={props.trainer} lang={typeof props.board.fields?.lang === "string" ? props.board.fields.lang : undefined} />;

@@ -3597,6 +3597,12 @@
   "phase": "2",
   "where": "apps/web/components/vs-identify.tsx:671"
  },
+ "? Is that the right one?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:184"
+ },
  "? Unclear": {
   "fr": "? Pas clair",
   "status": "draft",
@@ -3889,6 +3895,12 @@
   "phase": "1",
   "where": "apps/web/app/(app)/boards/[id]/page.tsx:561",
   "note": "plural agreement assumed"
+ },
+ "· ✓ answered": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:99"
  },
  "· about": {
   "fr": "",
@@ -4200,9 +4212,9 @@
  },
  "· waiting": {
   "fr": "· en attente",
-  "status": "stale",
+  "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/popm-boards.tsx:2758"
+  "where": "apps/web/components/arch-share.tsx:99"
  },
  "· WHERE IT IS NOW": {
   "fr": "· ÉTAT ACTUEL",
@@ -6625,6 +6637,12 @@
   "phase": "2",
   "where": "apps/web/components/vs-identify.tsx:271"
  },
+ "← from": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:98"
+ },
  "← PI planning board": {
   "fr": "",
   "status": "new",
@@ -7400,6 +7418,18 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:519"
  },
+ "+ what I do or produce, Enter": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:148"
+ },
+ "+ what I need, Enter": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:110"
+ },
  "+ what we would change, Enter": {
   "fr": "+ ce que nous changerions, Entrée",
   "status": "draft",
@@ -7698,6 +7728,12 @@
   "phase": "1",
   "where": "apps/web/components/planning-views.tsx:843"
  },
+ "◆ Solution Quality": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:36"
+ },
  "◆ YOUR ART": {
   "fr": "◆ VOTRE ART",
   "status": "draft",
@@ -7770,6 +7806,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model-lpm.ts:401"
  },
+ "⚡ Delivery Speed": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:35"
+ },
  "⛓ LINKED TO ·": {
   "fr": "⛓ LIÉ À ·",
   "status": "draft",
@@ -7829,6 +7871,18 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/class-board.tsx:672 apps/web/components/class-board.tsx:675"
+ },
+ "✓ Every architect answered the others": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:178"
+ },
+ "✓ Every domain has a strength in the group": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:222"
  },
  "✓ In place. Nothing to add here.": {
   "fr": "",
@@ -8246,6 +8300,12 @@
   "phase": "3",
   "where": "apps/web/lib/help.ts:149"
  },
+ "1 · Our focus": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:64"
+ },
  "1 · Outcomes with real data": {
   "fr": "",
   "status": "new",
@@ -8311,6 +8371,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/spc.ts:331"
+ },
+ "1 · You": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:94"
  },
  "1 / span 2": {
   "fr": "1 / span 2",
@@ -8413,7 +8479,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "1. Original problem statement": {
   "fr": "1. Énoncé initial du problème",
@@ -8718,6 +8784,12 @@
   "phase": "1",
   "where": "apps/web/components/canvas-editor.tsx:702"
  },
+ "2 · Common domains": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:124"
+ },
  "2 · Converge": {
   "fr": "2 · Converger",
   "status": "draft",
@@ -8777,6 +8849,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/board-components.tsx:38"
+ },
+ "2 · The flow between roles": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:157"
  },
  "2 · Welcome changing requirements": {
   "fr": "2 · Accueillir positivement les changements de besoins",
@@ -8872,7 +8950,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "2. Upskill Relentlessly": {
   "fr": "",
@@ -8964,6 +9042,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/portfolio/vision/page.tsx:278"
+ },
+ "3 · My role shift: from traditional to Agile architect": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:182"
  },
  "3 · People": {
   "fr": "",
@@ -9084,7 +9168,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "3. How much of your work follows repeatable steps or rules?": {
   "fr": "",
@@ -9186,7 +9270,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:137"
+  "where": "packages/core/src/courses/arch.ts:128"
  },
  "4 · Business people and developers work together daily": {
   "fr": "4 · Métier et développeurs travaillent ensemble au quotidien",
@@ -9211,6 +9295,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/planning-views.tsx:901"
+ },
+ "4 · Team formation": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:204"
  },
  "4 · What do they say?": {
   "fr": "4 · Que disent-ils ?",
@@ -10460,7 +10550,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:70"
+  "where": "packages/core/src/courses/arch.ts:66"
  },
  "a team": {
   "fr": "",
@@ -10744,7 +10834,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "acceptance from 0% toward 5%": {
   "fr": "",
@@ -10964,6 +11054,12 @@
   "phase": "2",
   "where": "packages/core/src/valuestreams.ts:90 packages/core/src/valuestreams.ts:100 packages/core/src/valuestreams.ts:101"
  },
+ "across systems": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:24 apps/web/components/arch-share.tsx:29"
+ },
  "Across tables: compare maps — who found voices the case didn't name, and why?": {
   "fr": "",
   "status": "course",
@@ -10975,6 +11071,12 @@
   "status": "course",
   "phase": "2",
   "where": "apps/web/components/bright.tsx:501"
+ },
+ "across Value Streams": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:23 apps/web/components/arch-share.tsx:28"
  },
  "Act": {
   "fr": "Agir",
@@ -11230,13 +11332,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:83"
+  "where": "packages/core/src/courses/arch.ts:78"
  },
  "Activity: Consider the full supply chain": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:58"
+  "where": "packages/core/src/courses/arch.ts:56"
  },
  "Activity: Create next steps to prepare for LPM kickoff": {
   "fr": "Activité : Définir les prochaines étapes pour préparer le lancement de la LPM",
@@ -11248,13 +11350,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Activity: Define an NFR": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Activity: Define the portfolio scope": {
   "fr": "Activité : Définir la portée du portefeuille",
@@ -11320,7 +11422,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:105"
+  "where": "packages/core/src/courses/arch.ts:98"
  },
  "Activity: Identify LPM participants": {
   "fr": "Activité : Déterminer les participants au LPM",
@@ -11350,31 +11452,31 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:71"
+  "where": "packages/core/src/courses/arch.ts:67"
  },
  "Activity: Map systems to the Operational Value Stream": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:70"
+  "where": "packages/core/src/courses/arch.ts:66"
  },
  "Activity: Participating in demos": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "Activity: Place Enablers on PI Roadmaps (Consumer Solutions ART)": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85"
+  "where": "packages/core/src/courses/arch.ts:80"
  },
  "Activity: Place Enablers on PI Roadmaps (Fulfillment and Logistics ART)": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Activity: Prepare for empathy interviews": {
   "fr": "Activité : Préparer les entrevues d’empathie",
@@ -11386,19 +11488,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:103"
+  "where": "packages/core/src/courses/arch.ts:96"
  },
  "Activity: Resolving the risk": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:104"
+  "where": "packages/core/src/courses/arch.ts:97"
  },
  "Activity: Retrospective": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:112"
+  "where": "packages/core/src/courses/arch.ts:105"
  },
  "Activity: Role identification and team formation": {
   "fr": "",
@@ -11422,7 +11524,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:97"
+  "where": "packages/core/src/courses/arch.ts:90"
  },
  "Activity: Sponsoring the LPM CoP": {
   "fr": "Activité : Parrainer la CoP LPM",
@@ -11435,7 +11537,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:73"
+  "where": "packages/core/src/courses/arch.ts:69"
  },
  "Activity: Understand portfolio canvas structure": {
   "fr": "Activité : Comprendre la structure du canevas de portefeuille",
@@ -11453,19 +11555,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:72"
+  "where": "packages/core/src/courses/arch.ts:68"
  },
  "Activity: Write an Epic hypothesis statement": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:120"
+  "where": "packages/core/src/courses/arch.ts:113"
  },
  "Activity: WSJF prioritization": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "Actor 1": {
   "fr": "Acteur 1",
@@ -11648,6 +11750,12 @@
   "phase": "1",
   "where": "apps/web/components/planning-views.tsx:364"
  },
+ "Add a domain": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:150"
+ },
  "Add a feature this team works on": {
   "fr": "",
   "status": "new",
@@ -11772,7 +11880,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:69 packages/core/src/courses/arch.ts:81 packages/core/src/courses/arch.ts:82"
+  "where": "packages/core/src/courses/arch.ts:65 packages/core/src/courses/arch.ts:76 packages/core/src/courses/arch.ts:77"
  },
  "Add a sticky, press Enter": {
   "fr": "Ajoutez un post-it, appuyez sur Entrée",
@@ -12151,6 +12259,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-views-lab.tsx:87"
+ },
+ "Add the inputs each architect needs.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:168"
  },
  "Add the minutes to see the time saved.": {
   "fr": "",
@@ -13014,8 +13128,8 @@
  "Agile Teams": {
   "fr": "Équipes agiles",
   "status": "draft",
-  "phase": "course",
-  "where": "packages/core/src/courses/rte.ts:540"
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:33 packages/core/src/courses/rte.ts:540"
  },
  "Agile Teams (SM/TCs, POs)": {
   "fr": "Équipes agiles (SM/TC, PO)",
@@ -13960,7 +14074,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:64"
+  "where": "packages/core/src/courses/arch.ts:62"
  },
  "Alignment": {
   "fr": "Alignement",
@@ -15018,7 +15132,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:112"
+  "where": "packages/core/src/courses/arch.ts:105"
  },
  "Answered by a confirmed decision or action": {
   "fr": "",
@@ -15066,7 +15180,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:83"
+  "where": "packages/core/src/courses/arch.ts:78"
  },
  "Anthropic": {
   "fr": "",
@@ -15211,6 +15325,12 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/ainative.ts:663"
+ },
+ "Application Architecture": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:27"
  },
  "Application Development Manager": {
   "fr": "Gestionnaire du développement d’applications",
@@ -15450,7 +15570,7 @@
  },
  "Architect role": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:45"
  },
@@ -15476,7 +15596,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:103"
+  "where": "packages/core/src/courses/arch.ts:96"
+ },
+ "Architectural decisions that enabled CALMR in your organization": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
+ },
+ "Architectural decisions that inhibited CALMR": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
  },
  "Architectural Enabler (Spike): Prototype methods to organize pagination and changing the resulting page size": {
   "fr": "Enabler d’architecture (spike) : prototyper des méthodes pour organiser la pagination et modifier la taille des pages de résultats",
@@ -15500,13 +15632,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:97"
+  "where": "packages/core/src/courses/arch.ts:90"
  },
  "Architecture": {
   "fr": "Architecture",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:796 apps/web/components/vs-identify.tsx:316 packages/core/src/canvases.ts:641",
+  "where": "apps/web/components/arch-roles.tsx:151 apps/web/components/planning-pages.tsx:796 apps/web/components/vs-identify.tsx:316",
   "note": "check: may be a value"
  },
  "Architecture and compliance work that makes features possible.": {
@@ -15535,7 +15667,7 @@
  },
  "Architecture: what Agile Architects must do (or produce)": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -15732,7 +15864,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:58"
+  "where": "packages/core/src/courses/arch.ts:56"
  },
  "Area": {
   "fr": "Domaine",
@@ -16778,7 +16910,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:68"
+  "where": "packages/core/src/courses/arch.ts:64"
  },
  "As a class, discuss how Product Owners and Product Managers support or drive the various aspects and activities of the Continuous Delivery Pipeline.": {
   "fr": "En plénière, discutez de la façon dont les Product Owners et les Product Managers soutiennent ou pilotent les divers aspects et activités du pipeline de livraison continue.",
@@ -16816,6 +16948,12 @@
   "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/rte.ts:104"
+ },
+ "As a class, discuss the DevOps CALMR approach: Culture, Automation, Lean flow, Measurement, Recovery.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
  },
  "As a class, discuss the following prompts:": {
   "fr": "En plénière, discutez des pistes de réflexion suivantes :",
@@ -16857,7 +16995,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:58"
+  "where": "packages/core/src/courses/arch.ts:56"
  },
  "As a class, discuss the issues you are facing (or anticipate facing) in shifting toward an Agile architecture mindset.": {
   "fr": "",
@@ -16887,7 +17025,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:69"
+  "where": "packages/core/src/courses/arch.ts:65"
  },
  "As a class, discuss,": {
   "fr": "En classe, discutez :",
@@ -17057,7 +17195,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "As a group, discuss creating a customized Big Picture:": {
   "fr": "En groupe, discutez de la création d’une Big Picture personnalisée :",
@@ -17075,13 +17213,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:104"
+  "where": "packages/core/src/courses/arch.ts:97"
  },
  "As a group, discuss each question posed on the table and document your main ideas in the space provided.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:56 packages/core/src/courses/arch.ts:57 packages/core/src/courses/arch.ts:59"
+  "where": "packages/core/src/courses/arch.ts:54 packages/core/src/courses/arch.ts:55 packages/core/src/courses/arch.ts:57"
  },
  "As a group, fill in the business objective and key business results sections in the blank transformation canvas in your workbook. As you do so:": {
   "fr": "En groupe, remplissez les sections « objectif d’affaires » et « résultats d’affaires clés » du canevas de transformation vierge de votre cahier du participant. Ce faisant :",
@@ -17335,7 +17473,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "As a test vehicle on the test track, I can test the deceleration and braking adjustments, so that validate smoother stopping with heavy cargo loads.": {
   "fr": "En tant que véhicule d’essai sur la piste d’essai, je peux tester les réglages de décélération et de freinage, afin de valider un arrêt plus souple avec de lourdes charges.",
@@ -17366,6 +17504,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:161"
+ },
+ "As an Agile architect I will… (e.g. build runway with the teams, guided by customer feedback)": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:186"
  },
  "As an inventory manager, I want automatic reorder triggers when stock drops below threshold so that I don't discover shortages during fulfillment.": {
   "fr": "En tant que gestionnaire des stocks, je veux des déclencheurs de réapprovisionnement automatiques lorsque le stock passe sous le seuil afin de ne pas découvrir de ruptures de stock pendant l’exécution des commandes.",
@@ -17782,6 +17926,12 @@
   "phase": "2",
   "where": "packages/core/src/templates.ts:98"
  },
+ "Ask another architect for something to start the relay.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:178"
+ },
  "Ask each other:": {
   "fr": "",
   "status": "course",
@@ -17908,6 +18058,12 @@
   "status": "new",
   "phase": "1",
   "where": "apps/web/components/planning-pages.tsx:751"
+ },
+ "Asked of you by the other architects": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:118"
  },
  "Asks the questions and keeps the conversation open": {
   "fr": "Pose les questions et garde la conversation ouverte",
@@ -18473,6 +18629,12 @@
   "where": "packages/core/src/courses/ai-native-value-architect.ts:14",
   "note": "« HR Navigator » kept as a product name; HRIS rendered SIRH. « Capabilities » here is the ordinary word, not the SAFe Capability"
  },
+ "Automation of the Continuous Delivery Pipeline": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
+ },
  "Autonomous delivery": {
   "fr": "Livraison autonome",
   "status": "draft",
@@ -18483,19 +18645,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:141"
+  "where": "packages/core/src/courses/arch.ts:132"
  },
  "Autonomous Delivery Program Operational Value Stream": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:71"
+  "where": "packages/core/src/courses/arch.ts:67"
  },
  "Autonomous Delivery Program value stream": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:70"
+  "where": "packages/core/src/courses/arch.ts:66"
  },
  "Autonomous delivery vehicle": {
   "fr": "Véhicule de livraison autonome",
@@ -18537,7 +18699,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:80"
+  "where": "packages/core/src/courses/arch.ts:75"
  },
  "Autonomous vehicles for delivery of commercial goods; Autonomous vehicles for public transportation of people": {
   "fr": "Véhicules autonomes pour la livraison de marchandises commerciales ; véhicules autonomes pour le transport public de personnes",
@@ -18580,7 +18742,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:118"
+  "where": "packages/core/src/courses/arch.ts:111"
  },
  "AVAILABILITY": {
   "fr": "DISPONIBILITÉ",
@@ -19226,7 +19388,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85 packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:80 packages/core/src/courses/arch.ts:81"
  },
  "Be prepared to share": {
   "fr": "Préparez-vous à partager",
@@ -19238,7 +19400,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Be prepared to share one example with the class": {
   "fr": "",
@@ -19268,19 +19430,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:120"
+  "where": "packages/core/src/courses/arch.ts:113"
  },
  "Be prepared to share your briefing with the class.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:97"
+  "where": "packages/core/src/courses/arch.ts:90"
  },
  "Be prepared to share your insights with the class.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:46 packages/core/src/courses/arch.ts:47"
+  "where": "packages/core/src/courses/arch.ts:47"
  },
  "Be prepared to share your results": {
   "fr": "Préparez-vous à présenter vos résultats",
@@ -19292,7 +19454,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:104"
+  "where": "packages/core/src/courses/arch.ts:97"
  },
  "Be present": {
   "fr": "Soyez présents",
@@ -19583,7 +19745,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Benefits": {
   "fr": "Avantages",
@@ -19667,7 +19829,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85 packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:80 packages/core/src/courses/arch.ts:81"
  },
  "Bid": {
   "fr": "Mise",
@@ -20158,7 +20320,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:69"
+  "where": "packages/core/src/courses/arch.ts:65"
  },
  "Brand": {
   "fr": "",
@@ -20380,7 +20542,7 @@
   "fr": "Importer la salle depuis Planifier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/exercise-boards.tsx:433",
+  "where": "apps/web/components/exercise-boards.tsx:441",
   "note": "'Plan' is a menu name; match its translation"
  },
  "Bring the council in": {
@@ -20393,7 +20555,7 @@
   "fr": "Importer dans cette formation la salle que vous avez configurée sous Planifier → Salle de planification ? Elle remplace tout le contenu actuel de la salle de cette formation.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/exercise-boards.tsx:417",
+  "where": "apps/web/components/exercise-boards.tsx:425",
   "note": "menu path 'Plan → Planning room' must match the translated menu labels"
  },
  "BRING YOUR BOARDS": {
@@ -20990,6 +21152,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model-lsa.ts:32"
  },
+ "Business Architecture": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:27"
+ },
  "Business Brief · from your map": {
   "fr": "",
   "status": "new",
@@ -21048,7 +21216,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "Business goals": {
   "fr": "Objectifs d’affaires",
@@ -21150,7 +21318,13 @@
   "fr": "Business Owners",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lpm.ts:94 apps/web/components/studio-model-lpm.ts:475 packages/core/src/courses/aspc.ts:533"
+  "where": "apps/web/components/arch-share.tsx:33 apps/web/components/studio-model-lpm.ts:94 apps/web/components/studio-model-lpm.ts:475"
+ },
+ "Business Owners and the portfolio: strategy turned into a technology vision": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:23"
  },
  "Business Owners are frustrated that planned PI Objectives are rarely achieved even though teams feel productive. The RTE sees mismatched cadence and inconsistent sync practices.": {
   "fr": "Les Business Owners sont frustrés que les objectifs de PI planifiés soient rarement atteints alors que les équipes se sentent productives. Le RTE constate une cadence désalignée et des pratiques de synchronisation incohérentes.",
@@ -22008,7 +22182,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:58 packages/core/src/courses/arch.ts:68"
+  "where": "packages/core/src/courses/arch.ts:56 packages/core/src/courses/arch.ts:64"
  },
  "Capture: Risk, Mitigation, and Success metric": {
   "fr": "",
@@ -23087,7 +23261,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "Choose a board…": {
   "fr": "",
@@ -23391,7 +23565,7 @@
  },
  "Circle your architecture role, strengths, and weaknesses in the Digital Student Workbook.": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:45"
  },
@@ -24417,7 +24591,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:118"
+  "where": "packages/core/src/courses/arch.ts:111"
  },
  "Collapse": {
   "fr": "Replier",
@@ -24453,7 +24627,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:136"
+  "where": "packages/core/src/courses/arch.ts:127"
  },
  "COLLECTION": {
   "fr": "COLLECTION",
@@ -25159,7 +25333,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "Confidence": {
   "fr": "Confiance",
@@ -25621,6 +25795,12 @@
  },
  "Consider important inputs, outputs, and flow from role-to-role.": {
   "fr": "",
+  "status": "stale",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:46"
+ },
+ "Consider important inputs, outputs, and flow from role-to-role. Be prepared to share your insights with the class.": {
+  "fr": "",
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
@@ -25653,7 +25833,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:118"
+  "where": "packages/core/src/courses/arch.ts:111"
  },
  "Consider splitting": {
   "fr": "",
@@ -25665,7 +25845,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:97"
+  "where": "packages/core/src/courses/arch.ts:90"
  },
  "Consider the Green Compass MVP you discussed earlier.": {
   "fr": "Reprenez le MVP de Green Compass dont vous avez discuté plus tôt.",
@@ -25677,13 +25857,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:80"
+  "where": "packages/core/src/courses/arch.ts:75"
  },
  "Consider the Op-Link API mitigation plan that Oxana announced during PI Planning (moving the Enabler to the Consumer Solutions ART to reduce delivery risk).": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:105"
+  "where": "packages/core/src/courses/arch.ts:98"
  },
  "Consider the practice of emotional competence and building empathy.": {
   "fr": "Réfléchissez à la pratique de la compétence émotionnelle et au développement de l’empathie.",
@@ -25695,7 +25875,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85 packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:80 packages/core/src/courses/arch.ts:81"
  },
  "Consider what you know of the CARS scenario so far:": {
   "fr": "Réfléchissez à ce que vous savez du scénario CARS jusqu’ici :",
@@ -25815,13 +25995,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:17 packages/core/src/courses/arch.ts:80"
+  "where": "packages/core/src/courses/arch.ts:17 packages/core/src/courses/arch.ts:75"
  },
  "Consumer Solutions ART: Fulfillment API Integration. Fulfillment and Logistics ART: Vehicle Operations API Integration.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Contact support": {
   "fr": "",
@@ -26146,7 +26326,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:101"
+  "where": "packages/core/src/courses/arch.ts:94"
  },
  "Coordination (Level 2)": {
   "fr": "",
@@ -26314,7 +26494,7 @@
   "fr": "Copier dans cette formation la salle configurée sous Planifier → Salle de planification",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/exercise-boards.tsx:432",
+  "where": "apps/web/components/exercise-boards.tsx:440",
   "note": "menu path must match the translated menu labels"
  },
  "Copy the rows from your spreadsheet and paste them here, or upload a CSV file. Columns, in this order: Value Stream, Epic, Horizon, Epic Description, Est. Cost. A row whose name contains “Solution” is a Solution; the others are Epics. This replaces the current list; you can still edit every row below.": {
@@ -26752,7 +26932,7 @@
  },
  "Course videos": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:53 packages/core/src/courses/arch.ts:54 packages/core/src/courses/arch.ts:55"
  },
@@ -27157,7 +27337,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/courses/arch.ts:137 packages/core/src/insights.ts:12 packages/core/src/insights.ts:433"
+  "where": "packages/core/src/courses/arch.ts:128 packages/core/src/insights.ts:12 packages/core/src/insights.ts:433"
  },
  "CRM deployment": {
   "fr": "",
@@ -27287,6 +27467,12 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/templates.ts:514"
+ },
+ "Culture of shared responsibility": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
  },
  "Curated data": {
   "fr": "",
@@ -27574,7 +27760,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:137"
+  "where": "packages/core/src/courses/arch.ts:128"
  },
  "Customer experience score": {
   "fr": "",
@@ -27647,6 +27833,18 @@
   "status": "stale",
   "phase": "1",
   "where": "packages/core/src/classes.ts:638"
+ },
+ "Customer lens": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:135"
+ },
+ "Customer lens: as a group, write whose outcome each role serves and what they would thank you for.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:45"
  },
  "Customer lifetime value": {
   "fr": "",
@@ -27760,7 +27958,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85"
+  "where": "packages/core/src/courses/arch.ts:80"
  },
  "Customer’s message": {
   "fr": "",
@@ -27784,7 +27982,7 @@
   "fr": "Clients",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lpm.ts:69 apps/web/components/vs-identify.tsx:488 packages/core/src/templates.ts:130"
+  "where": "apps/web/components/arch-share.tsx:33 apps/web/components/studio-model-lpm.ts:69 apps/web/components/vs-identify.tsx:488"
  },
  "Customers affected, and how": {
   "fr": "Clients concernés, et de quelle manière",
@@ -29066,7 +29264,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:146"
+  "where": "packages/core/src/courses/arch.ts:137"
  },
  "Delivery ETA": {
   "fr": "Heure d’arrivée prévue",
@@ -29124,7 +29322,7 @@
  },
  "Delivery Speed or Solution Quality? Write your choice in the first row.": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -29150,7 +29348,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:145"
+  "where": "packages/core/src/courses/arch.ts:136"
  },
  "Delivery work": {
   "fr": "",
@@ -29210,7 +29408,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "DEMO": {
   "fr": "",
@@ -29289,7 +29487,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:97"
+  "where": "packages/core/src/courses/arch.ts:90"
  },
  "Dependencies on other teams identified and strung on the board": {
   "fr": "Dépendances avec les autres équipes identifiées et reliées par des fils sur le tableau",
@@ -29791,7 +29989,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:77"
+  "where": "packages/core/src/courses/arch.ts:73"
  },
  "Development": {
   "fr": "",
@@ -30442,7 +30640,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:82"
+  "where": "packages/core/src/courses/arch.ts:77"
  },
  "Discuss which roles or functions within the organization could be assembled for this event.": {
   "fr": "Discutez des rôles ou des fonctions de l’organisation qui pourraient être réunis pour cet événement.",
@@ -30454,7 +30652,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:73"
+  "where": "packages/core/src/courses/arch.ts:69"
  },
  "Discuss.": {
   "fr": "Discutez.",
@@ -30497,7 +30695,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:80"
+  "where": "packages/core/src/courses/arch.ts:75"
  },
  "Discussion: Assessing Portfolio Kanban design": {
   "fr": "Discussion : Évaluer la conception du Kanban du portefeuille",
@@ -30509,31 +30707,37 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "Discussion: Continuous Deployment": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:59"
+  "where": "packages/core/src/courses/arch.ts:57"
  },
  "Discussion: Continuous Exploration": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:56"
+  "where": "packages/core/src/courses/arch.ts:54"
  },
  "Discussion: Continuous Integration": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:57"
+  "where": "packages/core/src/courses/arch.ts:55"
  },
  "Discussion: Contribute to Solution Intent": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:81"
+  "where": "packages/core/src/courses/arch.ts:76"
+ },
+ "Discussion: Does architecture support or inhibit DevOps?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
  },
  "Discussion: Efficient portfolio sync events": {
   "fr": "Discussion : Des synchros de portefeuille efficaces",
@@ -30571,7 +30775,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:96"
+  "where": "packages/core/src/courses/arch.ts:89"
  },
  "Discussion: Organizing the portfolio around value": {
   "fr": "Discussion : Organiser le portefeuille autour de la valeur",
@@ -30583,7 +30787,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:60"
+  "where": "packages/core/src/courses/arch.ts:58"
  },
  "Discussion: Releasing value across the portfolio": {
   "fr": "Discussion : Mise en production de la valeur à l’échelle du portefeuille",
@@ -30602,19 +30806,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:68"
+  "where": "packages/core/src/courses/arch.ts:64"
  },
  "Discussion: The Architect’s role in organizing around value": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:69"
+  "where": "packages/core/src/courses/arch.ts:65"
  },
  "Discussion: The Architect’s role in the Lean QMS": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:82"
+  "where": "packages/core/src/courses/arch.ts:77"
  },
  "Discussion: The role of the LACE and VMO": {
   "fr": "Discussion : Le rôle du LACE et du VMO",
@@ -30632,7 +30836,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:118"
+  "where": "packages/core/src/courses/arch.ts:111"
  },
  "Discussion: What is Agile architecture?": {
   "fr": "",
@@ -30656,7 +30860,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:136"
+  "where": "packages/core/src/courses/arch.ts:127"
  },
  "Display a \"You may like\" row for signed-in readers.": {
   "fr": "Afficher une rangée « Vous aimerez peut-être » pour les lecteurs connectés.",
@@ -30820,7 +31024,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:58"
+  "where": "packages/core/src/courses/arch.ts:56"
  },
  "Do the leading indicators give a balanced set for the MVP? If not, the metric we would add.": {
   "fr": "Les indicateurs avancés forment-ils un ensemble équilibré pour le MVP ? Sinon, la mesure que nous ajouterions.",
@@ -31056,6 +31260,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:252"
+ },
+ "Domain": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:161"
  },
  "Domain expert": {
   "fr": "",
@@ -31800,6 +32010,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/spc.ts:175"
  },
+ "Duration 5 min.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
+ },
  "Duration 5 min. Purpose: introduce the TTC business context and start thinking about participants’ motivations before the simulation. Roles to look for: LPM members, Product and Solution Management, Epic Owners, Enterprise and Solution Architects, Business Owners, Sales and Marketing, Finance. Ask: how would Product Management approach this event versus a Business Owner?": {
   "fr": "Durée 5 min. But : présenter le contexte d’affaires de TTC et amorcer la réflexion sur les motivations des participants avant la simulation. Rôles à repérer : membres de la LPM, gestion de produit et gestion de solution, responsables d’épopée, architectes d’entreprise et de solution, Business Owners, ventes et marketing, finances. Demandez : comment la gestion de produit aborderait-elle cet événement par rapport à un Business Owner ?",
   "status": "draft",
@@ -31834,7 +32050,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:104"
+  "where": "packages/core/src/courses/arch.ts:97"
  },
  "During the PI": {
   "fr": "Pendant le PI",
@@ -31914,6 +32130,12 @@
   "phase": "1",
   "where": "apps/web/components/activity-editor.tsx:196"
  },
+ "e.g. Data": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:150"
+ },
  "e.g. fewer handoffs and a clear say in the plan": {
   "fr": "",
   "status": "new",
@@ -31991,6 +32213,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/vs-identify.tsx:496"
+ },
+ "e.g. Security": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:150"
  },
  "e.g. Swap-acceptance framing A/B test": {
   "fr": "",
@@ -33021,7 +33249,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Enabler epic": {
   "fr": "",
@@ -33039,19 +33267,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "Enabler Feature 2": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "Enabler Feature: a short phrase providing name and context": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Enabler name": {
   "fr": "Nom de l’enabler",
@@ -33069,7 +33297,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Enablers": {
   "fr": "Enablers",
@@ -33081,7 +33309,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:97"
+  "where": "packages/core/src/courses/arch.ts:90"
  },
  "Enablers you place here": {
   "fr": "",
@@ -33093,13 +33321,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85"
+  "where": "packages/core/src/courses/arch.ts:80"
  },
  "Enablers: New parcel RFID system · Fulfillment system APIs · Vehicle operation API integration · Lockbox integration · Cloud-based fulfillment system": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Enabling alignment across the ART with sync events": {
   "fr": "Favoriser l’alignement dans l’ART grâce aux événements de synchronisation",
@@ -33243,7 +33471,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Enhancing customer service": {
   "fr": "",
@@ -33359,6 +33587,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/spc.ts:154"
  },
+ "Enterprise": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:28"
+ },
  "Enterprise agility enablement": {
   "fr": "Accompagnement de l’agilité d’entreprise",
   "status": "draft",
@@ -33380,18 +33614,18 @@
  "Enterprise Architect": {
   "fr": "Architecte d’entreprise",
   "status": "draft",
-  "phase": "1",
-  "where": "apps/web/components/studio-model-lpm.ts:84 packages/core/src/courses/arch.ts:45 packages/core/src/courses/aspc-reference.ts:242"
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:23 apps/web/components/arch-share.tsx:28 apps/web/components/arch-share.tsx:33"
  },
  "Enterprise Architect article": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "Enterprise Architects": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -34110,7 +34344,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:151"
+  "where": "packages/core/src/courses/arch.ts:142"
  },
  "Event notes": {
   "fr": "",
@@ -34823,7 +35057,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:151 packages/core/src/courses/arch.ts:152"
+  "where": "packages/core/src/courses/arch.ts:142 packages/core/src/courses/arch.ts:143"
  },
  "Example: The bot that answered nothing": {
   "fr": "",
@@ -35154,7 +35388,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Experience chart": {
   "fr": "Graphique d’expérience",
@@ -36222,7 +36456,7 @@
   "fr": "Champ",
   "status": "draft",
   "phase": "1",
-  "where": "packages/core/src/classes.ts:837 packages/core/src/courses/arch.ts:84 packages/core/src/courses/two-chasms.ts:162"
+  "where": "packages/core/src/classes.ts:837 packages/core/src/courses/arch.ts:79 packages/core/src/courses/two-chasms.ts:162"
  },
  "Field key": {
   "fr": "",
@@ -36501,7 +36735,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:137"
+  "where": "packages/core/src/courses/arch.ts:128"
  },
  "Find a ticket, card, board…": {
   "fr": "",
@@ -36977,7 +37211,7 @@
   "fr": "Gestion de flotte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/handout-scenarios.ts:49 packages/core/src/courses/arch.ts:137"
+  "where": "apps/web/components/handout-scenarios.ts:49 packages/core/src/courses/arch.ts:128"
  },
  "fleet of autonomous ground vehicles and drones with a dispatch app": {
   "fr": "flotte de véhicules terrestres autonomes et de drones avec une application de répartition",
@@ -36989,7 +37223,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:157"
+  "where": "packages/core/src/courses/arch.ts:148"
  },
  "Flexible Search": {
   "fr": "Recherche flexible",
@@ -37536,6 +37770,12 @@
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:46"
  },
+ "for quality": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:138"
+ },
  "For situations that didn't go so well, what can you do differently next time?": {
   "fr": "Pour les situations qui ne se sont pas très bien passées, que pouvez-vous faire différemment la prochaine fois ?",
   "status": "draft",
@@ -37547,6 +37787,12 @@
   "status": "draft",
   "phase": "1",
   "where": "packages/core/src/canvases.ts:124 packages/core/src/canvases.ts:125"
+ },
+ "for speed": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:138"
  },
  "For the business owners who steer the investment and assign business value in planning.": {
   "fr": "",
@@ -37692,6 +37938,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:725"
+ },
+ "Form your team: close the gaps no one covers and pair each − with someone’s +. Place your name in your assigned group for your architecture role.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:45"
  },
  "Formal events": {
   "fr": "Événements officiels",
@@ -38291,25 +38543,25 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:136"
+  "where": "packages/core/src/courses/arch.ts:127"
  },
  "Fulfillment": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:137 packages/core/src/courses/kpis.ts:13"
+  "where": "packages/core/src/courses/arch.ts:128 packages/core/src/courses/kpis.ts:13"
  },
  "Fulfillment and Logistics ART": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:17 packages/core/src/courses/arch.ts:80"
+  "where": "packages/core/src/courses/arch.ts:17 packages/core/src/courses/arch.ts:75"
  },
  "Fulfillment API Integration": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Fulfilment": {
   "fr": "",
@@ -38672,6 +38924,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/vs-breakdown.tsx:151"
+ },
+ "Gaps: no strength in the group": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:220"
  },
  "Gate to leave it": {
   "fr": "",
@@ -39364,7 +39622,7 @@
  },
  "Group A": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:45"
  },
@@ -39430,7 +39688,7 @@
  },
  "Group B": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:45"
  },
@@ -39442,13 +39700,13 @@
  },
  "Group C": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:45"
  },
  "Group D": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:45"
  },
@@ -39478,7 +39736,7 @@
  },
  "Group E": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:45"
  },
@@ -39528,7 +39786,7 @@
   "fr": "Groupes",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:72 packages/core/src/courses/aspc.ts:1026 packages/core/src/courses/aspc.ts:1027"
+  "where": "packages/core/src/courses/arch.ts:68 packages/core/src/courses/aspc.ts:1026 packages/core/src/courses/aspc.ts:1027"
  },
  "Groups and items from a monday.com board.": {
   "fr": "",
@@ -39621,6 +39879,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/two-chasms.ts:122"
+ },
+ "grows in": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:230"
  },
  "Growth areas": {
   "fr": "Axes de croissance",
@@ -40828,13 +41092,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:57"
+  "where": "packages/core/src/courses/arch.ts:55"
  },
  "How can you enhance your architecture to enable continuous testing?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:57"
+  "where": "packages/core/src/courses/arch.ts:55"
  },
  "How can you leverage sync events as a PO or Product Manager to ensure alignment across the ART?": {
   "fr": "Comment pouvez-vous tirer parti des événements de synchronisation en tant que PO ou Product Manager pour assurer l’alignement au sein de l’ART ?",
@@ -40918,13 +41182,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:56"
+  "where": "packages/core/src/courses/arch.ts:54"
  },
  "How do Architects participate in defining the hypothesis?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:56"
+  "where": "packages/core/src/courses/arch.ts:54"
  },
  "How do portfolio OKRs inform your ART’s product development cycle?": {
   "fr": "Comment les OKR du portefeuille orientent-ils le cycle de développement de produit de votre ART ?",
@@ -40960,7 +41224,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:68"
+  "where": "packages/core/src/courses/arch.ts:64"
  },
  "How do you balance innovation, planning, and readiness activities?": {
   "fr": "Comment équilibrez-vous les activités d’innovation, de planification et de préparation ?",
@@ -41002,7 +41266,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:82"
+  "where": "packages/core/src/courses/arch.ts:77"
  },
  "How does each factor apply to this scenario?": {
   "fr": "",
@@ -41020,7 +41284,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:83"
+  "where": "packages/core/src/courses/arch.ts:78"
  },
  "How does the principle apply to Enterprise, Solution, or System Architecture?": {
   "fr": "",
@@ -41032,7 +41296,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:80 packages/core/src/courses/arch.ts:80"
+  "where": "packages/core/src/courses/arch.ts:75 packages/core/src/courses/arch.ts:75"
  },
  "How does the weekly check-in work?": {
   "fr": "",
@@ -41044,13 +41308,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:57"
+  "where": "packages/core/src/courses/arch.ts:55"
  },
  "How does your current architecture inhibit Continuous Integration?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:57"
+  "where": "packages/core/src/courses/arch.ts:55"
  },
  "How effectively do the town hall meetings—and the leaders who lead them—communicate the workforce’s role in the transformation?": {
   "fr": "Dans quelle mesure les assemblées du personnel, et les dirigeants qui les animent, communiquent-elles efficacement le rôle des employés dans la transformation ?",
@@ -41098,7 +41362,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:81"
+  "where": "packages/core/src/courses/arch.ts:76"
  },
  "How is the objective score calculated?": {
   "fr": "",
@@ -41134,7 +41398,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:59"
+  "where": "packages/core/src/courses/arch.ts:57"
  },
  "How long does it wait? (e.g. 3 days)": {
   "fr": "Combien de temps attend-il ? (p. ex. 3 jours)",
@@ -41260,7 +41524,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:68"
+  "where": "packages/core/src/courses/arch.ts:64"
  },
  "How should we adjust our business plan to ensure product success?": {
   "fr": "",
@@ -41578,7 +41842,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:96"
+  "where": "packages/core/src/courses/arch.ts:89"
  },
  "How would you use the results to improve flow?": {
   "fr": "Comment utiliseriez-vous les résultats pour améliorer le flux ?",
@@ -41596,7 +41860,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "How you will practise": {
   "fr": "",
@@ -41850,6 +42114,12 @@
   "phase": "2",
   "where": "apps/web/components/book-session.tsx:35"
  },
+ "I’ll produce it": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:128"
+ },
  "Icebreaker": {
   "fr": "Brise-glace",
   "status": "draft",
@@ -41939,7 +42209,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:105"
+  "where": "packages/core/src/courses/arch.ts:98"
  },
  "Identify and evaluate 4-5 promising solutions.": {
   "fr": "Repérer et évaluer 4 ou 5 solutions prometteuses.",
@@ -42410,7 +42680,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:97"
+  "where": "packages/core/src/courses/arch.ts:90"
  },
  "Impact:": {
   "fr": "Impact :",
@@ -42476,7 +42746,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "Implementation Surprises": {
   "fr": "",
@@ -43187,9 +43457,15 @@
   "phase": "course",
   "where": "packages/core/src/courses/harbor-mobile.ts:128"
  },
- "In the Architecture swim lane, insert things you believe Agile Architects must do (or produce) to enable high delivery speed or Solution quality.": {
+ "In the Architecture lane, insert things you believe Agile Architects must do (or produce) to enable high delivery speed or Solution quality.": {
   "fr": "",
   "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:46"
+ },
+ "In the Architecture swim lane, insert things you believe Agile Architects must do (or produce) to enable high delivery speed or Solution quality.": {
+  "fr": "",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -43211,9 +43487,15 @@
   "phase": "2",
   "where": "apps/web/app/(app)/portfolio/vision/page.tsx:350"
  },
- "In the Inputs swim lane, insert things you believe Agile Architects need as input from other people, and write those roles in the Roles row.": {
+ "In the Inputs lane, insert things each architect needs as input from other people, and say who provides it.": {
   "fr": "",
   "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:46"
+ },
+ "In the Inputs swim lane, insert things you believe Agile Architects need as input from other people, and write those roles in the Roles row.": {
+  "fr": "",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -43335,7 +43617,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:112"
+  "where": "packages/core/src/courses/arch.ts:105"
  },
  "In your group, consider:": {
   "fr": "Dans votre groupe, réfléchissez à ce qui suit :",
@@ -43347,7 +43629,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "In your group, explore how the widespread adoption of AI could augment Release Train Engineers’ responsibilities and support teams in delivering value.": {
   "fr": "En groupe, explorez comment l’adoption généralisée de l’IA pourrait enrichir les responsabilités des Release Train Engineers et aider les équipes à livrer de la valeur.",
@@ -43377,7 +43659,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:71"
+  "where": "packages/core/src/courses/arch.ts:67"
  },
  "In your group, pick 3 of the 7 AI-Native Success Factors, and explore how they apply to your scenario": {
   "fr": "",
@@ -43491,7 +43773,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:96"
+  "where": "packages/core/src/courses/arch.ts:89"
  },
  "In-cart challenge nudge": {
   "fr": "",
@@ -43944,6 +44226,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/popm.ts:121"
  },
+ "Information Architecture": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:27"
+ },
  "Information flow": {
   "fr": "",
   "status": "new",
@@ -43979,7 +44267,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "Ingest the live traffic feed": {
   "fr": "Intégrer le flux de trafic en temps réel",
@@ -44204,9 +44492,15 @@
   "phase": "2",
   "where": "packages/core/src/templates.ts:130 packages/core/src/templates.ts:509"
  },
+ "Inputs · I need": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:92"
+ },
  "Inputs: what they need from others": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -44600,7 +44894,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "Interactive ·": {
   "fr": "",
@@ -44765,7 +45059,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:137"
+  "where": "packages/core/src/courses/arch.ts:128"
  },
  "Inventory means looking for value already within reach before asking for a new tool or budget. See how Harbor Mobile’s Value Architect leads the conversation, then apply the same move to your context.": {
   "fr": "",
@@ -47263,7 +47557,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:123"
+  "where": "packages/core/src/courses/arch.ts:116"
  },
  "Leading by example: which one or two attributes will you focus on?": {
   "fr": "Montrer l’exemple : sur quel(s) attribut(s) allez-vous vous concentrer ?",
@@ -47459,6 +47753,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model-rte.ts:40"
  },
+ "Lean flow accelerates delivery": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
+ },
  "Lean governance": {
   "fr": "Gouvernance Lean",
   "status": "draft",
@@ -47572,6 +47872,12 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/leading-safe.ts:111"
+ },
+ "Learners circle their architecture role, strengths, and weaknesses in the Digital Student Workbook. The board does the same for the whole group, so the gaps and pairings show at once.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:45"
  },
  "Learners reporting a change in practice": {
   "fr": "",
@@ -48161,7 +48467,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:120"
+  "where": "packages/core/src/courses/arch.ts:113"
  },
  "Licenses": {
   "fr": "",
@@ -48383,7 +48689,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "List the behaviours that show trust, workaround and abandonment.": {
   "fr": "",
@@ -48590,7 +48896,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Load SAFe example": {
   "fr": "Charger l’exemple SAFe",
@@ -48701,6 +49007,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model-lpm.ts:397"
  },
+ "Loading the board…": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/exercise-boards.tsx:401"
+ },
  "Loading the exercise…": {
   "fr": "Chargement de l’exercice…",
   "status": "draft",
@@ -48718,6 +49030,12 @@
   "status": "new",
   "phase": "1",
   "where": "apps/web/components/exercise-boards.tsx:392"
+ },
+ "Loading the worksheet…": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/exercise-boards.tsx:398"
  },
  "Loading…": {
   "fr": "",
@@ -48813,7 +49131,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85"
+  "where": "packages/core/src/courses/arch.ts:80"
  },
  "Location(s)": {
   "fr": "",
@@ -49695,6 +50013,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/kpis.ts:75"
  },
+ "Mark a − to find a partner.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:232"
+ },
  "Mark a note with ★ and it lines up here for the share-out.": {
   "fr": "Marquez une note d’une ★ et elle s’aligne ici pour le partage.",
   "status": "draft",
@@ -49856,6 +50180,12 @@
   "status": "draft",
   "phase": "1",
   "where": "packages/core/src/canvases.ts:658"
+ },
+ "Marks appear here as people fill in the worksheet.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:222"
  },
  "match the answer key": {
   "fr": "correspondent au corrigé",
@@ -50139,6 +50469,12 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/templates.ts:134 packages/core/src/templates.ts:549"
+ },
+ "Measurement of flow, quality, and value": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
  },
  "Measurements": {
   "fr": "Mesures",
@@ -50718,7 +51054,7 @@
  },
  "minmax(150px,1fr) repeat(5,1fr)": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:45"
  },
@@ -50726,23 +51062,23 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "minmax(200px,1fr) 1.5fr 1.5fr": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "minmax(200px,1fr) 2fr": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "minmax(200px,1fr) repeat(3,1fr)": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -50756,13 +51092,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:16 packages/core/src/courses/arch.ts:72 packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:16 packages/core/src/courses/arch.ts:68 packages/core/src/courses/arch.ts:79"
  },
  "minmax(240px,1fr) 2fr": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Minute": {
   "fr": "",
@@ -51666,6 +52002,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:413"
  },
+ "My SAFe role": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:111"
+ },
  "My score": {
   "fr": "",
   "status": "course",
@@ -52383,7 +52725,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85"
+  "where": "packages/core/src/courses/arch.ts:80"
  },
  "New dashboard": {
   "fr": "",
@@ -53304,6 +53646,12 @@
   "phase": "2",
   "where": "packages/core/src/ainative.ts:348"
  },
+ "no one in the group yet; ask another group": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:230"
+ },
  "No one person holds every answer in the completed playbook. Each team member contributes a different part of the evidence, ownership, and decision context.": {
   "fr": "",
   "status": "course",
@@ -53682,6 +54030,12 @@
   "phase": "2",
   "where": "apps/web/components/bright.tsx:317"
  },
+ "nobody yet": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:214"
+ },
  "Nobody yet": {
   "fr": "Personne pour l’instant",
   "status": "draft",
@@ -53988,6 +54342,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/value-streams/page.tsx:638"
+ },
+ "not marked": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:161"
  },
  "Not named yet": {
   "fr": "",
@@ -54683,7 +55043,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:152"
+  "where": "packages/core/src/courses/arch.ts:143"
  },
  "Notification-free hour": {
   "fr": "",
@@ -55593,6 +55953,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:153"
  },
+ "On the worksheet, mark each common domain in your role’s column: + where it is a strength, − where you want to grow. Add the domains your organization has (Security, Data, Integration…).": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:45"
+ },
  "ON THIS ROADMAP": {
   "fr": "SUR CETTE FEUILLE DE ROUTE",
   "status": "draft",
@@ -55892,7 +56258,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:103"
+  "where": "packages/core/src/courses/arch.ts:96"
  },
  "One person more": {
   "fr": "Une personne de plus",
@@ -56361,7 +56727,7 @@
   "fr": "Ouvrir en plein écran ↗",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/exercise-boards.tsx:438"
+  "where": "apps/web/components/exercise-boards.tsx:446"
  },
  "open in": {
   "fr": "ouvrir dans",
@@ -57168,7 +57534,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:137"
+  "where": "packages/core/src/courses/arch.ts:128"
  },
  "Order processing time improved by 800% (ZKH Industrial Supply)": {
   "fr": "Temps de traitement des commandes amélioré de 800 % (ZKH Industrial Supply)",
@@ -57198,7 +57564,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85"
+  "where": "packages/core/src/courses/arch.ts:80"
  },
  "Order system": {
   "fr": "",
@@ -57527,7 +57893,7 @@
  },
  "Our focus: Delivery Speed or Solution Quality": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -58283,7 +58649,7 @@
   "fr": "Aperçu",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:53 packages/core/src/courses/arch.ts:54 packages/core/src/courses/arch.ts:55"
+  "where": "packages/core/src/courses/leading-safe.ts:17 packages/core/src/courses/leading-safe.ts:34 packages/core/src/courses/leading-safe.ts:320"
  },
  "Overview of the framework and its outcomes": {
   "fr": "",
@@ -58593,11 +58959,23 @@
   "phase": "1",
   "where": "packages/core/src/canvases.ts:86"
  },
+ "Pair up: who covers whose growth": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:226"
+ },
+ "pair with": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:230"
+ },
  "Pair with a group on a different ART to develop a Solution Architecture Vision briefing to be delivered during the pre-PI Planning session.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:97"
+  "where": "packages/core/src/courses/arch.ts:90"
  },
  "Parallel park": {
   "fr": "Faire un créneau",
@@ -58622,7 +59000,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:137"
+  "where": "packages/core/src/courses/arch.ts:128"
  },
  "Parcel peak from late November through December.": {
   "fr": "Pic des colis de fin novembre à décembre.",
@@ -58634,7 +59012,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "PARENT": {
   "fr": "PARENT",
@@ -59229,7 +59607,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:147"
+  "where": "packages/core/src/courses/arch.ts:138"
  },
  "Payment service providers": {
   "fr": "Prestataires de services de paiement",
@@ -60031,7 +60409,7 @@
   "fr": "Tableau de PI Planning",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/layout.tsx:20 apps/web/components/embed-bar.tsx:10 apps/web/components/exercise-boards.tsx:441",
+  "where": "apps/web/app/layout.tsx:20 apps/web/components/embed-bar.tsx:10 apps/web/components/exercise-boards.tsx:449",
   "note": "page title"
  },
  "PI Planning board": {
@@ -60531,6 +60909,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/value-architect-companion.ts:310"
  },
+ "Pick one, then put on each architect’s hat in turn. Who in your group plays which role?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:70"
+ },
  "Pick the connection type": {
   "fr": "Choisir le type de connexion",
   "status": "draft",
@@ -60679,7 +61063,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Pick…": {
   "fr": "Choisir…",
@@ -60842,13 +61226,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Place each Enabler into the Program Increment (PI) where you believe it should be to support Feature delivery: New Customer support platform, Fulfillment API integration, Cloud-based CRM, Big data platform MVP, Mobile order MVP.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85"
+  "where": "packages/core/src/courses/arch.ts:80"
  },
  "Place each release on the grid where demand is highest for its market. Markers: Local retail market (grey), Medical specimen market (teal), Hardware release (red). Then discuss: which rhythms are fixed, which are ours to choose, and what that means for the PI calendar.": {
   "fr": "Placez chaque livraison sur la grille là où la demande est la plus forte pour son marché. Repères : marché de la vente au détail local (gris), marché des échantillons médicaux (sarcelle), livraison matérielle (rouge). Discutez ensuite : quels rythmes sont imposés, lesquels pouvons-nous choisir, et qu’est-ce que cela implique pour le calendrier du PI ?",
@@ -60870,7 +61254,7 @@
  },
  "Place your name in your assigned group for your architecture role.": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:45"
  },
@@ -61318,7 +61702,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85"
+  "where": "packages/core/src/courses/arch.ts:80"
  },
  "Platforms": {
   "fr": "",
@@ -62087,7 +62471,7 @@
   "fr": "Mettre SAFe en pratique",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:125 packages/core/src/courses/lpm.ts:82 packages/core/src/courses/lpm.ts:82"
+  "where": "packages/core/src/courses/arch.ts:118 packages/core/src/courses/lpm.ts:82 packages/core/src/courses/lpm.ts:82"
  },
  "Practise on real work": {
   "fr": "",
@@ -62189,7 +62573,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85"
+  "where": "packages/core/src/courses/arch.ts:80"
  },
  "Predicts outcomes: an early signal you can still act on.": {
   "fr": "",
@@ -62484,7 +62868,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:90"
+  "where": "packages/core/src/courses/arch.ts:85"
  },
  "Preparing for hard conversations": {
   "fr": "Se préparer aux conversations difficiles",
@@ -63125,6 +63509,12 @@
   "status": "new",
   "phase": "1",
   "where": "apps/web/app/pricing/page.tsx:18 apps/web/components/site-nav.tsx:89 packages/core/src/ainative.ts:317"
+ },
+ "Product / Solution Management": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:33"
  },
  "Product / solution vision": {
   "fr": "",
@@ -64268,6 +64658,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:1238"
  },
+ "Put on each architect’s hat in turn: Enterprise, Solution, System. Decide who in your group plays which role.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:46"
+ },
  "Put the slide's example back? This replaces the map as it is now.": {
   "fr": "Remettre l’exemple de la diapositive ? Cela remplace la carte dans son état actuel.",
   "status": "draft",
@@ -64988,7 +65384,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "Read the Evidence Before You Ask AI": {
   "fr": "",
@@ -65392,7 +65788,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:136"
+  "where": "packages/core/src/courses/arch.ts:127"
  },
  "Receive requests by email and forms": {
   "fr": "",
@@ -65482,7 +65878,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:72"
+  "where": "packages/core/src/courses/arch.ts:68"
  },
  "Record your work in the space provided.": {
   "fr": "Consignez votre travail dans l’espace prévu.",
@@ -65495,6 +65891,12 @@
   "status": "new",
   "phase": "2",
   "where": "packages/core/src/ainative.ts:291"
+ },
+ "Recovery reduces risk and preserves value": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
  },
  "Recruiting": {
   "fr": "",
@@ -66235,7 +66637,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:104"
+  "where": "packages/core/src/courses/arch.ts:97"
  },
  "Release Train Engineer article": {
   "fr": "Article sur le Release Train Engineer",
@@ -66891,6 +67293,18 @@
   "phase": "1",
   "where": "apps/web/components/studio-views-lpm.tsx:212",
   "note": "Fragment."
+ },
+ "Requests between architects not picked up yet": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:172"
+ },
+ "Requests between architects that no one picked up show in the debrief: a good place to start the class discussion.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:46"
  },
  "Requirement": {
   "fr": "",
@@ -68021,6 +68435,12 @@
   "phase": "2",
   "where": "packages/core/src/frameworks.ts:501"
  },
+ "role not set": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:192"
+ },
  "Role-Based Prompt (Contextualize Output)": {
   "fr": "",
   "status": "course",
@@ -68051,9 +68471,15 @@
   "phase": "2",
   "where": "apps/web/app/(app)/model/page.tsx:198"
  },
+ "Roles in the group": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:207"
+ },
  "Roles that produce the inputs": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -68297,7 +68723,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:136"
+  "where": "packages/core/src/courses/arch.ts:127"
  },
  "Route the conversation to a person. If a source is wrong, stop drafts that use it until the page is corrected and verified.": {
   "fr": "",
@@ -68410,7 +68836,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "RR/OE value": {
   "fr": "Valeur RR/OE",
@@ -68423,6 +68849,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/landing.tsx:300 apps/web/components/site-nav.tsx:41 apps/web/components/studio-views.tsx:381"
+ },
+ "RTE / STE": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:33"
  },
  "RTE:": {
   "fr": "",
@@ -68827,6 +69259,12 @@
   "phase": "2",
   "where": "packages/core/src/readiness.ts:103"
  },
+ "SAFe DevOps · CALMR": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
+ },
  "SAFe disciplines": {
   "fr": "Disciplines SAFe",
   "status": "draft",
@@ -69192,7 +69630,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "Sample size · frequency": {
   "fr": "",
@@ -69427,13 +69865,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:118"
+  "where": "packages/core/src/courses/arch.ts:111"
  },
  "Scalability: systems will probably need to scale a lot faster than before, given Globalzon’s size and customer base. Availability: new fault tolerance levels, load balancing, and infrastructure auto-scaling. Multi-tenancy: the Solution Vision calls out onboarding additional B2B partners. Collaboration: who you might collaborate with to identify NFRs.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:118"
+  "where": "packages/core/src/courses/arch.ts:111"
  },
  "Scale AI safely in customer service": {
   "fr": "",
@@ -69976,13 +70414,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Secure lockbox (mechanical)": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Securely accessed": {
   "fr": "Accès sécurisé",
@@ -71339,7 +71777,7 @@
   "fr": "Services partagés",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:38 packages/core/src/canvases.ts:537"
+  "where": "apps/web/components/arch-share.tsx:33 apps/web/components/studio-model.ts:38 packages/core/src/canvases.ts:537"
  },
  "Shared services and system team needs raised": {
   "fr": "Besoins en services partagés et en équipe système signalés",
@@ -72061,6 +72499,12 @@
   "phase": "1",
   "where": "packages/core/src/canvases.ts:641"
  },
+ "single system": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:25 apps/web/components/arch-share.tsx:30"
+ },
  "SIPOC": {
   "fr": "",
   "status": "new",
@@ -72466,7 +72910,7 @@
   "fr": "Solution",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lpm.ts:69 apps/web/components/studio-model-lpm.ts:418 apps/web/components/vs-identify.tsx:287"
+  "where": "apps/web/components/arch-share.tsx:29 apps/web/components/studio-model-lpm.ts:69 apps/web/components/studio-model-lpm.ts:418"
  },
  "Solution · 6 PIs": {
   "fr": "Solution · 6 PI",
@@ -72513,12 +72957,12 @@
  "Solution Architect": {
   "fr": "Architecte de solution",
   "status": "draft",
-  "phase": "1",
-  "where": "packages/core/src/canvases.ts:125 packages/core/src/courses/arch.ts:45 packages/core/src/courses/aspc-reference.ts:238"
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:24 apps/web/components/arch-share.tsx:29 apps/web/components/arch-share.tsx:33"
  },
  "Solution Architects": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -72526,7 +72970,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "Solution context": {
   "fr": "Contexte de la solution",
@@ -73160,7 +73604,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Sponsor check-ins": {
   "fr": "",
@@ -74142,19 +74586,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Step 1 · Name": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Step 1 · Scale: what units to measure": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Step 1 · Select one of the features from the previous activity": {
   "fr": "Étape 1 · Sélectionnez l’une des fonctionnalités de l’activité précédente",
@@ -74967,7 +75411,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Step 1: Name one market or technology shift.": {
   "fr": "Étape 1 : Nommez un changement du marché ou de la technologie.",
@@ -75299,13 +75743,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Step 2 · Constraint: failure level to avoid": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Step 2 · Draft the policy for your ART": {
   "fr": "Étape 2 · Rédigez la politique de votre ART",
@@ -75329,7 +75773,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Step 2 · The AI draft": {
   "fr": "Étape 2 · L’ébauche de l’IA",
@@ -75915,7 +76359,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Step 2: Share in your group": {
   "fr": "",
@@ -77604,7 +78048,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/courses/two-chasms.ts:161 packages/core/src/templates.ts:130 packages/core/src/templates.ts:509"
+  "where": "apps/web/components/arch-share.tsx:33 packages/core/src/courses/two-chasms.ts:161 packages/core/src/templates.ts:130"
  },
  "Suppliers / internal systems / people": {
   "fr": "",
@@ -77772,7 +78216,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:109"
+  "where": "packages/core/src/courses/arch.ts:102"
  },
  "Supporting frequent system-level integration, including the System Demo": {
   "fr": "",
@@ -77790,7 +78234,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:116"
+  "where": "packages/core/src/courses/arch.ts:109"
  },
  "Supporting or delivering additional training": {
   "fr": "",
@@ -77926,7 +78370,7 @@
  },
  "Swim lane": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -78085,7 +78529,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:912 apps/web/app/(app)/outcomes/page.tsx:1006 packages/core/src/templates.ts:103"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:912 apps/web/app/(app)/outcomes/page.tsx:1006 apps/web/components/arch-share.tsx:30"
  },
  "System A": {
   "fr": "",
@@ -78102,8 +78546,8 @@
  "System Architect": {
   "fr": "Architecte système",
   "status": "draft",
-  "phase": "1",
-  "where": "packages/core/src/canvases.ts:138 packages/core/src/courses/arch.ts:45 packages/core/src/courses/aspc-reference.ts:240"
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:25 apps/web/components/arch-share.tsx:30 apps/web/components/arch-share.tsx:33"
  },
  "System Architect help": {
   "fr": "Aide de l’architecte système",
@@ -78119,7 +78563,7 @@
  },
  "System Architects": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
@@ -78175,7 +78619,7 @@
   "fr": "Équipe système",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:38 packages/core/src/canvases.ts:536"
+  "where": "apps/web/components/arch-share.tsx:33 apps/web/components/studio-model.ts:38 packages/core/src/canvases.ts:536"
  },
  "System team composition": {
   "fr": "Composition de l’équipe système",
@@ -78487,6 +78931,12 @@
   "phase": "1",
   "where": "apps/web/components/classroom.tsx:388"
  },
+ "Talk about it": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:182"
+ },
  "Talk to an advisor ↗": {
   "fr": "",
   "status": "new",
@@ -78528,6 +78978,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/workflow-studio.tsx:16"
+ },
+ "Tap a cell in your role’s column: + strength, − where you want to grow, tap again to clear.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:125"
  },
  "TAP A CELL TO CYCLE YES · PARTLY · NO FOR EACH TEAM": {
   "fr": "TOUCHEZ UNE CELLULE POUR ALTERNER OUI · EN PARTIE · NON POUR CHAQUE ÉQUIPE",
@@ -79445,6 +79901,12 @@
   "phase": "1",
   "where": "apps/web/components/studio-model-lab.ts:11"
  },
+ "Technical Architecture": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:27"
+ },
  "Technical assets": {
   "fr": "Actifs techniques",
   "status": "draft",
@@ -79886,6 +80348,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/welcome/page.tsx:72"
  },
+ "That’s me": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:106"
+ },
  "Thaw": {
   "fr": "",
   "status": "new",
@@ -80170,6 +80638,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/ai-native-arts.ts:131"
+ },
+ "The ART’s teams and the end users: a system that delivers value fast and safely": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:25"
  },
  "The ARTs have very tightly coupled work with dependencies across them": {
   "fr": "Les ART ont des travaux très étroitement couplés, avec des dépendances entre eux",
@@ -80837,7 +81311,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:70"
+  "where": "packages/core/src/courses/arch.ts:66"
  },
  "The evidence behind the idea": {
   "fr": "",
@@ -80958,7 +81432,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "The First Principles Thinker": {
   "fr": "",
@@ -80976,7 +81450,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:71"
+  "where": "packages/core/src/courses/arch.ts:67"
  },
  "The force I picked": {
   "fr": "",
@@ -81283,7 +81757,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:120"
+  "where": "packages/core/src/courses/arch.ts:113"
  },
  "The leap in front of us": {
   "fr": "",
@@ -81580,7 +82054,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:104"
+  "where": "packages/core/src/courses/arch.ts:97"
  },
  "The operating-model change": {
   "fr": "",
@@ -81640,7 +82114,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:148"
+  "where": "packages/core/src/courses/arch.ts:139"
  },
  "The patchwork variety of growth is reflected in the implementation of SAFe at the company. Some parts of the company are experiencing mature, healthy SAFe implementations, while others have not even begun their transformation. Most units in the company exist somewhere between the two extremes.": {
   "fr": "Cette croissance en mosaïque se reflète dans la mise en œuvre de SAFe au sein de l’entreprise. Certaines parties de l’entreprise connaissent des mises en œuvre de SAFe matures et saines, tandis que d’autres n’ont même pas commencé leur transformation. La plupart des unités de l’entreprise se situent quelque part entre ces deux extrêmes.",
@@ -81977,7 +82451,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "The register": {
   "fr": "",
@@ -82357,6 +82831,12 @@
   "phase": "1",
   "where": "apps/web/components/planning-pages.tsx:544"
  },
+ "The Solution’s customers: every system working together as one solution": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:24"
+ },
  "The specification is marked for review after an intent change; clear the review first.": {
   "fr": "",
   "status": "new",
@@ -82428,7 +82908,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "The string shows on every board that has both cards.": {
   "fr": "",
@@ -83927,7 +84407,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85"
+  "where": "packages/core/src/courses/arch.ts:80"
  },
  "Tigers": {
   "fr": "Tigres",
@@ -84213,7 +84693,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:73"
+  "where": "packages/core/src/courses/arch.ts:69"
  },
  "To create an account or a workspace, or to pay for a plan, you must be 18 or older and able to enter a contract; sign-up asks you to confirm this. People a trainer or workspace owner adds to a class or workspace must be at least 16, and the person who adds them is responsible for that. Trainyard is not for children: if we learn that someone under 16 is using it, we remove them and delete their information. If you sign up for a company or another organisation, you confirm you may bind it to these terms, and &quot;you&quot; means that organisation. The person who creates a workspace (the owner) is responsible for who they invite and how the workspace is used.": {
   "fr": "",
@@ -84386,6 +84866,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/workflow-studio.tsx:87"
+ },
+ "Today I… (e.g. hand over a big design up front)": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:184"
  },
  "Today,": {
   "fr": "",
@@ -85402,13 +85888,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:143"
+  "where": "packages/core/src/courses/arch.ts:134"
  },
  "TTC’s delivery customers": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:144"
+  "where": "packages/core/src/courses/arch.ts:135"
  },
  "Tuesday": {
   "fr": "",
@@ -86683,7 +87169,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:120"
+  "where": "packages/core/src/courses/arch.ts:113"
  },
  "Use them to": {
   "fr": "",
@@ -86863,7 +87349,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "User Experience Design": {
   "fr": "Conception de l’expérience utilisateur",
@@ -87576,7 +88062,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:81"
  },
  "Vehicle Design": {
   "fr": "",
@@ -87594,13 +88080,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:137"
+  "where": "packages/core/src/courses/arch.ts:128"
  },
  "Vehicle Operations API Integration": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Vehicle present parking": {
   "fr": "Stationnement avec véhicules présents",
@@ -87612,7 +88098,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:137"
+  "where": "packages/core/src/courses/arch.ts:128"
  },
  "Vehicle use data": {
   "fr": "Données d’utilisation des véhicules",
@@ -87748,19 +88234,19 @@
  },
  "Video: Calculating WSJF to Prioritize the Program Backlog": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:94"
  },
  "Video: Continuous Delivery Pipeline": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:55"
  },
  "Video: Formula 1 Pit Stops 1950 and Today": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:54"
  },
@@ -87772,7 +88258,7 @@
  },
  "Video: Introduction to PI Planning": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:92"
  },
@@ -87790,7 +88276,7 @@
  },
  "Video: SAFe Certification Benefits": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:127"
  },
@@ -87808,19 +88294,19 @@
  },
  "Video: The Umbrella – a Terrific Transport Corporation": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:79"
  },
  "Video: TTC All Hands Meeting": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:67"
  },
  "Video: TTC History and Business Context": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:66"
  },
@@ -87828,12 +88314,12 @@
   "fr": "Vidéo : Bienvenue dans SAFe Studio",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:128 packages/core/src/courses/lpm.ts:83",
+  "where": "packages/core/src/courses/lpm.ts:83",
   "note": "Video title translated; keep « Welcome to SAFe Studio » if the video is only available in English."
  },
  "Video: What is DevOps?": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:53"
  },
@@ -88210,6 +88696,12 @@
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:287"
  },
+ "wants to grow": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:167"
+ },
  "Wants, needs, hopes and dreams.": {
   "fr": "Envies, besoins, espoirs et rêves.",
   "status": "draft",
@@ -88248,7 +88740,7 @@
  },
  "Watch the video.": {
   "fr": "",
-  "status": "course",
+  "status": "stale",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:53 packages/core/src/courses/arch.ts:54 packages/core/src/courses/arch.ts:55"
  },
@@ -89149,7 +89641,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:58"
+  "where": "packages/core/src/courses/arch.ts:56"
  },
  "What actions, experiments, or educational efforts could help executives better understand the pros and cons of a portfolio realignment at this time?": {
   "fr": "Quelles actions, expériences ou activités de formation pourraient aider les dirigeants à mieux comprendre les avantages et les inconvénients d’un réalignement des portefeuilles en ce moment ?",
@@ -89197,7 +89689,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:83"
+  "where": "packages/core/src/courses/arch.ts:78"
  },
  "What are some characteristics of Agile architecture?": {
   "fr": "",
@@ -89210,6 +89702,18 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:42 packages/core/src/courses/arch.ts:42"
+ },
+ "What are some examples of architectural decisions you have made that enabled CALMR in your organization?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
+ },
+ "What are some examples of architectural decisions you have made that inhibited CALMR?": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:53"
  },
  "What are some of the main attributes of the Lean business case?": {
   "fr": "Quels sont quelques-uns des principaux attributs du business case Lean ?",
@@ -89233,19 +89737,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:59"
+  "where": "packages/core/src/courses/arch.ts:57"
  },
  "What are the key architectural themes that support the PI Roadmap?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:103"
+  "where": "packages/core/src/courses/arch.ts:96"
  },
  "What are the major touch points with other ARTs and Suppliers?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:103"
+  "where": "packages/core/src/courses/arch.ts:96"
  },
  "What are the portfolio considerations for releasing value?": {
   "fr": "Quels sont les éléments à considérer à l’échelle du portefeuille pour la mise en production de la valeur ?",
@@ -89281,7 +89785,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:81 packages/core/src/courses/arch.ts:81"
+  "where": "packages/core/src/courses/arch.ts:76 packages/core/src/courses/arch.ts:76"
  },
  "What are we solving?": {
   "fr": "Que résolvons-nous ?",
@@ -89389,13 +89893,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:82"
+  "where": "packages/core/src/courses/arch.ts:77"
  },
  "What can Enterprise Architects provide to help influence these artifacts?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:68"
+  "where": "packages/core/src/courses/arch.ts:64"
  },
  "What can the RTE do to ensure key ART stakeholders attend the I&A?": {
   "fr": "Que peut faire le RTE pour s’assurer que les principales parties prenantes de l’ART participent à l’I&A ?",
@@ -89521,7 +90025,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:96"
+  "where": "packages/core/src/courses/arch.ts:89"
  },
  "What could be a potential solution for the specific problems?": {
   "fr": "Quelle pourrait être une solution aux problèmes identifiés ?",
@@ -89623,7 +90127,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:112"
+  "where": "packages/core/src/courses/arch.ts:105"
  },
  "What do they do today? What behavior have we observed? What can we imagine them doing?": {
   "fr": "Que fait-elle aujourd’hui ? Quel comportement avons-nous observé ? Que pouvons-nous l’imaginer faire ?",
@@ -89767,7 +90271,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:96"
+  "where": "packages/core/src/courses/arch.ts:89"
  },
  "What else should I know about in order to successfully prepare for our event?": {
   "fr": "Que devrais-je savoir d’autre pour bien préparer notre événement ?",
@@ -89779,7 +90283,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:103"
+  "where": "packages/core/src/courses/arch.ts:96"
  },
  "What evidence and signals matter?": {
   "fr": "",
@@ -89947,13 +90451,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:59"
+  "where": "packages/core/src/courses/arch.ts:57"
  },
  "What immediate changes would need to be implemented to enable full-stack telemetry?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:59"
+  "where": "packages/core/src/courses/arch.ts:57"
  },
  "What implementation challenges might you unintentionally introduce?": {
   "fr": "Quels défis de mise en œuvre pourriez-vous introduire sans le vouloir ?",
@@ -89977,7 +90481,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:69"
+  "where": "packages/core/src/courses/arch.ts:65"
  },
  "What information from the canvas is valuable for formal events, such as town halls and PI Planning?": {
   "fr": "Quels renseignements du canevas sont utiles pour les événements officiels, comme les assemblées du personnel et le PI Planning ?",
@@ -90127,7 +90631,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:60"
+  "where": "packages/core/src/courses/arch.ts:58"
  },
  "What is the best possible outcome imaginable for our event?": {
   "fr": "Quel est le meilleur résultat possible que l’on puisse imaginer pour notre événement ?",
@@ -90193,7 +90697,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:104"
+  "where": "packages/core/src/courses/arch.ts:97"
  },
  "What is the potential impact on sales, distribution, deployment and support?": {
   "fr": "Quel est l’impact potentiel sur les ventes, la distribution, le déploiement et le support ?",
@@ -90217,31 +90721,31 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:60"
+  "where": "packages/core/src/courses/arch.ts:58"
  },
  "What is the role of the Architect in enabling Release on Demand?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:60"
+  "where": "packages/core/src/courses/arch.ts:58"
  },
  "What is the role of the Architect in measuring business value?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:60"
+  "where": "packages/core/src/courses/arch.ts:58"
  },
  "What is the role of the Architect in work prioritization?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:56"
+  "where": "packages/core/src/courses/arch.ts:54"
  },
  "What is the role of the System or Solution Architect in influencing Strategic Themes, portfolio canvases, and Portfolio Visions?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:68"
+  "where": "packages/core/src/courses/arch.ts:64"
  },
  "What is the significance of the term “outcome-driven” in this shift?": {
   "fr": "Quelle est l’importance de l’expression « axé sur les résultats » dans ce virage ?",
@@ -90481,7 +90985,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:104"
+  "where": "packages/core/src/courses/arch.ts:97"
  },
  "What metrics will you use to support your pitch?": {
   "fr": "Quelles métriques utiliserez-vous pour étayer votre pitch ?",
@@ -90523,7 +91027,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:112"
+  "where": "packages/core/src/courses/arch.ts:105"
  },
  "What needs refinement?": {
   "fr": "",
@@ -90535,13 +91039,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:118 packages/core/src/courses/arch.ts:118"
+  "where": "packages/core/src/courses/arch.ts:111 packages/core/src/courses/arch.ts:111"
  },
  "What NFRs, design patterns, and/or tech standards may be important?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:103"
+  "where": "packages/core/src/courses/arch.ts:96"
  },
  "What order did you choose for the four challenges, and why?": {
   "fr": "Quel ordre avez-vous choisi pour les quatre défis, et pourquoi ?",
@@ -90757,7 +91261,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:82"
+  "where": "packages/core/src/courses/arch.ts:77"
  },
  "What RTE behaviors or activities can help the ART grow as a team of teams and progress to the next stage?": {
   "fr": "Quels comportements ou activités du RTE peuvent aider l’ART à grandir comme équipe d’équipes et à passer au stade suivant ?",
@@ -90895,13 +91399,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:73"
+  "where": "packages/core/src/courses/arch.ts:69"
  },
  "What systems does it integrate with?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:73"
+  "where": "packages/core/src/courses/arch.ts:69"
  },
  "What teams put on their boards": {
   "fr": "",
@@ -90913,7 +91417,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:73"
+  "where": "packages/core/src/courses/arch.ts:69"
  },
  "What the business sets out to achieve": {
   "fr": "Ce que l’entreprise vise à accomplir",
@@ -91105,7 +91609,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:104"
+  "where": "packages/core/src/courses/arch.ts:97"
  },
  "What training, reading, or practicing could accelerate my learning?": {
   "fr": "Quelles formations, lectures ou pratiques pourraient accélérer mon apprentissage ?",
@@ -91123,7 +91627,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:81"
+  "where": "packages/core/src/courses/arch.ts:76"
  },
  "What usually gets in the way of putting a good idea into action?": {
   "fr": "",
@@ -91387,7 +91891,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:112"
+  "where": "packages/core/src/courses/arch.ts:105"
  },
  "What were your key takeaways from each challenge?": {
   "fr": "Quels ont été vos principaux constats pour chaque défi ?",
@@ -91453,13 +91957,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "What will you be watching for in the Solution Demo at the end of the first PI? What will you showcase in it?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "What will you do differently in the next challenge?": {
   "fr": "Que ferez-vous différemment au prochain défi ?",
@@ -91507,7 +92011,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:59"
+  "where": "packages/core/src/courses/arch.ts:57"
  },
  "What would it take to make them half the size?": {
   "fr": "Que faudrait-il pour les réduire de moitié ?",
@@ -91533,11 +92037,17 @@
   "phase": "course",
   "where": "packages/core/src/courses/two-chasms.ts:172"
  },
+ "What would the customer notice first if one hat were missing?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:186"
+ },
  "What would the likely outcome be without input from architects?": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:69"
+  "where": "packages/core/src/courses/arch.ts:65"
  },
  "What would you do differently next time?": {
   "fr": "Que feriez-vous différemment la prochaine fois ?",
@@ -91567,13 +92077,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "What you will watch for": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
  },
  "What your framework asks for, and the board that": {
   "fr": "",
@@ -91676,6 +92186,12 @@
   "status": "new",
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:42"
+ },
+ "When another architect asks something of your role, answer it: accept it into what you produce, or say why not.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:46"
  },
  "When did it happen?": {
   "fr": "Quand cela s’est-il produit ?",
@@ -91921,7 +92437,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:81"
+  "where": "packages/core/src/courses/arch.ts:76"
  },
  "Where is your board?": {
   "fr": "",
@@ -92042,6 +92558,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/app/(app)/value-streams/page.tsx:525"
+ },
+ "Where the inputs come from": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:160"
  },
  "where the material is in Trainyard (a link or a description precise enough for us to find it);": {
   "fr": "",
@@ -92247,6 +92769,12 @@
   "phase": "3",
   "where": "apps/web/lib/pricing.ts:112"
  },
+ "Which inputs come from people who are not architects? Do they know you need them?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:185"
+ },
  "Which internal and/or external customers are affected, and how?": {
   "fr": "Quels clients internes et/ou externes sont concernés, et de quelle manière ?",
   "status": "draft",
@@ -92336,6 +92864,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:423"
+ },
+ "Which role carries most of the": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:184"
  },
  "Which SAFe discipline are you most curious about?": {
   "fr": "Quelle discipline de SAFe suscite le plus votre curiosité ?",
@@ -92467,7 +93001,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:73"
+  "where": "packages/core/src/courses/arch.ts:69"
  },
  "Who are the Business Owners?": {
   "fr": "Qui sont les Business Owners ?",
@@ -92509,7 +93043,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:73"
+  "where": "packages/core/src/courses/arch.ts:69"
  },
  "Who can assist the RTE with these preparations?": {
   "fr": "Qui peut aider le RTE dans ces préparatifs ?",
@@ -92557,7 +93091,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:81"
+  "where": "packages/core/src/courses/arch.ts:76"
  },
  "Who decides when human review is required?": {
   "fr": "",
@@ -92611,7 +93145,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:81"
+  "where": "packages/core/src/courses/arch.ts:76"
  },
  "Who has it": {
   "fr": "Qui l’a",
@@ -92733,6 +93267,12 @@
   "phase": "3",
   "where": "apps/web/app/privacy/page.tsx:68"
  },
+ "Who provides it": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:107"
+ },
  "Who receives the value: internal, external or both": {
   "fr": "",
   "status": "new",
@@ -92767,7 +93307,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:73"
+  "where": "packages/core/src/courses/arch.ts:69"
  },
  "who trains.": {
   "fr": "",
@@ -92870,6 +93410,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-views-rte.tsx:90"
+ },
+ "Whose outcome does this role serve? What would they thank you for?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-roles.tsx:136"
  },
  "Whose perspective": {
   "fr": "Le point de vue de qui",
@@ -93381,13 +93927,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:83"
+  "where": "packages/core/src/courses/arch.ts:78"
  },
  "With your group, map the systems to the value stream segments they support: link each system to its steps.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:70"
+  "where": "packages/core/src/courses/arch.ts:66"
  },
  "With your group, review the budget items.": {
   "fr": "Avec votre groupe, passez en revue les postes budgétaires.",
@@ -93399,7 +93945,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:73"
+  "where": "packages/core/src/courses/arch.ts:69"
  },
  "With your team, choose Delivery Speed or Solution Quality to discuss and complete.": {
   "fr": "",
@@ -93411,19 +93957,19 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:95"
+  "where": "packages/core/src/courses/arch.ts:88"
  },
  "With your team, define the Enabler Feature for your ART using the Enabler worksheet.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "With your team, find the PI Roadmap for your ART.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:85 packages/core/src/courses/arch.ts:86"
+  "where": "packages/core/src/courses/arch.ts:80 packages/core/src/courses/arch.ts:81"
  },
  "Within 30 days of your first paid charge, you can claim a full refund of that charge yourself under": {
   "fr": "",
@@ -93465,7 +94011,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:105"
+  "where": "packages/core/src/courses/arch.ts:98"
  },
  "without interruptions": {
   "fr": "sans interruption",
@@ -93682,7 +94228,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:103"
+  "where": "packages/core/src/courses/arch.ts:96"
  },
  "Work, top to bottom": {
   "fr": "",
@@ -94223,7 +94769,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:111"
+  "where": "packages/core/src/courses/arch.ts:104"
+ },
+ "Write your name and pick your SAFe architect role: Enterprise (across Value Streams), Solution (across systems) or System (single system).": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:45"
  },
  "Write your own Strategic Theme": {
   "fr": "Rédigez votre propre thème stratégique",
@@ -94236,6 +94788,12 @@
   "status": "draft",
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:2763"
+ },
+ "Write your role shift: how you architect today, and how you will work as an Agile architect.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/arch.ts:45"
  },
  "Writing features": {
   "fr": "Rédiger des fonctionnalités",
@@ -94861,6 +95419,18 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:1164"
  },
+ "You make many systems work as one solution. How do you keep the trains from waiting on each other?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:29"
+ },
+ "You make many systems work as one solution. How do you make sure the pieces fit and the whole stays reliable?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:29"
+ },
  "You must be at least 16 and able to enter a contract; Trainyard is not for children, and sign-up asks you to confirm your age. If we learn that an account belongs to someone under 16, we close it and delete its information. If you sign up for a company or another organisation, you confirm you may bind it to these terms, and &quot;you&quot; means that organisation. The person who creates a workspace (the owner) is responsible for who they invite and how the workspace is used.": {
   "fr": "",
   "status": "stale",
@@ -94915,6 +95485,18 @@
   "phase": "3",
   "where": "apps/web/components/landing.tsx:34"
  },
+ "You set the technology strategy for the whole portfolio. What do you decide once, so every train moves faster?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:28"
+ },
+ "You set the technology strategy for the whole portfolio. Which standards keep every solution sound without slowing it down?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:28"
+ },
  "You Shape the Activation Test": {
   "fr": "",
   "status": "course",
@@ -94944,6 +95526,18 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/bright.tsx:209"
+ },
+ "You work with one ART’s teams every day. How do you build quality into the system as it grows?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:30"
+ },
+ "You work with one ART’s teams every day. What runway do they need so they never stop to wait for architecture?": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/arch-share.tsx:30"
  },
  "You:": {
   "fr": "Vous :",
@@ -95117,7 +95711,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:93"
+  "where": "packages/core/src/courses/arch.ts:87"
  },
  "Your draft": {
   "fr": "Votre brouillon",
@@ -95183,7 +95777,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:119"
+  "where": "packages/core/src/courses/arch.ts:112"
  },
  "Your group has already read the evidence and made a judgment. Now ask an AI—or another group—to challenge that judgment. The goal is simple: find evidence you missed, test an assumption, and improve your questions. The Discovery Partner does not choose a solution or an entry point. Your group still makes those decisions. Use only the fictional Brightside case and non-sensitive classroom notes.": {
   "fr": "",
@@ -95201,7 +95795,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:72"
+  "where": "packages/core/src/courses/arch.ts:68"
  },
  "YOUR GROUP’S STEPS TO SOLVE IT": {
   "fr": "LES ÉTAPES DE VOTRE GROUPE POUR LE RÉSOUDRE",
@@ -95274,7 +95868,7 @@
   "fr": "Votre nom",
   "status": "draft",
   "phase": "3",
-  "where": "apps/web/components/landing.tsx:805 apps/web/components/popm-boards.tsx:96 apps/web/components/popm-boards.tsx:96"
+  "where": "apps/web/components/arch-roles.tsx:104 apps/web/components/arch-roles.tsx:104 apps/web/components/landing.tsx:805"
  },
  "Your name, email address and company when you sign up or are invited; a password if you choose one (stored only as a salted scrypt hash, never in readable form); your role in the workspace; and a one-time code we email you to confirm your address.": {
   "fr": "",
@@ -95316,13 +95910,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:84"
+  "where": "packages/core/src/courses/arch.ts:79"
  },
  "Your notes": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/arch.ts:83"
+  "where": "packages/core/src/courses/arch.ts:78"
  },
  "Your opportunity may live within one workflow, project, team, or department. Review the four plays as possibilities, capture one potential First Move for each, and commit to only one Monday Morning Action on the final screen.": {
   "fr": "",
