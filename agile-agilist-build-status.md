@@ -248,5 +248,5 @@ Owner: "this dashboard change and result from assessment should be applied to al
 - HubSpot: abdulquadriolamilekan@outlook.com shows 9 conversions (3 unique) for SASM Dec 28: checkout telemetry posts plus HubSpot's auto-captured course-page forms, from repeated attempts Dec 13–15. One person, not several.
 - Stripe: Dec 13 session expired unpaid; Dec 15 23:21 UTC session open (unpaid). Two minutes later his next attempt got HTTP 502 "Could not start checkout".
 - Cause: the Idempotency-Key was the same for the whole clock hour (cohort|email|seats|hour), but every attempt carries a new token, so Stripe refused a second attempt in the same hour. Fix in AA – Register PHP (32391): on an idempotency clash, retry once with a key that includes the token. Live == repo, php -l clean. Owner to click WPCode Update.
-- Only one such failure in the last 30 days of alerts.
+- Checkout log (aa_ct_log, 200 entries, 11 Nov to 15 Dec): he hit the error 5 times tonight (18:23, 18:24, 18:25, 18:25, 18:28 ET); the alert email only fired once. No other buyer hit this bug. His Dec 13 attempt reached Stripe fine (unpaid). The other server refusals were closed dates (balavadra 26 Nov, already followed up; pafkari test 22 Nov).
 - Draft reply to him with his open checkout link (valid to Dec 16 6:20 PM ET): Gmail draft r-6616820034473865466, not sent.
