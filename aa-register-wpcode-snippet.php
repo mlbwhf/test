@@ -12188,3 +12188,36 @@ add_action( 'rest_api_init', function () {
 } );
 
 endif;
+
+/* OUTBOX (owner, 15 Dec 2026). The Gmail connector the web team uses rewrites
+   every link into a google.com/url redirect when it sends, so customers saw
+   Google links instead of ours. Writing a message to the option aa_outbox
+   sends it through the site mailer instead (WP Mail SMTP, info@), links as
+   written. Only an administrator can write options, so this opens nothing
+   to visitors. Each message needs a fresh "id" so the option actually
+   changes; a message that has no id, a bad address or no body is ignored.
+   Every attempt is logged in aa_outbox_log. */
+if ( ! function_exists( 'aa_outbox_send' ) ) :
+function aa_outbox_send( $value ) {
+	if ( is_string( $value ) ) { $value = json_decode( $value, true ); }
+	if ( ! is_array( $value ) || empty( $value['id'] ) || empty( $value['to'] ) || empty( $value['subject'] ) || empty( $value['html'] ) ) { return; }
+	$to = sanitize_email( (string) $value['to'] );
+	if ( ! is_email( $to ) ) { return; }
+	$headers = array(
+		'Content-Type: text/html; charset=UTF-8',
+		'From: Agile Agilist <info@agile-agilist.com>',
+		'Reply-To: Agile Agilist <info@agile-agilist.com>',
+	);
+	if ( ! empty( $value['in_reply_to'] ) && preg_match( '/^<[^<>\s]+@[^<>\s]+>$/', (string) $value['in_reply_to'] ) ) {
+		$headers[] = 'In-Reply-To: ' . $value['in_reply_to'];
+		$headers[] = 'References: ' . $value['in_reply_to'];
+	}
+	$ok  = wp_mail( $to, wp_strip_all_tags( (string) $value['subject'] ), (string) $value['html'], $headers );
+	$log = get_option( 'aa_outbox_log', array() );
+	if ( ! is_array( $log ) ) { $log = array(); }
+	array_unshift( $log, array( 't' => current_time( 'mysql' ), 'id' => (string) $value['id'], 'to' => $to, 'subject' => (string) $value['subject'], 'ok' => (bool) $ok ) );
+	update_option( 'aa_outbox_log', array_slice( $log, 0, 50 ), false );
+}
+add_action( 'update_option_aa_outbox', function ( $old, $value ) { aa_outbox_send( $value ); }, 10, 2 );
+add_action( 'add_option_aa_outbox', function ( $name, $value ) { aa_outbox_send( $value ); }, 10, 2 );
+endif;
