@@ -5603,7 +5603,7 @@ function aa_reg_checkout( WP_REST_Request $req ) {
 		if ( isset( $body[ 'metadata[' . $ck . ']' ] ) ) { $body[ 'payment_intent_data[metadata][' . $ck . ']' ] = $body[ 'metadata[' . $ck . ']' ]; }
 	}
 
-	$res = wp_remote_post( 'https://api.stripe.com/v1/checkout/sessions', array(
+	$aa_ck_args = array(
 		'timeout' => 20,
 		'headers' => array(
 			'Authorization' => 'Basic ' . base64_encode( aa_reg_key( 'secret' ) . ':' ),
@@ -5613,7 +5613,17 @@ function aa_reg_checkout( WP_REST_Request $req ) {
 			'Idempotency-Key' => 'aa-' . md5( $cohort['id'] . '|' . $email . '|' . $seats . '|' . gmdate( 'YmdH' ) ),
 		),
 		'body'    => $body,
-	) );
+	);
+	$res = wp_remote_post( 'https://api.stripe.com/v1/checkout/sessions', $aa_ck_args );
+	/* A BUYER WHO COMES BACK WITHIN THE HOUR (15 Dec 2026). The key above is
+	   the same for the whole clock hour, but every attempt carries a fresh
+	   token, so Stripe refuses the second one as an idempotency clash and the
+	   buyer saw "Could not start checkout". A clash means this is a real new
+	   attempt, not a double-click in flight: try once more with a key of its own. */
+	if ( ! is_wp_error( $res ) && (int) wp_remote_retrieve_response_code( $res ) === 400 && strpos( (string) wp_remote_retrieve_body( $res ), 'idempotency' ) !== false ) {
+		$aa_ck_args['headers']['Idempotency-Key'] = 'aa-' . md5( $cohort['id'] . '|' . $email . '|' . $seats . '|' . $token );
+		$res = wp_remote_post( 'https://api.stripe.com/v1/checkout/sessions', $aa_ck_args );
+	}
 
 	if ( is_wp_error( $res ) ) {
 		return new WP_Error( 'aa_stripe', 'Could not reach the payment provider. Please try again.', array( 'status' => 502 ) );
