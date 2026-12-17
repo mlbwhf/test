@@ -22,6 +22,8 @@ import { VsBreakdown } from "@/components/vs-breakdown";
 
 export type Vsi = ValueStreamIdentification & { issues?: IdentificationIssue[] };
 
+/** How a group or train whose headcount is not known yet reads. */
+const TBD = "[size TBD]";
 const uid = (p: string) => `${p}-${Math.random().toString(36).slice(2, 8)}`;
 const strip = <T extends object>(x: T, keys: string[]): T => Object.fromEntries(Object.entries(x).filter(([k]) => !keys.includes(k))) as T;
 
@@ -234,6 +236,8 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
   const sysOptions = vsi.systems.map((x) => ({ id: x.id, name: x.name.replace(/ system$/i, "") }));
   const stepOptions = vsi.steps.map((x) => ({ id: x.id, name: x.name }));
   const dvsPeople = (id: string) => devStreamPeople(vsi, id).people;
+  // A stream with a group whose size is not known yet reads "[size TBD]" rather than a partial count.
+  const dvsSize = (id: string) => (devStreamPeople(vsi, id).groups.some((g) => g.sizeTbd) ? TBD : `${dvsPeople(id)} people`);
   const close = () => setOpen(null);
   const remove = (label: string) => (
     <button className="btn small ghost" style={{ color: "var(--crit)" }} aria-label={`Remove ${label}`}>
@@ -307,7 +311,10 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
         <div className="plan-pop-row">
           <label>
             How many
-            <input className="input" type="number" min={0} autoFocus value={g.people} onChange={(e) => setGroup(g.id, { people: Math.max(0, Math.round(Number(e.target.value) || 0)) })} />
+            <input className="input" type="number" min={0} autoFocus disabled={!!g.sizeTbd} value={g.people} onChange={(e) => setGroup(g.id, { people: Math.max(0, Math.round(Number(e.target.value) || 0)) })} />
+            <span className="row" style={{ gap: 6, fontSize: "0.8rem" }}>
+              <input type="checkbox" checked={!!g.sizeTbd} onChange={(e) => setGroup(g.id, { sizeTbd: e.target.checked })} /> Size not known yet
+            </span>
           </label>
           <label>
             Function
@@ -355,7 +362,7 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
         </label>
         {chips("Solutions it builds", sysOptions, d.systemIds, (id) => setDvs(d.id, { systemIds: toggle(d.systemIds, id) }))}
         <span className="faint" style={{ fontSize: "0.8rem" }}>
-          {dvsPeople(d.id)} people: {devStreamPeople(vsi, d.id).groups.map((g) => `${g.people} ${g.function ?? ""} ${g.locations}`.replace(/\s+/g, " ").trim()).join(" · ") || "no one yet"}
+          {dvsSize(d.id)}: {devStreamPeople(vsi, d.id).groups.map((g) => `${g.sizeTbd ? TBD : g.people} ${g.function ?? ""} ${g.locations}`.replace(/\s+/g, " ").trim()).join(" · ") || "no one yet"}
         </span>
         <div className="plan-pop-actions">
           <button className="btn small" onClick={() => set({ groups: [...vsi.groups, { id: uid("grp"), people: 5, locations: "Location", function: "Support", systemIds: [], devStreamId: d.id }] })}>
@@ -376,9 +383,16 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
           </label>
           <label>
             People
-            <input className="input" type="number" min={0} value={a.people} onChange={(e) => setArt(a.id, { people: Math.max(0, Math.round(Number(e.target.value) || 0)) })} />
+            <input className="input" type="number" min={0} disabled={!!a.sizeTbd} value={a.people} onChange={(e) => setArt(a.id, { people: Math.max(0, Math.round(Number(e.target.value) || 0)) })} />
+            <span className="row" style={{ gap: 6, fontSize: "0.8rem" }}>
+              <input type="checkbox" checked={!!a.sizeTbd} onChange={(e) => setArt(a.id, { sizeTbd: e.target.checked })} /> Size not known yet
+            </span>
           </label>
         </div>
+        <label>
+          Scope and who builds it
+          <input className="input" placeholder="e.g. EI rules and logic · built by a supplier" value={a.note ?? ""} onChange={(e) => setArt(a.id, { note: e.target.value })} />
+        </label>
         <label>
           Locations
           <input className="input" placeholder="e.g. 40 US · 60 Bangalore" value={a.locations} onChange={(e) => setArt(a.id, { locations: e.target.value })} />
@@ -615,7 +629,7 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
                   {vsi.groups.filter((g) => g.systemIds.length).map((g, i) => (
                     <button key={g.id} className={`vs-bar vs-people vs-clickbar ${dim(g.systemIds)}`} style={{ gridColumn: boxSpan(g.systemIds).replace(/span (\d+)/, (_m, n) => `span ${Math.max(1, Number(n))}`), animationDelay: `${i * 80}ms` }} onClick={(e) => setOpen({ kind: "group", id: g.id, anchor: at(e) })} title={`${g.basis ? `Sized from: ${g.basis}. ` : ""}Click to edit`}>
                       <span>
-                        <b>{g.people}</b> {g.function ?? "people"} · {g.locations}
+                        <b>{g.sizeTbd ? TBD : g.people}</b> {g.function ?? "people"}{g.locations ? ` · ${g.locations}` : ""}
                       </span>
                       <span className="mono" style={{ fontSize: "0.72rem" }}>
                         {vsi.systems.filter((s) => g.systemIds.includes(s.id)).map((s) => s.name.replace(/ system$/i, "")).join(" · ")}
@@ -647,7 +661,7 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
                           <span />
                         </div>
                         <button className="vs-clickbar vs-clickline vs-dvs-name" onClick={(e) => setOpen({ kind: "dvs", id: d.id, anchor: at(e) })} title="Click to edit">
-                          <b>{d.name}</b> · {dvsPeople(d.id)} people
+                          <b>{d.name}</b> · {dvsSize(d.id)}
                           {d.note ? (
                             <>
                               <br />
@@ -658,7 +672,7 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
                         <div className="row" style={{ gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
                           {extra.map((g) => (
                             <button key={g.id} className="vs-people vs-mini-people" onClick={(e) => setOpen({ kind: "group", id: g.id, anchor: at(e) })} title="People the business solution needs · click to edit">
-                              {g.people} {g.function ?? ""} · {g.locations}
+                              {g.sizeTbd ? TBD : g.people} {g.function ?? ""}{g.locations ? ` · ${g.locations}` : ""}
                             </button>
                           ))}
                           <button className="vs-mini-people vs-mini-add" onClick={(e) => { const id = uid("grp"); set({ groups: [...vsi.groups, { id, people: 5, locations: "Location", function: "Support", systemIds: [], devStreamId: d.id }] }); setOpen({ kind: "group", id, anchor: at(e) }); }} title="Add the people the full business solution needs: legal, marketing, support, operations">
@@ -674,13 +688,13 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
                         {stage >= 5 && trains.length ? (
                           <div className="vs-trains" aria-label={`Trains cut from ${d.name}`}>
                             {trains.map((a) => {
-                              const fit = artFit(a.people);
+                              const fit = a.sizeTbd ? "tbd" : artFit(a.people);
                               return (
                                 <button key={a.id} className={`vs-train ${fit}`} onClick={(e) => setOpen({ kind: "art", id: a.id, anchor: at(e) })} title={`${topologies.find((t) => t.id === a.topology)?.name ?? "Topology not decided"} · ${a.locations || "locations not set"} · click to edit`}>
                                   <span className="vs-train-tag">ART</span>
                                   <b>{a.name}</b>
-                                  <span className="mono">{a.people} people</span>
-                                  <span className="faint">{fit === "fits" ? "fits 50–125" : fit === "split" ? "above 125: split" : "below 50: merge"}</span>
+                                  <span className="mono">{a.sizeTbd ? TBD : `${a.people} people`}</span>
+                                  <span className="faint">{fit === "tbd" ? "size to confirm" : fit === "fits" ? "fits 50–125" : fit === "split" ? "above 125: split" : "below 50: merge"}</span>
                                 </button>
                               );
                             })}
@@ -718,26 +732,27 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
             ) : null}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12 }}>
               {vsi.arts.map((a, i) => {
-                const fit = artFit(a.people);
+                const fit = a.sizeTbd ? "tbd" : artFit(a.people);
                 return (
                   <button key={a.id} className={`vs-bar card vs-clickbar ${dim(a.systemIds)}`} style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10, animationDelay: `${i * 90}ms`, textAlign: "left" }} onClick={(e) => setOpen({ kind: "art", id: a.id, anchor: at(e) })} title="Click to edit">
                     <div className="row" style={{ justifyContent: "space-between" }}>
                       <b style={{ fontFamily: "var(--font-display)", fontSize: "1.05rem" }}>{a.name}</b>
-                      <span className="mono">{a.people} people</span>
+                      <span className="mono">{a.sizeTbd ? TBD : `${a.people} people`}</span>
                     </div>
                     <span className="faint" style={{ fontSize: "0.75rem" }}>
                       {topologies.find((t) => t.id === a.topology)?.name ?? "Topology not decided"}
                       {a.devStreamId ? ` · ${vsi.devStreams.find((d) => d.id === a.devStreamId)?.name ?? ""}` : ""}
                     </span>
-                    <div className="vs-meter" role="img" aria-label={`${a.people} people; the healthy band is 50 to 125`}>
+                    {a.note ? <span style={{ fontSize: "0.85rem", lineHeight: 1.35 }}>{a.note}</span> : null}
+                    <div className="vs-meter" role="img" aria-label={a.sizeTbd ? "Size not confirmed yet; the healthy band is 50 to 125" : `${a.people} people; the healthy band is 50 to 125`}>
                       <div className="band" />
-                      <div className="mark" style={{ left: `calc(${Math.min(100, (a.people / 175) * 100).toFixed(1)}% - 2px)`, background: fit === "fits" ? "var(--ink)" : "var(--signal)" }} />
+                      {a.sizeTbd ? null : <div className="mark" style={{ left: `calc(${Math.min(100, (a.people / 175) * 100).toFixed(1)}% - 2px)`, background: fit === "fits" ? "var(--ink)" : "var(--signal)" }} />}
                     </div>
                     <span className="faint" style={{ fontSize: "0.82rem" }}>
-                      {a.locations || "Locations not set"}
+                      {a.locations || (a.sizeTbd ? "Locations TBD" : "Locations not set")}
                     </span>
-                    <span className="chip" style={{ alignSelf: "flex-start", textTransform: "none", letterSpacing: 0, whiteSpace: "normal", fontFamily: "var(--font-body)", lineHeight: 1.3, background: fit === "fits" ? "var(--ok-soft)" : "var(--signal-soft)", color: "var(--ink)" }}>
-                      {fit === "fits" ? "Fits the 50 to 125 band" : fit === "split" ? "Above 125: split, or run a Solution Train" : "Below 50: merge with a neighbour"}
+                    <span className="chip" style={{ alignSelf: "flex-start", textTransform: "none", letterSpacing: 0, whiteSpace: "normal", fontFamily: "var(--font-body)", lineHeight: 1.3, background: fit === "tbd" ? "var(--paper-2, #eef1f4)" : fit === "fits" ? "var(--ok-soft)" : "var(--signal-soft)", color: "var(--ink)" }}>
+                      {fit === "tbd" ? "Size to confirm: no marker until the headcount is known" : fit === "fits" ? "Fits the 50 to 125 band" : fit === "split" ? "Above 125: split, or run a Solution Train" : "Below 50: merge with a neighbour"}
                     </span>
                   </button>
                 );
@@ -759,7 +774,7 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
         </div>
         <div className="stack" style={{ gap: 4 }}>
           <span className="eyebrow">People who change it</span>
-          <span>{impact && impact.people ? `${impact.people} in ${impact.groups.map((g) => g.locations).join(", ")}` : "None"}</span>
+          <span>{impact && impact.groups.some((g) => g.sizeTbd) ? `${impact.groups.map((g) => g.function ?? "people").join(", ")}: ${TBD}` : impact && impact.people ? `${impact.people} in ${impact.groups.map((g) => g.locations).join(", ")}` : "None"}</span>
         </div>
         <div className="stack" style={{ gap: 4 }}>
           <span className="eyebrow">Read-out</span>
@@ -777,7 +792,11 @@ export function IdentifyView({ vsi, types, topologies, dirty, onChange, onSave, 
           ))}
         </section>
       ) : (
-        <div className="notice ok">Every step has a solution, every solution has people and a train, and every train fits 50 to 125.</div>
+        <div className="notice ok">
+          {vsi.arts.some((a) => a.sizeTbd) || vsi.groups.some((g) => g.sizeTbd)
+            ? "Every step has a solution, every solution has people and a train. Some sizes are still to confirm: check each train against 50 to 125 once they are known."
+            : "Every step has a solution, every solution has people and a train, and every train fits 50 to 125."}
+        </div>
       )}
       {editor}
     </>

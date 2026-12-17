@@ -23,7 +23,9 @@ export default function ValueStreamsPage() {
 
   useEffect(() => {
     if (!data.data) return;
-    if (!vsi) setVsi(data.data.identifications[0] ?? null);
+    // A link can open one identification: /value-streams?vsi=<id> (a room pins its own this way).
+    const want = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("vsi") : null;
+    if (!vsi) setVsi(data.data.identifications.find((x) => x.id === want) ?? data.data.identifications[0] ?? null);
     if (!vsm) setVsm(data.data.maps[0] ?? null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.data]);

@@ -3448,7 +3448,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:521"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:523"
  },
  "; preserve options": {
   "fr": "; préserver les options",
@@ -3595,7 +3595,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:671"
+  "where": "apps/web/components/vs-identify.tsx:685"
  },
  "? How it works": {
   "fr": "",
@@ -4177,7 +4177,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:598"
+  "where": "apps/web/components/vs-identify.tsx:612"
  },
  "· target": {
   "fr": "",
@@ -4220,7 +4220,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:374"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:376"
  },
  "· waiting": {
   "fr": "· en attente",
@@ -4325,7 +4325,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:510"
+  "where": "packages/core/src/valuestreams.ts:516"
  },
  "\"{0}\" has no team outcome contributing to it.": {
   "fr": "",
@@ -4867,7 +4867,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:554"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:556"
  },
  "(optional) Are there any specific requirements?": {
   "fr": "(facultatif) Y a-t-il des exigences particulières ?",
@@ -5161,11 +5161,17 @@
   "phase": "2",
   "where": "packages/core/src/kanban.ts:49"
  },
+ "[size TBD]": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/vs-identify.tsx:26"
+ },
  "[System.TeamProject] = 'Loans' AND [System.State] = 'Closed'": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:555"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:557"
  },
  "[The measurable benefit if this is delivered]": {
   "fr": "",
@@ -5557,7 +5563,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:622"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:624"
  },
  "{0} of {1} parts of the loop have a tip": {
   "fr": "{0} parties de la boucle sur {1} ont un conseil",
@@ -5661,7 +5667,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:732"
+  "where": "apps/web/components/vs-identify.tsx:747"
  },
  "{0} planning board": {
   "fr": "",
@@ -5739,7 +5745,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:486"
+  "where": "packages/core/src/valuestreams.ts:492"
  },
  "{0} votes across the ART": {
   "fr": "",
@@ -5751,7 +5757,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:300"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:302"
  },
  "{0} words, about {1} minutes spoken": {
   "fr": "{0} mots, environ {1} minutes à l’oral",
@@ -6333,7 +6339,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:229"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:231"
  },
  "% improvement in predictability, % decrease in time-to-market, % increase in customer satisfaction, % improvement in employee engagement": {
   "fr": "% d’amélioration de la prévisibilité, % de réduction du délai de mise sur le marché, % d’augmentation de la satisfaction client, % d’amélioration de l’engagement des employés",
@@ -6352,7 +6358,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:404"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:406"
  },
  "% of the way from baseline to target.": {
   "fr": "",
@@ -6364,7 +6370,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:399"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:401"
  },
  "% Staff AV Certified": {
   "fr": "% du personnel certifié VA",
@@ -6647,7 +6653,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:271"
+  "where": "apps/web/components/vs-identify.tsx:275"
  },
  "← from": {
   "fr": "",
@@ -7068,7 +7074,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:634"
+  "where": "apps/web/components/vs-identify.tsx:648"
  },
  "+ Embed a view": {
   "fr": "+ Intégrer une vue",
@@ -7104,7 +7110,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:576"
+  "where": "apps/web/components/vs-identify.tsx:590"
  },
  "+ first step, Enter": {
   "fr": "",
@@ -7254,13 +7260,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:611 apps/web/components/vs-identify.tsx:665"
+  "where": "apps/web/components/vs-identify.tsx:625 apps/web/components/vs-identify.tsx:679"
  },
  "+ People the business solution needs": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:362"
+  "where": "apps/web/components/vs-identify.tsx:369"
  },
  "+ Picture": {
   "fr": "+ Image",
@@ -7308,7 +7314,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:585"
+  "where": "apps/web/components/vs-identify.tsx:599"
  },
  "+ Solution": {
   "fr": "+ Solution",
@@ -7320,7 +7326,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:284 apps/web/app/(app)/value-streams/page.tsx:320 apps/web/app/(app)/value-streams/page.tsx:347"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:286 apps/web/app/(app)/value-streams/page.tsx:322 apps/web/app/(app)/value-streams/page.tsx:349"
  },
  "+ Step 2 · an additional KPI you would need, Enter": {
   "fr": "",
@@ -7332,7 +7338,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:277"
+  "where": "apps/web/components/vs-identify.tsx:281"
  },
  "+ Sticky": {
   "fr": "+ Post-it",
@@ -7404,7 +7410,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:703"
+  "where": "apps/web/components/vs-identify.tsx:717"
  },
  "+ Value stream": {
   "fr": "+ Flux de valeur",
@@ -7470,7 +7476,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:543"
+  "where": "apps/web/components/vs-identify.tsx:557"
  },
  "+ write an ART objective, press Enter": {
   "fr": "+ écrivez un objectif d’ART, appuyez sur Entrée",
@@ -7500,7 +7506,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:102"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:104"
  },
  "+18 points by Q4": {
   "fr": "",
@@ -8310,7 +8316,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:525"
+  "where": "apps/web/components/vs-identify.tsx:539"
  },
  "1 · Operational value stream: the steps from trigger to value; click any chevron to rename it.": {
   "fr": "",
@@ -8717,7 +8723,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:107 packages/core/src/valuestreams.ts:574"
+  "where": "packages/core/src/valuestreams.ts:107 packages/core/src/valuestreams.ts:580"
  },
  "15. Contact": {
   "fr": "",
@@ -8729,7 +8735,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:109 packages/core/src/valuestreams.ts:576"
+  "where": "packages/core/src/valuestreams.ts:109 packages/core/src/valuestreams.ts:582"
  },
  "17 min total": {
   "fr": "",
@@ -8854,7 +8860,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-breakdown.tsx:15 apps/web/components/vs-identify.tsx:583"
+  "where": "apps/web/components/vs-breakdown.tsx:15 apps/web/components/vs-identify.tsx:597"
  },
  "2 · Solutions: the systems each step runs on. 3 · People: who builds and supports them, where.": {
   "fr": "",
@@ -9022,7 +9028,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:108 packages/core/src/valuestreams.ts:575"
+  "where": "packages/core/src/valuestreams.ts:108 packages/core/src/valuestreams.ts:581"
  },
  "3 · ASSIGN FEATURES TO TEAMS (EACH FEATURE BRINGS ITS USER STORIES, DETAILS AND ESTIMATES)": {
   "fr": "3 · ATTRIBUEZ LES FONCTIONNALITÉS AUX ÉQUIPES (CHAQUE FONCTIONNALITÉ APPORTE SES RÉCITS UTILISATEUR, DÉTAILS ET ESTIMATIONS)",
@@ -9077,7 +9083,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:608"
+  "where": "apps/web/components/vs-identify.tsx:622"
  },
  "3 · Review": {
   "fr": "",
@@ -9300,7 +9306,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-breakdown.tsx:17 apps/web/components/vs-identify.tsx:632"
+  "where": "apps/web/components/vs-breakdown.tsx:17 apps/web/components/vs-identify.tsx:646"
  },
  "4 · Development value streams: group the solutions and people. 5 · ART design: cut trains of 50 to 125.": {
   "fr": "",
@@ -9408,7 +9414,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:106 packages/core/src/valuestreams.ts:573"
+  "where": "packages/core/src/valuestreams.ts:106 packages/core/src/valuestreams.ts:579"
  },
  "45 min": {
   "fr": "",
@@ -9420,7 +9426,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:701"
+  "where": "apps/web/components/vs-identify.tsx:715"
  },
  "5 · ARTs": {
   "fr": "",
@@ -9786,7 +9792,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:521 apps/web/app/(app)/value-streams/page.tsx:568"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:523 apps/web/app/(app)/value-streams/page.tsx:570"
  },
  "9 · Technical excellence": {
   "fr": "9 · L’excellence technique",
@@ -10754,13 +10760,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:683"
+  "where": "apps/web/components/vs-identify.tsx:697"
  },
  "Above 125: split, or run a Solution Train": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:740"
+  "where": "apps/web/components/vs-identify.tsx:755"
  },
  "Above target: needs to fall to {0}": {
   "fr": "",
@@ -10846,7 +10852,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:595"
+  "where": "packages/core/src/valuestreams.ts:601"
  },
  "Acceptance criteria:": {
   "fr": "Critères d’acceptation :",
@@ -11260,7 +11266,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/agents/page.tsx:93 apps/web/app/(app)/value-streams/page.tsx:606"
+  "where": "apps/web/app/(app)/agents/page.tsx:93 apps/web/app/(app)/value-streams/page.tsx:608"
  },
  "Active learners": {
   "fr": "",
@@ -11278,7 +11284,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:326"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:328"
  },
  "Activities": {
   "fr": "Activités",
@@ -11886,19 +11892,19 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:283 apps/web/app/(app)/value-streams/page.tsx:319 apps/web/app/(app)/value-streams/page.tsx:346"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:285 apps/web/app/(app)/value-streams/page.tsx:321 apps/web/app/(app)/value-streams/page.tsx:348"
  },
  "Add a step after {0}": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:560"
+  "where": "apps/web/components/vs-identify.tsx:574"
  },
  "Add a step here": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:560"
+  "where": "apps/web/components/vs-identify.tsx:574"
  },
  "Add a step, press Enter": {
   "fr": "Ajoutez une étape, appuyez sur Entrée",
@@ -12084,7 +12090,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:642"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:644"
  },
  "Add at least one level.": {
   "fr": "",
@@ -12318,7 +12324,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:664"
+  "where": "apps/web/components/vs-identify.tsx:678"
  },
  "Add the team's stories, size them, set each iteration's capacity and place the stories in an iteration.": {
   "fr": "",
@@ -12348,7 +12354,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:144"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:146"
  },
  "Add what your role delivers to the others. Answer a request from another architect with “I’ll produce it”, and the relay is closed.": {
   "fr": "",
@@ -13117,7 +13123,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:371 packages/core/src/frameworks.ts:127 packages/core/src/frameworks.ts:147"
+  "where": "apps/web/components/vs-identify.tsx:378 packages/core/src/frameworks.ts:127 packages/core/src/frameworks.ts:147"
  },
  "Agile Release Train · ART Kanban": {
   "fr": "",
@@ -14242,7 +14248,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:426"
+  "where": "apps/web/components/vs-identify.tsx:440"
  },
  "All five shown": {
   "fr": "Les cinq affichées",
@@ -15270,7 +15276,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:459"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:461"
  },
  "Any spreadsheet": {
   "fr": "N’importe quel tableur",
@@ -15686,7 +15692,7 @@
   "fr": "Architecture",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/arch-roles.tsx:161 apps/web/components/planning-pages.tsx:796 apps/web/components/vs-identify.tsx:316",
+  "where": "apps/web/components/arch-roles.tsx:161 apps/web/components/planning-pages.tsx:796 apps/web/components/vs-identify.tsx:323",
   "note": "check: may be a value"
  },
  "Architecture and compliance work that makes features possible.": {
@@ -15705,7 +15711,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:596"
+  "where": "packages/core/src/valuestreams.ts:602"
  },
  "Architecture vision and development practices": {
   "fr": "Vision d’architecture et pratiques de développement",
@@ -18499,7 +18505,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:100 packages/core/src/valuestreams.ts:101 packages/core/src/valuestreams.ts:563"
+  "where": "packages/core/src/valuestreams.ts:100 packages/core/src/valuestreams.ts:101 packages/core/src/valuestreams.ts:569"
  },
  "Atlassian cloud or on premises": {
   "fr": "",
@@ -18517,7 +18523,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:402"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:404"
  },
  "Attainable: someone owns it and can move it": {
   "fr": "",
@@ -18541,7 +18547,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:73 packages/core/src/valuestreams.ts:84 packages/core/src/valuestreams.ts:540"
+  "where": "packages/core/src/valuestreams.ts:73 packages/core/src/valuestreams.ts:84 packages/core/src/valuestreams.ts:546"
  },
  "Audience": {
   "fr": "",
@@ -18650,13 +18656,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:598"
+  "where": "packages/core/src/valuestreams.ts:604"
  },
  "Automated smoke tests on every staging deploy.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:600"
+  "where": "packages/core/src/valuestreams.ts:606"
  },
  "Automatic": {
   "fr": "Automatique",
@@ -18910,7 +18916,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:78 packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:545"
+  "where": "packages/core/src/valuestreams.ts:78 packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:551"
  },
  "Award/ Recognition": {
   "fr": "Prix et reconnaissance",
@@ -18928,7 +18934,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/board/page.tsx:66 apps/web/app/(app)/sync/page.tsx:32 apps/web/app/(app)/value-streams/page.tsx:461"
+  "where": "apps/web/app/(app)/board/page.tsx:66 apps/web/app/(app)/sync/page.tsx:32 apps/web/app/(app)/value-streams/page.tsx:463"
  },
  "Azure DevOps boards": {
   "fr": "",
@@ -19261,7 +19267,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:97 packages/core/src/valuestreams.ts:559"
+  "where": "packages/core/src/valuestreams.ts:97 packages/core/src/valuestreams.ts:565"
  },
  "Bangalore · Stuttgart": {
   "fr": "",
@@ -19714,19 +19720,19 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:712"
+  "where": "packages/core/src/valuestreams.ts:718"
  },
  "below 50: merge": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:683"
+  "where": "apps/web/components/vs-identify.tsx:697"
  },
  "Below 50: merge with a neighbour": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:740"
+  "where": "apps/web/components/vs-identify.tsx:755"
  },
  "Below 80%: look at the commitments": {
   "fr": "",
@@ -19865,7 +19871,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:714"
+  "where": "packages/core/src/valuestreams.ts:720"
  },
  "Beyond planning": {
   "fr": "",
@@ -20895,7 +20901,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:326"
+  "where": "apps/web/components/vs-identify.tsx:333"
  },
  "Build projects around motivated individuals. Give them the environment and support they need, and trust them to get the job done.": {
   "fr": "Réalisez les projets avec des personnes motivées. Fournissez-leur l’environnement et le soutien dont elles ont besoin et faites-leur confiance pour atteindre les objectifs fixés.",
@@ -21500,7 +21506,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:602"
+  "where": "packages/core/src/valuestreams.ts:608"
  },
  "Business value": {
   "fr": "Valeur métier",
@@ -21681,7 +21687,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:249"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:251"
  },
  "Calculate shipping costs": {
   "fr": "Calculer les frais de livraison",
@@ -21699,7 +21705,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:516 apps/web/app/(app)/value-streams/page.tsx:518"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:518 apps/web/app/(app)/value-streams/page.tsx:520"
  },
  "Calculate the shortest route": {
   "fr": "Calculer l’itinéraire le plus court",
@@ -22988,7 +22994,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:106 packages/core/src/valuestreams.ts:573"
+  "where": "packages/core/src/valuestreams.ts:106 packages/core/src/valuestreams.ts:579"
  },
  "Channels": {
   "fr": "Canaux",
@@ -23249,7 +23255,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:99 packages/core/src/valuestreams.ts:561"
+  "where": "packages/core/src/valuestreams.ts:99 packages/core/src/valuestreams.ts:567"
  },
  "Chicken": {
   "fr": "Poule",
@@ -23609,7 +23615,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:475"
+  "where": "apps/web/components/vs-identify.tsx:489"
  },
  "chosen future state": {
   "fr": "",
@@ -24193,13 +24199,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:445"
+  "where": "apps/web/components/vs-identify.tsx:459"
  },
  "Click anything to change it · saved for your group as you go": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:429"
+  "where": "apps/web/components/vs-identify.tsx:443"
  },
  "Click months below the chart to mark release windows.": {
   "fr": "Cliquez sur les mois sous le graphique pour marquer les fenêtres de mise en production.",
@@ -24283,7 +24289,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:552"
+  "where": "apps/web/components/vs-identify.tsx:566"
  },
  "Click to move to the next column, or drag it": {
   "fr": "Cliquez pour passer à la colonne suivante, ou faites-le glisser",
@@ -24367,7 +24373,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:81 packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:548"
+  "where": "packages/core/src/valuestreams.ts:81 packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:554"
  },
  "Close the form": {
   "fr": "",
@@ -24603,7 +24609,7 @@
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/components/landing.tsx:670 packages/core/src/valuestreams.ts:597"
+  "where": "apps/web/components/landing.tsx:670 packages/core/src/valuestreams.ts:603"
  },
  "CODE": {
   "fr": "CODE",
@@ -25235,7 +25241,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:75 packages/core/src/valuestreams.ts:85 packages/core/src/valuestreams.ts:542"
+  "where": "packages/core/src/valuestreams.ts:75 packages/core/src/valuestreams.ts:85 packages/core/src/valuestreams.ts:548"
  },
  "Complete the Align practice guide module": {
   "fr": "Terminer le module Align du guide pratique",
@@ -25314,7 +25320,7 @@
   "fr": "Conformité",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:796 apps/web/components/vs-identify.tsx:316 packages/core/src/ainative.ts:290",
+  "where": "apps/web/components/planning-pages.tsx:796 apps/web/components/vs-identify.tsx:323 packages/core/src/ainative.ts:290",
   "note": "check: may be a value"
  },
  "Compliance multiplying": {
@@ -26049,7 +26055,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:531"
+  "where": "packages/core/src/valuestreams.ts:537"
  },
  "Consumer loans": {
   "fr": "",
@@ -26248,7 +26254,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:599"
+  "where": "packages/core/src/valuestreams.ts:605"
  },
  "Contractor/ Supplier Satisfaction": {
   "fr": "Satisfaction des sous-traitants et des fournisseurs",
@@ -26633,7 +26639,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:109 packages/core/src/valuestreams.ts:576"
+  "where": "packages/core/src/valuestreams.ts:109 packages/core/src/valuestreams.ts:582"
  },
  "Core budget": {
   "fr": "",
@@ -26843,7 +26849,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:584"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:586"
  },
  "Could not create the board": {
   "fr": "",
@@ -27361,7 +27367,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:108 packages/core/src/valuestreams.ts:575"
+  "where": "packages/core/src/valuestreams.ts:108 packages/core/src/valuestreams.ts:581"
  },
  "Credit scoring system": {
   "fr": "",
@@ -27502,7 +27508,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:1016 apps/web/app/(app)/value-streams/page.tsx:537"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:1016 apps/web/app/(app)/value-streams/page.tsx:539"
  },
  "CSV from Excel, Sheets, Airtable or Jira": {
   "fr": "CSV depuis Excel, Sheets, Airtable ou Jira",
@@ -27514,7 +27520,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:459"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:461"
  },
  "CSV today; scheduled connectors on request": {
   "fr": "",
@@ -27658,13 +27664,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:242 apps/web/components/ainative.tsx:382"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:244 apps/web/components/ainative.tsx:382"
  },
  "Current state calculated from the status history and saved.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:185"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:187"
  },
  "Current state portfolio canvas": {
   "fr": "",
@@ -28042,7 +28048,7 @@
   "fr": "Client(s)",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:487 packages/core/src/valuestreams.ts:268"
+  "where": "apps/web/components/vs-identify.tsx:501 packages/core/src/valuestreams.ts:268"
  },
  "Customer(s): Existing retail customer": {
   "fr": "",
@@ -28054,7 +28060,7 @@
   "fr": "Clients",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/arch-share.tsx:34 apps/web/components/studio-model-lpm.ts:69 apps/web/components/vs-identify.tsx:488"
+  "where": "apps/web/components/arch-share.tsx:34 apps/web/components/studio-model-lpm.ts:69 apps/web/components/vs-identify.tsx:502"
  },
  "Customers affected, and how": {
   "fr": "Clients concernés, et de quelle manière",
@@ -28313,7 +28319,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/value-max.tsx:21 apps/web/components/vs-identify.tsx:316 packages/core/src/courses/foundations-companion.ts:914"
+  "where": "apps/web/components/value-max.tsx:21 apps/web/components/vs-identify.tsx:323 packages/core/src/courses/foundations-companion.ts:914"
  },
  "Data as a Design Decision": {
   "fr": "",
@@ -28501,7 +28507,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:256 packages/core/src/courses/two-chasms.ts:151"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:258 packages/core/src/courses/two-chasms.ts:151"
  },
  "days ·": {
   "fr": "",
@@ -29215,7 +29221,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:109"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:111"
  },
  "Delete these {0} boards? It cannot be undone; classes' student links stop working. {1}": {
   "fr": "",
@@ -29233,13 +29239,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:115"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:117"
  },
  "Delhi": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:102 packages/core/src/valuestreams.ts:565"
+  "where": "packages/core/src/valuestreams.ts:102 packages/core/src/valuestreams.ts:571"
  },
  "Deliver CFO special project": {
   "fr": "Livrer le projet spécial du CFO",
@@ -29663,13 +29669,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:603"
+  "where": "packages/core/src/valuestreams.ts:609"
  },
  "Deploy to staging": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:599"
+  "where": "packages/core/src/valuestreams.ts:605"
  },
  "Deploying to production": {
   "fr": "",
@@ -29772,7 +29778,7 @@
   "fr": "Description",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/popm-boards.tsx:922 apps/web/components/vs-identify.tsx:483 apps/web/components/vs-identify.tsx:484"
+  "where": "apps/web/components/popm-boards.tsx:922 apps/web/components/vs-identify.tsx:497 apps/web/components/vs-identify.tsx:498"
  },
  "DESCRIPTION": {
   "fr": "DESCRIPTION",
@@ -29796,7 +29802,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:596"
+  "where": "packages/core/src/valuestreams.ts:602"
  },
  "Design a draft agenda for the upcoming executive conversation that helps leaders use data collaboratively rather than competitively.": {
   "fr": "Concevez une ébauche d’ordre du jour pour la prochaine conversation des dirigeants, qui les aide à utiliser les données de façon collaborative plutôt que compétitive.",
@@ -30067,7 +30073,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/okr-explorer.tsx:94 apps/web/components/vs-identify.tsx:316 apps/web/components/vs-identify.tsx:610"
+  "where": "apps/web/components/okr-explorer.tsx:94 apps/web/components/vs-identify.tsx:323 apps/web/components/vs-identify.tsx:624"
  },
  "Development and innovation at scale": {
   "fr": "",
@@ -30103,7 +30109,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:504"
+  "where": "apps/web/components/vs-identify.tsx:518"
  },
  "Development strategy": {
   "fr": "Stratégie de développement",
@@ -30127,7 +30133,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:347 apps/web/components/vs-identify.tsx:399 apps/web/lib/examples.ts:55"
+  "where": "apps/web/components/vs-identify.tsx:354 apps/web/components/vs-identify.tsx:413 apps/web/lib/examples.ts:55"
  },
  "Development value stream canvas": {
   "fr": "Canevas du flux de valeur de développement",
@@ -30169,7 +30175,7 @@
   "fr": "Flux de valeur de développement",
   "status": "draft",
   "phase": "2",
-  "where": "packages/core/src/templates.ts:103 packages/core/src/valuestreams.ts:263 packages/core/src/valuestreams.ts:713"
+  "where": "packages/core/src/templates.ts:103 packages/core/src/valuestreams.ts:263 packages/core/src/valuestreams.ts:719"
  },
  "Development value streams produce the specifications the plant builds to (bills of material, design, test and validation, packaging) and the tools designers need (design platform, digital twin); solution intent holds the fixed and variable parts.": {
   "fr": "",
@@ -30187,7 +30193,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:314"
+  "where": "apps/web/components/vs-identify.tsx:321"
  },
  "Develops the software solution itself": {
   "fr": "",
@@ -30513,7 +30519,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/board/page.tsx:622 apps/web/app/(app)/outcome-planning/page.tsx:159 apps/web/app/(app)/value-streams/page.tsx:266"
+  "where": "apps/web/app/(app)/board/page.tsx:622 apps/web/app/(app)/outcome-planning/page.tsx:159 apps/web/app/(app)/value-streams/page.tsx:268"
  },
  "Discard candidates · stopping is the point": {
   "fr": "",
@@ -31380,7 +31386,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:261"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:263"
  },
  "Done when LPM governance is no longer required": {
   "fr": "Terminé lorsque la gouvernance LPM n’est plus nécessaire",
@@ -32158,7 +32164,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:384"
+  "where": "apps/web/components/vs-identify.tsx:398"
  },
  "e.g. 40% at 3-month follow-up": {
   "fr": "",
@@ -32182,7 +32188,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:379"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:381"
  },
  "e.g. Backlog workshop": {
   "fr": "",
@@ -32194,7 +32200,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:324"
+  "where": "apps/web/components/vs-identify.tsx:331"
  },
  "e.g. Become carbon neutral by 2028": {
   "fr": "p. ex. Atteindre la neutralité carbone d’ici 2028",
@@ -32213,6 +32219,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/arch-roles.tsx:160"
+ },
+ "e.g. EI rules and logic · built by a supplier": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/vs-identify.tsx:394"
  },
  "e.g. fewer handoffs and a clear say in the plan": {
   "fr": "",
@@ -32236,7 +32248,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:137"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:139"
  },
  "e.g. Improve cancer care through free learning": {
   "fr": "",
@@ -32266,13 +32278,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:500"
+  "where": "apps/web/components/vs-identify.tsx:514"
  },
  "e.g. Marketing, Sales": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:265"
+  "where": "apps/web/components/vs-identify.tsx:269"
  },
  "e.g. p95 latency < 120 ms": {
   "fr": "",
@@ -32296,7 +32308,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:496"
+  "where": "apps/web/components/vs-identify.tsx:510"
  },
  "e.g. Security": {
   "fr": "",
@@ -32598,7 +32610,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:716"
+  "where": "apps/web/components/vs-identify.tsx:730"
  },
  "Eagles": {
   "fr": "Aigles",
@@ -32731,7 +32743,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:261"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:263"
  },
  "Edit intent": {
   "fr": "",
@@ -32761,7 +32773,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:352"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:354"
  },
  "Editing the text here renames the record everywhere.": {
   "fr": "Modifier le texte ici renomme l’enregistrement partout.",
@@ -32899,13 +32911,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:86 packages/core/src/valuestreams.ts:553"
+  "where": "packages/core/src/valuestreams.ts:86 packages/core/src/valuestreams.ts:559"
  },
  "Eligibility decision and underwriting": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:76 packages/core/src/valuestreams.ts:86 packages/core/src/valuestreams.ts:543"
+  "where": "packages/core/src/valuestreams.ts:76 packages/core/src/valuestreams.ts:86 packages/core/src/valuestreams.ts:549"
  },
  "Eliminate these events and replace them with an enterprise AI “adaptive planning” tool.": {
   "fr": "Éliminer ces événements et les remplacer par un outil d’IA d’entreprise de « planification adaptative ».",
@@ -34350,7 +34362,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:98 packages/core/src/valuestreams.ts:103 packages/core/src/valuestreams.ts:560"
+  "where": "packages/core/src/valuestreams.ts:98 packages/core/src/valuestreams.ts:103 packages/core/src/valuestreams.ts:566"
  },
  "Ethical & human": {
   "fr": "Éthique et humain",
@@ -34785,7 +34797,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:780"
+  "where": "apps/web/components/vs-identify.tsx:798"
+ },
+ "Every step has a solution, every solution has people and a train. Some sizes are still to confirm: check each train against 50 to 125 once they are known.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/vs-identify.tsx:797"
  },
  "Every story is in an iteration.": {
   "fr": "",
@@ -34840,7 +34858,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:520"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:522"
  },
  "everyone can edit": {
   "fr": "",
@@ -35400,7 +35418,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:68 packages/core/src/valuestreams.ts:534"
+  "where": "packages/core/src/valuestreams.ts:68 packages/core/src/valuestreams.ts:540"
  },
  "Exit focus": {
   "fr": "Quitter la concentration",
@@ -35824,7 +35842,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:77 packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:544"
+  "where": "packages/core/src/valuestreams.ts:77 packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:550"
  },
  "Extend specialized-diet guidance into the store": {
   "fr": "",
@@ -36208,7 +36226,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:595"
+  "where": "packages/core/src/valuestreams.ts:601"
  },
  "Feature delivery, dependencies and milestones": {
   "fr": "Livraison des fonctionnalités, dépendances et jalons",
@@ -37180,7 +37198,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:683 packages/core/src/valuestreams.ts:693"
+  "where": "apps/web/components/vs-identify.tsx:697 packages/core/src/valuestreams.ts:699"
  },
  "fits best": {
   "fr": "",
@@ -37192,7 +37210,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:740"
+  "where": "apps/web/components/vs-identify.tsx:755"
  },
  "Five building blocks": {
   "fr": "",
@@ -37440,7 +37458,7 @@
   "fr": "Efficacité du flux",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:393 apps/web/components/studio-model.ts:799 apps/web/lib/examples.ts:79"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:395 apps/web/components/studio-model.ts:799 apps/web/lib/examples.ts:79"
  },
  "Flow Efficiency": {
   "fr": "Efficacité du flux",
@@ -38398,7 +38416,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/board/page.tsx:646 apps/web/app/(app)/imports/page.tsx:152 apps/web/app/(app)/value-streams/page.tsx:572"
+  "where": "apps/web/app/(app)/board/page.tsx:646 apps/web/app/(app)/imports/page.tsx:152 apps/web/app/(app)/value-streams/page.tsx:574"
  },
  "FROM": {
   "fr": "",
@@ -38705,7 +38723,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:457"
+  "where": "apps/web/components/vs-identify.tsx:471"
  },
  "Full breakdown shows all five levels at once; click a box to trace it. Measure it opens the map.": {
   "fr": "",
@@ -38807,7 +38825,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:313"
+  "where": "apps/web/components/vs-identify.tsx:320"
  },
  "Functional and nonfunctional; usually written in ART backlog refinement. The feature fits in one PI.": {
   "fr": "Fonctionnels et non fonctionnels ; généralement rédigés lors de l’affinage du carnet de l’ART. La fonctionnalité tient dans un PI.",
@@ -38917,7 +38935,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:245 apps/web/components/ainative.tsx:383 packages/core/src/templates.ts:124"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:247 apps/web/components/ainative.tsx:383 packages/core/src/templates.ts:124"
  },
  "FUTURE STATE": {
   "fr": "ÉTAT FUTUR",
@@ -40990,7 +41008,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:255"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:257"
  },
  "hours ·": {
   "fr": "",
@@ -41068,7 +41086,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:609"
+  "where": "apps/web/components/vs-identify.tsx:623"
  },
  "How": {
   "fr": "",
@@ -41530,7 +41548,7 @@
   "fr": "Combien",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-views.tsx:259 apps/web/components/vs-identify.tsx:309"
+  "where": "apps/web/components/planning-views.tsx:259 apps/web/components/vs-identify.tsx:313"
  },
  "How many to add": {
   "fr": "Combien en ajouter",
@@ -42293,13 +42311,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:61"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:63"
  },
  "Identification workshop": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:74"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:76"
  },
  "Identify a SAFe transformation outcome from your context and write two to three key results.": {
   "fr": "",
@@ -43272,13 +43290,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:378"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:380"
  },
  "Improvement:": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:383"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:385"
  },
  "Improvements for the next Sprint": {
   "fr": "",
@@ -45589,7 +45607,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:460"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:462"
  },
  "Issue the refund": {
   "fr": "Émettre le remboursement",
@@ -45679,7 +45697,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:558 apps/web/app/(app)/value-streams/page.tsx:608"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:560 apps/web/app/(app)/value-streams/page.tsx:610"
  },
  "ITEMS": {
   "fr": "ÉLÉMENTS",
@@ -45722,7 +45740,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:589"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:591"
  },
  "Items finished per iteration.": {
   "fr": "",
@@ -46029,7 +46047,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/board/page.tsx:66 apps/web/app/(app)/value-streams/page.tsx:460 apps/web/app/layout.tsx:20"
+  "where": "apps/web/app/(app)/board/page.tsx:66 apps/web/app/(app)/value-streams/page.tsx:462 apps/web/app/layout.tsx:20"
  },
  "Jira / Azure DevOps": {
   "fr": "",
@@ -46205,7 +46223,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:554"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:556"
  },
  "JSON": {
   "fr": "JSON",
@@ -47325,7 +47343,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/readiness-board.tsx:337 apps/web/components/vs-identify.tsx:274"
+  "where": "apps/web/components/readiness-board.tsx:337 apps/web/components/vs-identify.tsx:278"
  },
  "Later iteration": {
   "fr": "",
@@ -47525,7 +47543,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:399"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:401"
  },
  "Lead Time": {
   "fr": "Délai de livraison",
@@ -47538,7 +47556,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:359"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:361"
  },
  "Lead time distribution": {
   "fr": "",
@@ -47562,7 +47580,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:356"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:358"
  },
  "Lead Time to Validate MVP": {
   "fr": "Délai de validation du MVP",
@@ -48165,7 +48183,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:316 packages/core/src/valuestreams.ts:100 packages/core/src/valuestreams.ts:563"
+  "where": "apps/web/components/vs-identify.tsx:323 packages/core/src/valuestreams.ts:100 packages/core/src/valuestreams.ts:569"
  },
  "Legal counsel": {
   "fr": "",
@@ -49040,7 +49058,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:194"
+  "where": "apps/web/components/vs-identify.tsx:196"
  },
  "Load the CARS example": {
   "fr": "Charger l’exemple CARS",
@@ -49167,7 +49185,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:71 packages/core/src/valuestreams.ts:538"
+  "where": "packages/core/src/valuestreams.ts:71 packages/core/src/valuestreams.ts:544"
  },
  "Loan agents": {
   "fr": "",
@@ -49179,13 +49197,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:535"
+  "where": "packages/core/src/valuestreams.ts:541"
  },
  "Loan Origination": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:107 packages/core/src/valuestreams.ts:574"
+  "where": "packages/core/src/valuestreams.ts:107 packages/core/src/valuestreams.ts:580"
  },
  "Loan origination system": {
   "fr": "",
@@ -49197,7 +49215,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:536"
+  "where": "packages/core/src/valuestreams.ts:542"
  },
  "Local Enablers": {
   "fr": "Enablers locaux",
@@ -49233,7 +49251,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:361 apps/web/components/vs-identify.tsx:610 apps/web/components/vs-identify.tsx:664"
+  "where": "apps/web/components/vs-identify.tsx:368 apps/web/components/vs-identify.tsx:624 apps/web/components/vs-identify.tsx:678"
  },
  "LOCATION": {
   "fr": "EMPLACEMENT",
@@ -49257,25 +49275,31 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:323"
+  "where": "apps/web/components/vs-identify.tsx:330"
  },
  "Locations": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:383"
+  "where": "apps/web/components/vs-identify.tsx:397"
  },
  "locations not set": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:679"
+  "where": "apps/web/components/vs-identify.tsx:693"
  },
  "Locations not set": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:737"
+  "where": "apps/web/components/vs-identify.tsx:752"
+ },
+ "Locations TBD": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/vs-identify.tsx:752"
  },
  "Lock": {
   "fr": "Verrouiller",
@@ -50041,7 +50065,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:253"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:255"
  },
  "Map onto the plan": {
   "fr": "Reporter sur le plan",
@@ -50095,7 +50119,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:64 apps/web/app/roadmaps/page.tsx:16"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:66 apps/web/app/roadmaps/page.tsx:16"
  },
  "Mapping software": {
   "fr": "Logiciel de cartographie",
@@ -50287,7 +50311,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:316 packages/core/src/valuestreams.ts:101 packages/core/src/valuestreams.ts:207"
+  "where": "apps/web/components/vs-identify.tsx:323 packages/core/src/valuestreams.ts:101 packages/core/src/valuestreams.ts:207"
  },
  "Marketing Spend ($M)": {
   "fr": "Dépenses de marketing (M$)",
@@ -50305,7 +50329,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:73 packages/core/src/valuestreams.ts:540"
+  "where": "packages/core/src/valuestreams.ts:73 packages/core/src/valuestreams.ts:546"
  },
  "Marketplace demand for groceries": {
   "fr": "Demande de produits d’épicerie sur les places de marché",
@@ -50462,7 +50486,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:567"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:569"
  },
  "Mean time to resolution": {
   "fr": "",
@@ -50540,7 +50564,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:433"
+  "where": "apps/web/components/vs-identify.tsx:447"
  },
  "Measure of success": {
   "fr": "Mesure du succès",
@@ -50715,7 +50739,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:566"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:568"
  },
  "Median demand": {
   "fr": "Demande médiane",
@@ -51518,7 +51542,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:605"
+  "where": "packages/core/src/valuestreams.ts:611"
  },
  "Month": {
   "fr": "Mois",
@@ -52887,7 +52911,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:633"
+  "where": "apps/web/components/vs-identify.tsx:647"
  },
  "New entity": {
   "fr": "",
@@ -52911,13 +52935,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:593"
+  "where": "packages/core/src/valuestreams.ts:599"
  },
  "New feature idea to production sign-off": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:589"
+  "where": "packages/core/src/valuestreams.ts:595"
  },
  "New ideas": {
   "fr": "",
@@ -53111,7 +53135,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:584"
+  "where": "apps/web/components/vs-identify.tsx:598"
  },
  "New Solution": {
   "fr": "Nouvelle solution",
@@ -53129,7 +53153,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:221 apps/web/app/(app)/value-streams/page.tsx:650 apps/web/components/studio-model-lsa.ts:136"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:223 apps/web/app/(app)/value-streams/page.tsx:652 apps/web/components/studio-model-lsa.ts:136"
  },
  "New story": {
   "fr": "",
@@ -53166,7 +53190,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:702"
+  "where": "apps/web/components/vs-identify.tsx:716"
  },
  "New value stream": {
   "fr": "Nouveau flux de valeur",
@@ -53800,13 +53824,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:358"
+  "where": "apps/web/components/vs-identify.tsx:365"
  },
  "no operational step (delivered to the customer or used by the developers)": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:590"
+  "where": "apps/web/components/vs-identify.tsx:604"
  },
  "No outcome linked": {
   "fr": "",
@@ -53992,7 +54016,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:484"
+  "where": "packages/core/src/valuestreams.ts:490"
  },
  "No system team is available yet. The integration infrastructure is in poor condition and could put the integration and/or the System Demo at risk.": {
   "fr": "Aucune équipe système n’est encore disponible. L’infrastructure d’intégration est en mauvais état et pourrait mettre en péril l’intégration et/ou la démonstration du système.",
@@ -54070,13 +54094,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:514"
+  "where": "packages/core/src/valuestreams.ts:520"
  },
  "No train owns the systems behind this step yet.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:489"
+  "where": "packages/core/src/valuestreams.ts:495"
  },
  "No trains yet: design them in step 5, and this matrix shows which steps each one owns.": {
   "fr": "",
@@ -54401,7 +54425,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:390"
+  "where": "apps/web/components/vs-identify.tsx:404"
  },
  "NOT DECIDED HERE": {
   "fr": "",
@@ -54479,7 +54503,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:638"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:640"
  },
  "not marked": {
   "fr": "",
@@ -54648,7 +54672,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/ado-bar.tsx:138 apps/web/components/ovs-board.tsx:121 apps/web/components/vs-identify.tsx:468"
+  "where": "apps/web/components/ado-bar.tsx:138 apps/web/components/ovs-board.tsx:121 apps/web/components/vs-identify.tsx:482"
  },
  "not sized": {
   "fr": "",
@@ -56462,7 +56486,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:141"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:143"
  },
  "One sentence. Concrete.": {
   "fr": "",
@@ -57299,7 +57323,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:710"
+  "where": "packages/core/src/valuestreams.ts:716"
  },
  "Operational steps → systems → people → ARTs": {
   "fr": "Étapes opérationnelles → systèmes → personnes → ART",
@@ -57311,7 +57335,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/ovs-board.tsx:121 apps/web/components/vs-identify.tsx:471"
+  "where": "apps/web/components/ovs-board.tsx:121 apps/web/components/vs-identify.tsx:485"
  },
  "Operational value stream": {
   "fr": "",
@@ -57329,7 +57353,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:463"
+  "where": "apps/web/components/vs-identify.tsx:477"
  },
  "Operational value stream template (types: {0}, or your own)": {
   "fr": "Modèle de flux de valeur opérationnel (types : {0}, ou les vôtres)",
@@ -57341,7 +57365,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/ovs-board.tsx:70 apps/web/components/ovs-board.tsx:76 apps/web/components/vs-identify.tsx:467"
+  "where": "apps/web/components/ovs-board.tsx:70 apps/web/components/ovs-board.tsx:76 apps/web/components/vs-identify.tsx:481"
  },
  "Operational value stream, supporting systems, development value streams with people and locations, and the resulting ART design.": {
   "fr": "",
@@ -57359,7 +57383,7 @@
   "fr": "Opérations",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/bright.tsx:47 apps/web/components/studio-model-lpm.ts:84 apps/web/components/vs-identify.tsx:316",
+  "where": "apps/web/components/bright.tsx:47 apps/web/components/studio-model-lpm.ts:84 apps/web/components/vs-identify.tsx:323",
   "note": "check: may be a value"
  },
  "Operations review (flight levels)": {
@@ -58112,7 +58136,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:260"
+  "where": "apps/web/components/vs-identify.tsx:264"
  },
  "Our plan for the conversation": {
   "fr": "Notre plan pour la conversation",
@@ -58733,7 +58757,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:693"
+  "where": "packages/core/src/valuestreams.ts:699"
  },
  "Over budget": {
   "fr": "",
@@ -58830,7 +58854,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:488"
+  "where": "packages/core/src/valuestreams.ts:494"
  },
  "Owner": {
   "fr": "",
@@ -58908,7 +58932,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:411"
+  "where": "apps/web/components/vs-identify.tsx:425"
  },
  "Owns web and mobile: abandonment is its lever.": {
   "fr": "",
@@ -59174,7 +59198,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:95 packages/core/src/valuestreams.ts:557"
+  "where": "packages/core/src/valuestreams.ts:95 packages/core/src/valuestreams.ts:563"
  },
  "Park and turn off": {
   "fr": "Se garer et s’arrêter",
@@ -59223,7 +59247,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:328"
+  "where": "apps/web/components/vs-identify.tsx:335"
  },
  "Partial": {
   "fr": "Partiel",
@@ -59955,13 +59979,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:264"
+  "where": "apps/web/components/vs-identify.tsx:268"
  },
  "People involved in {0}": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:543"
+  "where": "apps/web/components/vs-identify.tsx:557"
  },
  "People sign in with email and password, or with an API key for scripts and integrations. Passwords and keys are stored hashed; keys are shown once.": {
   "fr": "",
@@ -59979,7 +60003,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:660"
+  "where": "apps/web/components/vs-identify.tsx:674"
  },
  "people who {0}": {
   "fr": "",
@@ -59997,13 +60021,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:761"
+  "where": "apps/web/components/vs-identify.tsx:776"
  },
  "People who develop and support": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:306 packages/core/src/valuestreams.ts:262"
+  "where": "apps/web/components/vs-identify.tsx:310 packages/core/src/valuestreams.ts:262"
  },
  "People working around it": {
   "fr": "",
@@ -60013,7 +60037,7 @@
  },
  "people:": {
   "fr": "",
-  "status": "new",
+  "status": "stale",
   "phase": "2",
   "where": "apps/web/components/vs-identify.tsx:358"
  },
@@ -60850,7 +60874,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:766"
+  "where": "apps/web/components/vs-identify.tsx:781"
  },
  "PICK A STICKY, CLICK THE GRAPH TO PLACE IT, THEN TYPE ON IT": {
   "fr": "CHOISISSEZ UN POST-IT, CLIQUEZ SUR LE GRAPHIQUE POUR LE PLACER, PUIS ÉCRIVEZ DESSUS",
@@ -61918,7 +61942,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:601"
+  "where": "packages/core/src/valuestreams.ts:607"
  },
  "PO": {
   "fr": "PO",
@@ -63852,7 +63876,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:601"
+  "where": "packages/core/src/valuestreams.ts:607"
  },
  "Product manager": {
   "fr": "Chef de produit",
@@ -64006,7 +64030,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:606"
+  "where": "packages/core/src/valuestreams.ts:612"
  },
  "Productivity": {
   "fr": "Productivité",
@@ -64188,7 +64212,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:555"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:557"
  },
  "Project charter": {
   "fr": "",
@@ -64520,7 +64544,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:67 packages/core/src/valuestreams.ts:533"
+  "where": "packages/core/src/valuestreams.ts:67 packages/core/src/valuestreams.ts:539"
  },
  "provides this value": {
   "fr": "apporte cette valeur",
@@ -64836,7 +64860,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:602 packages/core/src/valuestreams.ts:605"
+  "where": "packages/core/src/valuestreams.ts:608 packages/core/src/valuestreams.ts:611"
  },
  "QUAD": {
   "fr": "QUADRANT",
@@ -65107,7 +65131,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:74 packages/core/src/valuestreams.ts:85 packages/core/src/valuestreams.ts:541"
+  "where": "packages/core/src/valuestreams.ts:74 packages/core/src/valuestreams.ts:85 packages/core/src/valuestreams.ts:547"
  },
  "Quick reference": {
   "fr": "",
@@ -65149,7 +65173,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:85 packages/core/src/valuestreams.ts:552"
+  "where": "packages/core/src/valuestreams.ts:85 packages/core/src/valuestreams.ts:558"
  },
  "R · DEPENDENCY": {
   "fr": "",
@@ -65546,7 +65570,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:580"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:582"
  },
  "Read the outcomes first, KPIs second, funding third. An outcome off target with healthy KPIs means the activity is fine and the theory of change is not: the modules are completed but practice does not change, so the content or the follow-up needs work. Healthy outcomes with a KPI off target is a cost or capacity problem, not a value problem. An initiative spending ahead of time with no outcome moving is the one to stop or redesign.": {
   "fr": "",
@@ -65672,7 +65696,7 @@
   "fr": "Lecture…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:580 apps/web/components/planning-pages.tsx:556"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:582 apps/web/components/planning-pages.tsx:556"
  },
  "README": {
   "fr": "",
@@ -65842,13 +65866,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:670"
+  "where": "apps/web/components/vs-identify.tsx:684"
  },
  "realised by at least one ART": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:713"
+  "where": "packages/core/src/valuestreams.ts:719"
  },
  "Realize ARTs in the Development Value Streams": {
   "fr": "",
@@ -65902,13 +65926,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:580"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:582"
  },
  "Recalculate with this mapping": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:659"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:661"
  },
  "Recall a delivery that is already in progress": {
   "fr": "Rappeler une livraison déjà en cours",
@@ -66112,7 +66136,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:96 packages/core/src/valuestreams.ts:558"
+  "where": "packages/core/src/valuestreams.ts:96 packages/core/src/valuestreams.ts:564"
  },
  "Reduce": {
   "fr": "Réduire",
@@ -66754,7 +66778,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:603"
+  "where": "packages/core/src/valuestreams.ts:609"
  },
  "Release quality": {
   "fr": "",
@@ -67139,7 +67163,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:306"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:308"
  },
  "Remove this theme": {
   "fr": "",
@@ -67211,13 +67235,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:80 packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:547"
+  "where": "packages/core/src/valuestreams.ts:80 packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:553"
  },
  "Repayment plus interest": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:70 packages/core/src/valuestreams.ts:537"
+  "where": "packages/core/src/valuestreams.ts:70 packages/core/src/valuestreams.ts:543"
  },
  "Repeat Business Rate": {
   "fr": "Taux de clients fidèles",
@@ -67321,7 +67345,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:656"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:658"
  },
  "Replace the password and sign the person out everywhere": {
   "fr": "",
@@ -69684,7 +69708,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:316 packages/core/src/valuestreams.ts:179"
+  "where": "apps/web/components/vs-identify.tsx:323 packages/core/src/valuestreams.ts:179"
  },
  "Sales and Marketing": {
   "fr": "Ventes et marketing",
@@ -69918,7 +69942,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:661"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:663"
  },
  "Save orders": {
   "fr": "Enregistrer des commandes",
@@ -69996,7 +70020,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/canvases/[id]/page.tsx:59 apps/web/app/(app)/outcome-planning/page.tsx:94 apps/web/app/(app)/value-streams/page.tsx:45"
+  "where": "apps/web/app/(app)/canvases/[id]/page.tsx:59 apps/web/app/(app)/outcome-planning/page.tsx:94 apps/web/app/(app)/value-streams/page.tsx:47"
  },
  "Saving…": {
   "fr": "",
@@ -70221,6 +70245,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/bright.tsx:301 apps/web/components/bright.tsx:541"
+ },
+ "Scope and who builds it": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/vs-identify.tsx:393"
  },
  "SCOPE IDEAS": {
   "fr": "IDÉES DE PÉRIMÈTRE",
@@ -70979,7 +71009,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:752"
+  "where": "apps/web/components/vs-identify.tsx:767"
  },
  "Selected story": {
   "fr": "",
@@ -71363,7 +71393,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:79 packages/core/src/valuestreams.ts:81 packages/core/src/valuestreams.ts:546"
+  "where": "packages/core/src/valuestreams.ts:79 packages/core/src/valuestreams.ts:81 packages/core/src/valuestreams.ts:552"
  },
  "Servicing on core banking": {
   "fr": "",
@@ -71472,7 +71502,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:79 packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:546"
+  "where": "packages/core/src/valuestreams.ts:79 packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:552"
  },
  "Set up repository for Intent, Specification and Context": {
   "fr": "Mettre en place un dépôt pour l’intention, les spécifications et le contexte",
@@ -72471,7 +72501,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:606"
+  "where": "packages/core/src/valuestreams.ts:612"
  },
  "Sign-off needs a role with the key \"ai-value-architect\".": {
   "fr": "",
@@ -72721,23 +72751,47 @@
   "phase": "3",
   "where": "apps/web/app/methods/page.tsx:91"
  },
+ "Size not confirmed yet; the healthy band is 50 to 125": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/vs-identify.tsx:747"
+ },
+ "Size not known yet": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/vs-identify.tsx:316 apps/web/components/vs-identify.tsx:388"
+ },
  "size range": {
   "fr": "fourchette de taille",
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/planning-views.tsx:701"
  },
+ "size to confirm": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/vs-identify.tsx:697"
+ },
+ "Size to confirm: no marker until the headcount is known": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/components/vs-identify.tsx:755"
+ },
  "Sized for": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:609"
+  "where": "apps/web/components/vs-identify.tsx:623"
  },
  "Sized from: {0}.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:616"
+  "where": "apps/web/components/vs-identify.tsx:630"
  },
  "Sizing alone? Click a card. With the team: everyone picks in secret, then play.": {
   "fr": "",
@@ -73010,7 +73064,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:600 packages/core/src/valuestreams.ts:604"
+  "where": "packages/core/src/valuestreams.ts:606 packages/core/src/valuestreams.ts:610"
  },
  "Smooth Driving with Fully Loaded Vehicle": {
   "fr": "Conduite souple avec véhicule à pleine charge",
@@ -73266,7 +73320,7 @@
   "fr": "Solutions",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model-lpm.ts:45 apps/web/components/vs-identify.tsx:757 packages/core/src/canvases.ts:62"
+  "where": "apps/web/components/studio-model-lpm.ts:45 apps/web/components/vs-identify.tsx:772 packages/core/src/canvases.ts:62"
  },
  "Solutions being decommissioned.": {
   "fr": "Solutions en cours de mise hors service.",
@@ -73284,7 +73338,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:356"
+  "where": "apps/web/components/vs-identify.tsx:363"
  },
  "Solve local problems": {
   "fr": "Résoudre des problèmes locaux",
@@ -73350,7 +73404,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:711"
+  "where": "packages/core/src/valuestreams.ts:717"
  },
  "Someone has taken responsibility": {
   "fr": "Quelqu’un en a pris la responsabilité",
@@ -74178,7 +74232,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:81"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:83"
  },
  "Start blank": {
   "fr": "Partir de zéro",
@@ -74502,7 +74556,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/portfolio/page.tsx:175 apps/web/app/(app)/value-streams/page.tsx:240 packages/core/src/templates.ts:386"
+  "where": "apps/web/app/(app)/portfolio/page.tsx:175 apps/web/app/(app)/value-streams/page.tsx:242 packages/core/src/templates.ts:386"
  },
  "STATE": {
   "fr": "ÉTAT",
@@ -74526,7 +74580,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:352"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:354"
  },
  "Statement": {
   "fr": "",
@@ -74628,7 +74682,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:564"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:566"
  },
  "Status": {
   "fr": "Statut",
@@ -74730,7 +74784,7 @@
   "fr": "Étape",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:602 apps/web/components/popm-boards.tsx:595 apps/web/components/studio-model-lpm.ts:25"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:604 apps/web/components/popm-boards.tsx:595 apps/web/components/studio-model-lpm.ts:25"
  },
  "STEP": {
   "fr": "ÉTAPE",
@@ -77269,7 +77323,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:305 apps/web/app/(app)/value-streams/page.tsx:617"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:307 apps/web/app/(app)/value-streams/page.tsx:619"
  },
  "Steps": {
   "fr": "Étapes",
@@ -77306,7 +77360,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:667"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:669"
  },
  "Steps to create a portfolio Kanban": {
   "fr": "Étapes pour créer un Kanban du portefeuille",
@@ -78390,7 +78444,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:710"
+  "where": "packages/core/src/valuestreams.ts:716"
  },
  "Supporting": {
   "fr": "",
@@ -78462,7 +78516,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:296"
+  "where": "apps/web/components/vs-identify.tsx:300"
  },
  "Surfacing risks, dependencies, and timing conflicts": {
   "fr": "Faire ressortir les risques, les dépendances et les conflits de calendrier",
@@ -80001,7 +80055,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:597"
+  "where": "packages/core/src/valuestreams.ts:603"
  },
  "Teams quickly test low-cost prototypes and kill experiments that fail to deliver value.": {
   "fr": "Les équipes testent rapidement des prototypes à faible coût et arrêtent les expériences qui ne livrent pas de valeur.",
@@ -80314,13 +80368,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:554"
+  "where": "packages/core/src/valuestreams.ts:87 packages/core/src/valuestreams.ts:560"
  },
  "Test": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:598"
+  "where": "packages/core/src/valuestreams.ts:604"
  },
  "Test and validation": {
   "fr": "",
@@ -81347,7 +81401,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:259"
+  "where": "apps/web/components/vs-identify.tsx:263"
  },
  "The customer lens row asks whose outcome each role serves. Rewrite each cell as a group: who would thank this architect, and for what?": {
   "fr": "",
@@ -82835,7 +82889,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:604"
+  "where": "packages/core/src/valuestreams.ts:610"
  },
  "The same key results grouped as on track, at risk or off track. The data proposes; move them to what is true today and the dashboard follows.": {
   "fr": "",
@@ -83828,7 +83882,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:340"
+  "where": "apps/web/components/vs-identify.tsx:347"
  },
  "These terms are an agreement between you and": {
   "fr": "",
@@ -84533,7 +84587,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:330"
+  "where": "apps/web/components/vs-identify.tsx:337"
  },
  "Throughout this course, you’ve learned about various ways to integrate AI into your daily work as an RTE. What do you want to implement when you return to your role?": {
   "fr": "Tout au long de cette formation, vous avez découvert différentes façons d’intégrer l’IA dans votre travail quotidien de RTE. Que voulez-vous mettre en œuvre à votre retour dans votre rôle ?",
@@ -84867,7 +84921,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:576"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:578"
  },
  "To amplify outcomes": {
   "fr": "Pour amplifier les résultats",
@@ -85274,19 +85328,19 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:712"
+  "where": "apps/web/components/vs-identify.tsx:726"
  },
  "Topology": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:388"
+  "where": "apps/web/components/vs-identify.tsx:402"
  },
  "Topology not decided": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:679 apps/web/components/vs-identify.tsx:729"
+  "where": "apps/web/components/vs-identify.tsx:693 apps/web/components/vs-identify.tsx:743"
  },
  "Total": {
   "fr": "Total",
@@ -85304,7 +85358,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:398"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:400"
  },
  "TOTAL 0–3 = CENTRALIZE · 4–6 = DECENTRALIZE": {
   "fr": "TOTAL 0–3 = CENTRALISER · 4–6 = DÉCENTRALISER",
@@ -85316,7 +85370,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:391"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:393"
  },
  "Total count": {
   "fr": "",
@@ -85340,7 +85394,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:392"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:394"
  },
  "Totals": {
   "fr": "",
@@ -85594,7 +85648,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:675"
+  "where": "apps/web/components/vs-identify.tsx:689"
  },
  "Trains; people are free": {
   "fr": "",
@@ -85908,13 +85962,13 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:292 apps/web/components/studio-model-lsa.ts:132 apps/web/components/vs-identify.tsx:492"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:294 apps/web/components/studio-model-lsa.ts:132 apps/web/components/vs-identify.tsx:506"
  },
  "Triggers": {
   "fr": "Déclencheurs",
   "status": "draft",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:491 packages/core/src/valuestreams.ts:268"
+  "where": "apps/web/components/vs-identify.tsx:505 packages/core/src/valuestreams.ts:268"
  },
  "Triggers: The customer wants to borrow money and approaches the bank through any of the existing channels": {
   "fr": "",
@@ -86364,7 +86418,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:136"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:138"
  },
  "Type of connection": {
   "fr": "Type de connexion",
@@ -86554,7 +86608,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:693"
+  "where": "packages/core/src/valuestreams.ts:699"
  },
  "Under each step, the solutions (systems) that support it or that the stream provides to customers. A solution spanning several steps means one team of teams owns a long stretch of the stream.": {
   "fr": "",
@@ -86662,7 +86716,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:76 packages/core/src/valuestreams.ts:543"
+  "where": "packages/core/src/valuestreams.ts:76 packages/core/src/valuestreams.ts:549"
  },
  "Undo": {
   "fr": "Annuler",
@@ -86710,7 +86764,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:842 apps/web/app/(app)/value-streams/page.tsx:254"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:842 apps/web/app/(app)/value-streams/page.tsx:256"
  },
  "Units sold": {
   "fr": "Unités vendues",
@@ -87198,7 +87252,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:662"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:664"
  },
  "Use case": {
   "fr": "",
@@ -87906,7 +87960,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:570"
+  "where": "apps/web/components/vs-identify.tsx:584"
  },
  "value delivered to customers, with a hypothesis and acceptance criteria": {
   "fr": "",
@@ -88020,7 +88074,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:499 packages/core/src/valuestreams.ts:268"
+  "where": "apps/web/components/vs-identify.tsx:513 packages/core/src/valuestreams.ts:268"
  },
  "Value received to customer: Loan": {
   "fr": "",
@@ -88032,7 +88086,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:495 packages/core/src/valuestreams.ts:268"
+  "where": "apps/web/components/vs-identify.tsx:509 packages/core/src/valuestreams.ts:268"
  },
  "Value received to enterprise: Repayment plus interest": {
   "fr": "",
@@ -88080,7 +88134,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:425"
+  "where": "apps/web/components/vs-identify.tsx:439"
  },
  "Value stream identification the way the SPC workshop runs it: operational value stream types (fulfilment, manufacturing, software product, supporting, or your own), the template fields, who performs each step, solutions, people who develop and support them by group, development value streams, ART topologies; click anything to edit.": {
   "fr": "",
@@ -88128,7 +88182,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:236"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:238"
  },
  "Value stream map (current and future state)": {
   "fr": "",
@@ -88194,13 +88248,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:59"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:61"
  },
  "Value streams": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:56 apps/web/components/embed-bar.tsx:12 apps/web/components/landing.tsx:96"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:58 apps/web/components/embed-bar.tsx:12 apps/web/components/landing.tsx:96"
  },
  "Value Streams": {
   "fr": "Flux de valeur",
@@ -88242,13 +88296,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:500"
+  "where": "apps/web/components/vs-identify.tsx:514"
  },
  "Value to the enterprise": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:496"
+  "where": "apps/web/components/vs-identify.tsx:510"
  },
  "Value-based, measurable, gradable": {
   "fr": "",
@@ -88260,7 +88314,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:205"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:207"
  },
  "Variable costs": {
   "fr": "Coûts variables",
@@ -88802,7 +88856,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:605"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:607"
  },
  "wait for human approval": {
   "fr": "",
@@ -88814,7 +88868,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:332"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:334"
  },
  "waiting ·": {
   "fr": "",
@@ -88826,7 +88880,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:404"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:406"
  },
  "Waiting for Stripe to confirm the payment. This usually takes a few seconds.": {
   "fr": "",
@@ -88838,13 +88892,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:603"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:605"
  },
  "Waiting statuses for {0}": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:618"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:620"
  },
  "Walk": {
   "fr": "",
@@ -89572,7 +89626,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "packages/core/src/valuestreams.ts:84 packages/core/src/valuestreams.ts:551"
+  "where": "packages/core/src/valuestreams.ts:84 packages/core/src/valuestreams.ts:557"
  },
  "Web, self-hosted": {
   "fr": "",
@@ -91057,19 +91111,19 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:140"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:142"
  },
  "What it develops": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:353"
+  "where": "apps/web/components/vs-identify.tsx:360"
  },
  "What it does": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/agents/page.tsx:160 apps/web/components/ainative.tsx:414 apps/web/components/vs-identify.tsx:293"
+  "where": "apps/web/app/(app)/agents/page.tsx:160 apps/web/components/ainative.tsx:414 apps/web/components/vs-identify.tsx:297"
  },
  "What it does and when to use it": {
   "fr": "",
@@ -91597,7 +91651,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:492"
+  "where": "apps/web/components/vs-identify.tsx:506"
  },
  "What stories do you have where an AI tool disappointed you with its output? Why?": {
   "fr": "Quelles anecdotes avez-vous où un outil d’IA vous a déçu par son résultat ? Pourquoi ?",
@@ -91699,7 +91753,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:774"
+  "where": "apps/web/components/vs-identify.tsx:789"
  },
  "What the facilitator would flag lists the gaps still open.": {
   "fr": "",
@@ -91777,7 +91831,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:484"
+  "where": "apps/web/components/vs-identify.tsx:498"
  },
  "What they care about": {
   "fr": "Ce qui compte pour eux",
@@ -92797,7 +92851,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:525"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:527"
  },
  "Where the inputs come from": {
   "fr": "",
@@ -93373,7 +93427,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:257"
+  "where": "apps/web/components/vs-identify.tsx:261"
  },
  "Who does it pull into the room — and what does it change here? A seat (LIVE or ASYNC), a boundary, a sharper outcome, or your entry point.": {
   "fr": "",
@@ -93511,7 +93565,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:542"
+  "where": "apps/web/components/vs-identify.tsx:556"
  },
  "Who processes it for us": {
   "fr": "",
@@ -93529,7 +93583,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:488"
+  "where": "apps/web/components/vs-identify.tsx:502"
  },
  "Who reports progress": {
   "fr": "",
@@ -94095,7 +94149,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:554"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:556"
  },
  "Wishlists and reading lists": {
   "fr": "Listes de souhaits et listes de lecture",
@@ -94408,7 +94462,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:461"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:463"
  },
  "Work item type": {
   "fr": "",
@@ -94709,13 +94763,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:604"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:606"
  },
  "Working statuses for {0}": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:619"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:621"
  },
  "Working together": {
   "fr": "Travailler ensemble",
@@ -94763,7 +94817,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:73"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:75"
  },
  "WORKSHOP": {
   "fr": "ATELIER",
@@ -94787,7 +94841,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/components/vs-identify.tsx:450"
+  "where": "apps/web/components/vs-identify.tsx:464"
  },
  "Workshops we run": {
   "fr": "",

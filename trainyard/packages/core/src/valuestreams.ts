@@ -341,6 +341,8 @@ export interface SupportingSystem {
 export interface PeopleGroup {
   id: string;
   people: number;
+  /** The size is not known yet: show "[size TBD]" and keep the meter without a marker until it is confirmed. */
+  sizeTbd?: boolean;
   /** Where they sit, e.g. "Bangalore · Delhi". */
   locations: string;
   /** What they do: development, support, operations, legal, marketing… */
@@ -365,10 +367,14 @@ export interface ArtCandidate {
   id: string;
   name: string;
   people: number;
+  /** The size is not known yet: show "[size TBD]" and keep the meter without a marker until it is confirmed. */
+  sizeTbd?: boolean;
   locations: string;
   systemIds: string[];
   devStreamId?: string;
   topology?: ArtTopology;
+  /** A line on the train's card: its scope and who builds it ("EI rules · built by a supplier"). */
+  note?: string;
 }
 
 export interface ValueStreamIdentification {
@@ -479,7 +485,7 @@ export function stepImpact(vsi: ValueStreamIdentification, stepId: string): Step
   const ids = new Set(systems.map((s) => s.id));
   const groups = vsi.groups.filter((g) => g.systemIds.some((x) => ids.has(x)));
   const arts = vsi.arts.filter((a) => a.systemIds.some((x) => ids.has(x)));
-  const people = groups.reduce((n, g) => n + g.people, 0);
+  const people = groups.reduce((n, g) => n + (g.sizeTbd ? 0 : g.people), 0);
   const verdict = !systems.length
     ? "No system supports this step yet."
     : arts.length > 1
@@ -495,7 +501,7 @@ export function devStreamPeople(vsi: ValueStreamIdentification, devStreamId: str
   const d = vsi.devStreams.find((x) => x.id === devStreamId);
   if (!d) return { groups: [], people: 0 };
   const groups = vsi.groups.filter((g) => g.devStreamId === d.id || g.systemIds.some((x) => d.systemIds.includes(x)));
-  return { groups, people: groups.reduce((n, g) => n + g.people, 0) };
+  return { groups, people: groups.reduce((n, g) => n + (g.sizeTbd ? 0 : g.people), 0) };
 }
 
 export interface IdentificationIssue {
@@ -515,7 +521,7 @@ export function identificationIssues(vsi: ValueStreamIdentification): Identifica
   }
   for (const a of vsi.arts) {
     const fit = artFit(a.people);
-    if (fit !== "fits") out.push({ kind: "art-size", ref: a.id, message: fit === "split" ? `${a.name} has ${a.people} people: above 125, split it or run a Solution Train.` : `${a.name} has ${a.people} people: below 50, merge it with a neighbour.` });
+    if (fit !== "fits" && !a.sizeTbd) out.push({ kind: "art-size", ref: a.id, message: fit === "split" ? `${a.name} has ${a.people} people: above 125, split it or run a Solution Train.` : `${a.name} has ${a.people} people: below 50, merge it with a neighbour.` });
   }
   return out;
 }
