@@ -153,3 +153,23 @@ November 2026, raising about $81.3 billion in the largest IPO on record…" (fin
   - The visible stamp says "Published 15 December 2026" and the schema dates are 2026-12-15. Both must change to
     the actual release date before it goes out.
   - The new release date is the owner's decision.
+
+## Release, 18 Dec 2026 (owner: "publish today")
+- 3847 was published 18 Dec 2026 at 14:50 ET at https://report-ai.org/indexes/state-of-ai/state-of-ai-2026/ (HTTP 200).
+  - Stamp: "Published 18 December 2026 · Figures as of 9 December 2026". Schema dates: 2026-12-18.
+  - The freeze label was moved from 11 to 9 Dec because the figure checks ran only through 9 Dec.
+  - Broadcom's Q4 FY2026 results (early Dec) are NOT in. sec.gov and investors.broadcom.com are unreachable from
+    here, so the figures could not be verified. Add them as the first What-changed update.
+  - New CSV rev20261218, media 4529. Only page_updated changed from rev20261211, which is now unused media 4528:
+    do not delete it without asking the owner.
+  - AIOSEO description and OG description now say "as of 9 Dec 2026".
+- Release-day links, each page backed up to backups/{id}-20261218.html:
+  - 362 series landing: 2026 table row linked with a NEW chip; intro sentence; "2026" nav chip; stamp and
+    dateModified set to 18 Dec; excerpt.
+  - 39 Indexes hub: State of AI list entry with a NEW chip.
+  - 40 Reports hub: full-width NEW banner above "Report series"; Article added to hasPart.
+  - 3851, 4009, 4007: "2026" chip in the series nav.
+  - 3847: active "2026" nav chip.
+  - build.py nav() and landing() updated to match, so a rebuild keeps them.
+- Not done: the 11 theme reports' nav still lacks the 2026 chip. Add it when each is next refreshed; their data
+  has moved, so do not blind-rebuild them.

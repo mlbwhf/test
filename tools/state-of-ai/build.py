@@ -143,7 +143,7 @@ def change(a, b):
 
 def nav(active):
     links = [('Overview', BASE)] + [(NAME[t], BASE + SLUG[t] + '/') for t in THEMES] + \
-            [('2024', BASE + 'state-of-ai-2024/'), ('2025', BASE + 'state-of-ai-2025/'),
+            [('2024', BASE + 'state-of-ai-2024/'), ('2025', BASE + 'state-of-ai-2025/'), ('2026', BASE + 'state-of-ai-2026/'),
              ('Year over year', BASE + 'state-of-ai-year-over-year/')]
     return '<div class="tai-nav">' + ''.join(
         f'<a href="{u.replace("https://report-ai.org", "")}"{ON if n == active else ""}>{E(n)}</a>' for n, u in links) + '</div>'
@@ -457,7 +457,7 @@ def landing(ds, published, published_h, intro):
     cards = ''.join(f'<a href="/indexes/state-of-ai/{SLUG[t]}/" style="display:block;text-decoration:none;border:1px solid #e6e6ea;border-radius:8px;padding:18px 18px 16px;color:#111114;"><div class="tai-mono" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#2545f5;">Q4 2026 edition</div><div style="font-weight:800;font-size:18px;margin:6px 0 6px;">State of AI {E(NAME[t])}</div><div style="font-size:13.5px;line-height:1.45;color:#55555e;">{E(ds[t].get("dek_2026", ""))}</div></a>' for t in THEMES if t in ds)
     years = [('2022', '/indexes/state-of-ai/state-of-ai-2022/', 'The year ChatGPT arrived'), ('2023', '/indexes/state-of-ai/state-of-ai-2023/', 'Generative AI&rsquo;s breakout year'),
              ('2024', '/indexes/state-of-ai/state-of-ai-2024/', 'State of AI in Numbers 2024'), ('2025', '/indexes/state-of-ai/state-of-ai-2025/', 'State of AI in Numbers 2025')]
-    yr = ''.join(f'<tr><td><strong>{y}</strong></td><td><a href="{u}">{t_}</a></td></tr>' for y, u, t_ in years) + '<tr><td><strong>2026</strong></td><td>State of AI in Numbers 2026 &mdash; publishes mid-December 2026</td></tr>'
+    yr = ''.join(f'<tr><td><strong>{y}</strong></td><td><a href="{u}">{t_}</a></td></tr>' for y, u, t_ in years) + '<tr><td><strong>2026</strong></td><td><a href="/indexes/state-of-ai/state-of-ai-2026/">State of AI in Numbers 2026</a> <span class="tai-mono" style="font-size:10px;font-weight:600;letter-spacing:.06em;padding:1px 6px;border-radius:2px;background:#eef1fd;color:#2545f5;">NEW</span></td></tr>'
     body = header('Overview', 'Report AI &middot; State of AI series', 'State of AI: The Report AI Series', intro['dek'],
                   f'By the Report AI editorial team &middot; Updated <time datetime="{published}">{published_h}</time>', 'Overview')
     body += '\n<div class="tai-padx" style="background:#f5f5f7;"><div class="tai-kicker">Analysis</div>' + paras(intro['analysis']) + '</div>'
