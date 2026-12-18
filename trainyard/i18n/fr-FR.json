@@ -3448,7 +3448,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:523"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:585"
  },
  "; preserve options": {
   "fr": "; préserver les options",
@@ -4220,7 +4220,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:376"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:438"
  },
  "· waiting": {
   "fr": "· en attente",
@@ -4867,7 +4867,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:556"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:618"
  },
  "(optional) Are there any specific requirements?": {
   "fr": "(facultatif) Y a-t-il des exigences particulières ?",
@@ -5171,7 +5171,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:557"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:619"
  },
  "[The measurable benefit if this is delivered]": {
   "fr": "",
@@ -5563,7 +5563,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:624"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:686"
  },
  "{0} of {1} parts of the loop have a tip": {
   "fr": "{0} parties de la boucle sur {1} ont un conseil",
@@ -5757,7 +5757,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:302"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:364"
  },
  "{0} words, about {1} minutes spoken": {
   "fr": "{0} mots, environ {1} minutes à l’oral",
@@ -6339,7 +6339,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:231"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:293"
  },
  "% improvement in predictability, % decrease in time-to-market, % increase in customer satisfaction, % improvement in employee engagement": {
   "fr": "% d’amélioration de la prévisibilité, % de réduction du délai de mise sur le marché, % d’augmentation de la satisfaction client, % d’amélioration de l’engagement des employés",
@@ -6358,7 +6358,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:406"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:468"
  },
  "% of the way from baseline to target.": {
   "fr": "",
@@ -6370,7 +6370,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:401"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:463"
  },
  "% Staff AV Certified": {
   "fr": "% du personnel certifié VA",
@@ -7326,7 +7326,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:286 apps/web/app/(app)/value-streams/page.tsx:322 apps/web/app/(app)/value-streams/page.tsx:349"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:348 apps/web/app/(app)/value-streams/page.tsx:384 apps/web/app/(app)/value-streams/page.tsx:411"
  },
  "+ Step 2 · an additional KPI you would need, Enter": {
   "fr": "",
@@ -7506,7 +7506,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:104"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:143"
  },
  "+18 points by Q4": {
   "fr": "",
@@ -9792,7 +9792,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:523 apps/web/app/(app)/value-streams/page.tsx:570"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:585 apps/web/app/(app)/value-streams/page.tsx:632"
  },
  "9 · Technical excellence": {
   "fr": "9 · L’excellence technique",
@@ -10118,6 +10118,12 @@
   "status": "draft",
   "phase": "2",
   "where": "apps/web/components/popm-boards.tsx:2980"
+ },
+ "A JSON file with one or more identifications, and optionally a room that pins them": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/(app)/value-streams/page.tsx:145"
  },
  "A judgement or perception, made measurable.": {
   "fr": "",
@@ -11266,7 +11272,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/agents/page.tsx:93 apps/web/app/(app)/value-streams/page.tsx:608"
+  "where": "apps/web/app/(app)/agents/page.tsx:93 apps/web/app/(app)/value-streams/page.tsx:670"
  },
  "Active learners": {
   "fr": "",
@@ -11284,7 +11290,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:328"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:390"
  },
  "Activities": {
   "fr": "Activités",
@@ -11892,7 +11898,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:285 apps/web/app/(app)/value-streams/page.tsx:321 apps/web/app/(app)/value-streams/page.tsx:348"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:347 apps/web/app/(app)/value-streams/page.tsx:383 apps/web/app/(app)/value-streams/page.tsx:410"
  },
  "Add a step after {0}": {
   "fr": "",
@@ -12090,7 +12096,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:644"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:706"
  },
  "Add at least one level.": {
   "fr": "",
@@ -12354,7 +12360,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:146"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:208"
  },
  "Add what your role delivers to the others. Answer a request from another architect with “I’ll produce it”, and the relay is closed.": {
   "fr": "",
@@ -15020,6 +15026,12 @@
   "phase": "2",
   "where": "apps/web/app/(app)/welcome/page.tsx:98"
  },
+ "and the room \"{0}\"": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/(app)/value-streams/page.tsx:160"
+ },
  "and turn on": {
   "fr": "",
   "status": "new",
@@ -15276,7 +15288,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:461"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:523"
  },
  "Any spreadsheet": {
   "fr": "N’importe quel tableur",
@@ -18523,7 +18535,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:404"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:466"
  },
  "Attainable: someone owns it and can move it": {
   "fr": "",
@@ -18934,7 +18946,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/board/page.tsx:66 apps/web/app/(app)/sync/page.tsx:32 apps/web/app/(app)/value-streams/page.tsx:463"
+  "where": "apps/web/app/(app)/board/page.tsx:66 apps/web/app/(app)/sync/page.tsx:32 apps/web/app/(app)/value-streams/page.tsx:525"
  },
  "Azure DevOps boards": {
   "fr": "",
@@ -21687,7 +21699,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:251"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:313"
  },
  "Calculate shipping costs": {
   "fr": "Calculer les frais de livraison",
@@ -21705,7 +21717,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:518 apps/web/app/(app)/value-streams/page.tsx:520"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:580 apps/web/app/(app)/value-streams/page.tsx:582"
  },
  "Calculate the shortest route": {
   "fr": "Calculer l’itinéraire le plus court",
@@ -26849,7 +26861,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:586"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:648"
  },
  "Could not create the board": {
   "fr": "",
@@ -27508,7 +27520,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:1016 apps/web/app/(app)/value-streams/page.tsx:539"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:1016 apps/web/app/(app)/value-streams/page.tsx:601"
  },
  "CSV from Excel, Sheets, Airtable or Jira": {
   "fr": "CSV depuis Excel, Sheets, Airtable ou Jira",
@@ -27520,7 +27532,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:461"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:523"
  },
  "CSV today; scheduled connectors on request": {
   "fr": "",
@@ -27664,13 +27676,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:244 apps/web/components/ainative.tsx:382"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:306 apps/web/components/ainative.tsx:382"
  },
  "Current state calculated from the status history and saved.": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:187"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:249"
  },
  "Current state portfolio canvas": {
   "fr": "",
@@ -28507,7 +28519,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:258 packages/core/src/courses/two-chasms.ts:151"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:320 packages/core/src/courses/two-chasms.ts:151"
  },
  "days ·": {
   "fr": "",
@@ -29221,7 +29233,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:111"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:173"
  },
  "Delete these {0} boards? It cannot be undone; classes' student links stop working. {1}": {
   "fr": "",
@@ -29239,7 +29251,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:117"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:179"
  },
  "Delhi": {
   "fr": "",
@@ -30519,7 +30531,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/board/page.tsx:622 apps/web/app/(app)/outcome-planning/page.tsx:159 apps/web/app/(app)/value-streams/page.tsx:268"
+  "where": "apps/web/app/(app)/board/page.tsx:622 apps/web/app/(app)/outcome-planning/page.tsx:159 apps/web/app/(app)/value-streams/page.tsx:330"
  },
  "Discard candidates · stopping is the point": {
   "fr": "",
@@ -31386,7 +31398,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:263"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:325"
  },
  "Done when LPM governance is no longer required": {
   "fr": "Terminé lorsque la gouvernance LPM n’est plus nécessaire",
@@ -32188,7 +32200,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:381"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:443"
  },
  "e.g. Backlog workshop": {
   "fr": "",
@@ -32248,7 +32260,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:139"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:201"
  },
  "e.g. Improve cancer care through free learning": {
   "fr": "",
@@ -32743,7 +32755,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:263"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:325"
  },
  "Edit intent": {
   "fr": "",
@@ -32773,7 +32785,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:354"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:416"
  },
  "Editing the text here renames the record everywhere.": {
   "fr": "Modifier le texte ici renomme l’enregistrement partout.",
@@ -34858,7 +34870,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:522"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:584"
  },
  "everyone can edit": {
   "fr": "",
@@ -37458,7 +37470,7 @@
   "fr": "Efficacité du flux",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:395 apps/web/components/studio-model.ts:799 apps/web/lib/examples.ts:79"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:457 apps/web/components/studio-model.ts:799 apps/web/lib/examples.ts:79"
  },
  "Flow Efficiency": {
   "fr": "Efficacité du flux",
@@ -38416,7 +38428,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/board/page.tsx:646 apps/web/app/(app)/imports/page.tsx:152 apps/web/app/(app)/value-streams/page.tsx:574"
+  "where": "apps/web/app/(app)/board/page.tsx:646 apps/web/app/(app)/imports/page.tsx:152 apps/web/app/(app)/value-streams/page.tsx:636"
  },
  "FROM": {
   "fr": "",
@@ -38935,7 +38947,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:247 apps/web/components/ainative.tsx:383 packages/core/src/templates.ts:124"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:309 apps/web/components/ainative.tsx:383 packages/core/src/templates.ts:124"
  },
  "FUTURE STATE": {
   "fr": "ÉTAT FUTUR",
@@ -41008,7 +41020,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:257"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:319"
  },
  "hours ·": {
   "fr": "",
@@ -42311,13 +42323,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:63"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:102"
  },
  "Identification workshop": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:76"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:115"
  },
  "Identify a SAFe transformation outcome from your context and write two to three key results.": {
   "fr": "",
@@ -43067,6 +43079,12 @@
   "phase": "3",
   "where": "apps/web/lib/pricing.ts:45"
  },
+ "Import…": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/(app)/value-streams/page.tsx:146"
+ },
  "Important fast-follow work": {
   "fr": "",
   "status": "new",
@@ -43079,6 +43097,12 @@
   "phase": "1",
   "where": "apps/web/app/(app)/boards/[id]/page.tsx:94 apps/web/app/(app)/boards/page.tsx:58 apps/web/app/(app)/imports/page.tsx:155",
   "note": "check: may be a value"
+ },
+ "Imported {0} value stream{1}{2}.{3}": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/(app)/value-streams/page.tsx:160"
  },
  "Imported boards": {
   "fr": "",
@@ -43290,13 +43314,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:380"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:442"
  },
  "Improvement:": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:385"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:447"
  },
  "Improvements for the next Sprint": {
   "fr": "",
@@ -45607,7 +45631,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:462"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:524"
  },
  "Issue the refund": {
   "fr": "Émettre le remboursement",
@@ -45697,7 +45721,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:560 apps/web/app/(app)/value-streams/page.tsx:610"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:622 apps/web/app/(app)/value-streams/page.tsx:672"
  },
  "ITEMS": {
   "fr": "ÉLÉMENTS",
@@ -45740,7 +45764,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:591"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:653"
  },
  "Items finished per iteration.": {
   "fr": "",
@@ -46047,7 +46071,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/board/page.tsx:66 apps/web/app/(app)/value-streams/page.tsx:462 apps/web/app/layout.tsx:20"
+  "where": "apps/web/app/(app)/board/page.tsx:66 apps/web/app/(app)/value-streams/page.tsx:524 apps/web/app/layout.tsx:20"
  },
  "Jira / Azure DevOps": {
   "fr": "",
@@ -46223,7 +46247,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:556"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:618"
  },
  "JSON": {
   "fr": "JSON",
@@ -47543,7 +47567,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:401"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:463"
  },
  "Lead Time": {
   "fr": "Délai de livraison",
@@ -47556,7 +47580,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:361"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:423"
  },
  "Lead time distribution": {
   "fr": "",
@@ -47580,7 +47604,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:358"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:420"
  },
  "Lead Time to Validate MVP": {
   "fr": "Délai de validation du MVP",
@@ -50065,7 +50089,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:255"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:317"
  },
  "Map onto the plan": {
   "fr": "Reporter sur le plan",
@@ -50119,7 +50143,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:66 apps/web/app/roadmaps/page.tsx:16"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:105 apps/web/app/roadmaps/page.tsx:16"
  },
  "Mapping software": {
   "fr": "Logiciel de cartographie",
@@ -50486,7 +50510,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:569"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:631"
  },
  "Mean time to resolution": {
   "fr": "",
@@ -50739,7 +50763,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:568"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:630"
  },
  "Median demand": {
   "fr": "Demande médiane",
@@ -53153,7 +53177,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:223 apps/web/app/(app)/value-streams/page.tsx:652 apps/web/components/studio-model-lsa.ts:136"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:285 apps/web/app/(app)/value-streams/page.tsx:714 apps/web/components/studio-model-lsa.ts:136"
  },
  "New story": {
   "fr": "",
@@ -54503,7 +54527,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:640"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:702"
  },
  "not marked": {
   "fr": "",
@@ -56486,7 +56510,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:143"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:205"
  },
  "One sentence. Concrete.": {
   "fr": "",
@@ -64212,7 +64236,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:557"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:619"
  },
  "Project charter": {
   "fr": "",
@@ -65570,7 +65594,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:582"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:644"
  },
  "Read the outcomes first, KPIs second, funding third. An outcome off target with healthy KPIs means the activity is fine and the theory of change is not: the modules are completed but practice does not change, so the content or the follow-up needs work. Healthy outcomes with a KPI off target is a cost or capacity problem, not a value problem. An initiative spending ahead of time with no outcome moving is the one to stop or redesign.": {
   "fr": "",
@@ -65696,7 +65720,7 @@
   "fr": "Lecture…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:582 apps/web/components/planning-pages.tsx:556"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:644 apps/web/components/planning-pages.tsx:556"
  },
  "README": {
   "fr": "",
@@ -65926,13 +65950,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:582"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:644"
  },
  "Recalculate with this mapping": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:661"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:723"
  },
  "Recall a delivery that is already in progress": {
   "fr": "Rappeler une livraison déjà en cours",
@@ -67163,7 +67187,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:308"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:370"
  },
  "Remove this theme": {
   "fr": "",
@@ -67345,7 +67369,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:658"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:720"
  },
  "Replace the password and sign the person out everywhere": {
   "fr": "",
@@ -69942,7 +69966,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:663"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:725"
  },
  "Save orders": {
   "fr": "Enregistrer des commandes",
@@ -70020,7 +70044,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/canvases/[id]/page.tsx:59 apps/web/app/(app)/outcome-planning/page.tsx:94 apps/web/app/(app)/value-streams/page.tsx:47"
+  "where": "apps/web/app/(app)/canvases/[id]/page.tsx:59 apps/web/app/(app)/outcome-planning/page.tsx:94 apps/web/app/(app)/value-streams/page.tsx:86"
  },
  "Saving…": {
   "fr": "",
@@ -74232,7 +74256,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:83"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:122"
  },
  "Start blank": {
   "fr": "Partir de zéro",
@@ -74556,7 +74580,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/portfolio/page.tsx:175 apps/web/app/(app)/value-streams/page.tsx:242 packages/core/src/templates.ts:386"
+  "where": "apps/web/app/(app)/portfolio/page.tsx:175 apps/web/app/(app)/value-streams/page.tsx:304 packages/core/src/templates.ts:386"
  },
  "STATE": {
   "fr": "ÉTAT",
@@ -74580,7 +74604,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:354"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:416"
  },
  "Statement": {
   "fr": "",
@@ -74682,7 +74706,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:566"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:628"
  },
  "Status": {
   "fr": "Statut",
@@ -74784,7 +74808,7 @@
   "fr": "Étape",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:604 apps/web/components/popm-boards.tsx:595 apps/web/components/studio-model-lpm.ts:25"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:666 apps/web/components/popm-boards.tsx:595 apps/web/components/studio-model-lpm.ts:25"
  },
  "STEP": {
   "fr": "ÉTAPE",
@@ -77323,7 +77347,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:307 apps/web/app/(app)/value-streams/page.tsx:619"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:369 apps/web/app/(app)/value-streams/page.tsx:681"
  },
  "Steps": {
   "fr": "Étapes",
@@ -77360,7 +77384,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:669"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:731"
  },
  "Steps to create a portfolio Kanban": {
   "fr": "Étapes pour créer un Kanban du portefeuille",
@@ -80564,6 +80588,12 @@
   "phase": "1",
   "where": "apps/web/components/activity-editor.tsx:283"
  },
+ "That file is not JSON.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/(app)/value-streams/page.tsx:163"
+ },
  "That file is not valid JSON.": {
   "fr": "Ce fichier n’est pas un JSON valide.",
   "status": "draft",
@@ -81642,6 +81672,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/activity-editor.tsx:275"
+ },
+ "The file has no value stream identifications (each needs an id and steps).": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/(app)/value-streams/page.tsx:24"
  },
  "The filled matrix and the sentence beneath it": {
   "fr": "",
@@ -84313,6 +84349,12 @@
   "phase": "1",
   "where": "packages/core/src/classes.ts:659"
  },
+ "This plan has no private rooms, so the room is open to your workspace.": {
+  "fr": "",
+  "status": "new",
+  "phase": "2",
+  "where": "apps/web/app/(app)/value-streams/page.tsx:160"
+ },
  "This refunds your first month to the card, ends the subscription today and moves": {
   "fr": "",
   "status": "new",
@@ -84921,7 +84963,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:578"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:640"
  },
  "To amplify outcomes": {
   "fr": "Pour amplifier les résultats",
@@ -85358,7 +85400,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:400"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:462"
  },
  "TOTAL 0–3 = CENTRALIZE · 4–6 = DECENTRALIZE": {
   "fr": "TOTAL 0–3 = CENTRALISER · 4–6 = DÉCENTRALISER",
@@ -85370,7 +85412,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:393"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:455"
  },
  "Total count": {
   "fr": "",
@@ -85394,7 +85436,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:394"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:456"
  },
  "Totals": {
   "fr": "",
@@ -85962,7 +86004,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:294 apps/web/components/studio-model-lsa.ts:132 apps/web/components/vs-identify.tsx:506"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:356 apps/web/components/studio-model-lsa.ts:132 apps/web/components/vs-identify.tsx:506"
  },
  "Triggers": {
   "fr": "Déclencheurs",
@@ -86418,7 +86460,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:138"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:200"
  },
  "Type of connection": {
   "fr": "Type de connexion",
@@ -86764,7 +86806,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:842 apps/web/app/(app)/value-streams/page.tsx:256"
+  "where": "apps/web/app/(app)/outcomes/page.tsx:842 apps/web/app/(app)/value-streams/page.tsx:318"
  },
  "Units sold": {
   "fr": "Unités vendues",
@@ -87252,7 +87294,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:664"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:726"
  },
  "Use case": {
   "fr": "",
@@ -88182,7 +88224,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:238"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:300"
  },
  "Value stream map (current and future state)": {
   "fr": "",
@@ -88248,13 +88290,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:61"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:100"
  },
  "Value streams": {
   "fr": "",
   "status": "new",
   "phase": "3",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:58 apps/web/components/embed-bar.tsx:12 apps/web/components/landing.tsx:96"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:97 apps/web/components/embed-bar.tsx:12 apps/web/components/landing.tsx:96"
  },
  "Value Streams": {
   "fr": "Flux de valeur",
@@ -88314,7 +88356,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:207"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:269"
  },
  "Variable costs": {
   "fr": "Coûts variables",
@@ -88856,7 +88898,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:607"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:669"
  },
  "wait for human approval": {
   "fr": "",
@@ -88868,7 +88910,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:334"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:396"
  },
  "waiting ·": {
   "fr": "",
@@ -88880,7 +88922,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:406"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:468"
  },
  "Waiting for Stripe to confirm the payment. This usually takes a few seconds.": {
   "fr": "",
@@ -88892,13 +88934,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:605"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:667"
  },
  "Waiting statuses for {0}": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:620"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:682"
  },
  "Walk": {
   "fr": "",
@@ -91111,7 +91153,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:142"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:204"
  },
  "What it develops": {
   "fr": "",
@@ -92851,7 +92893,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:527"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:589"
  },
  "Where the inputs come from": {
   "fr": "",
@@ -94149,7 +94191,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:556"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:618"
  },
  "Wishlists and reading lists": {
   "fr": "Listes de souhaits et listes de lecture",
@@ -94462,7 +94504,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:463"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:525"
  },
  "Work item type": {
   "fr": "",
@@ -94763,13 +94805,13 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:606"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:668"
  },
  "Working statuses for {0}": {
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:621"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:683"
  },
  "Working together": {
   "fr": "Travailler ensemble",
@@ -94817,7 +94859,7 @@
   "fr": "",
   "status": "new",
   "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:75"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:114"
  },
  "WORKSHOP": {
   "fr": "ATELIER",

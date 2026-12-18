@@ -11,6 +11,45 @@ type Vsm = ValueStreamMap & { metrics?: { current: MapMetrics; future: MapMetric
 const uid = (p: string) => `${p}-${Math.random().toString(36).slice(2, 8)}`;
 const strip = <T extends object>(x: T, keys: string[]): T => Object.fromEntries(Object.entries(x).filter(([k]) => !keys.includes(k))) as T;
 
+/**
+ * Imports value stream identifications from a file: one identification, a list of them, or
+ * { identifications: [...], room?: { name, kind, visibility, description } }. Each is saved as it
+ * is (an existing one with the same id is replaced); a room, when given, is created (or updated, if
+ * one with that name exists) with a pin to each identification. Everything is created by the
+ * person signed in, in their workspace.
+ */
+async function importValueStreams(raw: unknown): Promise<{ count: number; opened: boolean; room?: string; first?: Vsi }> {
+  const obj = (raw && typeof raw === "object" ? raw : {}) as { identifications?: unknown; room?: Record<string, unknown> };
+  const list = (Array.isArray(raw) ? raw : Array.isArray(obj.identifications) ? obj.identifications : [raw]) as Record<string, unknown>[];
+  if (!list.length || list.some((v) => !v || typeof v.id !== "string" || !Array.isArray(v.steps))) throw new Error("The file has no value stream identifications (each needs an id and steps).");
+  let first: Vsi | undefined;
+  for (const v of list) {
+    const body = strip({ systems: [], groups: [], devStreams: [], arts: [], ...v }, ["issues", "updatedAt"]);
+    const r = await api<{ identification: Vsi }>("PUT", `/v1/value-streams/identifications/${encodeURIComponent(String(v.id))}`, body);
+    first ??= r.identification;
+  }
+  let room: string | undefined;
+  let opened = false;
+  if (obj.room && typeof obj.room.name === "string") {
+    const pins = list.map((v) => ({ href: `/value-streams?vsi=${encodeURIComponent(String(v.id))}`, label: String(v.name ?? v.id).slice(0, 80) }));
+    const rooms = (await api<{ rooms: { id: string; name: string }[] }>("GET", "/v1/rooms")).rooms;
+    const same = rooms.find((x) => x.name === obj.room!.name);
+    const body: Record<string, unknown> = { kind: "general", ...obj.room, pins };
+    const send = (b: Record<string, unknown>) => (same ? api("PATCH", `/v1/rooms/${encodeURIComponent(same.id)}`, b) : api("POST", "/v1/rooms", b));
+    try {
+      await send(body);
+      room = obj.room.name;
+    } catch (e) {
+      // A plan without private rooms still gets the room, open to the workspace.
+      if ((e as ApiFailure).code !== "PLAN_LIMIT" || body.visibility !== "private") throw e;
+      await send({ ...body, visibility: "open" });
+      room = obj.room.name;
+      opened = true;
+    }
+  }
+  return { count: list.length, opened, ...(room ? { room } : {}), ...(first ? { first } : {}) };
+}
+
 export default function ValueStreamsPage() {
   const data = useApi<{ identifications: Vsi[]; maps: Vsm[]; ovsTypes: OvsType[]; topologies: { id: string; name: string; blurb: string }[] }>("/v1/value-streams");
   const [newType, setNewType] = useState<{ id: string; name: string; blurb: string } | null>(null);
@@ -103,6 +142,29 @@ export default function ValueStreamsPage() {
           <button className="btn small ghost" onClick={() => setNewType({ id: "", name: "", blurb: "" })}>
             + your own type
           </button>
+          <label className="btn small ghost" style={{ cursor: "pointer" }} title="A JSON file with one or more identifications, and optionally a room that pins them">
+            Import…
+            <input
+              type="file"
+              accept=".json,application/json"
+              hidden
+              onChange={async (e) => {
+                const f = e.target.files?.[0];
+                e.target.value = "";
+                if (!f) return;
+                setErr(null);
+                try {
+                  const r = await importValueStreams(JSON.parse(await f.text()));
+                  await data.reload();
+                  if (r.first) setVsi(r.first);
+                  setDone(`Imported ${r.count} value stream${r.count === 1 ? "" : "s"}${r.room ? ` and the room "${r.room}"` : ""}.${r.opened ? " This plan has no private rooms, so the room is open to your workspace." : ""}`);
+                  setTimeout(() => setDone(null), 6000);
+                } catch (x) {
+                  setErr(x instanceof SyntaxError ? "That file is not JSON." : (x as ApiFailure).message ?? String(x));
+                }
+              }}
+            />
+          </label>
           {vsi ? (
             <button
               className="btn small ghost"
