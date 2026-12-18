@@ -30,12 +30,13 @@ WORDS = {5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 
 CSV_REV = {'state-of-ai-models-prices': 'report-ai-data-state-of-ai-models-prices-2026-rev20261115.csv',
            # 15 Nov 2026: 'Llama 5 (8 Apr)' corrected to Meta Muse Spark in the 2026 release list
            # 9 Dec 2026: release-candidate refresh to the 11 Dec data freeze (published 15 Dec 2026)
-           'state-of-ai-2026': 'report-ai-data-state-of-ai-2026-in-numbers-rev20261211.csv',
+           # 18 Dec 2026: published 18 Dec (the 15 Dec slot was missed); figures as of 9 Dec, the last date checked
+           'state-of-ai-2026': 'report-ai-data-state-of-ai-2026-in-numbers-rev20261218.csv',
            'state-of-ai-year-over-year': 'report-ai-data-state-of-ai-year-over-year-rev20261115.csv'}
 # Media-library month folder for a page's CSV when it is not 2026/11 (uploaded later)
 CSV_DIR = {'state-of-ai-2026': '2026/12'}
 # Data-freeze date shown in the byline and Cite box of an annual edition
-FREEZE = {'2026': '11 December 2026'}
+FREEZE = {'2026': '9 December 2026'}
 ON = ' class="on"'
 NOBR = ' style="border-right:none;"'
 def detail(link):
