@@ -787,36 +787,97 @@ function vsmModel(c: StudioCtx, op: Op): Record<string, any> {
     const m = String(val || "").match(/-?\d+(\.\d+)?/);
     return m ? +m[0] : 0;
   };
+  // Units: each time row has its own unit; a day is 8 working hours, so totals mix units correctly.
+  type U = "min" | "hrs" | "days";
+  const MIN: Record<U, number> = { min: 1, hrs: 60, days: 480 };
+  const UL: Record<U, [string, string]> = { min: ["min", "minutes"], hrs: ["hrs", "hours"], days: ["days", "days"] };
+  const isU = (u: unknown): u is U => u === "min" || u === "hrs" || u === "days";
+  const uPT: U = isU(c.S.uPT) ? c.S.uPT : "hrs", uDT: U = isU(c.S.uDT) ? c.S.uDT : "hrs";
+  const fmt = (n: number) => String(Math.round(n * 100) / 100);
+  // Show a total in minutes in the largest unit that keeps it readable.
+  const best = (m: number) => (m >= 480 ? fmt(m / 480) + " days" : m >= 60 ? fmt(m / 60) + " hrs" : fmt(m) + " min");
   const allS = lanesV.flatMap((l) => l.steps), tPT = allS.reduce((a, x) => a + num(x.pt), 0), tDT = allS.reduce((a, x) => a + num(x.dt), 0), cas = allS.filter((x) => x.ca).map((x) => num(x.ca));
+  const mPT = tPT * MIN[uPT], mDT = tDT * MIN[uDT], rolled = cas.length ? cas.reduce((a, x) => a * Math.max(0, Math.min(100, x)) / 100, 1) : 0;
+  // Switching a unit converts the numbers already typed, so the map keeps its meaning.
+  const conv = (val: string, from: U, to: U) => (/^\s*-?\d+(\.\d+)?\s*$/.test(val) ? fmt((+val * MIN[from]) / MIN[to]) : val);
+  const setUnit = (row: "pt" | "dt", to: U) => {
+    const from = row === "pt" ? uPT : uDT;
+    if (from === to) return;
+    op({ key: row === "pt" ? "uPT" : "uDT", op: "set", value: to });
+    setV((ls) => ls.map((l) => ({ ...l, steps: l.steps.map((x) => ({ ...x, [row]: conv(x[row], from, to) })) })));
+  };
+  const units = (row: "pt" | "dt") => (["min", "hrs", "days"] as U[]).map((u) => ({ l: UL[u][0], t: "Show " + (row === "pt" ? "process" : "delay") + " time in " + UL[u][1], on: (row === "pt" ? uPT : uDT) === u, bg: (row === "pt" ? uPT : uDT) === u ? "#0d1815" : "#fff", fg: (row === "pt" ? uPT : uDT) === u ? "#fff" : "#0d1815", pick: () => setUnit(row, u) }));
+  // The last removed step or row can be put back.
+  type Undo = { kind: "step" | "lane"; li: number; si: number; step?: Step; lane?: Lane; label: string };
+  const undo = c.S.vsmUndo as Undo | undefined;
+  const remember = (u: Undo | null) => op({ key: "vsmUndo", op: "set", value: u });
   const setS = (li: number, si: number, p: Partial<Step>) => setV((ls) => ls.map((l, a) => (a === li ? { ...l, steps: l.steps.map((x, b) => (b === si ? { ...x, ...p } : x)) } : l)));
   // The future state starts from the current-state map on the same board.
   const cur = c.board.frames.find((f) => f.activity?.board === "vsm" && f.activity.config?.vsm === "current");
   const prevLanes = ((cur?.state?.lanes as Lane[] | undefined) ?? []);
+  const future = vkind === "future";
   const vsm = {
-    future: vkind === "future",
-    hint: vkind === "future" ? "GROUP THE STEPS (EXPLORATION · INTEGRATION · DEPLOYMENT), SHRINK THE DELAYS, AND NAME THE FIX IN EACH CALLOUT" : "FILL THE BOXES, PROCESS TIME, DELAY BEFORE EACH STEP AND %C&A. DELAYS OVER 40 HRS AND %C&A UNDER 80 ARE FLAGGED AUTOMATICALLY",
-    addLabel: vkind === "future" ? "+ Add group" : "+ Add row",
-    sum: [{ l: "Steps " + allS.length, bg: "#fffaf0" }, { l: "Process " + tPT + " hrs", bg: "#cde0f2" }, { l: "Delay " + tDT + " hrs", bg: "#f6b9ae" }, { l: "Flow efficiency " + (tPT + tDT ? Math.round((tPT / (tPT + tDT)) * 100) : 0) + "%", bg: "#cfe8d4" }, { l: "Lowest %C&A " + (cas.length ? Math.min(...cas) + "%" : "–"), bg: "#ffd37a" }],
+    future,
+    hint: future ? "GROUP THE STEPS (EXPLORATION · INTEGRATION · DEPLOYMENT), SHRINK THE DELAYS, AND NAME THE FIX IN EACH CALLOUT" : "FILL THE BOXES, PROCESS TIME, DELAY BEFORE EACH STEP AND %C&A. DELAYS OF 5 WORKING DAYS (40 HRS) OR MORE AND %C&A UNDER 80 ARE FLAGGED AUTOMATICALLY",
+    addLabel: future ? "+ Add group" : "+ Add row",
+    unitNote: "Pick minutes, hours or days for each time row. Numbers you typed are converted; 1 day = 8 working hours.",
+    ptUnits: units("pt"), dtUnits: units("dt"),
+    ptPh: UL[uPT][0], dtPh: "delay " + UL[uDT][0],
+    sum: [
+      { l: "Steps " + allS.length, bg: "#fffaf0" },
+      { l: "Process " + fmt(tPT) + " " + UL[uPT][0], bg: "#cde0f2" },
+      { l: "Delay " + fmt(tDT) + " " + UL[uDT][0], bg: "#f6b9ae" },
+      { l: "Lead time " + best(mPT + mDT), bg: "#fff" },
+      { l: "Flow efficiency " + (mPT + mDT ? Math.round((mPT / (mPT + mDT)) * 100) : 0) + "%", bg: "#cfe8d4" },
+      { l: "Rolled %C&A " + (cas.length ? Math.round(rolled * 100) + "%" : "–"), bg: "#ffd37a" },
+      { l: "Lowest %C&A " + (cas.length ? Math.min(...cas) + "%" : "–"), bg: "#ffe9b8" },
+    ],
+    undoShow: !!undo,
+    undoLabel: undo ? "Undo: put back " + undo.label : "",
+    undo: () => {
+      if (!undo) return;
+      setV((ls) => {
+        if (undo.kind === "lane" && undo.lane) { const n = [...ls]; n.splice(Math.min(undo.li, n.length), 0, undo.lane); return n; }
+        if (undo.kind === "step" && undo.step) return ls.map((l, a) => { if (a !== Math.min(undo.li, ls.length - 1)) return l; const st = [...l.steps]; st.splice(Math.min(undo.si, st.length), 0, undo.step!); return { ...l, steps: st }; });
+        return ls;
+      });
+      remember(null);
+    },
     addLane: () => setV((ls) => [...ls, { id: nid(), name: "", note: "", steps: [mkStep(nid), mkStep(nid), mkStep(nid)] }]),
-    copy: () => setV((ls) => {
+    copy: () => {
+      // Bring the current map's units across with its steps.
+      for (const k of ["uPT", "uDT"] as const) { const u = cur?.state?.[k]; if (isU(u) && u !== c.S[k]) op({ key: k, op: "set", value: u }); }
+      setV((ls) => {
       const names = ["Exploration", "Integration", "Deployment"];
       return (prevLanes.length ? prevLanes : ls).map((l, i) => ({ ...l, id: nid(), name: ls[i] ? ls[i]!.name : names[i] || "", note: "", steps: l.steps.map((x) => ({ ...x, id: nid() })) }));
-    }),
+      });
+    },
     lanes: lanesV.map((l, li) => ({
-      key: l.id + "n" + l.name, nkey: l.id + "c" + l.note, name: l.name, note: l.note, bd: vkind === "future" ? "2px solid #8a8a8a" : "2px solid #0d181833", hd: vkind === "future" ? "flex" : "none",
+      key: l.id + "n" + l.name, nkey: l.id + "c" + l.note, name: l.name, note: l.note, bd: future ? "2px solid #8a8a8a" : "2px solid #0d181833",
+      showName: future,
+      canDel: lanesV.length > 1,
+      delLabel: future ? "Remove group" : "Remove row",
       saveName: (e: React.FocusEvent<HTMLInputElement>) => e.target.value !== l.name && setV((ls) => ls.map((x, a) => (a === li ? { ...x, name: e.target.value } : x))),
       saveNote: (e: React.FocusEvent<HTMLTextAreaElement>) => e.target.value !== l.note && setV((ls) => ls.map((x, a) => (a === li ? { ...x, note: e.target.value } : x))),
-      del: () => setV((ls) => (ls.length > 1 ? ls.filter((_, a) => a !== li) : ls)),
+      del: () => {
+        if (lanesV.length < 2) return;
+        remember({ kind: "lane", li, si: 0, lane: l, label: l.name ? "“" + l.name + "”" : future ? "the group" : "row " + (li + 1) });
+        setV((ls) => ls.filter((_, a) => a !== li));
+      },
       addStep: () => setV((ls) => ls.map((x, a) => (a === li ? { ...x, steps: [...x.steps, mkStep(nid)] } : x))),
       steps: l.steps.map((x, si) => {
-        const first = li === 0 && si === 0, d = num(x.dt), cc = x.ca ? num(x.ca) : 100, slow = d >= 40;
+        const first = li === 0 && si === 0, dm = num(x.dt) * MIN[uDT], cc = x.ca ? num(x.ca) : 100, slow = dm >= 40 * 60;
         return {
-          id: x.id + "|" + x.n + "|" + x.pt + "|" + x.dt + "|" + x.ca, n: x.n, pt: x.pt, dt: x.dt, ca: x.ca, w: first ? "120px" : "164px", cw: first ? "0px" : "44px", bd: "2px solid #1f4a6b", dbd: slow ? "2px solid #ef5a43" : "none", cbd: x.ca && cc < 80 ? "2px solid #ef5a43" : "none", slow, days: Math.round(d / 24), poor: !!x.ca && cc < 80,
+          id: x.id + "|" + x.n + "|" + x.pt + "|" + x.dt + "|" + x.ca + "|" + uPT + uDT, n: x.n, pt: x.pt, dt: x.dt, ca: x.ca, w: first ? "120px" : "164px", cw: first ? "0px" : "44px", clock: first ? "none" : "block", bd: "2px solid #1f4a6b", dbd: slow ? "2px solid #ef5a43" : "none", cbd: x.ca && cc < 80 ? "2px solid #ef5a43" : "none", slow, days: fmt(Math.round((dm / 480) * 10) / 10), poor: !!x.ca && cc < 80,
+          delLabel: "Remove step " + (x.n ? "“" + x.n + "”" : si + 1),
           saveN: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => e.target.value !== x.n && setS(li, si, { n: e.target.value }),
           savePt: (e: React.FocusEvent<HTMLInputElement>) => e.target.value !== x.pt && setS(li, si, { pt: e.target.value }),
           saveDt: (e: React.FocusEvent<HTMLInputElement>) => e.target.value !== x.dt && setS(li, si, { dt: e.target.value }),
           saveCa: (e: React.FocusEvent<HTMLInputElement>) => e.target.value !== x.ca && setS(li, si, { ca: e.target.value }),
-          del: () => setV((ls) => ls.map((q, a) => (a === li ? { ...q, steps: q.steps.filter((_, b) => b !== si) } : q))),
+          del: () => {
+            remember({ kind: "step", li, si, step: x, label: x.n ? "“" + x.n + "”" : "the step" });
+            setV((ls) => ls.map((q, a) => (a === li ? { ...q, steps: q.steps.filter((_, b) => b !== si) } : q)));
+          },
         };
       }),
     })),

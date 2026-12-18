@@ -3435,7 +3435,7 @@
   "fr": " », et ont demandé à l’équipe de le passer en non engagé. L’équipe estime que cette fonction apporte un enabler d’architecture essentiel pour tout l’ART. Elle est visiblement déçue et inquiète qu’un élément technique important soit si mal classé.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:491",
+  "where": "apps/web/components/studio-views.tsx:493",
   "note": "'critical architectural enablement' rendered with glossary 'enabler'"
  },
  "; {0}% of the time has passed": {
@@ -3753,7 +3753,7 @@
   "fr": ". Ces défauts de conception nous ont obligés à rappeler les véhicules et à consacrer trois mois aux matériaux, à la refonte et aux tests. Nous avons livré en retard, payé de lourdes pénalités et perdu en crédibilité auprès du client.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:282"
+  "where": "apps/web/components/studio-views.tsx:284"
  },
  ". The green band is 2 to 3 minutes at": {
   "fr": ". La bande verte correspond à 2 à 3 minutes à",
@@ -4250,7 +4250,7 @@
   "fr": "‹ Tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:548"
+  "where": "apps/web/components/studio-views.tsx:550"
  },
  "‹ CLASS": {
   "fr": "‹ FORMATION",
@@ -4626,7 +4626,7 @@
   "fr": "« Nous n’y voyons pas beaucoup de valeur métier pour l’instant », a déclaré le vice-président Produit.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:492"
+  "where": "apps/web/components/studio-views.tsx:494"
  },
  "“We know what we have to do, so we don’t need every single team member to spend so much time talking about it.”": {
   "fr": "« Nous savons ce que nous avons à faire ; nous n’avons donc pas besoin que chaque membre de l’équipe passe autant de temps à en parler. »",
@@ -5721,7 +5721,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:561"
+  "where": "apps/web/components/studio-views.tsx:563"
  },
  "{0} team(s) have iterations with no capacity set.": {
   "fr": "",
@@ -6563,7 +6563,7 @@
   "fr": "• Règles",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:438"
+  "where": "apps/web/components/studio-views.tsx:440"
  },
  "• Raise agent-change first-pass acceptance from 40% to 70%": {
   "fr": "",
@@ -6749,13 +6749,13 @@
   "fr": "↻ Réimporter",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:237"
+  "where": "apps/web/components/studio-views.tsx:239"
  },
  "↻ Re-import 1 + 3": {
   "fr": "↻ Réimporter 1 + 3",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:280"
+  "where": "apps/web/components/studio-views.tsx:282"
  },
  "⇡ Promote": {
   "fr": "⇡ Promouvoir",
@@ -6972,7 +6972,7 @@
   "fr": "+ Ajouter un groupe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:798"
+  "where": "apps/web/components/studio-model.ts:822"
  },
  "+ Add role": {
   "fr": "+ Ajouter un rôle",
@@ -6984,7 +6984,7 @@
   "fr": "+ Ajouter une ligne",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:798"
+  "where": "apps/web/components/studio-model.ts:822"
  },
  "+ add, Enter": {
   "fr": "+ ajouter, Entrée",
@@ -7020,7 +7020,7 @@
   "fr": "+ carte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:436"
+  "where": "apps/web/components/studio-views.tsx:438"
  },
  "+ Card": {
   "fr": "+ Carte",
@@ -7152,13 +7152,13 @@
   "fr": "+ idée, Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:239"
+  "where": "apps/web/components/studio-views.tsx:241"
  },
  "+ idea, press Enter": {
   "fr": "+ idée, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:289"
+  "where": "apps/web/components/studio-views.tsx:291"
  },
  "+ key result": {
   "fr": "",
@@ -7242,7 +7242,7 @@
   "fr": "+ opportunité, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-rte.tsx:36 apps/web/components/studio-views.tsx:208"
+  "where": "apps/web/components/studio-views-rte.tsx:36 apps/web/components/studio-views.tsx:210"
  },
  "+ option, Enter": {
   "fr": "+ option, Entrée",
@@ -7708,7 +7708,7 @@
   "fr": "▲ Voter ·",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:271"
+  "where": "apps/web/components/studio-views.tsx:273"
  },
  "▶ Play a round with the team": {
   "fr": "",
@@ -7732,7 +7732,7 @@
   "fr": "▼ POURQUOI ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:268 apps/web/components/studio-views.tsx:272"
+  "where": "apps/web/components/studio-views.tsx:270 apps/web/components/studio-views.tsx:274"
  },
  "▼ worsening": {
   "fr": "",
@@ -7798,7 +7798,7 @@
   "fr": "★ Top 3 des votes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:241 apps/web/components/studio-views.tsx:299"
+  "where": "apps/web/components/studio-views.tsx:243 apps/web/components/studio-views.tsx:301"
  },
  "⚙ Enabler": {
   "fr": "⚙ Enabler",
@@ -8003,7 +8003,7 @@
   "fr": "⤡ Retour au tableau complet",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:221"
+  "where": "apps/web/components/studio-views.tsx:223"
  },
  "⤢ Open": {
   "fr": "⤢ Ouvrir",
@@ -8292,7 +8292,7 @@
   "fr": "1 · INDIVIDUELLEMENT, NOTEZ CHAQUE COMPÉTENCE (1–5) À PARTIR DE VOTRE CAHIER D’EXERCICES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:196"
+  "where": "apps/web/components/studio-views.tsx:198"
  },
  "1 · No confidence": {
   "fr": "1 · Aucune confiance",
@@ -8364,7 +8364,7 @@
   "fr": "1 · CHOISISSEZ LES MÉTRIQUES DE FLUX QUI APPORTERAIENT LE PLUS DE VALEUR À VOTRE ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:316"
+  "where": "apps/web/components/studio-views.tsx:318"
  },
  "1 · Transformation canvas": {
   "fr": "",
@@ -8509,7 +8509,7 @@
   "fr": "1. Énoncé initial du problème",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:279"
+  "where": "apps/web/components/studio-views.tsx:238 apps/web/components/studio-views.tsx:281"
  },
  "1. VERDICT — PROCEED, PROCEED WITH CONDITIONS, PAUSE, or STOP": {
   "fr": "",
@@ -8824,13 +8824,13 @@
   "fr": "2 · FAITES GLISSER CHAQUE RISQUE SUR LE TABLEAU DES RISQUES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:516"
+  "where": "apps/web/components/studio-views.tsx:518"
  },
  "2 · HOW DOES YOUR ART KANBAN SUPPORT VISUALIZING THESE METRICS? WHAT ADJUSTMENTS WOULD HELP YOU SEE OR TRACK FLOW MORE EFFECTIVELY?": {
   "fr": "2 · COMMENT VOTRE KANBAN D’ART AIDE-T-IL À VISUALISER CES MÉTRIQUES ? QUELS AJUSTEMENTS VOUS AIDERAIENT À VOIR OU À SUIVRE LE FLUX PLUS EFFICACEMENT ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:323"
+  "where": "apps/web/components/studio-views.tsx:325"
  },
  "2 · Make decisions": {
   "fr": "",
@@ -8854,7 +8854,7 @@
   "fr": "2 · PARTAGEZ LES OPPORTUNITÉS D’AMÉLIORATION QUE VOUS AVEZ IDENTIFIÉES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-rte.tsx:33 apps/web/components/studio-views.tsx:206"
+  "where": "apps/web/components/studio-views-rte.tsx:33 apps/web/components/studio-views.tsx:208"
  },
  "2 · Solutions": {
   "fr": "",
@@ -8968,7 +8968,7 @@
   "fr": "2. Analyse des causes racines",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:238 apps/web/components/studio-views.tsx:243"
+  "where": "apps/web/components/studio-views.tsx:240 apps/web/components/studio-views.tsx:245"
  },
  "2. System Demo": {
   "fr": "",
@@ -9059,7 +9059,7 @@
   "fr": "3 · COMMENT LE FACILITERIEZ-VOUS ? CONCENTREZ-VOUS SUR LA MANIÈRE DE TROUVER LA SOLUTION EN PI PLANNING, PAS SUR LA SOLUTION ELLE-MÊME",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:526"
+  "where": "apps/web/components/studio-views.tsx:528"
  },
  "3 · Identify epics": {
   "fr": "",
@@ -9186,7 +9186,7 @@
   "fr": "3. Principale cause racine",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:240 apps/web/components/studio-views.tsx:290"
+  "where": "apps/web/components/studio-views.tsx:242 apps/web/components/studio-views.tsx:292"
  },
  "3. First PI’s final Solution Demo": {
   "fr": "",
@@ -9396,7 +9396,7 @@
   "fr": "4. Reformuler le problème",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:237 apps/web/components/studio-views.tsx:280"
+  "where": "apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:282"
  },
  "4. SHARED CONCERNS — risks identified across more than one lens": {
   "fr": "",
@@ -9522,7 +9522,7 @@
   "fr": "5. Imaginer des solutions",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:286"
+  "where": "apps/web/components/studio-views.tsx:241 apps/web/components/studio-views.tsx:288"
  },
  "5. CONDITIONS BEFORE PILOT — specific controls, tests, consultation, evidence, or design changes": {
   "fr": "",
@@ -9666,7 +9666,7 @@
   "fr": "6. Identifier les éléments du carnet d’amélioration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:241 apps/web/components/studio-views.tsx:299"
+  "where": "apps/web/components/studio-views.tsx:243 apps/web/components/studio-views.tsx:301"
  },
  "6. OWNERS — who must resolve each condition": {
   "fr": "",
@@ -11754,13 +11754,13 @@
   "fr": "Ajouter une colonne à la fin",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:440 apps/web/components/studio-views.tsx:440"
+  "where": "apps/web/components/studio-views.tsx:442 apps/web/components/studio-views.tsx:442"
  },
  "Add a column here": {
   "fr": "Ajouter une colonne ici",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:423 apps/web/components/studio-views.tsx:423"
+  "where": "apps/web/components/studio-views.tsx:425 apps/web/components/studio-views.tsx:425"
  },
  "Add a connection with the site URL and a token.": {
   "fr": "",
@@ -11916,7 +11916,7 @@
   "fr": "Ajoutez une étape, appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:495"
+  "where": "apps/web/components/studio-views.tsx:497"
  },
  "Add a sticky note for each idea.": {
   "fr": "",
@@ -14955,7 +14955,7 @@
   "fr": "Anatomie d’un problème bien défini : pensez au « quoi », au « quand », au « où » et à l’« impact »",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:281"
+  "where": "apps/web/components/studio-views.tsx:283"
  },
  "Anchor AI to Business Value": {
   "fr": "",
@@ -16146,7 +16146,7 @@
   "fr": "Événement de l’ART :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:401"
+  "where": "apps/web/components/studio-views.tsx:403"
  },
  "ART events feel like overhead": {
   "fr": "Les événements de l’ART sont perçus comme une surcharge",
@@ -20097,7 +20097,7 @@
   "fr": "Tableau ›",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:549"
+  "where": "apps/web/components/studio-views.tsx:551"
  },
  "Board #": {
   "fr": "Tableau n°",
@@ -21192,7 +21192,7 @@
   "fr": "Évaluation de l’agilité métier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:198 packages/core/src/courses/aspc.ts:119"
+  "where": "apps/web/components/studio-views.tsx:200 packages/core/src/courses/aspc.ts:119"
  },
  "Business agility assessments": {
   "fr": "Évaluations de l’agilité métier",
@@ -21414,7 +21414,7 @@
   "fr": "Les Business Owners ont attribué une valeur de 2 à l’objectif de PI « ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:491"
+  "where": "apps/web/components/studio-views.tsx:493"
  },
  "Business Owners have assigned a value of 2 to the PI Objective “Reduce GPS signal loss by 25%,” and they have requested that the team move the objective to uncommitted. The team believes this function provides a critical architectural enablement for the entire ART. The team is clearly disappointed and concerned that an important technical item is ranked so low. “We just don’t see much business value in it now,” said the Vice President of Product.": {
   "fr": "Les Business Owners ont attribué une valeur de 2 à l’objectif de PI « Réduire de 25 % les pertes de signal GPS » et ont demandé à l’équipe de déplacer cet objectif parmi les objectifs non engagés. L’équipe estime que cette fonction constitue un élément habilitant d’architecture essentiel pour l’ensemble de l’ART. L’équipe est manifestement déçue et s’inquiète qu’un élément technique important soit classé si bas. « Nous n’y voyons tout simplement pas beaucoup de valeur métier pour l’instant », a déclaré le vice-président aux produits.",
@@ -21783,7 +21783,7 @@
   "fr": "Encadré, p. ex. Délai : ~90 jours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:171"
+  "where": "apps/web/components/studio-views.tsx:173"
  },
  "Cameras": {
   "fr": "",
@@ -22652,7 +22652,7 @@
   "fr": "TICKETS DE CAUSE · CHAQUE FLÈCHE EST UN « POURQUOI ? » · VOTEZ SUR CHAQUE TICKET SÉPARÉMENT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:262"
+  "where": "apps/web/components/studio-views.tsx:264"
  },
  "Causes": {
   "fr": "Causes",
@@ -23405,7 +23405,7 @@
   "fr": "Choisir un événement de l’ART",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:402"
+  "where": "apps/web/components/studio-views.tsx:404"
  },
  "Choose an event first": {
   "fr": "Choisissez d’abord un événement",
@@ -23417,7 +23417,7 @@
   "fr": "Choisissez un événement…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:402"
+  "where": "apps/web/components/studio-views.tsx:404"
  },
  "Choose as the strongest signal": {
   "fr": "",
@@ -23501,7 +23501,7 @@
   "fr": "Choisissez-en un…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:362"
+  "where": "apps/web/components/studio-views.tsx:364"
  },
  "Choose or build a course": {
   "fr": "",
@@ -24067,7 +24067,7 @@
   "fr": "CLIQUEZ SUR UNE CATÉGORIE POUR LA METTRE EN AVANT · LES POINTS GROSSISSENT AVEC LES VOTES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:243"
+  "where": "apps/web/components/studio-views.tsx:245"
  },
  "CLICK A CELL TO ADD": {
   "fr": "CLIQUEZ SUR UNE CELLULE POUR AJOUTER",
@@ -24319,7 +24319,7 @@
   "fr": "Cliquez pour remettre dans le bac",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:524"
+  "where": "apps/web/components/studio-views.tsx:526"
  },
  "Click to select, click again to type": {
   "fr": "",
@@ -24748,7 +24748,7 @@
   "fr": "Nom de la colonne",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:430"
+  "where": "apps/web/components/studio-views.tsx:432"
  },
  "Columns of the blueprint": {
   "fr": "Colonnes du plan directeur",
@@ -26488,7 +26488,7 @@
   "fr": "Copier la cartographie de l’état actuel",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:166"
+  "where": "apps/web/components/studio-views.tsx:167"
  },
  "Copy for your AI thinking buddy": {
   "fr": "Copier pour votre partenaire de réflexion IA",
@@ -29106,7 +29106,7 @@
   "fr": "Délai",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:799"
+  "where": "apps/web/components/studio-model.ts:829"
  },
  "DELAY ·": {
   "fr": "DÉLAI ·",
@@ -29116,7 +29116,7 @@
  },
  "delay hrs": {
   "fr": "délai h",
-  "status": "draft",
+  "status": "stale",
   "phase": "1",
   "where": "apps/web/components/studio-views.tsx:179"
  },
@@ -29124,13 +29124,25 @@
   "fr": "Temps d’attente",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:173"
+  "where": "apps/web/components/studio-views.tsx:175"
+ },
+ "Delay time in": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-views.tsx:170"
+ },
+ "Delay time unit": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-views.tsx:170"
  },
  "Delay: ~": {
   "fr": "Délai : ~",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:181"
+  "where": "apps/web/components/studio-views.tsx:183"
  },
  "Delayed": {
   "fr": "En retard",
@@ -29245,7 +29257,7 @@
   "fr": "Supprimer le ticket",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:271"
+  "where": "apps/web/components/studio-views.tsx:273"
  },
  "Delete workshop": {
   "fr": "",
@@ -29528,7 +29540,7 @@
   "fr": "Démontrer le réacheminement en temps réel pour éviter les retards (p. ex. accident, travaux)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:501"
+  "where": "apps/web/components/studio-views.tsx:503"
  },
  "Department": {
   "fr": "",
@@ -29711,7 +29723,7 @@
   "fr": "Déploiement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:783 apps/web/components/studio-model.ts:802"
+  "where": "apps/web/components/studio-model.ts:783 apps/web/components/studio-model.ts:851"
  },
  "Deployment Frequency": {
   "fr": "Fréquence de déploiement",
@@ -29729,7 +29741,7 @@
   "fr": "des nouveaux véhicules EMV au",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:282"
+  "where": "apps/web/components/studio-views.tsx:284"
  },
  "Deployment to Production": {
   "fr": "Déploiement en production",
@@ -31342,7 +31354,7 @@
   "fr": "En cours",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:321 apps/web/components/planning-pages.tsx:818 apps/web/components/studio-views.tsx:241",
+  "where": "apps/web/components/landing.tsx:321 apps/web/components/planning-pages.tsx:818 apps/web/components/studio-views.tsx:243",
   "note": "check: may be a value (board column)"
  },
  "Doing · WIP 3": {
@@ -31452,7 +31464,7 @@
   "fr": "Votez par points sur les causes de votre diagramme d’Ishikawa",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:285"
+  "where": "apps/web/components/studio-views.tsx:287"
  },
  "Dot voting": {
   "fr": "Vote par gommettes",
@@ -31470,7 +31482,7 @@
   "fr": "Double-cliquez pour supprimer",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:435"
+  "where": "apps/web/components/studio-views.tsx:437"
  },
  "Down": {
   "fr": "",
@@ -33615,13 +33627,13 @@
   "fr": "Agrandir",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:237 apps/web/components/studio-views.tsx:238"
+  "where": "apps/web/components/studio-views.tsx:238 apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:240"
  },
  "Enlarge this box": {
   "fr": "Agrandir cette zone",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:237 apps/web/components/studio-views.tsx:238"
+  "where": "apps/web/components/studio-views.tsx:238 apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:240"
  },
  "ENLARGED · EDIT HERE, THE FULL BOARD UPDATES LIVE": {
   "fr": "AGRANDI · MODIFIEZ ICI, LE TABLEAU COMPLET SE MET À JOUR EN DIRECT",
@@ -35147,7 +35159,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:356"
+  "where": "apps/web/components/studio-views.tsx:358"
  },
  "Example Revenue Goals": {
   "fr": "Exemples d’objectifs de revenus",
@@ -35171,7 +35183,7 @@
   "fr": "Exemple :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/ovs-board.tsx:93 apps/web/components/studio-views.tsx:284"
+  "where": "apps/web/components/ovs-board.tsx:93 apps/web/components/studio-views.tsx:286"
  },
  "Example: a seven-person team (3 developers, 2 testers, PO, SM). Exclude the SM/Team Coach, PO and vacation time: 5 x 8 = 40 points per iteration.": {
   "fr": "Exemple : une équipe de sept personnes (3 développeurs, 2 testeurs, PO, SM). Excluez le SM/Team Coach, le PO et les vacances : 5 x 8 = 40 points par itération.",
@@ -35237,7 +35249,7 @@
   "fr": "EXEMPLES POUR SUSCITER DES IDÉES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lpm.tsx:207 apps/web/components/studio-views.tsx:476"
+  "where": "apps/web/components/studio-views-lpm.tsx:207 apps/web/components/studio-views.tsx:478"
  },
  "Examples:": {
   "fr": "Exemples :",
@@ -35660,7 +35672,7 @@
   "fr": "Exploration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-pages.tsx:796 apps/web/components/studio-model.ts:783 apps/web/components/studio-model.ts:802",
+  "where": "apps/web/components/planning-pages.tsx:796 apps/web/components/studio-model.ts:783 apps/web/components/studio-model.ts:851",
   "note": "check: may be a value"
  },
  "Exploration enabler": {
@@ -36724,9 +36736,15 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc.ts:580"
  },
+ "FILL THE BOXES, PROCESS TIME, DELAY BEFORE EACH STEP AND %C&A. DELAYS OF 5 WORKING DAYS (40 HRS) OR MORE AND %C&A UNDER 80 ARE FLAGGED AUTOMATICALLY": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:821"
+ },
  "FILL THE BOXES, PROCESS TIME, DELAY BEFORE EACH STEP AND %C&A. DELAYS OVER 40 HRS AND %C&A UNDER 80 ARE FLAGGED AUTOMATICALLY": {
   "fr": "REMPLISSEZ LES CASES, LE TEMPS DE TRAITEMENT, LE DÉLAI AVANT CHAQUE ÉTAPE ET LE %C&A. LES DÉLAIS DE PLUS DE 40 H ET LES %C&A INFÉRIEURS À 80 SONT SIGNALÉS AUTOMATIQUEMENT",
-  "status": "draft",
+  "status": "stale",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:797",
   "note": "%C&A (percent complete and accurate) kept in English."
@@ -37445,7 +37463,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:363"
+  "where": "apps/web/components/studio-views.tsx:365"
  },
  "Flow Coach": {
   "fr": "",
@@ -37470,7 +37488,7 @@
   "fr": "Efficacité du flux",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:457 apps/web/components/studio-model.ts:799 apps/web/lib/examples.ts:79"
+  "where": "apps/web/app/(app)/value-streams/page.tsx:457 apps/web/components/studio-model.ts:831 apps/web/lib/examples.ts:79"
  },
  "Flow Efficiency": {
   "fr": "Efficacité du flux",
@@ -37494,13 +37512,13 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:361"
+  "where": "apps/web/components/studio-views.tsx:363"
  },
  "Flow metric for problem {0}": {
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/accel-board.tsx:39 apps/web/components/studio-views.tsx:362"
+  "where": "apps/web/components/accel-board.tsx:39 apps/web/components/studio-views.tsx:364"
  },
  "Flow metric…": {
   "fr": "",
@@ -37688,7 +37706,7 @@
   "fr": "Mettre cette catégorie en avant",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:253"
+  "where": "apps/web/components/studio-views.tsx:255"
  },
  "Focus: hide the menu (F)": {
   "fr": "Concentration : masquer le menu (F)",
@@ -39900,7 +39918,7 @@
   "fr": "Nom du groupe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:171"
+  "where": "apps/web/components/studio-views.tsx:173"
  },
  "Group rows by column (optional)": {
   "fr": "",
@@ -39918,7 +39936,7 @@
   "fr": "REGROUPEZ LES ÉTAPES (EXPLORATION · INTÉGRATION · DÉPLOIEMENT), RÉDUISEZ LES DÉLAIS ET NOMMEZ LA SOLUTION DANS CHAQUE ENCADRÉ",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:797"
+  "where": "apps/web/components/studio-model.ts:821"
  },
  "GROUP WALL ·": {
   "fr": "MUR DU GROUPE ·",
@@ -42830,7 +42848,7 @@
   "fr": "Impact :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:284 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
+  "where": "apps/web/components/studio-views.tsx:286 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
  },
  "Impacts": {
   "fr": "Impacts",
@@ -43586,7 +43604,7 @@
   "fr": "lors du déploiement d’",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:282",
+  "where": "apps/web/components/studio-views.tsx:284",
   "note": "Split sentence (underlined parts): pieces reordered so they read in order: lors du déploiement d'|octobre|des nouveaux véhicules EMV au"
  },
  "in the account menu. Every paid plan starts with a free 30-day trial and a reminder 7 days before the first charge; within your first paid month you can claim your money back there yourself. See": {
@@ -47566,8 +47584,8 @@
  "Lead time": {
   "fr": "",
   "status": "new",
-  "phase": "2",
-  "where": "apps/web/app/(app)/value-streams/page.tsx:463"
+  "phase": "1",
+  "where": "apps/web/app/(app)/value-streams/page.tsx:463 apps/web/components/studio-model.ts:830"
  },
  "Lead Time": {
   "fr": "Délai de livraison",
@@ -49529,7 +49547,7 @@
   "fr": "%C&A le plus bas",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:799"
+  "where": "apps/web/components/studio-model.ts:833"
  },
  "Lowest score:": {
   "fr": "Score le plus bas :",
@@ -51083,7 +51101,7 @@
   "fr": "Jalon / événement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/planning-views.tsx:377 apps/web/components/studio-views.tsx:554"
+  "where": "apps/web/components/planning-views.tsx:377 apps/web/components/studio-views.tsx:556"
  },
  "Milestone or event": {
   "fr": "Jalon ou événement",
@@ -51915,13 +51933,13 @@
   "fr": "Déplacer à gauche",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:426"
+  "where": "apps/web/components/studio-views.tsx:428"
  },
  "Move right": {
   "fr": "Déplacer à droite",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:426"
+  "where": "apps/web/components/studio-views.tsx:428"
  },
  "Move the TTC Epics through the states, tune WIP limits and policies, and note what you would change.": {
   "fr": "Faites passer les épopées de TTC d’un état à l’autre, ajustez les limites de WIP et les politiques, et notez ce que vous changeriez.",
@@ -53516,7 +53534,7 @@
   "fr": "Aucune cause pour l’instant. Ajoutez-en à l’étape d’analyse des causes racines.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:285"
+  "where": "apps/web/components/studio-views.tsx:287"
  },
  "No change in week-4 participation across 2,000 households; the badge is noise.": {
   "fr": "",
@@ -55572,7 +55590,7 @@
   "fr": "Objectifs du PI 1",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views-lsa.tsx:216 apps/web/components/studio-views-lsa.tsx:240 apps/web/components/studio-views.tsx:498"
+  "where": "apps/web/components/studio-views-lsa.tsx:216 apps/web/components/studio-views-lsa.tsx:240 apps/web/components/studio-views.tsx:500"
  },
  "Objectives for the PI": {
   "fr": "Objectifs du PI",
@@ -55681,7 +55699,7 @@
   "fr": "octobre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:282"
+  "where": "apps/web/components/studio-views.tsx:284"
  },
  "October 27, 2026": {
   "fr": "",
@@ -56239,7 +56257,7 @@
   "fr": "UN TABLEAU À LA FOIS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:545"
+  "where": "apps/web/components/studio-views.tsx:547"
  },
  "One board for every horizon. Drop cards from the collection onto an ART lane, stretch them across PIs, pin milestones, then zoom to the three-PI plan and commit what you can.": {
   "fr": "Un seul tableau pour tous les horizons. Déposez des cartes de la collection sur un couloir d’ART, étendez-les sur plusieurs PI, épinglez des jalons, puis zoomez sur le plan à trois PI et engagez-vous sur ce que vous pouvez.",
@@ -56841,7 +56859,7 @@
   "fr": "Ouvrez une zone avec ⤢ pour l’agrandir. Les modifications s’affichent ici en direct.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:238"
+  "where": "apps/web/components/studio-views.tsx:240"
  },
  "Open any class, board or template and look around: nothing here can be changed.": {
   "fr": "",
@@ -60814,7 +60832,7 @@
   "fr": "Choisissez 3 idées avec ☆ dans la zone 5.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:241"
+  "where": "apps/web/components/studio-views.tsx:243"
  },
  "Pick a card from the deck, then click an animal.": {
   "fr": "Choisissez une carte dans la pioche, puis cliquez sur un animal.",
@@ -61026,7 +61044,7 @@
   "fr": "Choisissez au moins une métrique pour en noter l’objectif, la source de données et l’action.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:318"
+  "where": "apps/web/components/studio-views.tsx:320"
  },
  "Pick avatar component": {
   "fr": "Choisir le composant d’avatar",
@@ -61056,7 +61074,13 @@
   "fr": "Retenir pour le carnet (3 max.)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:288"
+  "where": "apps/web/components/studio-views.tsx:241 apps/web/components/studio-views.tsx:241 apps/web/components/studio-views.tsx:290"
+ },
+ "Pick minutes, hours or days for each time row. Numbers you typed are converted; 1 day = 8 working hours.": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:823"
  },
  "Pick one AI idea circulating in your organization right now. Who are its Champion and Decision Maker — by name? If you can't name them, that's your first discovery question.": {
   "fr": "",
@@ -61207,7 +61231,7 @@
   "fr": "Choisissez les 3 meilleures idées avec ☆ dans la zone 5, ou appuyez sur « ★ Top 3 des votes ».",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:301"
+  "where": "apps/web/components/studio-views.tsx:303"
  },
  "Pick three recent signals; date when each was first seen and when it was decided.": {
   "fr": "",
@@ -62131,7 +62155,7 @@
   "fr": "Qualité insuffisante",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:181"
+  "where": "apps/web/components/studio-views.tsx:183"
  },
  "Poorly coordinated testing across hardware-software boundaries. Unclear ownership of validation requirements.": {
   "fr": "Tests mal coordonnés aux frontières entre le matériel et le logiciel. Responsabilité floue des exigences de validation.",
@@ -63518,7 +63542,7 @@
   "fr": "PROBLÈME À RÉSOUDRE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:222"
+  "where": "apps/web/components/studio-views.tsx:224"
  },
  "Problem-solving workshop": {
   "fr": "Atelier de résolution de problèmes",
@@ -63579,7 +63603,7 @@
   "fr": "Processus",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:62 apps/web/components/studio-model.ts:686 apps/web/components/studio-model.ts:799",
+  "where": "apps/web/components/studio-model.ts:62 apps/web/components/studio-model.ts:686 apps/web/components/studio-model.ts:828",
   "note": "Fishbone branch label."
  },
  "Process (5–7 high-level steps)": {
@@ -63664,7 +63688,19 @@
   "fr": "Temps de traitement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:173"
+  "where": "apps/web/components/studio-views.tsx:175"
+ },
+ "Process time in": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-views.tsx:170"
+ },
+ "Process time unit": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-views.tsx:170"
  },
  "Processed by Stripe on this page. Month by month, no yearly commitment to start; switch to yearly later from Plan &amp; billing. Cancel any time there. Card details go to Stripe only. By continuing you agree to the": {
   "fr": "",
@@ -66204,7 +66240,7 @@
   "fr": "Réduire de 25 % les pertes de signal GPS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-model.ts:68 apps/web/components/studio-views.tsx:491"
+  "where": "apps/web/components/studio-model.ts:68 apps/web/components/studio-views.tsx:493"
  },
  "Reduce operational costs": {
   "fr": "Réduire les coûts d’exploitation",
@@ -67001,7 +67037,7 @@
   "fr": "Retirer un vote",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:271 apps/web/components/studio-views.tsx:288"
+  "where": "apps/web/components/studio-views.tsx:273 apps/web/components/studio-views.tsx:290"
  },
  "Remove all comments": {
   "fr": "Supprimer tous les commentaires",
@@ -67013,7 +67049,7 @@
   "fr": "Supprimer la colonne",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:427"
+  "where": "apps/web/components/studio-views.tsx:429"
  },
  "Remove comment": {
   "fr": "Supprimer un commentaire",
@@ -67067,7 +67103,7 @@
   "fr": "Supprimer le groupe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:171"
+  "where": "apps/web/components/studio-model.ts:859"
  },
  "Remove impediment": {
   "fr": "Supprimer l’obstacle",
@@ -67108,8 +67144,8 @@
  "Remove row": {
   "fr": "",
   "status": "new",
-  "phase": "2",
-  "where": "apps/web/app/(app)/canvases/[id]/page.tsx:287"
+  "phase": "1",
+  "where": "apps/web/app/(app)/canvases/[id]/page.tsx:287 apps/web/components/studio-model.ts:859"
  },
  "Remove selected": {
   "fr": "Retirer la sélection",
@@ -67121,7 +67157,7 @@
   "fr": "Supprimer l’étape",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:177"
+  "where": "apps/web/components/studio-model.ts:872"
  },
  "Remove the last table (it must be empty)": {
   "fr": "Supprimer la dernière table (elle doit être vide)",
@@ -67622,7 +67658,7 @@
   "fr": "Réinitialiser le tableau",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:551"
+  "where": "apps/web/components/studio-views.tsx:553"
  },
  "Reset template": {
   "fr": "Réinitialiser le modèle",
@@ -67640,7 +67676,7 @@
   "fr": "Revenir à l’exemple",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:419"
+  "where": "apps/web/components/studio-views.tsx:421"
  },
  "Reset to the class order": {
   "fr": "Rétablir l’ordre de la formation",
@@ -68687,6 +68723,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/arch.ts:46"
  },
+ "Rolled %C&A": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:832"
+ },
  "Rollout": {
   "fr": "",
   "status": "new",
@@ -69052,7 +69094,7 @@
   "fr": "RTE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/landing.tsx:300 apps/web/components/site-nav.tsx:41 apps/web/components/studio-views.tsx:381"
+  "where": "apps/web/components/landing.tsx:300 apps/web/components/site-nav.tsx:41 apps/web/components/studio-views.tsx:383"
  },
  "RTE / STE": {
   "fr": "",
@@ -72227,8 +72269,8 @@
  "Show": {
   "fr": "",
   "status": "new",
-  "phase": "2",
-  "where": "apps/web/app/(app)/boards/page.tsx:55"
+  "phase": "1",
+  "where": "apps/web/app/(app)/boards/page.tsx:55 apps/web/components/studio-model.ts:809"
  },
  "Show 20 results per page with page controls.": {
   "fr": "Afficher 20 résultats par page avec des commandes de pagination.",
@@ -74574,7 +74616,7 @@
   "fr": "PART DU TABLEAU D’EXEMPLE · RENOMMEZ, FIXEZ LES LIMITES DE WIP, RÉDIGEZ LES RÈGLES, APPUYEZ SUR + ENTRE DEUX COLONNES POUR EN AJOUTER UNE, FAITES GLISSER LES CARTES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:418"
+  "where": "apps/web/components/studio-views.tsx:420"
  },
  "State": {
   "fr": "",
@@ -78246,7 +78288,7 @@
   "fr": "Suggérer des causes probables avec l’IA",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:232 apps/web/components/studio-views.tsx:254 apps/web/components/studio-views.tsx:265"
+  "where": "apps/web/components/studio-views.tsx:234 apps/web/components/studio-views.tsx:256 apps/web/components/studio-views.tsx:267"
  },
  "Suggest ROAM": {
   "fr": "",
@@ -81818,6 +81860,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/aspc-lab.ts:159"
  },
+ "the group": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:864"
+ },
  "the group the row is in": {
   "fr": "le groupe qui contient la ligne",
   "status": "draft",
@@ -82979,7 +83027,7 @@
   "fr": "LE SCÉNARIO",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:336 apps/web/components/studio-views.tsx:489"
+  "where": "apps/web/components/studio-views.tsx:338 apps/web/components/studio-views.tsx:491"
  },
  "The score is honest by design: desirable items do not count towards readiness, so a train cannot look ready by finishing the easy things.": {
   "fr": "",
@@ -83178,6 +83226,12 @@
   "status": "course",
   "phase": "course",
   "where": "packages/core/src/courses/foundations-companion.ts:744"
+ },
+ "the step": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:878"
  },
  "The steps that lead to the problem, and a screenshot if you can.": {
   "fr": "",
@@ -84557,7 +84611,7 @@
   "fr": "trois problèmes de conception importants",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:282"
+  "where": "apps/web/components/studio-views.tsx:284"
  },
  "THREE STEPS": {
   "fr": "",
@@ -84599,7 +84653,7 @@
   "fr": "Thrills Amusement Park",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:282"
+  "where": "apps/web/components/studio-views.tsx:284"
  },
  "Thriving in the digital age with business agility": {
   "fr": "Prospérer à l’ère numérique grâce à l’agilité métier",
@@ -84757,6 +84811,12 @@
   "status": "draft",
   "phase": "1",
   "where": "packages/core/src/canvases.ts:104"
+ },
+ "time in": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:809"
  },
  "Time on team": {
   "fr": "Temps dans l’équipe",
@@ -86620,7 +86680,7 @@
   "fr": "Objectifs non engagés",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:500"
+  "where": "apps/web/components/studio-views.tsx:502"
  },
  "Uncommitted objectives and features": {
   "fr": "",
@@ -86777,6 +86837,12 @@
   "status": "draft",
   "phase": "1",
   "where": "packages/core/src/classes.ts:308"
+ },
+ "Undo: put back": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/studio-model.ts:836"
  },
  "Unexpected": {
   "fr": "",
@@ -88802,7 +88868,7 @@
   "fr": "Voter pour ce ticket",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:271"
+  "where": "apps/web/components/studio-views.tsx:273"
  },
  "Vote on the most inspiring": {
   "fr": "Votez pour la plus inspirante",
@@ -88820,19 +88886,19 @@
   "fr": "Votez sur les pourquoi dans la zone 2. Le Pareto les classe ici automatiquement.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:292"
+  "where": "apps/web/components/studio-views.tsx:294"
  },
  "Vote on the whys. The Pareto fills in here.": {
   "fr": "Votez sur les pourquoi. Le Pareto se remplit ici.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:240"
+  "where": "apps/web/components/studio-views.tsx:242"
  },
  "Vote up": {
   "fr": "Voter pour",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:234 apps/web/components/studio-views.tsx:239 apps/web/components/studio-views.tsx:257"
+  "where": "apps/web/components/studio-views.tsx:236 apps/web/components/studio-views.tsx:241 apps/web/components/studio-views.tsx:259"
  },
  "Votes": {
   "fr": "Votes",
@@ -89236,7 +89302,7 @@
   "fr": "Nous n’avions pas la capacité de mesurer ou de tester la charge électrique complète des véhicules en conditions réelles d’exploitation.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:284 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
+  "where": "apps/web/components/studio-views.tsx:286 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
  },
  "We did not have the ability to measure or test the full electrical load on vehicles in real operating conditions. Impact: We had to upgrade the deployed power distribution system beyond what was specified. Major cost and schedule overrun.": {
   "fr": "",
@@ -89254,7 +89320,7 @@
   "fr": "Nous avons découvert",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:282"
+  "where": "apps/web/components/studio-views.tsx:284"
  },
  "We do not know the cost of each analysis cycle.": {
   "fr": "",
@@ -89314,7 +89380,7 @@
   "fr": "Nous avons dû renforcer le système de distribution électrique déployé au-delà de ce qui était spécifié. Fort dépassement des coûts et des délais.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:284 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
+  "where": "apps/web/components/studio-views.tsx:286 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
  },
  "We have approved AI access and Insight Hub, our current feedback tool. We also have licenses and built-in analysis features that we are not using.": {
   "fr": "",
@@ -91591,7 +91657,7 @@
   "fr": "Quel ROAM, pourquoi, et comment le faciliteriez-vous ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:531"
+  "where": "apps/web/components/studio-views.tsx:533"
  },
  "What role do architects play in meeting compliance goals?": {
   "fr": "",
@@ -92605,7 +92671,7 @@
   "fr": "Où",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/popm-boards.tsx:3046 apps/web/components/studio-model.ts:672 apps/web/components/studio-views.tsx:283"
+  "where": "apps/web/components/popm-boards.tsx:3046 apps/web/components/studio-model.ts:672 apps/web/components/studio-views.tsx:285"
  },
  "Where AI helps": {
   "fr": "Là où l’IA aide",
@@ -94057,7 +94123,7 @@
   "fr": "Pourquoi serait-ce difficile pour vous ? Appuyez sur Entrée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:389"
+  "where": "apps/web/components/studio-views.tsx:391"
  },
  "Why, How, What: The Golden Circle": {
   "fr": "",
@@ -94069,7 +94135,7 @@
   "fr": "Pourquoi ? Quel contexte manque-t-il au widget ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:344"
+  "where": "apps/web/components/studio-views.tsx:346"
  },
  "Widest gap": {
   "fr": "",
@@ -94142,7 +94208,7 @@
   "fr": "Limite de WIP",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:429"
+  "where": "apps/web/components/studio-views.tsx:431"
  },
  "WIP limit of {0}, 0 for none": {
   "fr": "",
@@ -96167,7 +96233,7 @@
   "fr": "LES ÉTAPES DE VOTRE GROUPE POUR LE RÉSOUDRE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:493"
+  "where": "apps/web/components/studio-views.tsx:495"
  },
  "Your home for SAFe practice after class: LPM resources, the exam, the community and the Getting Started with LPM workshop.": {
   "fr": "Votre espace pour pratiquer SAFe après la formation : ressources LPM, examen, communauté et atelier Getting Started with LPM.",
@@ -96294,7 +96360,7 @@
   "fr": "Le widget d’IA de votre organisation a analysé les données de métriques de flux de votre PI 3 et a produit un rapport de synthèse et des recommandations. Il lui manque toutefois un élément de contexte opérationnel essentiel : au milieu du PI 3, trois équipes ont été réaffectées pendant deux itérations pour traiter une faille de sécurité urgente. Le travail prévu sur les fonctionnalités s’est arrêté et des travaux de correction non planifiés l’ont remplacé. Le risque a bien été résolu, mais les métriques reflètent un ART fonctionnant dans des conditions très inhabituelles.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:336"
+  "where": "apps/web/components/studio-views.tsx:338"
  },
  "Your own": {
   "fr": "",
