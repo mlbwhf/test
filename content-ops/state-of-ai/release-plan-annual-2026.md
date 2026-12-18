@@ -77,3 +77,6 @@ A January release is a normal fallback for a "2026 in numbers" report. It also l
 - Refresh and QA under way; record in `annual-2026-release-prep.md`.
 - Page 3847 stays a draft until QA passes. The main session then schedules publication for 15 Dec 09:00 ET. Hub links,
   social launch and search submission follow on release day.
+- **18 Dec 2026: published.** The session was paused 9–18 Dec, so the 15 Dec slot was missed; the owner chose
+  "publish today". Figures are as of 9 Dec. Hub links were done the same day. Social: X and LinkedIn on 18 Dec,
+  21 Dec and 5 Jan; the Meta pack is for the owner. Details in `annual-2026-release-prep.md`.

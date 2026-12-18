@@ -78,3 +78,19 @@ https://report-ai.org/indexes/state-of-ai/state-of-ai-finance/
 - **State of AI series X draft** `6afde1e1a11f24337a0de005`.
 - **State of AI in Numbers 2026 follow-ups** (after release): "2026 in eleven numbers" thread on X; LinkedIn carousel or one post per theme.
 - **Q1 2027 editions** of the theme reports are due in February. Announce them then.
+
+## Annual launch: State of AI in Numbers 2026 (scheduled 18 Dec 2026, text-only)
+Buffer still refuses media uploads, so no card is attached. Posts were written from the live page; figures are as of
+9 Dec 2026. The queue was empty on 18 Dec: all of wave 1 had gone out. The 18 Dec top-up run scheduled nothing
+because its session has no Buffer connector, so waves 2 and 3 are still unscheduled.
+
+| Due (ET) | Channel | Topic | Buffer ID |
+|---|---|---|---|
+| Fri 18 Dec 16:13 | X | Launch: ChatGPT 1B+ weekly (31 Aug 2026), Gartner $2.67T (16 Sep 2026) | 6b259871a59049041a5d320b |
+| Fri 18 Dec 16:47 | LinkedIn | Launch: five headline numbers | 6b2598751b94594abeb14266 |
+| Mon 21 Dec 08:47 | LinkedIn | AI-attributed job cuts 142,393 (Challenger, 3 Dec 2026) | 6b25987b025ce1998cb58a8e |
+| Mon 21 Dec 12:13 | X | AI-attributed job cuts 142,393 | 6b259877025ce1998cb58a7d |
+| Tue 5 Jan 08:47 | LinkedIn | Nvidia data-centre revenue $107.6B (quarter to 25 Oct 2026) | 6b259881025ce1998cb58ae8 |
+| Tue 5 Jan 12:13 | X | Nvidia data-centre revenue $107.6B | 6b25987e54df89886e5f7977 |
+
+The 19 Dec–3 Jan holiday gap follows the release standard. Six of the ten Buffer slots are now in use.

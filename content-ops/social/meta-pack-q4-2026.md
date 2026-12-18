@@ -60,3 +60,18 @@ $965 billion. Anthropic raised a $65 billion Series H at a $965 billion valuatio
 State of AI Finance 2026: link in bio.
 #AI #Startups #VentureCapital #Anthropic #OpenAI
 (Link: https://report-ai.org/indexes/state-of-ai/state-of-ai-finance/)
+
+## Annual launch, 18 Dec 2026: State of AI in Numbers 2026 (post by hand in Meta Business Suite)
+Card: 02-chatgpt-1b.png (or 01-ai-spending-2-67t.png) from report-ai/social/cards-q4-2026/.
+
+**Instagram / Facebook:**
+State of AI in Numbers 2026 is out. It covers 11 themes, and every figure is sourced, dated and confidence-rated
+(figures as of 9 December 2026).
+OpenAI said ChatGPT had more than 1 billion weekly active users on 31 August 2026.
+Gartner forecast on 16 September 2026 that worldwide AI spending will reach about $2.67 trillion in 2026.
+Challenger, Gray & Christmas counted 142,393 US job cuts attributed to AI from January to November 2026.
+Full report and free data: report-ai.org/indexes/state-of-ai/state-of-ai-2026/ (link in bio on Instagram)
+
+**Threads:**
+State of AI in Numbers 2026 is out: 11 themes, every figure sourced and dated. OpenAI said ChatGPT passed
+1 billion weekly active users on 31 Aug 2026. https://report-ai.org/indexes/state-of-ai/state-of-ai-2026/
