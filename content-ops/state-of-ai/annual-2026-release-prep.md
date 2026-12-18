@@ -136,3 +136,20 @@ November 2026, raising about $81.3 billion in the largest IPO on record…" (fin
 - `site-content/data/report-ai-data-state-of-ai-2026-in-numbers-rev20261211.csv` (new)
 - `backups/3847-20261209.html`, `backups/3847-20261209-midpush.html` (new)
 - No other site-content HTML was regenerated. The rebuilds went to the scratchpad.
+
+## Main-session QA and status (9–18 Dec 2026)
+- 9 Dec: CSV uploaded from commit 6299abb. Media ID 4528,
+  `/wp-content/uploads/2026/12/report-ai-data-state-of-ai-2026-in-numbers-rev20261211.csv`. That is the exact name
+  the download box and Dataset `contentUrl` point at.
+- 9 Dec QA on draft 3847: the live draft is IDENTICAL to `site-content/state-of-ai/state-of-ai-2026.html`
+  (269,825 chars).
+  - Article, FAQPage and Dataset JSON-LD parse. Their dates are 2026-12-15, and the Dataset distribution points
+    at the rev20261211 CSV.
+  - The page has no external links needing nofollow; the 70 hrefs are all internal.
+  - "121,401" appears only in the Work chart's "Updated 9 Dec" previous-value note.
+  - AIOSEO fields are set: title, description, focus keyphrase, OG title and description. No OG image.
+- **The 15 Dec release did not happen.** The session was paused 9–18 Dec before publication was scheduled.
+  - On 18 Dec, 3847 is still a draft and unchanged (post_modified 2026-12-09 18:30:40).
+  - The visible stamp says "Published 15 December 2026" and the schema dates are 2026-12-15. Both must change to
+    the actual release date before it goes out.
+  - The new release date is the owner's decision.
