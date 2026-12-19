@@ -36,41 +36,40 @@ reconnects Buffer, upload each card from its raw GitHub URL (commit 843c04f) and
 
 Superseded draft, do not schedule: X `6afde205ba7cb28cce13968a` (AI use by country, no figure). Replaced by 6b19558440f0388af8414854.
 
-## Wave 2: to schedule from about 18 Dec (holiday-light: X 3–4 a week, LinkedIn 2 a week)
-| Target (ET) | Channel | Source | Text / draft | Card |
+## Wave 2: scheduled 19 Dec 2026 (holiday-light, text-only; Buffer queue now 10/10)
+The Mon 21 Dec slots were already taken by the annual-launch job-cuts pair, so wave 2 moved one day later.
+
+| Due (ET) | Channel | Buffer ID | Post | Status |
 |---|---|---|---|---|
-| Mon 21 Dec 08:47 | LinkedIn | new | W2-LI-valuations (below) | 08-anthropic-965b.png |
-| Mon 21 Dec 12:13 | X | new | W2-X-idc (below) | 07-idc-ai-infra-521b.png |
-| Tue 22 Dec 12:13 | X | new | W2-X-valuations (below) | 08-anthropic-965b.png |
-| Wed 23 Dec 12:13 | X | draft 6afde1e833817c1785c16d29 | soa-yoy (ChatGPT 300M→800M; capex $245B→$413B) | 02-chatgpt-1b.png |
-| Wed 23 Dec 08:47 | LinkedIn | draft 6afde21804a6b901dd5e49bc | State of AI series | 01-ai-spending-2-67t.png |
-| Mon 28 Dec 12:13 | X | draft 6afde1fe04a6b901dd5e4199 | LLM taxonomy | none (text) |
-| Tue 29 Dec 12:13 | X | draft 6afde20a6cf2b648384a8b59 | How AI developed, 1950–2026 | none (text) |
-| Wed 30 Dec 12:13 | X | draft 6afde1ec910cf3fb0d4d6ca0 | ML benchmark headline | 06-ml-7-winners.png |
-| Annual release day (see release plan) | X + LinkedIn | new | ANNUAL-launch (written from the live page on release day) | new card from the page's lead number |
+| Tue 22 Dec 08:47 | LinkedIn | 6b26ee1b544619e160beb924 | W2-LI-valuations (rewritten 19 Dec) | scheduled |
+| Tue 22 Dec 12:13 | X | 6b26ee2cba690c34a1fb31b8 | W2-X-idc (rewritten 19 Dec) | scheduled |
+| Wed 23 Dec 12:13 | X | 6b26ee31425e7504c45c09d4 | W2-X-valuations (rewritten 19 Dec) | scheduled |
+| Mon 28 Dec 08:47 | LinkedIn | 6afde21804a6b901dd5e49bc | State of AI series, reworded to lead with the annual | scheduled |
+| Mon 28 Dec 12:13 | X | 6afde1e833817c1785c16d29 | soa-yoy (text unchanged) | scheduled |
+| Tue 29 Dec 12:13 | X | 6afde1fe04a6b901dd5e4199 | LLM taxonomy (text unchanged) | scheduled |
+| Wed 30 Dec 12:13 | X | draft 6afde20a6cf2b648384a8b59 | How AI developed, 1950–2026 | waiting for a free slot (reminder set for 23 Dec) |
+| Thu 31 Dec 12:13 | X | draft 6afde1ec910cf3fb0d4d6ca0 | ML benchmark headline | waiting for a free slot (reminder set for 23 Dec) |
 
-### W2-LI-valuations
-The two largest AI labs were repriced in 2026.
+**Why the rewrites.** The 9 Dec drafts said Anthropic's S-1 "sets no price range, so any IPO valuation quoted today is talk". That has been out of date since Anthropic priced its IPO on 18 Nov 2026 at $83 a share, raising about $81.3 billion (MEDIUM; AP citing PitchBook puts it at about $1.5T fully diluted), which the live annual page 3847 already reports. The valuation posts now carry the IPO figures and link the annual page. The IDC post now says "2026" instead of "this year". It drops the 63% and servers-98% clauses, which were not re-checked on 19 Dec, and adds the Q2 spend of $121.4B, which is on the Spending page. Note: the State of AI Finance theme page still shows only the S-1 filing. Update it at its next refresh.
 
-• OpenAI closed a $122 billion round at an $852 billion post-money valuation on 31 March 2026. On 6 November, Bloomberg and Reuters reported a first close at about $1.25 trillion; OpenAI has not confirmed it.
-• Anthropic raised a $65 billion Series H at a $965 billion valuation in May 2026, up from $380 billion in February 2026 and $183 billion in September 2025.
+### W2-LI-valuations (as scheduled)
+AI valuations in 2026, by the numbers.
 
-Anthropic's public S-1 of 26 October 2026 sets no price range, so any IPO valuation quoted today is talk, not a priced figure.
+OpenAI closed a $122 billion round at an $852 billion post-money valuation on 31 March 2026, the largest private round on record. On 6 November 2026 it closed a first tranche of about $11 billion at a reported $1.25 trillion valuation.
 
-State of AI Finance 2026: https://report-ai.org/indexes/state-of-ai/state-of-ai-finance/
+Anthropic raised $30 billion at a $380 billion valuation in February 2026 and $65 billion at $965 billion in May 2026, up from $183 billion in September 2025. On 18 November 2026 it priced its Nasdaq IPO at $83 a share, raising about $81.3 billion in the largest IPO on record, at about $1.5 trillion on a fully diluted basis according to PitchBook data cited by AP.
 
-### W2-X-idc
-IDC forecast on 6 Nov 2026 that AI infrastructure spending will reach $521 billion this year, about 63% more than in 2025.
+Each figure is sourced, dated and confidence-rated in State of AI in Numbers 2026, Report AI's annual edition (figures as of 9 December 2026):
+https://report-ai.org/indexes/state-of-ai/state-of-ai-2026/
 
-It had said $487B in April and $497B in July. Servers were 98% of Q2 spending.
+### W2-X-idc (as scheduled)
+IDC raised its forecast for 2026 AI infrastructure spending to $521 billion on 6 November 2026, up from $497 billion in July and $487 billion in April, after second-quarter spending of $121.4 billion. https://report-ai.org/indexes/state-of-ai/state-of-ai-spending/
 
-https://report-ai.org/indexes/state-of-ai/state-of-ai-spending/
+### W2-X-valuations (as scheduled)
+Anthropic priced its Nasdaq IPO at $83 a share on 18 November 2026, raising about $81.3 billion, the largest IPO on record. It had raised at a $965 billion valuation in May 2026 and $183 billion in September 2025. https://report-ai.org/indexes/state-of-ai/state-of-ai-2026/
 
-### W2-X-valuations
-Anthropic: $965B valuation (Series H, May 2026), up from $183B in Sep 2025.
-OpenAI: $852B post-money (31 Mar 2026). A $1.25T first close was reported on 6 Nov but OpenAI has not confirmed it.
-
-https://report-ai.org/indexes/state-of-ai/state-of-ai-finance/
+### State of AI series LinkedIn (reworded 19 Dec)
+Before the year closes: State of AI in Numbers 2026, Report AI's annual edition, puts the year's key AI figures in one place, each with its source, date and confidence rating. [...] Two figures from the annual: IDC $521B (6 Nov 2026); Anthropic IPO about $81.3B at $83 a share (18 Nov 2026). Links the annual and the year-over-year page.
 
 ## Wave 3: January 2027 (Q4 wrap-up and predictions)
 - **Predictions scoreboard (3233):** three forecasts resolve by January. Post the scored results only after the page is updated.
