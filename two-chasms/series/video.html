@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AI chasm series video</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* 1080x1350 (4:5) LinkedIn video. Episode chosen with ?ep=N; timeline driven by window.seek(t). */
+:root{--ink:#101418;--ink-2:#44505C;--mute:#6B7885;--faint:#8C97A3;--amber:#C87A16;--amber-lt:#F0A93C;--cloud:#9AA6B2}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#fff;font-family:Archivo,system-ui,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1080px;height:1350px}
+.cap{position:absolute;left:84px;top:112px;width:912px;opacity:0}
+.k{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.h{font-weight:900;font-size:96px;line-height:.98;letter-spacing:-.03em;margin-top:26px}
+.h em{font-style:normal;color:var(--amber)}
+.h.long{font-size:80px}
+.n.long{font-size:124px}
+.b{font-size:36px;line-height:1.4;color:var(--ink-2);margin-top:34px;max-width:24ch}
+.n{font-weight:900;font-size:168px;line-height:1;letter-spacing:-.04em;color:var(--amber);margin-top:34px}
+.lab{font-size:40px;line-height:1.3;font-weight:500;margin-top:22px;max-width:22ch}
+.src{font-family:"IBM Plex Mono",monospace;font-size:19px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:22px}
+.rows{margin-top:30px}
+.row{display:grid;grid-template-columns:270px 1fr;align-items:baseline;column-gap:24px;padding:16px 0;border-top:2px solid #DCE4EC;opacity:0}
+.row .rn{font-weight:900;font-size:78px;letter-spacing:-.03em;line-height:1}
+.row:nth-child(odd) .rn{color:var(--amber)}
+.row .rl{font-size:31px;line-height:1.25;font-weight:500}
+.row .rs{grid-column:2;font-family:"IBM Plex Mono",monospace;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.qq{font-size:58px;line-height:1.16;font-weight:700;letter-spacing:-.015em;margin-top:30px;border-left:8px solid var(--amber);padding-left:32px}
+.quote{font-size:52px;line-height:1.2;font-weight:700;letter-spacing:-.015em;margin-top:30px}
+.who{font-family:"IBM Plex Mono",monospace;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:28px}
+svg.strip{position:absolute;left:84px;top:930px;width:912px;height:242px;overflow:visible}
+.jl{font-family:"IBM Plex Mono",monospace;font-size:27px;letter-spacing:.04em}
+#dark{position:absolute;inset:0;background:var(--ink);opacity:0}
+#dark .cap{opacity:1;top:330px}
+#dark .h{color:#fff;font-size:108px}
+#dark .h em{color:var(--amber-lt)}
+#dark .k{color:var(--amber-lt)}
+#dark .b{color:var(--cloud)}
+#dark .url{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:38px;letter-spacing:.12em;color:var(--amber-lt);margin-top:70px}
+#brand{position:absolute;left:84px;bottom:44px;font-family:"IBM Plex Mono",monospace;font-size:20px;letter-spacing:.16em;color:var(--faint)}
+</style></head><body><div id="stage">
+<div id="caps"></div>
+<svg class="strip" id="strip" viewBox="0 0 1584 420">
+  <rect id="gap1" x="520" y="330" width="120" height="90" fill="#C87A16" opacity="0"/>
+  <rect id="gap2" x="1000" y="330" width="120" height="90" fill="#C87A16" opacity="0"/>
+  <rect id="g1" x="0" y="330" width="520" height="22" fill="#101418"/>
+  <rect id="g2" x="640" y="330" width="360" height="22" fill="#101418"/>
+  <rect id="g3" x="1120" y="330" width="464" height="22" fill="#101418"/>
+  <g id="trail1" opacity="0"></g><g id="trail2" opacity="0"></g>
+  <path id="dash2" d="M860 314 Q1060 -14 1260 314" fill="none" stroke="#C87A16" stroke-width="5" stroke-dasharray="14 14" opacity="0"/>
+  <circle id="ball" r="20" cx="300" cy="310" fill="#101418"/>
+  <circle id="land" cx="1260" cy="306" r="8" fill="#C87A16" opacity="0"/>
+  <text id="l0" x="260" y="396" text-anchor="middle" class="jl">REFLEX</text>
+  <text id="l1" x="580" y="396" text-anchor="middle" class="jl">PLAYGROUND</text>
+  <text id="l2" x="820" y="396" text-anchor="middle" class="jl">SIGNAL SENSING</text>
+  <text id="l3" x="1060" y="396" text-anchor="middle" class="jl">IMMUNE</text>
+  <text id="l4" x="1300" y="396" text-anchor="middle" class="jl">MUTATION</text>
+  <text id="ch1" x="580" y="80" text-anchor="middle" class="jl" fill="#C87A16" font-weight="600" opacity="0">CONTROL → TRUST</text>
+  <text id="ch2" x="1060" y="80" text-anchor="middle" class="jl" fill="#C87A16" font-weight="600" opacity="0">METRICS → SIGNALS</text>
+</svg>
+<div id="dark"><div class="cap"><div class="k" id="ctak"></div><div class="h">Where’s your team? <em>Find the ball.</em></div><div class="b">Read the full post, with every source linked. Link in the comments.</div><div class="url">TWOCHASMS.COM</div></div></div>
+<div id="brand">TWOCHASMS.COM · THE AI CHASM SERIES</div>
+</div>
+<script src="episodes.js"></script>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const ramp = (t, a, b) => ease(clamp((t - a) / (b - a)));
+const win = (t, a, b, f = .6) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));
+const qb = (p0, c, p1, u) => [(1-u)*(1-u)*p0[0] + 2*(1-u)*u*c[0] + u*u*p1[0], (1-u)*(1-u)*p0[1] + 2*(1-u)*u*c[1] + u*u*p1[1]];
+const P0 = [260, 310], C1 = [560, -30], P1 = [820, 310], C2 = [1060, -30], P2 = [1300, 310];
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+const ep = EPISODES[(+new URLSearchParams(location.search).get("ep") || 1) - 1];
+function trail(g, p0, c, p1, amber) {
+  for (let i = 1; i < 10; i++) {
+    const [x, y] = qb(p0, c, p1, i / 10);
+    const d = document.createElementNS(NS, "circle");
+    d.setAttribute("cx", x.toFixed(1)); d.setAttribute("cy", y.toFixed(1)); d.setAttribute("r", 6);
+    d.setAttribute("fill", "#101418"); d.setAttribute("opacity", ".18"); g.appendChild(d);
+  }
+}
+trail($("trail1"), P0, C1, P1); trail($("trail2"), P1, C2, P2);
+
+// build the caption scenes
+let t0 = 0; const T = [];
+ep.scenes.forEach((s, i) => {
+  const a = t0, b = t0 + s.d; t0 = b - 0.4; T.push([a, b, s]);
+  if (s.type === "cta") { $("ctak").textContent = s.k; return; }
+  const el = document.createElement("div"); el.className = "cap"; el.id = "c" + i;
+  let inner = `<div class="k">${esc(s.k)}</div>`;
+  if (s.type === "hook") inner += `<div class="h${(s.h[0] + s.h[1]).length > 34 ? " long" : ""}">${esc(s.h[0])} <em>${esc(s.h[1])}</em></div><div class="b">${esc(s.b)}</div>`;
+  if (s.type === "stat") inner += `<div class="n${s.n.length > 6 ? " long" : ""}">${esc(s.n)}</div><div class="lab">${esc(s.label)}</div><div class="src">${esc(s.src)}</div>`;
+  if (s.type === "stats") inner += `<div class="rows">` + s.rows.map(r => `<div class="row"><div class="rn">${esc(r[0])}</div><div class="rl">${esc(r[1])}</div><div class="rs">${esc(r[2])}</div></div>`).join("") + `</div>`;
+  if (s.type === "question") inner += `<div class="qq">${esc(s.q)}</div>`;
+  if (s.type === "quote") inner += `<div class="quote">“${esc(s.text)}”</div><div class="who">${esc(s.who)}</div>`;
+  el.innerHTML = inner; $("caps").appendChild(el);
+});
+const DURATION = t0 + 0.4;
+const CTA = T[T.length - 1][0];
+
+// where the ball sits per episode: [ledge index active, arc (0 none, 1, 2), start at]
+const POS = {ai: 2, reflex: 0, chasm1: 1, sensing: 2, chasm2: 3, mutation: 4}[ep.pos];
+
+window.seek = function (t) {
+  T.forEach(([a, b, s], i) => {
+    if (s.type === "cta") return;
+    const o = win(t, a, b); const el = $("c" + i);
+    el.style.opacity = o; el.style.transform = `translateY(${(1 - o) * 20}px)`;
+    if (s.type === "stats") el.querySelectorAll(".row").forEach((r, j) => {
+      const ro = ramp(t, a + 0.6 + j * 1.3, a + 1.3 + j * 1.3); r.style.opacity = ro;
+      r.style.transform = `translateX(${(1 - ro) * 24}px)`;
+    });
+  });
+  // ball
+  let x, y; const A = 1.2, B = 4.2;
+  const arc = (p0, c, p1) => t < A ? p0 : t < B ? qb(p0, c, p1, ease((t - A) / (B - A))) : p1;
+  if (ep.pos === "reflex") [x, y] = P0;
+  else if (ep.pos === "chasm1") [x, y] = arc(P0, C1, P1);
+  else if (ep.pos === "sensing" || ep.pos === "ai") [x, y] = P1;
+  else if (ep.pos === "chasm2") [x, y] = arc(P1, C2, P2);
+  else [x, y] = P2;
+  $("ball").setAttribute("cx", x.toFixed(2)); $("ball").setAttribute("cy", y.toFixed(2));
+  const landed = ep.pos === "mutation" || (ep.pos === "chasm2" && t > B);
+  $("ball").setAttribute("fill", landed ? "#C87A16" : "#101418");
+  $("g3").setAttribute("fill", landed || ep.pos === "ai" ? "#C87A16" : "#101418");
+  $("trail1").setAttribute("opacity", POS >= 2 || (ep.pos === "chasm1" && t > B) ? 1 : 0);
+  $("trail2").setAttribute("opacity", ep.pos === "mutation" || (ep.pos === "chasm2" && t > B) ? 1 : 0);
+  $("dash2").setAttribute("opacity", ep.pos === "ai" ? .9 * ramp(t, 1, 2.5) : 0);
+  const g1 = ep.pos === "chasm1", g2 = ep.pos === "chasm2" || ep.pos === "ai";
+  $("gap1").setAttribute("opacity", g1 ? .22 : 0); $("gap2").setAttribute("opacity", g2 ? .22 : 0);
+  $("ch1").setAttribute("opacity", g1 ? ramp(t, .5, 1.5) : 0);
+  $("ch2").setAttribute("opacity", g2 ? ramp(t, .5, 1.5) : 0);
+  if (ep.pos === "ai") $("ch2").textContent = "THE AI CHASM";
+  for (let i = 0; i < 5; i++) {
+    const l = $("l" + i), crossing = i === 1 || i === 3, on = i === POS;
+    l.setAttribute("fill", on ? (crossing ? "#C87A16" : "#101418") : "#8C97A3");
+    l.setAttribute("font-weight", on ? 600 : 500);
+  }
+  $("strip").style.opacity = 1 - ramp(t, CTA, CTA + .7);
+  $("dark").style.opacity = ramp(t, CTA, CTA + .7);
+  $("brand").style.opacity = 1 - ramp(t, CTA, CTA + .7);
+};
+window.DURATION = DURATION;
+seek(0);
+</script>
+</body></html>

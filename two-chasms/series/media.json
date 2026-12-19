@@ -1,0 +1,38 @@
+{
+ "1": {
+  "id": 244,
+  "poster_id": 250,
+  "video": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-01.mp4",
+  "poster": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-01-poster.jpg"
+ },
+ "2": {
+  "id": 245,
+  "poster_id": 251,
+  "video": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-02.mp4",
+  "poster": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-02-poster.jpg"
+ },
+ "3": {
+  "id": 246,
+  "poster_id": 252,
+  "video": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-03.mp4",
+  "poster": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-03-poster.jpg"
+ },
+ "4": {
+  "id": 247,
+  "poster_id": 253,
+  "video": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-04.mp4",
+  "poster": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-04-poster.jpg"
+ },
+ "5": {
+  "id": 248,
+  "poster_id": 254,
+  "video": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-05.mp4",
+  "poster": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-05-poster.jpg"
+ },
+ "6": {
+  "id": 249,
+  "poster_id": 255,
+  "video": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-06.mp4",
+  "poster": "https://twochasms.com/wp-content/uploads/2026/12/ai-chasm-ep-06-poster.jpg"
+ }
+}
