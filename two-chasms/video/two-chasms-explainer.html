@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The two chasms explained</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--ink:#101418;--ink-2:#44505C;--mute:#6B7885;--faint:#8C97A3;--line-2:#C6D0DA;--amber:#C87A16;--amber-lt:#F0A93C;--cloud:#9AA6B2;--wash-2:#F7F9FB}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:Archivo,system-ui,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1920px;height:1080px}
+.cap{position:absolute;left:168px;top:110px;width:1584px;opacity:0}
+.k{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.h{font-weight:900;font-size:84px;line-height:.98;letter-spacing:-.03em;margin-top:22px;max-width:22ch}
+.h em{font-style:normal;color:var(--amber)}
+.b{font-size:32px;line-height:1.45;color:var(--ink-2);margin-top:28px;max-width:56ch}
+.q{font-size:32px;line-height:1.45;color:var(--ink);margin-top:28px;max-width:58ch;border-left:5px solid var(--amber);padding-left:24px}
+.q small{display:block;font-family:"IBM Plex Mono",monospace;font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+svg.strip,svg.moore{position:absolute;left:168px;top:560px;width:1584px;height:420px;overflow:visible}
+.jl{font-family:"IBM Plex Mono",monospace;font-size:21px;letter-spacing:.14em}
+#dark{position:absolute;inset:0;background:var(--ink);opacity:0}
+#dark .cap{opacity:1;top:300px}
+#dark .h{color:#fff;font-size:110px}
+#dark .h em{color:var(--amber-lt)}
+#dark .b{color:var(--cloud)}
+#dark .url{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:34px;letter-spacing:.14em;color:var(--amber-lt);margin-top:54px}
+#brand{position:absolute;left:168px;bottom:44px;font-family:"IBM Plex Mono",monospace;font-size:18px;letter-spacing:.16em;color:var(--faint)}
+</style></head><body><div id="stage">
+
+<div class="cap" id="c0"><div class="k">The Two Chasms Framework</div><div class="h">Two chasms. <em>Neither is crossed once.</em></div><div class="b">Most transformations that look finished have crossed the first and are quietly falling into the second.</div></div>
+<div class="cap" id="c1"><div class="k">Where it comes from</div><div class="h">Moore found one chasm. <em>Teams fall into a second.</em></div><div class="b">Geoffrey Moore, <i>Crossing the Chasm</i> (1991): the gap between early adopters and the early majority.</div></div>
+<div class="cap" id="c2"><div class="k">State 01 · Reflex</div><div class="h">Control by default. <em>The dashboard is the truth.</em></div><div class="q">“We're not losing because our product is bad. We're losing because we're watching the wrong scoreboard.”<small>Layla Sharif · The Innovation Playground</small></div></div>
+<div class="cap" id="c3"><div class="k">Chasm one · The Playground</div><div class="h">Control → trust. <em>Crossed by practice.</em></div><div class="b">Attention protected. Candor before feedback. Safe-to-fail experiments.</div></div>
+<div class="cap" id="c4"><div class="k">State 03 · Signal Sensing</div><div class="h">People notice first. <em>Most teams stop here.</em></div><div class="b">Leading signals get logged before the lagging metrics move. The culture changed; the scoreboard hasn't yet.</div></div>
+<div class="cap" id="c5"><div class="k">Chasm two · Immune · The AI chasm</div><div class="h">Metrics → signals. <em>An immune system, not a perimeter.</em></div><div class="q">“AI is not the threat. Speed without sense is. Your immune system is your people. Teach them to notice.”<small>The Innovation Playground</small></div></div>
+<div class="cap" id="c6"><div class="k">State 05 · Mutation</div><div class="h">Change the model itself. <em>Then keep doing it.</em></div><div class="q">“Crossing a chasm is not an event you complete. It is a capability you keep needing.”<small>The Two Chasms Framework</small></div></div>
+
+<svg class="moore" id="moore" viewBox="0 0 1584 420"></svg>
+
+<svg class="strip" id="strip" viewBox="0 0 1584 420">
+  <rect id="gap1" x="520" y="330" width="120" height="90" fill="#C87A16" opacity="0"/>
+  <rect id="gap2" x="1000" y="330" width="120" height="90" fill="#C87A16" opacity="0"/>
+  <rect id="g1" x="0" y="330" width="520" height="22" fill="#101418"/>
+  <rect id="g2" x="640" y="330" width="360" height="22" fill="#101418"/>
+  <rect id="g3" x="1120" y="330" width="464" height="22" fill="#101418"/>
+  <g id="trail1" opacity="0"></g><g id="trail2" opacity="0"></g>
+  <circle id="ball" r="16" cx="300" cy="314" fill="#101418"/>
+  <circle id="land" cx="1260" cy="306" r="7" fill="#C87A16" opacity="0"/>
+  <text id="l0" x="300" y="392" text-anchor="middle" class="jl">REFLEX</text>
+  <text id="l1" x="580" y="392" text-anchor="middle" class="jl">PLAYGROUND</text>
+  <text id="l2" x="860" y="392" text-anchor="middle" class="jl">SIGNAL SENSING</text>
+  <text id="l3" x="1060" y="392" text-anchor="middle" class="jl">IMMUNE</text>
+  <text id="l4" x="1260" y="392" text-anchor="middle" class="jl">MUTATION</text>
+  <text id="ch1" x="580" y="120" text-anchor="middle" class="jl" fill="#C87A16" font-weight="600" opacity="0">CONTROL → TRUST</text>
+  <text id="ch2" x="1060" y="120" text-anchor="middle" class="jl" fill="#C87A16" font-weight="600" opacity="0">METRICS → SIGNALS</text>
+</svg>
+
+<div id="dark"><div class="cap"><div class="k" style="color:var(--amber-lt)">The assessment · 12 minutes</div><div class="h">Where's your team? <em>Find the ball.</em></div><div class="b">The state you're in, the chasm in front of you, and the workshop that gets you across.</div><div class="url">TWOCHASMS.COM/ASSESS</div></div></div>
+<div id="brand">TWOCHASMS.COM</div>
+</div>
+<script>
+const DURATION = 64;
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const ramp = (t, a, b) => ease(clamp((t - a) / (b - a)));
+// visible between [a,b] with fade f
+const win = (t, a, b, f = .6) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));
+const q = (p0, c, p1, u) => [(1-u)*(1-u)*p0[0] + 2*(1-u)*u*c[0] + u*u*p1[0], (1-u)*(1-u)*p0[1] + 2*(1-u)*u*c[1] + u*u*p1[1]];
+const P0 = [300, 314], C1 = [580, -14], P1 = [860, 314], C2 = [1060, -14], P2 = [1260, 314];
+
+// trails (as on the site): dots along each arc
+function trail(g, p0, c, p1) {
+  for (let i = 1; i < 10; i++) {
+    const [x, y] = q(p0, c, p1, i / 10);
+    const d = document.createElementNS(NS, "circle");
+    d.setAttribute("cx", x.toFixed(1)); d.setAttribute("cy", y.toFixed(1)); d.setAttribute("r", 5);
+    d.setAttribute("fill", "#101418"); d.setAttribute("opacity", ".16"); g.appendChild(d);
+  }
+}
+trail($("trail1"), P0, C1, P1); trail($("trail2"), P1, C2, P2);
+
+// Moore's adoption curve (normal distribution), one gap between early adopters and early majority
+(function moore() {
+  const svg = $("moore"), base = 330, mu = 792, sd = 250, H = 300;
+  const y = x => base - H * Math.exp(-((x - mu) ** 2) / (2 * sd * sd));
+  const cuts = [[60, mu - 2*sd], [mu - 2*sd, mu - sd], [mu - sd, mu], [mu, mu + sd], [mu + sd, 1524]];
+  const fills = ["#DCE4EC", "#C6D0DA", "#DCE4EC", "#C6D0DA", "#DCE4EC"];
+  const names = ["INNOVATORS", "EARLY ADOPTERS", "EARLY MAJORITY", "LATE MAJORITY", "LAGGARDS"];
+  cuts.forEach(([a, b], i) => {
+    const gapL = i === 1 ? 26 : 0, gapR = i === 2 ? 26 : 0;   // the chasm
+    const x0 = a + gapR, x1 = b - gapL;
+    let d = `M${x0} ${base}`;
+    for (let x = x0; x <= x1; x += 4) d += ` L${x.toFixed(1)} ${y(x).toFixed(1)}`;
+    d += ` L${x1} ${base} Z`;
+    const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("fill", fills[i]); svg.appendChild(p);
+    const t = document.createElementNS(NS, "text"); t.setAttribute("x", (a + b) / 2); t.setAttribute("y", 392);
+    t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "jl"); t.setAttribute("fill", "#6B7885"); t.textContent = names[i];
+    t.setAttribute("font-size", i === 0 || i === 4 ? 17 : 21); svg.appendChild(t);
+  });
+  const gx = mu - sd;
+  const line = document.createElementNS(NS, "line");
+  Object.entries({x1: gx, x2: gx, y1: 0, y2: 340, stroke: "#C87A16", "stroke-width": 3, "stroke-dasharray": "6 8", id: "mooreGap"}).forEach(([k, v]) => line.setAttribute(k, v));
+  svg.appendChild(line);
+  const lab = document.createElementNS(NS, "text");
+  Object.entries({x: gx, y: -16, "text-anchor": "middle", class: "jl", fill: "#C87A16", "font-weight": 600, id: "mooreLab"}).forEach(([k, v]) => lab.setAttribute(k, v));
+  lab.textContent = "MOORE'S CHASM"; svg.appendChild(lab);
+})();
+
+const SCENES = [[0, 5.2], [5, 14], [14, 22.2], [22, 31.2], [31, 39.2], [39, 49.2], [49, 57.4]];
+
+window.seek = function (t) {
+  SCENES.forEach(([a, b], i) => {
+    const o = win(t, a, b);
+    const el = $("c" + i);
+    el.style.opacity = o;
+    el.style.transform = `translateY(${(1 - o) * 18}px)`;
+  });
+  // which visual: Moore (5–14), strip otherwise
+  const mo = win(t, 5, 14, .7);
+  $("moore").style.opacity = mo;
+  $("moore").style.transform = `translateY(${(1 - mo) * 16}px)`;
+  $("mooreGap").setAttribute("opacity", ramp(t, 7, 8));
+  $("mooreLab").setAttribute("opacity", ramp(t, 7, 8));
+  $("strip").style.opacity = Math.min(1, t < 9 ? (t < 5 ? 1 : 1 - ramp(t, 4.4, 5)) : ramp(t, 13.4, 14.2)) * (1 - ramp(t, 57, 57.6));
+
+  // ball path
+  let x, y;
+  if (t < 24) [x, y] = P0;
+  else if (t < 28) [x, y] = q(P0, C1, P1, ease((t - 24) / 4));
+  else if (t < 41) [x, y] = P1;
+  else if (t < 45) [x, y] = q(P1, C2, P2, ease((t - 41) / 4));
+  else [x, y] = P2;
+  $("ball").setAttribute("cx", x.toFixed(2)); $("ball").setAttribute("cy", y.toFixed(2));
+  $("ball").setAttribute("opacity", 1 - ramp(t, 45, 46));
+  const land = ramp(t, 45, 46.5);
+  $("land").setAttribute("opacity", land); $("land").setAttribute("r", (7 + 17 * land).toFixed(2));
+  $("g3").setAttribute("fill", land > .5 ? "#C87A16" : "#101418");
+
+  $("trail1").setAttribute("opacity", ramp(t, 27.5, 29));
+  $("trail2").setAttribute("opacity", ramp(t, 44.5, 46));
+  $("gap1").setAttribute("opacity", .16 * win(t, 22, 31.2, .8));
+  $("gap2").setAttribute("opacity", .16 * win(t, 39, 49.2, .8));
+  $("ch1").setAttribute("opacity", win(t, 22.5, 31, .8));
+  $("ch2").setAttribute("opacity", win(t, 39.5, 49, .8));
+
+  // state labels: active one in ink/amber, others muted
+  const active = t < 22 ? 0 : t < 31 ? 1 : t < 39 ? 2 : t < 49 ? 3 : 4;
+  for (let i = 0; i < 5; i++) {
+    const l = $("l" + i), crossing = i === 1 || i === 3;
+    const on = i === active && t >= 14;
+    l.setAttribute("fill", on ? (crossing ? "#C87A16" : "#101418") : (crossing ? "#C87A16" : "#8C97A3"));
+    l.setAttribute("font-weight", on ? 600 : 500);
+    l.setAttribute("opacity", on || t < 14 ? 1 : .7);
+  }
+  $("dark").style.opacity = ramp(t, 57, 57.8);
+  $("brand").style.opacity = 1 - ramp(t, 57, 57.8);
+};
+window.DURATION = DURATION;
+seek(0);
+</script>
+</body></html>

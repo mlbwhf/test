@@ -1,0 +1,113 @@
+<!-- wp:html -->
+<div class="tc tcx">
+<style>
+.tcx .tcx-video{display:block;width:100%;height:auto;background:#101418;border:0}
+.tcx .tcx-stats{display:grid;grid-template-columns:1fr;gap:32px;margin-top:32px}
+@media (min-width:720px){.tcx .tcx-stats{grid-template-columns:1fr 1fr}.tcx .quotes{grid-template-columns:1fr 1fr}}
+.tcx .tcx-stat{border-top:3px solid #101418;padding-top:16px}
+.tcx .tcx-stat.is-amber{border-top-color:#C87A16}
+.tcx .tcx-stat__n{font-family:Archivo,sans-serif;font-weight:900;font-size:44px;line-height:1;letter-spacing:-1px;color:#101418}
+.tcx .tcx-stat.is-amber .tcx-stat__n{color:#C87A16}
+.tcx .tcx-stat p{margin:10px 0 8px;color:#44505C;font-size:16px;line-height:1.5}
+.tcx .tcx-src{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6B7885}
+.tcx .tcx-src a{color:#6B7885}
+.tcx .tcx-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;margin-top:24px}
+.tcx .tcx-sources{margin:24px 0 0;padding-left:20px;color:#44505C;font-size:15px;line-height:1.6}
+.tcx .tcx-sources li{margin-bottom:10px}
+.tcx .tcx-note{font-size:14px;color:#6B7885;margin-top:16px}
+</style>
+
+<section class="wrap hero">
+  <span class="kicker">The framework · 64-second explainer</span>
+  <h1>Moore found one chasm. <em>Teams fall into a second.</em></h1>
+  <p class="lead">Two chasms. Neither is crossed once. Most transformations that look finished have crossed the first and are quietly falling into the second.</p>
+</section>
+
+<section class="wrap section section--tight">
+  <video class="tcx-video" controls playsinline preload="metadata" poster="https://twochasms.com/wp-content/uploads/2026/12/two-chasms-explainer-poster.jpg" width="1920" height="1080">
+    <source src="https://twochasms.com/wp-content/uploads/2026/12/two-chasms-explainer.mp4" type="video/mp4">
+  </video>
+  <p class="tcx-note">No sound. The evidence behind each chasm is below the video, and every number links to its source.</p>
+</section>
+
+<section class="wrap section">
+  <span class="kicker">Where it starts</span>
+  <h2>Moore drew one gap. <em>We kept falling into another.</em></h2>
+  <p class="lead lead--wide">In <i>Crossing the Chasm</i> (1991), Geoffrey Moore described the gap between early adopters, who buy a vision, and the early majority, who buy proof. That chasm is about markets. The Two Chasms framework applies the same idea inside an organisation: two places where a team that is changing tends to stall, and stays stalled while its dashboard still looks fine.</p>
+  <p class="tcx-src">Source: Moore, <i>Crossing the Chasm</i>, HarperBusiness, 1991; 3rd ed. 2014 · <a href="https://search.worldcat.org/title/869302056" rel="noopener" target="_blank">catalogue record</a></p>
+</section>
+
+<section class="band--wash">
+<div class="wrap section">
+  <span class="kicker">The path</span>
+  <h2>Five states, two gaps. <em>Neither is crossed once.</em></h2>
+  <div class="tcx-pair">
+    <div class="part"><div class="part__k">01 · Reflex</div><p>Control by default. Plans, approvals and the dashboard are treated as the truth.</p></div>
+    <div class="part is-amber"><div class="part__k">02 · Playground · Chasm one</div><p>Attention protected. Candor before feedback. Safe-to-fail experiments.</p></div>
+    <div class="part"><div class="part__k">03 · Signal Sensing</div><p>People notice first. Leading signals get logged before the lagging metrics move.</p></div>
+    <div class="part is-amber"><div class="part__k">04 · Immune · Chasm two</div><p>Leading signals paired to lagging metrics. An immune system instead of a perimeter.</p></div>
+    <div class="part is-amber"><div class="part__k">05 · Mutation</div><p>The capacity to change the model itself, not just adapt inside the one you have.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="wrap section" id="chasm-one">
+  <span class="kicker">Chasm one · Reflex → Playground</span>
+  <h2>Control → trust. <em>Crossed by practice.</em></h2>
+  <p class="lead lead--wide">The first chasm is cultural. A team moves from control, where the plan and the approval are the truth, to trust, where people can say what they see without paying for it. Ron Westrum called the far side a <i>generative</i> culture. The evidence that this crossing matters is strong.</p>
+  <div class="tcx-stats">
+    <div class="tcx-stat"><div class="tcx-stat__n">180 teams</div><p>Google studied 180 teams. Psychological safety was “far and away the most important” of the five dynamics that set effective teams apart.</p><div class="tcx-src">Google re:Work, Project Aristotle · <a href="https://rework.withgoogle.com/en/guides/understanding-team-effectiveness" rel="noopener" target="_blank">source</a></div></div>
+    <div class="tcx-stat is-amber"><div class="tcx-stat__n">30%</div><p>Generative cultures are associated with 30% higher organizational performance.</p><div class="tcx-src">DORA, Accelerate State of DevOps Report, 2023 · <a href="https://dora.dev/report/2023" rel="noopener" target="_blank">source</a></div></div>
+  </div>
+  <p class="tcx-src" style="margin-top:24px">Background: Westrum, “A typology of organisational cultures”, BMJ Quality &amp; Safety, 2004 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1765804" rel="noopener" target="_blank">full text</a> · Edmondson, “Psychological safety and learning behavior in work teams”, ASQ, 1999 · <a href="https://journals.sagepub.com/doi/10.2307/2666999" rel="noopener" target="_blank">source</a></p>
+</section>
+
+<section class="wrap section" id="chasm-two">
+  <span class="kicker">Chasm two · Signal Sensing → Immune · The AI chasm</span>
+  <h2>Metrics → signals. <em>An immune system, not a perimeter.</em></h2>
+  <p class="lead lead--wide">The second chasm begins where Westrum’s model ends. A trusting team can still be steering by lagging metrics, and AI makes that gap wider: things change faster than a quarterly dashboard can show. Crossing means pairing every lagging metric with a leading signal, and giving people the job of noticing. Today’s AI data shows how many organisations are stuck at the edge of it: adoption is everywhere, value is not.</p>
+  <div class="tcx-stats">
+    <div class="tcx-stat is-amber"><div class="tcx-stat__n">88% / 39%</div><p>88% of organisations use AI in at least one function. Only 39% report any enterprise-level EBIT impact.</p><div class="tcx-src">McKinsey, The state of AI in 2025, Nov 2025 · <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025" rel="noopener" target="_blank">source</a></div></div>
+    <div class="tcx-stat"><div class="tcx-stat__n">74% / 4%</div><p>74% of companies have yet to show tangible value from AI. Only 4% consistently generate significant value.</p><div class="tcx-src">BCG, Where’s the Value in AI?, Oct 2024 · <a href="https://www.bcg.com/press/24october2024-ai-adoption-in-2024-74-of-companies-struggle-to-achieve-and-scale-value" rel="noopener" target="_blank">source</a></div></div>
+    <div class="tcx-stat"><div class="tcx-stat__n">17% → 42%</div><p>The share of companies abandoning most of their AI initiatives before production rose from 17% to 42% in a year.</p><div class="tcx-src">S&amp;P Global Market Intelligence, 2025 · <a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/2025/10/generative-ai-shows-rapid-growth-but-yields-mixed-results" rel="noopener" target="_blank">source</a></div></div>
+    <div class="tcx-stat is-amber"><div class="tcx-stat__n">63% / 97%</div><p>63% of breached organisations had no AI governance policy. 97% of those with AI-related breaches lacked proper AI access controls.</p><div class="tcx-src">IBM / Ponemon, Cost of a Data Breach, Jul 2025 · <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls" rel="noopener" target="_blank">source</a></div></div>
+  </div>
+  <p class="tcx-note">These studies measure AI adoption and value, not the Two Chasms states. We read the gap between use and value as the signature of chasm two; that reading is ours, not the researchers’.</p>
+</section>
+
+<section class="band--wash">
+<div class="wrap section">
+  <span class="kicker">In the books’ own words</span>
+  <h2>The wrong scoreboard. <em>The right listeners.</em></h2>
+  <div class="quotes">
+    <figure class="quote"><span class="quote__state">Reflex</span><blockquote>“We’re not losing because our product is bad. We’re losing because we’re watching the wrong scoreboard.”</blockquote><figcaption>Layla Sharif · <i>The Innovation Playground</i></figcaption></figure>
+    <figure class="quote"><span class="quote__state">Signal Sensing</span><blockquote>“A lagging metric answers: what happened? A signal answers: what is about to?”</blockquote><figcaption>The Two Chasms books</figcaption></figure>
+    <figure class="quote"><span class="quote__state">Immune</span><blockquote>“AI is not the threat. Speed without sense is. Your immune system is your people. Teach them to notice.”</blockquote><figcaption><i>The Innovation Playground</i></figcaption></figure>
+    <figure class="quote"><span class="quote__state">Mutation</span><blockquote>“Crossing a chasm is not an event you complete. It is a capability you keep needing.”</blockquote><figcaption>The Two Chasms framework</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section class="wrap section">
+  <span class="kicker">The assessment · 12 minutes</span>
+  <h2>Where’s your team? <em>Find the ball.</em></h2>
+  <p class="lead">The state you’re in, the chasm in front of you, and the workshop that gets you across.</p>
+  <div class="actions"><a class="btn btn--amber" href="/assess/">Take the assessment →</a><a class="link-mono" href="/workshops/">See the workshops →</a></div>
+</section>
+
+<section class="wrap section section--tight">
+  <span class="kicker kicker--mute">Sources</span>
+  <ol class="tcx-sources">
+    <li>Moore, G. A. <i>Crossing the Chasm</i>. HarperBusiness, 1991; 3rd ed. 2014. <a href="https://search.worldcat.org/title/869302056" rel="noopener" target="_blank">WorldCat</a></li>
+    <li>Westrum, R. “A typology of organisational cultures.” <i>BMJ Quality &amp; Safety</i> 13 (suppl 2), 2004. <a href="https://qualitysafety.bmj.com/content/13/suppl_2/ii22" rel="noopener" target="_blank">BMJ</a></li>
+    <li>DORA. <i>Accelerate State of DevOps Report 2023</i>. <a href="https://dora.dev/report/2023" rel="noopener" target="_blank">dora.dev</a></li>
+    <li>Edmondson, A. “Psychological safety and learning behavior in work teams.” <i>Administrative Science Quarterly</i> 44(2), 1999. <a href="https://journals.sagepub.com/doi/10.2307/2666999" rel="noopener" target="_blank">SAGE</a></li>
+    <li>Google re:Work. “Understanding team effectiveness” (Project Aristotle). <a href="https://rework.withgoogle.com/en/guides/understanding-team-effectiveness" rel="noopener" target="_blank">re:Work</a></li>
+    <li>McKinsey &amp; Company. <i>The state of AI in 2025</i>, November 2025. <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025" rel="noopener" target="_blank">mckinsey.com</a></li>
+    <li>Boston Consulting Group. “AI Adoption in 2024: 74% of Companies Struggle to Achieve and Scale Value,” 24 October 2024. <a href="https://www.bcg.com/press/24october2024-ai-adoption-in-2024-74-of-companies-struggle-to-achieve-and-scale-value" rel="noopener" target="_blank">bcg.com</a></li>
+    <li>S&amp;P Global Market Intelligence. “Generative AI shows rapid growth but yields mixed results,” October 2025. <a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/2025/10/generative-ai-shows-rapid-growth-but-yields-mixed-results" rel="noopener" target="_blank">spglobal.com</a></li>
+    <li>IBM. <i>Cost of a Data Breach Report 2025</i>, 30 July 2025. <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls" rel="noopener" target="_blank">IBM Newsroom</a></li>
+  </ol>
+</section>
+</div>
+<!-- /wp:html -->
