@@ -6,7 +6,7 @@ Paste everything below the line into Claude in Chrome. Then paste the full text 
 The owner approved every item:
 - Montréal campaign: approved 12 Dec.
 - AI-Native SAFe Fundamentals gets no ads: owner decision, 12 Dec.
-- AI-Native - Virtual at US$12: owner rule from 8 Dec ("keep budget as earlier").
+- Keep AI-Native - Virtual as it is (US$15 in Microsoft) and pause AI-Native - Face-to-Face: owner decision, 20 Dec.
 - SAFe Roles pause: part of the 8 Dec rollback.
 
 ---
@@ -27,7 +27,10 @@ Rules:
 
 PART A: quick fixes
 
-A1. MICROSOFT ADS › Campaigns › "AI-Native - Virtual" › Budget. Change the daily budget from US$15.00 to US$12.00 and save. Check that it shows 12.00 afterwards.
+A1. Owner, 20 Dec: "do not lower the virtual, but stop the face-to-face".
+- GOOGLE ADS and MICROSOFT ADS › Campaigns › "AI-Native - Face-to-Face". Set the campaign status to Paused in both accounts.
+- Do NOT change the budget of "AI-Native - Virtual". It stays at US$15 in Microsoft and keeps its current Google budget.
+- Do NOT move the freed Face-to-Face budget to any other campaign.
 
 A2. GOOGLE ADS › Campaigns › "SAFe Roles" (Dynamic Search Ads). Set the status to Paused. If a "SAFe Roles" campaign also exists in Microsoft, pause it there too.
 

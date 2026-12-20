@@ -69,3 +69,9 @@ That is **3 paid registrations in 11 days**. GA4 agrees roughly: 4 users reached
 - **Checkout failure on 15 Dec** (ASM, Advanced Scrum Master 28 Dec). Ask the web team what failed.
 - **Ad schedule.** The proposal is still waiting for a decision: Google 6 AM–midnight, Microsoft 6 AM–11 PM, plus the Microsoft "People in" location option.
 - **22 Dec review.** Go ahead only once tracking is live. Otherwise extend by 1 week at the current budgets.
+
+## Update 20 Dec (owner)
+"Do not lower the virtual, but stop the face-to-face."
+- AI-Native - Virtual stays at US$15/day in Microsoft. This is the new plan, not an overspend.
+- AI-Native - Face-to-Face is paused in both accounts.
+- Microsoft plan is now about US$44.49/day (46.49 − 2).
