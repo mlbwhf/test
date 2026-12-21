@@ -1,0 +1,36 @@
+{
+  "name": "@enrollclass/embed",
+  "version": "1.0.0",
+  "description": "Put an EnrollClass class schedule, calendar and registration on any website: typed functions, React components and custom elements.",
+  "license": "MIT",
+  "homepage": "https://enrollclass.com/help/share-and-embed",
+  "keywords": ["enrollclass", "classes", "calendar", "registration", "training", "react", "web-components"],
+  "type": "module",
+  "sideEffects": ["./dist/elements.js"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./react": { "types": "./dist/react.d.ts", "import": "./dist/react.js" },
+    "./elements": { "types": "./dist/elements.d.ts", "import": "./dist/elements.js" }
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": { "react": ">=17" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^30.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "publishConfig": { "access": "public" }
+}

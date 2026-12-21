@@ -16,6 +16,7 @@ Events money OS: ticketing, split payments, payouts and a double-entry ledger to
 | `apps/mcp` | `@gate/mcp` | MCP server (stdio) exposing the platform to AI agents. Money movement is never executed by a tool: `propose_refund` returns a `requires_approval` proposal | unit tests |
 | `apps/web` | `@gate/web` | Next.js 16 organizer dashboard (cash position, courses, cohorts with sessions, instructors, regional and early-bird pricing, roster CSV, test sales, orders, refunds) plus the learner portal at `/my/seat/:id` | typecheck + production build |
 | `apps/widget` | `@gate/widget` | 45 KB embeddable schedule + on-page checkout widget (`<div data-gate-widget …>`) in English, French and Spanish: regional currency, early bird, Stripe Payment Element or test mode, served by the API at `/widget/v1/gate-widget.js` with a demo page at `/widget/v1/demo` | 23 jsdom tests + bundle size guard |
+| `packages/embed` | `@enrollclass/embed` | npm package for customers' own sites: typed mount functions, React components and custom elements around the two widgets (loads the scripts from the API, ships no widget code). Published by hand with the `gate-npm-publish` workflow | 10 jsdom tests |
 | `packages/integrations-hubspot` | `@gate/integrations-hubspot` | CRM port with a HubSpot adapter: contacts and deals upserted on paid orders and refunds | 14 tests (offline) |
 | `packages/meetings` | `@gate/meetings` | Meeting port with Zoom and Microsoft Teams adapters (create, update, delete, participant reports with retries) and attendance summarisation | 24 tests (offline) |
 

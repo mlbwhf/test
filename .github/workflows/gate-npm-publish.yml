@@ -1,0 +1,40 @@
+name: gate-npm-publish
+# Publishes packages/embed to npm as @enrollclass/embed. Started by hand only (Actions → gate-npm-publish →
+# Run workflow). Needs the repository secret NPM_TOKEN: an npm access token that may publish to the
+# "enrollclass" npm organization. To release a new version, raise "version" in packages/embed/package.json first.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would be published"
+        type: boolean
+        default: true
+defaults:
+  run:
+    working-directory: gate-platform
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: gate-platform/pnpm-lock.yaml
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile --filter @enrollclass/embed...
+      - run: pnpm --filter @enrollclass/embed typecheck
+      - run: pnpm --filter @enrollclass/embed test
+      - run: pnpm --filter @enrollclass/embed build
+      - name: Show the package contents
+        working-directory: gate-platform/packages/embed
+        run: npm pack --dry-run
+      - name: Publish
+        if: ${{ !inputs.dry_run }}
+        working-directory: gate-platform/packages/embed
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

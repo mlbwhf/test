@@ -182,6 +182,18 @@ add_action('wp_enqueue_scripts', function () {
 
 Page caching plugins are fine: the widget fetches live schedule data from the API on every page view.
 
+## npm package
+
+`packages/embed` (`@enrollclass/embed`) wraps both widgets for sites built with a bundler: typed
+`mountSchedule` / `mountRegistration` / `embedUrl`, React components (`@enrollclass/embed/react`) and the custom
+elements `<enrollclass-schedule>` and `<enrollclass-registration>` (`@enrollclass/embed/elements`) for Vue,
+Svelte, Angular and Astro. It contains no widget code: it adds the script tag from the API once and calls
+`window.GateSchedule` / `window.GateWidget`, so a site that installed it still gets every widget release.
+Its own README is the page shown on npm.
+
+Publishing is a manual step: raise `version` in `packages/embed/package.json`, then run the **gate-npm-publish**
+workflow (it needs the repository secret `NPM_TOKEN`; the first run is a dry run unless you untick the box).
+
 ## Development
 
 ```sh
