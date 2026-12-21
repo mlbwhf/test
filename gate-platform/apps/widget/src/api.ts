@@ -1,6 +1,8 @@
 // Typed client for the public, unauthenticated registration API.
 
-export interface Organization { id: string; name: string; country: string; currency: string; currencies?: string[]; ratesUpdatedAt?: string | null; flexibleTickets?: boolean; logoUrl?: string | null }
+export interface Organization { id: string; name: string; country: string; currency: string; currencies?: string[]; ratesUpdatedAt?: string | null; flexibleTickets?: boolean; logoUrl?: string | null;
+  /** The platform's publishable payment key, used when the host page gives none. */
+  stripePublishableKey?: string | null }
 export interface Course {
   id: string; slug: string; name: string; description: string | null;
   certificationBody: string | null; durationDays: number | null;

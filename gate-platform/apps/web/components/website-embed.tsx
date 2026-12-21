@@ -27,11 +27,31 @@ export function WebsiteEmbed({ orgId, course }: { orgId: string; course?: string
     // Optional: lets the frame grow and shrink with its content where the site allows scripts.
     `<script>addEventListener("message",function(e){if(e.origin==="${new URL(api).origin}"&&e.data&&e.data.type==="enrollclass:height")document.getElementById("${frameId}").style.height=e.data.height+"px"})</script>`,
   ].join("\n");
+  const plugin = `${api}/widget/v1/enrollclass-wordpress.zip`;
+  const shortcode = course ? `[enrollclass course="${course}"]` : "[enrollclass]";
   return (
     <>
       <div className="subsection">
-        <h3>Paste the code (recommended)</h3>
-        <p className="hint">For WordPress, Webflow, Squarespace, Shopify and plain HTML. It takes your site&apos;s font and sits in the page like your own content.</p>
+        <h3>WordPress plugin</h3>
+        <p className="hint">
+          For WordPress sites: download the plugin, then in WordPress open <strong>Plugins → Add New → Upload Plugin</strong>, choose the file and activate it. Under{" "}
+          <strong>Settings → EnrollClass</strong>, paste your organization ID. Then add the <strong>EnrollClass schedule</strong> block to a page, or paste the shortcode.
+        </p>
+        <div className="section-actions">
+          <a className="pill-btn" href={plugin} download>
+            Download the plugin
+          </a>
+          <CopyButton text={orgId} label="Copy organization ID" />
+          <CopyButton text={shortcode} label="Copy shortcode" />
+        </div>
+        <p className="hint">
+          Organization ID: <code>{orgId}</code>. Shortcode for this {course ? "course" : "calendar"}: <code>{shortcode}</code>. The plugin follows your site&apos;s language
+          (English, French, Spanish) and takes card payments without any key.
+        </p>
+      </div>
+      <div className="subsection">
+        <h3>Paste the code{course ? "" : " (any website)"}</h3>
+        <p className="hint">For Webflow, Squarespace, Shopify, plain HTML, and WordPress without the plugin. It takes your site&apos;s font and sits in the page like your own content.</p>
         <pre className="code-block">{code}</pre>
         <div className="section-actions">
           <CopyButton text={code} label="Copy widget code" />

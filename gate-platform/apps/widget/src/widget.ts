@@ -726,8 +726,10 @@ export class Widget {
       this.renderSuccess(order, ctx);
       return;
     }
-    if (clientSecret && this.opts.stripePk) {
-      await this.renderStripePayment(res, clientSecret, this.opts.stripePk, ctx);
+    // The host page's key, else the one the API hands out: a pasted tag needs no key to take cards.
+    const publishableKey = this.opts.stripePk || this.data?.organization.stripePublishableKey;
+    if (clientSecret && publishableKey) {
+      await this.renderStripePayment(res, clientSecret, publishableKey, ctx);
       return;
     }
     if (clientSecret) {

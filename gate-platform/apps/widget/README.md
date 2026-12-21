@@ -34,7 +34,7 @@ single element programmatically.
 | `data-gate-course`     | yes      | Course slug as shown in the dashboard, e.g. `leading-safe`.                                         |
 | `data-gate-currency`   | no       | Preferred display/checkout currency (ISO 4217). Used when at least one ticket type is priced in it; otherwise the organization's currency, then the first available one. |
 | `data-gate-waitlist`   | no       | Waitlist entry id (`wl_...`) to claim. Puts the widget in **claim mode** (see *Waitlist* below). Also read from the page URL's `gate_waitlist` query parameter, so the offer email can simply link to `https://your-site/course-page?gate_waitlist=wl_123`. The attribute wins when both are present. |
-| `data-gate-stripe-pk`  | no       | Stripe publishable key. When set, payment is taken with a Stripe Payment Element (Stripe.js is loaded from `https://js.stripe.com/v3/` on demand). When omitted and the API returns a client secret, the widget shows a **Simulate payment (test mode)** button that calls the dev-only `POST /public/v1/dev/payments/{paymentRef}/succeed` endpoint. Never omit it on a production page. |
+| `data-gate-stripe-pk`  | no       | Stripe publishable key. Normally left out: the API hands the widget its own key with the schedule (`organization.stripePublishableKey`). Payment is taken with a Stripe Payment Element (Stripe.js is loaded from `https://js.stripe.com/v3/` on demand). When neither is set and the API returns a client secret, the widget shows a **Simulate payment (test mode)** button that calls the dev-only `POST /public/v1/dev/payments/{paymentRef}/succeed` endpoint. Never omit it on a production page. |
 
 ### What the visitor sees
 
@@ -150,6 +150,23 @@ only), as `"English sentence": [French, Spanish]`. Sentences are written in Engl
 sentence in the sources has no translation, when an entry is no longer used, or when placeholders differ.
 
 ## WordPress
+
+### Plugin
+
+`wordpress/enrollclass/` is a WordPress plugin (no build step): a settings page (**Settings → EnrollClass**:
+organization ID, language, two colours), the shortcodes `[enrollclass]`, `[enrollclass course="…"]` and
+`[enrollclass_register course="…"]`, and the dynamic block **EnrollClass schedule** (`block.js`, plain
+JavaScript against `wp.*`). Every value is validated before it reaches the page; the output is the same
+`<div data-gate-schedule …>` tag as the snippet, plus the script enqueued once in the footer.
+
+The API serves it as an installable zip at `{api}/widget/v1/enrollclass-wordpress.zip`, put together from that
+folder on request (`apps/api/src/zip.ts`), and the dashboard links to it. To release a change, raise `Version`
+in `enrollclass.php` and `Stable tag` in `readme.txt` together.
+
+`src/wordpress.test.ts` runs `block.js` against a stand-in for `wp`. The PHP side has no test in CI; check it in
+a WordPress install (`php -l`, then the settings page, both shortcodes and the block).
+
+### Without the plugin
 
 Add a **Custom HTML** block (block editor: `/html`) to the course page and paste the embed snippet into it.
 Classic editor: switch the editor to the *Text* tab before pasting so WordPress does not rewrite the markup.

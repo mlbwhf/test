@@ -263,6 +263,10 @@ describe("API", () => {
     expect((await app.inject("/public/v1/organizations/org_missing/schedule")).statusCode).toBe(404);
 
     const page = await buildApp({ core: new Core({ repos: createInMemoryRepos(), ledger: new Ledger({ store: new InMemoryLedgerStore() }), payments: new FakePaymentsAdapter() }), adminKey: "admin", env: "test", publicUrl: "https://api.test", stripePublishableKey: "pk_test_123" });
+    // The widget on someone else's website gets the publishable key with the schedule.
+    const elsewhere = (await page.inject({ method: "POST", url: "/v1/organizations", headers: { "x-admin-key": "admin", "content-type": "application/json" }, payload: { name: "Keyed", country: "US", currency: "USD" } })).json().organization.id as string;
+    expect((await page.inject(`/public/v1/organizations/${elsewhere}/schedule`)).json().organization.stripePublishableKey).toBe("pk_test_123");
+    expect(body.organization.stripePublishableKey).toBeNull();
     const all = await page.inject(`/widget/v1/embed?org=${orgId}&ink=%23123456&sidebar=off&title=${encodeURIComponent('Dates "this" <year>')}`);
     expect(all.statusCode).toBe(200);
     expect(all.headers["content-type"]).toContain("text/html");

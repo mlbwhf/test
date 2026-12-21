@@ -401,6 +401,23 @@ describe("payment", () => {
     expect(polls).toBeGreaterThanOrEqual(2);
   });
 
+  it("takes cards with the key the API hands out when the page gives none", async () => {
+    stubFetch((url, init, json) => {
+      if (courseRoute(url, init, json)) return { body: { ...course, organization: { ...course.organization, stripePublishableKey: "pk_live_from_api" } } };
+      if (url.endsWith("/orders") && json) return { status: 201, body: orderResponse(json, "ord_k") };
+      return undefined;
+    });
+    const stripeFactory = vi.fn<StripeFactory>(() => ({ elements() { return { create: () => ({ mount: vi.fn() }) }; }, confirmPayment: vi.fn(async () => ({})) }));
+    window.Stripe = stripeFactory;
+    const widget = mount(host, { api: API, org: "org_1", course: "leading-safe", currency: "GBP" });
+    await widget.ready;
+    await openCheckout(host, 0, "buyer@example.com");
+    submitForm(host);
+    await vi.waitFor(() => expect(buttonByText(host, /^Pay /).disabled).toBe(false));
+    expect(stripeFactory).toHaveBeenCalledWith("pk_live_from_api");
+    expect(text(host)).not.toContain("Simulate");
+  });
+
   it("points Stripe.js at the organizer's own account for Direct payments", async () => {
     stubFetch((url, init, json) => {
       if (courseRoute(url, init, json)) return { body: course };

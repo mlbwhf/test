@@ -8,11 +8,13 @@ import { COURSE_CATEGORIES, Core, CredentialSigner, DEFAULT_INSTRUCTOR_ACCESS, D
 import { bearer, permissionFor, randomId, registerAuth, registerTeam } from "./auth.js";
 import { CHALLENGE_MESSAGE, ownPageHosts, requestPageHost, type Turnstile } from "./turnstile.js";
 import { embedPage } from "./embed.js";
+import { zip } from "./zip.js";
 import type { ProviderConfig } from "./oauth.js";
 import rateLimit from "@fastify/rate-limit";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { brotliCompressSync, gzipSync } from "node:zlib";
 import { AiGatewayError, type AiGateway, Copilot } from "@gate/ai-gateway";
 import type { IdempotencyStore } from "@gate/db";
 import type { StripePaymentsAdapter } from "@gate/payments-stripe";
@@ -82,6 +84,8 @@ export interface AppDeps {
   publicPageUrl?: (orgId: string, courseSlug: string) => string;
   /** Path to the built embeddable widget bundle; defaults to apps/widget/dist/gate-widget.js in the monorepo. */
   widgetBundlePath?: string;
+  /** Folder of the WordPress plugin; defaults to apps/widget/wordpress/enrollclass in the monorepo. */
+  wordpressPluginPath?: string;
   /** Base URL this API is reachable at, for the widget demo page. */
   publicUrl?: string;
   /** Stripe publishable key (not a secret): lets the hosted schedule page take card payments. */
@@ -205,23 +209,45 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   const widgetPath = deps.widgetBundlePath ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../widget/dist/gate-widget.js");
   // gate-widget.js (registration) and gate-schedule.js (website schedule) are built side by side.
   const bundles: Record<string, string> = { "gate-widget.js": widgetPath, "gate-schedule.js": path.join(path.dirname(widgetPath), "gate-schedule.js") };
-  const widgetCache = new Map<string, { body: string; etag: string }>();
+  // Compressed once and kept: the scripts load on other people's websites, where every kilobyte shows.
+  const widgetCache = new Map<string, { body: string; etag: string; br: Buffer; gzip: Buffer }>();
   for (const name of Object.keys(bundles)) {
     app.get(`/widget/v1/${name}`, { schema: { tags: ["widget"], security: [], response: { 200: z.string(), 304: z.string(), 404: S.ErrorSchema } } }, async (req, reply) => {
       let cached = widgetCache.get(name);
       if (!cached || env !== "production") {
         try {
           const body = await readFile(bundles[name]!, "utf8");
-          cached = { body, etag: `"${Buffer.byteLength(body).toString(16)}-${body.length.toString(36)}"` };
+          cached = { body, etag: `"${Buffer.byteLength(body).toString(16)}-${body.length.toString(36)}"`, br: brotliCompressSync(body), gzip: gzipSync(body, { level: 9 }) };
           widgetCache.set(name, cached);
         } catch {
           throw new DomainError("NOT_FOUND", "widget bundle is not built", "run `pnpm --filter @gate/widget build`");
         }
       }
+      reply.header("vary", "Accept-Encoding");
       if (req.headers["if-none-match"] === cached.etag) return reply.code(304).send("");
-      return reply.header("content-type", "application/javascript; charset=utf-8").header("cache-control", "public, max-age=300").header("etag", cached.etag).send(cached.body);
+      reply.header("content-type", "application/javascript; charset=utf-8").header("cache-control", "public, max-age=300").header("etag", cached.etag);
+      const accepts = String(req.headers["accept-encoding"] ?? "").toLowerCase().split(",").map((e) => e.split(";")[0]!.trim());
+      const encoding = accepts.includes("br") ? "br" : accepts.includes("gzip") ? "gzip" : null;
+      if (!encoding) return reply.send(cached.body);
+      // The same script as bytes; the route's schema describes its text.
+      return reply.header("content-encoding", encoding).send((encoding === "br" ? cached.br : cached.gzip) as unknown as string);
     });
   }
+  // The WordPress plugin as an installable zip, put together from apps/widget/wordpress/enrollclass.
+  const pluginDir = deps.wordpressPluginPath ?? path.resolve(path.dirname(widgetPath), "../wordpress/enrollclass");
+  let pluginZip: Buffer | undefined;
+  app.get("/widget/v1/enrollclass-wordpress.zip", { schema: { tags: ["widget"], security: [] } }, async (_req, reply) => {
+    if (!pluginZip || env !== "production") {
+      try {
+        const names = (await readdir(pluginDir)).filter((n) => /^[\w.-]+\.(php|js|txt)$/.test(n)).sort();
+        if (!names.includes("enrollclass.php")) throw new Error("no plugin file");
+        pluginZip = zip(await Promise.all(names.map(async (n) => ({ name: `enrollclass/${n}`, data: await readFile(path.join(pluginDir, n)) }))));
+      } catch {
+        throw new DomainError("NOT_FOUND", "the WordPress plugin is not part of this build");
+      }
+    }
+    return reply.header("content-type", "application/zip").header("content-disposition", 'attachment; filename="enrollclass.zip"').header("cache-control", "public, max-age=300").send(pluginZip);
+  });
   app.get("/widget/v1/demo", { schema: { tags: ["widget"], security: [], querystring: z.object({ org: z.string(), course: z.string(), currency: z.string().optional(), stripePk: z.string().optional() }), response: { 200: z.string() } } }, async (req, reply) => {
     const base = deps.publicUrl ?? "";
     const attrs = [`data-gate-api="${base}"`, `data-gate-org="${req.query.org}"`, `data-gate-course="${req.query.course}"`, ...(req.query.currency ? [`data-gate-currency="${req.query.currency}"`] : []), ...(req.query.stripePk ? [`data-gate-stripe-pk="${req.query.stripePk}"`] : [])].join(" ");
@@ -305,7 +331,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
       return { items, categories: COURSE_CATEGORIES.map((c) => ({ id: c.id, label: c.label })) };
     });
     type PublicCourseResult = Awaited<ReturnType<Core["publicCourse"]>>;
-    const toPublicOrganization = (o: PublicCourseResult["organization"]) => ({ ...o, ratesUpdatedAt: o.ratesUpdatedAt?.toISOString() ?? null, sale: S.toPublicSale(o.sale) });
+    const toPublicOrganization = (o: PublicCourseResult["organization"]) => ({ ...o, ratesUpdatedAt: o.ratesUpdatedAt?.toISOString() ?? null, sale: S.toPublicSale(o.sale), stripePublishableKey: deps.stripePublishableKey ?? null });
     const toPublicCohorts = (cohorts: PublicCourseResult["cohorts"]) =>
       cohorts.map((c) => ({ event: S.toPublicEvent(c.event), dateSlug: c.dateSlug, instructors: c.instructors, invoiceAvailable: c.invoiceAvailable, ticketTypes: c.ticketTypes.map((t) => ({ ...t, earlyBirdUntil: t.earlyBirdUntil?.toISOString() ?? null })) }));
     pub.get("/public/v1/organizations/:orgId/courses/:slug", { schema: { tags: ["public"], security: [], params: OrgCourseParams, response: { 200: S.PublicCourseSchema, 404: S.ErrorSchema } } }, async (req) => {
