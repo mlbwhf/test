@@ -38,46 +38,51 @@ function AddLine({ placeholder, onAdd, label }: { placeholder: string; onAdd: (t
 // Each person shapes a "kite" on four axes of experience; the group's kites overlap into one
 // picture of who is in the room, and what each came to learn hangs on the wall below.
 
-const EXPERIENCE = [["agile", "Working in an Agile environment", "Agile"], ["po", "Product Owner role", "PO"], ["other", "Working outside of an Agile environment", "Non-Agile"], ["pm", "Product Manager role", "PM"]] as const;
+type Axis = readonly [string, string, string];
+const EXPERIENCE: readonly Axis[] = [["agile", "Working in an Agile environment", "Agile"], ["po", "Product Owner role", "PO"], ["other", "Working outside of an Agile environment", "Non-Agile"], ["pm", "Product Manager role", "PM"]];
+const SHAPES: Record<string, string> = { agile: "Agile native", po: "Backlog owner", other: "Seasoned traveller", pm: "Market mind" };
 const LEVELS = ["None", "A little", "Some", "A lot"];
 const HUES = ["#2f6fbd", "#c2412d", "#2e8b57", "#8c6bc8", "#d98a1c", "#1f8a9e", "#b0457a", "#5a6b2f"];
 /** A playful name for the shape of someone's experience. */
-function shapeName(lv: Record<string, number>): string {
-  const v = EXPERIENCE.map(([k]) => lv[k] ?? 0), max = Math.max(...v), min = Math.min(...v);
+function shapeName(lv: Record<string, number>, ax: readonly Axis[] = EXPERIENCE, names: Record<string, string> = SHAPES): string {
+  const v = ax.map(([k]) => lv[k] ?? 0), max = Math.max(...v), min = Math.min(...v);
   if (max === 0) return "Fresh eyes";
   if (min >= 2) return "All-rounder";
-  const top = EXPERIENCE[v.indexOf(max)]![0];
+  const top = ax[v.indexOf(max)]![0];
   if (v.filter((x) => x === max).length > 1 && max - min <= 1) return "Bridge builder";
-  return { agile: "Agile native", po: "Backlog owner", other: "Seasoned traveller", pm: "Market mind" }[top];
+  return names[top] ?? "Explorer";
 }
 const R = 96, CX = 130, CY = 130;
 const point = (axis: number, level: number) => {
   const a = -Math.PI / 2 + (axis * Math.PI) / 2, r = 14 + (level / 3) * (R - 14);
   return [CX + Math.cos(a) * r, CY + Math.sin(a) * r] as const;
 };
-const kite = (lv: Record<string, unknown>) => EXPERIENCE.map(([k], i) => point(i, num(lv[k])).map((n) => n.toFixed(1)).join(",")).join(" ");
+const kite = (lv: Record<string, unknown>, ax: readonly Axis[] = EXPERIENCE) => ax.map(([k], i) => point(i, num(lv[k])).map((n) => n.toFixed(1)).join(",")).join(" ");
 
-function Radar({ shapes, focus, size = 260 }: { shapes: { id: string; color: string; lv: Record<string, unknown>; name: string }[]; focus?: string | null; size?: number }) {
+function Radar({ shapes, focus, size = 260, ax = EXPERIENCE }: { shapes: { id: string; color: string; lv: Record<string, unknown>; name: string }[]; focus?: string | null; size?: number; ax?: readonly Axis[] }) {
   return (
     <svg className="po-radar" width={size} height={size} viewBox="0 0 260 260" role="img" aria-label={shapes.length ? `Experience of ${shapes.map((s) => s.name).join(", ")}` : "Experience chart"}>
       {[3, 2, 1].map((l) => (<polygon key={l} points={[0, 1, 2, 3].map((i) => point(i, l).join(",")).join(" ")} fill={l === 3 ? "#fff" : "none"} stroke="#0d181833" strokeWidth="1.5" strokeDasharray={l === 3 ? undefined : "3 4"} />))}
       {[0, 1, 2, 3].map((i) => { const [x, y] = point(i, 3); return <line key={i} x1={CX} y1={CY} x2={x} y2={y} stroke="#0d181833" strokeWidth="1.5" />; })}
       {shapes.map((s) => (
-        <polygon key={s.id} className="po-kite" points={kite(s.lv)} fill={s.color} fillOpacity={focus ? (focus === s.id ? 0.5 : 0.06) : 0.22} stroke={s.color} strokeOpacity={focus && focus !== s.id ? 0.25 : 1} strokeWidth="3" strokeLinejoin="round" />
+        <polygon key={s.id} className="po-kite" points={kite(s.lv, ax)} fill={s.color} fillOpacity={focus ? (focus === s.id ? 0.5 : 0.06) : 0.22} stroke={s.color} strokeOpacity={focus && focus !== s.id ? 0.25 : 1} strokeWidth="3" strokeLinejoin="round" />
       ))}
-      {EXPERIENCE.map(([k, , short], i) => { const [x, y] = point(i, 3); return <text key={k} x={x + (i === 1 ? 8 : i === 3 ? -8 : 0)} y={y + (i === 0 ? -9 : i === 2 ? 18 : 4)} textAnchor={i === 1 ? "start" : i === 3 ? "end" : "middle"} className="po-axis">{short}</text>; })}
+      {ax.map(([k, , short], i) => { const [x, y] = point(i, 3); return <text key={k} x={x + (i === 1 ? 8 : i === 3 ? -8 : 0)} y={y + (i === 0 ? -9 : i === 2 ? 18 : 4)} textAnchor={i === 1 ? "start" : i === 3 ? "end" : "middle"} className="po-axis">{short}</text>; })}
     </svg>
   );
 }
 
-export function PoIntroBoard({ st, op, readOnly }: BoardProps) {
+export function PoIntroBoard({ config, st, op, readOnly }: BoardProps) {
+  // Another class can name its own four axes (and the names of the shapes they make).
+  const ax: readonly Axis[] = Array.isArray(config.axes) && config.axes.length === 4 ? (config.axes as Axis[]) : EXPERIENCE;
+  const names = config.shapes && typeof config.shapes === "object" ? (config.shapes as Record<string, string>) : SHAPES;
   const people = list(st, "people");
   const [draft, setDraft] = useState<{ name: string; learn: string; lv: Record<string, number> }>({ name: "", learn: "", lv: {} });
   const [focus, setFocus] = useState<string | null>(null);
   const color = (i: number) => HUES[i % HUES.length]!;
   const add = () => {
     if (!draft.name.trim()) return;
-    op({ key: "people", op: "push", value: { name: draft.name.trim(), learn: draft.learn.trim(), ...Object.fromEntries(EXPERIENCE.map(([k]) => [k, draft.lv[k] ?? 0])) } });
+    op({ key: "people", op: "push", value: { name: draft.name.trim(), learn: draft.learn.trim(), ...Object.fromEntries(ax.map(([k]) => [k, draft.lv[k] ?? 0])) } });
     setDraft({ name: "", learn: "", lv: {} });
   };
   const mine = color(people.length);
@@ -89,12 +94,12 @@ export function PoIntroBoard({ st, op, readOnly }: BoardProps) {
             <span className="ex-mono">Step 1 · Shape your experience</span>
             <div className="po-make">
               <div className="po-mykite">
-                <Radar size={190} shapes={[{ id: "me", color: mine, lv: draft.lv, name: draft.name || "you" }]} />
-                <b style={{ color: mine }}>{shapeName(draft.lv)}</b>
+                <Radar size={190} ax={ax} shapes={[{ id: "me", color: mine, lv: draft.lv, name: draft.name || "you" }]} />
+                <b style={{ color: mine }}>{shapeName(draft.lv, ax, names)}</b>
               </div>
               <div className="po-sliders">
                 <input className="po-input" value={draft.name} placeholder="Your name" aria-label="Your name" onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
-                {EXPERIENCE.map(([k, label]) => (
+                {ax.map(([k, label]) => (
                   <label key={k} className="po-slide">
                     <span>{label}<em>{LEVELS[draft.lv[k] ?? 0]}</em></span>
                     <input type="range" min={0} max={3} step={1} value={draft.lv[k] ?? 0} style={{ accentColor: mine }} onChange={(e) => setDraft({ ...draft, lv: { ...draft.lv, [k]: Number(e.target.value) } })} />
@@ -109,7 +114,7 @@ export function PoIntroBoard({ st, op, readOnly }: BoardProps) {
         ) : null}
         <section className="po-panel po-sky">
           <span className="ex-mono">Our group · {people.length} {people.length === 1 ? "kite" : "kites"} in the sky</span>
-          <Radar size={330} focus={focus} shapes={people.map((p, i) => ({ id: p.id, color: color(i), lv: p, name: str(p.name) }))} />
+          <Radar size={330} ax={ax} focus={focus} shapes={people.map((p, i) => ({ id: p.id, color: color(i), lv: p, name: str(p.name) }))} />
           <div className="po-legend">
             {people.map((p, i) => (
               <button key={p.id} aria-pressed={focus === p.id} style={{ ["--c" as string]: color(i) }} onMouseEnter={() => setFocus(p.id)} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus(p.id)} onBlur={() => setFocus(null)} onClick={() => setFocus(focus === p.id ? null : p.id)}>
@@ -128,7 +133,7 @@ export function PoIntroBoard({ st, op, readOnly }: BoardProps) {
               <span className="po-avatar" aria-hidden style={{ background: color(i), color: "#fff" }}>{str(p.name).slice(0, 1).toUpperCase()}</span>
               <div>
                 <b>{str(p.name)}</b>
-                <small>{shapeName(Object.fromEntries(EXPERIENCE.map(([k]) => [k, num(p[k])])))}</small>
+                <small>{shapeName(Object.fromEntries(ax.map(([k]) => [k, num(p[k])])), ax, names)}</small>
               </div>
               {!readOnly ? <button className="ex-x" aria-label={`Remove ${str(p.name)}`} onClick={() => op({ key: "people", op: "remove", id: p.id })}>×</button> : null}
             </header>
@@ -765,7 +770,7 @@ export function PoMessageBoard({ config, st, op, readOnly }: BoardProps) {
           {round === "r1" ? (
             <>
               <span className="ex-mono">What is missing from it?</span>
-              <Field k="missing" st={st} op={op} readOnly={readOnly} rows={3} placeholder="Too long, wrong tone, does not answer the worry about meetings…" label="What is missing" />
+              <Field k="missing" st={st} op={op} readOnly={readOnly} rows={3} placeholder={str(config.missingPh) || "Too long, wrong tone, does not answer the worry about meetings…"} label="What is missing" />
             </>
           ) : null}
         </section>

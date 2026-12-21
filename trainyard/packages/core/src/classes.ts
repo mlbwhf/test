@@ -19,6 +19,7 @@ import { ARCH_COURSE } from "./courses/arch.js";
 import { LEADING_SAFE_COURSE } from "./courses/leading-safe.js";
 import { SPC_COURSE } from "./courses/spc.js";
 import { POPM_COURSE } from "./courses/popm.js";
+import { SSM_COURSE } from "./courses/ssm.js";
 import { ASPC_COURSE } from "./courses/aspc.js";
 import { AI_NATIVE_ARTS_COURSE } from "./courses/ai-native-arts.js";
 import { companionCourse } from "./courses/companion.js";
@@ -670,6 +671,18 @@ const RAW_CLASSES: ClassSpec[] = [
     course: POPM_COURSE,
     // The course's exercises, listed (the board itself is built from `course`).
     lessons: POPM_COURSE.slice(1).map((l) => ({ title: l.title, exercises: l.activities.map((x): Exercise => ({ kind: "slide", title: `${x.kind}: ${x.title}`, body: "", minutes: (x.prepare ?? 0) + (x.share ?? 0) })) })),
+  },
+  {
+    id: "ssm",
+    name: "AI-Empowered SAFe® Scrum Master",
+    short: "SSM",
+    blurb: "Coaching Agile Teams with SAFe and AI, two days for Scrum Masters and Team Coaches: Scrum in SAFe, the Scrum Master role, PI Planning in the class's own planning room, iteration execution and finishing the PI. Every exercise on a board of its own: the team roles Venn diagram, animal estimating, Iteration Planning with the PO-only acceptance criteria, the WIP Kanban, CALMR, AI boundaries and an AI retrospective prompt.",
+    days: 2,
+    // No open canvas in this class: introductions happen on the Scrum Master role experience board.
+    welcome: ["Quick agenda"],
+    course: SSM_COURSE,
+    // The course's exercises, listed (the board itself is built from `course`).
+    lessons: SSM_COURSE.slice(1).map((l) => ({ title: l.title, exercises: l.activities.map((x): Exercise => ({ kind: "slide", title: `${x.kind}: ${x.title}`, body: "", minutes: (x.prepare ?? 0) + (x.share ?? 0) })) })),
   },
   {
     id: "aart",

@@ -7,6 +7,7 @@ export const CLASS_META: { id: string; name: string; short: string }[] = [
   { id: "spc", name: "Implementing SAFe (SPC)", short: "SPC" },
   { id: "aspc", name: "Advanced SPC", short: "ASPC" },
   { id: "popm", name: "AI-Empowered SAFe® Product Owner/Product Manager", short: "POPM" },
+  { id: "ssm", name: "AI-Empowered SAFe® Scrum Master", short: "SSM" },
   { id: "aart", name: "Launching AI-Native ARTs", short: "ART Leader" },
   { id: "ainf", name: "AI-Native Foundations", short: "AI-Native Foundations" },
   { id: "aiva", name: "The AI-Native Value Architect", short: "Value Architect" },
