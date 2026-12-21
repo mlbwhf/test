@@ -46,6 +46,8 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ..
 }
 
 const MAX_SEATS = 10;
+/** Dates listed at first, and added by each "Show more dates". */
+const PAGE = 12;
 const FILLING_FAST = 5;
 const DATE_PARAM = "gate_date";
 
@@ -121,6 +123,9 @@ export class ScheduleWidget {
   private courseFilter = "all";
   /** A day picked in the calendar that has more than one class ("YYYY-MM-DD"). */
   private day: string | null = null;
+  /** How many dates of the list are showing, and the filters that count was for. */
+  private shown = PAGE;
+  private shownFor = "";
   private currency = "";
   private quick: Quick = "all";
   private month = "all";
@@ -256,8 +261,18 @@ export class ScheduleWidget {
       if (list.length === 0) {
         cards.append(el("p", { class: "gs-muted gs-empty" }, this.cohorts.length ? "No dates match. Try another filter." : "New dates are being scheduled. Check back soon."));
       }
-      for (const c of list) cards.append(this.card(c));
+      // A long schedule starts with the soonest dates; changing a filter starts over.
+      const filter = [this.courseFilter, this.quick, this.month, this.day].join("|");
+      if (filter !== this.shownFor) { this.shownFor = filter; this.shown = PAGE; }
+      const at = this.selected ? list.findIndex((c) => c.event.id === this.selected) : -1;
+      if (at >= this.shown) this.shown = at + 1;
+      for (const c of list.slice(0, this.shown)) cards.append(this.card(c));
       main.append(cards);
+      const more = list.length - this.shown;
+      if (more > 0) {
+        main.append(el("button", { type: "button", class: "gs-pill gs-more", onclick: () => { this.shown += PAGE; this.render(); } }, `Show ${Math.min(PAGE, more)} more date${Math.min(PAGE, more) === 1 ? "" : "s"}`),
+          el("span", { class: "gs-count gs-more-count" }, `Showing ${this.shown} of ${list.length}`));
+      }
     } else {
       if (courseSelect) main.append(el("div", { class: "gs-filters" }, courseSelect));
       main.append(this.calendar());

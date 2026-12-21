@@ -189,4 +189,27 @@ describe("schedule widget", () => {
     await all!.ready;
     expect(document.querySelectorAll(".gs-card")).toHaveLength(5);
   });
+  it("a long schedule shows the soonest dates first and more on request", async () => {
+    const many: CoursePayload = { ...course, course: { ...course.course, slug: "busy" }, cohorts: Array.from({ length: 30 }, (_, i) => cohort(`evt_${i}`, `d${i}`, new Date(Date.parse("2026-11-03T14:00:00Z") + i * 3 * 86_400_000).toISOString(), 1, 9, 85_000)) };
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => many })));
+    const el = host();
+    const w = mountSchedule(el, { api: API, org: "org_1", course: "busy" });
+    await w.ready;
+    const more = () => el.querySelector<HTMLButtonElement>(".gs-more");
+    expect(el.querySelectorAll(".gs-card")).toHaveLength(12);
+    expect(txt(el.querySelector(".gs-count"))).toBe("30 Results");
+    expect(txt(more())).toBe("Show 12 more dates");
+    expect(txt(el.querySelector(".gs-more-count"))).toBe("Showing 12 of 30");
+    more()!.click();
+    more()!.click();
+    expect(el.querySelectorAll(".gs-card")).toHaveLength(30);
+    expect(more()).toBeNull();
+    // A filter starts the list over; a date opened from further down is brought into view.
+    [...el.querySelectorAll<HTMLButtonElement>(".gs-pill")].find((b) => b.textContent === "Weekday")!.click();
+    [...el.querySelectorAll<HTMLButtonElement>(".gs-pill")].find((b) => b.textContent === "Reset")!.click();
+    expect(el.querySelectorAll(".gs-card")).toHaveLength(12);
+    w.enroll("evt_20");
+    expect(el.querySelectorAll(".gs-card")).toHaveLength(21);
+    expect(el.querySelector(".gs-enroll-holder")!.previousElementSibling?.getAttribute("data-event")).toBe("evt_20");
+  });
 });

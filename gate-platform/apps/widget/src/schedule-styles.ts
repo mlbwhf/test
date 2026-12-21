@@ -30,6 +30,7 @@ font-family:inherit;color:var(--gs-text);text-align:left;max-width:1180px;margin
 .gs-info{display:flex;flex-direction:column;gap:5px;padding-right:24px}
 .gs-course{font-size:15px;font-weight:800;color:var(--gs-text);line-height:1.25;margin-bottom:2px}
 .gs-select-course{max-width:300px}
+.gs-more{margin-right:12px}
 .gs-badge{align-self:flex-start;font-size:12px;font-weight:700;padding:4px 13px;border-radius:20px;background:#e7f6ec;color:#15803d;margin-bottom:4px}
 .gs-date{font-size:21px;font-weight:800;color:var(--gs-text)}
 .gs-time,.gs-meta{font-size:13px;color:#334155;display:flex;align-items:center;gap:6px}
