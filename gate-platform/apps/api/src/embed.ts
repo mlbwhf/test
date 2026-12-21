@@ -15,7 +15,11 @@ export interface EmbedOptions {
   /** false hides the next-date card. */
   sidebar?: boolean | undefined;
   stripePk?: string | undefined;
+  /** Language of the schedule's own text: "en", "fr" or "es" (English unless set; a frame has no host page to follow). */
+  lang?: string | undefined;
 }
+
+const TITLES: Record<string, string> = { fr: "Calendrier des formations", es: "Calendario de clases" };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -23,6 +27,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 export const EMBED_HEIGHT_MESSAGE = "enrollclass:height";
 
 export function embedPage(o: EmbedOptions): string {
+  const lang = o.lang?.toLowerCase().split("-")[0] ?? "en";
   const attrs = [
     ["data-gate-api", o.api],
     ["data-gate-org", o.org],
@@ -33,10 +38,11 @@ export function embedPage(o: EmbedOptions): string {
     ["data-gate-accent", o.accent],
     ["data-gate-sidebar", o.sidebar === false ? "off" : undefined],
     ["data-gate-stripe-pk", o.stripePk],
+    ["data-gate-lang", o.lang ? lang : undefined],
   ].filter((a): a is [string, string] => typeof a[1] === "string" && a[1] !== "").map(([k, v]) => `${k}="${esc(v)}"`).join(" ");
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Class schedule</title>
+<html lang="${esc(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>${TITLES[lang] ?? "Class schedule"}</title>
 <style>html,body{margin:0;background:transparent}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding:2px}.gs-root{margin:0 auto!important}</style>
 </head><body>
 <div data-gate-schedule ${attrs}></div>

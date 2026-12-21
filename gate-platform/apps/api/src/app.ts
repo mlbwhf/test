@@ -230,9 +230,9 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
   // The schedule as a page of its own, for an iframe or a link. Without `course`: every course.
   const colour = z.string().regex(/^#[0-9a-fA-F]{3,8}$/).optional();
-  app.get("/widget/v1/embed", { schema: { tags: ["widget"], security: [], querystring: z.object({ org: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/), course: z.string().regex(/^[a-z0-9-]{1,120}$/).optional(), currency: z.string().regex(/^[A-Za-z]{3}$/).optional(), title: z.string().max(80).optional(), ink: colour, accent: colour, sidebar: z.enum(["on", "off"]).optional() }), response: { 200: z.string() } } }, async (req, reply) => {
+  app.get("/widget/v1/embed", { schema: { tags: ["widget"], security: [], querystring: z.object({ org: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/), course: z.string().regex(/^[a-z0-9-]{1,120}$/).optional(), currency: z.string().regex(/^[A-Za-z]{3}$/).optional(), title: z.string().max(80).optional(), ink: colour, accent: colour, sidebar: z.enum(["on", "off"]).optional(), lang: z.string().regex(/^[A-Za-z]{2}(-[A-Za-z]{2})?$/).optional() }), response: { 200: z.string() } } }, async (req, reply) => {
     const q = req.query;
-    const html = embedPage({ api: deps.publicUrl ?? "", org: q.org, course: q.course, currency: q.currency?.toUpperCase(), title: q.title, ink: q.ink, accent: q.accent, sidebar: q.sidebar !== "off", stripePk: deps.stripePublishableKey });
+    const html = embedPage({ api: deps.publicUrl ?? "", org: q.org, course: q.course, currency: q.currency?.toUpperCase(), title: q.title, ink: q.ink, accent: q.accent, sidebar: q.sidebar !== "off", stripePk: deps.stripePublishableKey, lang: q.lang });
     return reply.header("content-type", "text/html; charset=utf-8").header("cache-control", "public, max-age=300").send(html);
   });
 

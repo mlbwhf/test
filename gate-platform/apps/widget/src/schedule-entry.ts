@@ -22,6 +22,7 @@ function readOptions(el: HTMLElement): ScheduleOptions | string {
   if (d.gateAccent) o.accent = d.gateAccent;
   if (d.gateSidebar === "off") o.sidebar = false;
   if (d.gatePageBase) o.pageBase = d.gatePageBase;
+  if (d.gateLang?.trim()) o.lang = d.gateLang.trim();
   return o;
 }
 

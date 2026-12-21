@@ -9,6 +9,7 @@ import {
   currencyForLocale, currencyUnion, formatDate, formatDateRange, formatLabel, formatMoney, pickCurrency, rememberCurrency, rememberedCurrency,
   remainingLabel, sessionsLabel,
 } from "./format.js";
+import { STRINGS, localeFor, pickLang, rich, translator, type Lang, type Tr } from "./i18n.js";
 import { injectStyles } from "./styles.js";
 
 export interface WidgetOptions {
@@ -34,6 +35,8 @@ export interface WidgetOptions {
    * pages set it; a host website can too, once its hostname is listed on the Turnstile widget.
    */
   turnstileSiteKey?: string;
+  /** Language of the widget's own text: "en", "fr" or "es" (default: the page's <html lang>, else English). */
+  lang?: string;
 }
 
 /** Timing knobs (mutable so tests can shorten them). */
@@ -50,7 +53,7 @@ interface StripePaymentElement { mount(target: HTMLElement): void }
 interface StripeElements { create(type: "payment", options?: Record<string, unknown>): StripePaymentElement }
 interface StripeConfirmResult { error?: { message?: string }; paymentIntent?: { status: string } }
 export interface StripeInstance {
-  elements(options: { clientSecret: string; appearance?: { theme: string } }): StripeElements;
+  elements(options: { clientSecret: string; appearance?: { theme: string }; locale?: string }): StripeElements;
   confirmPayment(options: { elements: StripeElements; redirect: "if_required"; confirmParams?: { return_url: string } }): Promise<StripeConfirmResult>;
 }
 /** `stripeAccount` points Stripe.js at the organizer's own account for Direct payments. */
@@ -80,7 +83,7 @@ function loadStripe(): Promise<StripeFactory> {
 
 /* ---------- Cloudflare Turnstile (browser check before an order) ---------- */
 interface TurnstileRenderOptions {
-  sitekey: string; action?: string; theme?: "auto" | "light" | "dark";
+  sitekey: string; action?: string; theme?: "auto" | "light" | "dark"; language?: string;
   callback: (token: string) => void; "expired-callback"?: () => void; "error-callback"?: () => void;
 }
 export interface TurnstileApi { render(el: HTMLElement, options: TurnstileRenderOptions): string; reset(id?: string): void; remove(id: string): void }
@@ -127,13 +130,14 @@ function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ...
   return el;
 }
 
-function errorBlock(err: unknown): HTMLElement {
+/** Messages from the API arrive in English; only the fallback is translated. */
+function errorBlock(err: unknown, t: Tr): HTMLElement {
   const el = h("div", { class: "gw-error", role: "alert" });
   if (err instanceof ApiError) {
     el.append(h("span", {}, err.message));
     if (err.hint) el.append(h("span", { class: "gw-error-hint" }, err.hint));
   } else {
-    el.append(h("span", {}, err instanceof Error && err.message ? err.message : "Something went wrong."));
+    el.append(h("span", {}, err instanceof Error && err.message ? err.message : t("Something went wrong.")));
   }
   return el;
 }
@@ -200,11 +204,9 @@ function toAttendees(drafts: readonly Draft[]): Attendee[] {
 let seq = 0;
 
 
-/** Who the buyer deals with and under which terms, said next to the button. */
+/** Who the buyer deals with and under which terms, said next to the button. The pages themselves are in English. */
 const legalLink = (path: string, text: string) => h("a", { href: `https://enrollclass.com/${path}`, target: "_blank", rel: "noopener" }, text);
-function legalLine(lead: string): HTMLElement {
-  return h("p", { class: "gw-legal" }, `${lead} you confirm you are 18 or older and agree to EnrollClass's `, legalLink("terms", "terms"), " and ", legalLink("privacy", "privacy policy"), ".");
-}
+const legalLinks = (t: Tr) => ({ terms: legalLink("terms", t("terms")), privacy: legalLink("privacy", t("privacy policy")) });
 export class Widget {
   /** Resolves once the schedule (or its error state) has rendered. */
   readonly ready: Promise<void>;
@@ -219,14 +221,21 @@ export class Widget {
   private currency = "";
   /** Set when the visitor arrived to claim a seat offered from the waitlist. */
   private readonly waitlistEntryId: string | undefined;
+  /** Language of the widget's own text, its lookup, and the locale dates and money are written in. */
+  readonly lang: Lang;
+  private readonly t: Tr;
+  private readonly locale: string | undefined;
 
   constructor(host: HTMLElement, private readonly opts: WidgetOptions) {
     injectStyles(host.ownerDocument);
+    this.lang = pickLang(opts.lang ?? host.dataset.gateLang, host.ownerDocument);
+    this.t = translator(this.lang, STRINGS);
+    this.locale = localeFor(this.lang);
     this.api = createApi(opts.api, opts.org);
     this.id = `gw${++seq}`;
     this.waitlistEntryId = (opts.waitlist ?? host.dataset.gateWaitlist ?? waitlistFromLocation())?.trim() || undefined;
     this.bannerEl = h("div", { class: "gw-banner-slot" });
-    this.titleEl = h("h2", { class: "gw-title" }, "Loading…");
+    this.titleEl = h("h2", { class: "gw-title" }, this.t("Loading…"));
     this.metaEl = h("p", { class: "gw-muted" });
     this.statusEl = h("div", { class: "gw-status", role: "status", "aria-live": "polite" });
     this.body = h("div", { class: "gw-body" });
@@ -242,9 +251,21 @@ export class Widget {
     this.statusEl.textContent = text;
   }
 
+  private money(minor: number, currency: string): string {
+    return formatMoney(minor, currency, this.locale);
+  }
+
+  private dates(ev: Cohort["event"]): string {
+    return formatDateRange(ev.startsAt, ev.endsAt, ev.timezone, this.locale);
+  }
+
+  private errorBlock(err: unknown): HTMLElement {
+    return errorBlock(err, this.t);
+  }
+
   /* ---------- Load ---------- */
   private async load(): Promise<void> {
-    this.setStatus("Loading schedule…");
+    this.setStatus(this.t("Loading schedule…"));
     try {
       const data = await this.api.getCourse(this.opts.course);
       this.data = data;
@@ -256,7 +277,7 @@ export class Widget {
       this.bannerEl.replaceChildren(...(data.course.imageUrl ? [h("img", { class: "gw-cover", src: data.course.imageUrl, alt: "", loading: "lazy", decoding: "async" })] : []));
       this.metaEl.textContent = [
         data.course.certificationBody,
-        data.course.durationDays ? `${data.course.durationDays}-day course` : null,
+        data.course.durationDays ? (data.course.durationDays === 1 ? this.t("1-day course") : this.t("{n}-day course", { n: data.course.durationDays })) : null,
         data.organization.name,
       ].filter(Boolean).join(" · ");
       this.setStatus("");
@@ -264,11 +285,11 @@ export class Widget {
       if (this.opts.checkout && this.opts.event) this.openCheckout(this.opts.event);
       await this.resumeRedirect();
     } catch (err) {
-      this.titleEl.textContent = "Course schedule";
+      this.titleEl.textContent = this.t("Course schedule");
       this.setStatus("");
       this.body.replaceChildren(
-        errorBlock(err),
-        h("button", { type: "button", class: "gw-btn", onclick: () => { void this.load(); } }, "Try again"),
+        this.errorBlock(err),
+        h("button", { type: "button", class: "gw-btn", onclick: () => { void this.load(); } }, this.t("Try again")),
       );
     }
   }
@@ -282,8 +303,8 @@ export class Widget {
     const frag = document.createDocumentFragment();
     if (this.waitlistEntryId) {
       frag.append(h("div", { class: "gw-banner", role: "status" },
-        h("strong", {}, "Claiming your waitlist seat"),
-        h("span", { class: "gw-banner-hint" }, "Your seat is held for you. Pick the cohort you were offered and register below.")));
+        h("strong", {}, this.t("Claiming your waitlist seat")),
+        h("span", { class: "gw-banner-hint" }, this.t("Your seat is held for you. Pick the cohort you were offered and register below."))));
     }
     const available = currencyUnion(data.cohorts);
     if (available.length > 1) {
@@ -298,15 +319,17 @@ export class Widget {
         rememberCurrency(this.currency);
         this.renderSchedule();
       });
-      const toolbar = h("div", { class: "gw-toolbar" }, h("label", { class: "gw-label", for: select.id }, "Currency"), select);
+      const toolbar = h("div", { class: "gw-toolbar" }, h("label", { class: "gw-label", for: select.id }, this.t("Currency")), select);
       const anyConverted = data.cohorts.some((c) => c.ticketTypes.some((t) => t.converted?.includes(this.currency)));
       if (anyConverted) {
-        toolbar.append(h("span", { class: "gw-fx-note" }, `Converted from ${data.organization.currency}${data.organization.ratesUpdatedAt ? ` at the rate of ${formatDate(data.organization.ratesUpdatedAt, "UTC")}` : ""}; you are charged in ${this.currency}.`));
+        toolbar.append(h("span", { class: "gw-fx-note" }, data.organization.ratesUpdatedAt
+          ? this.t("Converted from {base} at the rate of {date}; you are charged in {currency}.", { base: data.organization.currency, date: formatDate(data.organization.ratesUpdatedAt, "UTC", this.locale), currency: this.currency })
+          : this.t("Converted from {base}; you are charged in {currency}.", { base: data.organization.currency, currency: this.currency })));
       }
       frag.append(toolbar);
     }
     if (data.cohorts.length === 0) {
-      frag.append(h("p", { class: "gw-muted" }, "No upcoming dates are scheduled yet."));
+      frag.append(h("p", { class: "gw-muted" }, this.t("No upcoming dates are scheduled yet.")));
     } else {
       const list = h("ul", { class: "gw-cohorts" });
       for (const cohort of data.cohorts) list.append(this.cohortItem(cohort));
@@ -322,9 +345,9 @@ export class Widget {
     return h("li", { class: "gw-cohort" },
       h("div", { class: "gw-cohort-head" },
         h("h3", { class: "gw-cohort-name" }, ev.name),
-        h("span", { class: "gw-badge gw-badge-format" }, formatLabel(ev.format))),
-      h("p", { class: "gw-cohort-dates" }, formatDateRange(ev.startsAt, ev.endsAt, ev.timezone)),
-      h("p", { class: "gw-cohort-sessions" }, sessionsLabel(ev.sessions.length)),
+        h("span", { class: "gw-badge gw-badge-format" }, formatLabel(ev.format, this.t))),
+      h("p", { class: "gw-cohort-dates" }, this.dates(ev)),
+      h("p", { class: "gw-cohort-sessions" }, sessionsLabel(ev.sessions.length, this.t)),
       tickets,
     );
   }
@@ -334,29 +357,29 @@ export class Widget {
     const soldOut = tt.remaining <= 0;
     const info = h("div", { class: "gw-ticket-info" }, h("span", { class: "gw-ticket-name" }, tt.name));
     if (tt.earlyBirdUntil) {
-      info.append(h("span", { class: "gw-badge gw-badge-early" }, `Early bird until ${formatDate(tt.earlyBirdUntil, cohort.event.timezone)}`));
+      info.append(h("span", { class: "gw-badge gw-badge-early" }, this.t("Early bird until {date}", { date: formatDate(tt.earlyBirdUntil, cohort.event.timezone, this.locale) })));
     }
     // In claim mode the seat is held for the visitor, so a sold-out row still registers.
     const claiming = soldOut && this.waitlistEntryId !== undefined;
-    const left = remainingLabel(tt.remaining);
-    if (claiming) info.append(h("span", { class: "gw-badge gw-badge-held" }, "Seat held for you"));
+    const left = remainingLabel(tt.remaining, this.t);
+    if (claiming) info.append(h("span", { class: "gw-badge gw-badge-held" }, this.t("Seat held for you")));
     else if (left) info.append(h("span", { class: "gw-badge gw-badge-left" }, left));
     const priceEl = h("span", { class: "gw-price" },
-      price === undefined ? `Not available in ${this.currency}` : price === 0 ? "Free" : formatMoney(price, this.currency));
+      price === undefined ? this.t("Not available in {currency}", { currency: this.currency }) : price === 0 ? this.t("Free") : this.money(price, this.currency));
     const button = soldOut && !claiming
       ? h("button", {
         type: "button",
         class: "gw-btn",
-        "aria-label": `Join waitlist for ${tt.name}, ${cohort.event.name}`,
+        "aria-label": this.t("Join waitlist for {ticket}, {event}", { ticket: tt.name, event: cohort.event.name }),
         onclick: () => this.renderWaitlist(cohort, tt),
-      }, "Join waitlist")
+      }, this.t("Join waitlist"))
       : h("button", {
         type: "button",
         class: "gw-btn gw-btn-primary",
         disabled: price === undefined,
-        "aria-label": `Register for ${tt.name}, ${cohort.event.name}`,
+        "aria-label": this.t("Register for {ticket}, {event}", { ticket: tt.name, event: cohort.event.name }),
         onclick: () => this.renderCheckout(cohort, tt),
-      }, "Register");
+      }, this.t("Register"));
     return h("li", { class: soldOut && !claiming ? "gw-ticket gw-ticket-soldout" : "gw-ticket" }, info, priceEl, button);
   }
 
@@ -371,13 +394,13 @@ export class Widget {
     const qtySelect = h("select", { id: uid("qty"), class: "gw-select", "aria-describedby": uid("qty-hint") });
     for (let i = 1; i <= WAITLIST_MAX_SEATS; i++) qtySelect.append(h("option", { value: String(i) }, String(i)));
     const errors = h("div", { class: "gw-errors" });
-    const submitButton = h("button", { type: "submit", class: "gw-btn gw-btn-primary" }, "Join waitlist");
+    const submitButton = h("button", { type: "submit", class: "gw-btn gw-btn-primary" }, this.t("Join waitlist"));
 
     const submit = async (): Promise<void> => {
       errors.replaceChildren();
       const email = emailInput.value.trim();
       if (!EMAIL_RE.test(email)) {
-        errors.append(h("div", { class: "gw-error", role: "alert" }, "Enter a valid email address."));
+        errors.append(h("div", { class: "gw-error", role: "alert" }, this.t("Enter a valid email address.")));
         emailInput.focus();
         return;
       }
@@ -386,36 +409,36 @@ export class Widget {
       const name = nameInput.value.trim();
       if (name) body.name = name;
       submitButton.disabled = true;
-      this.setStatus("Joining the waitlist…");
+      this.setStatus(this.t("Joining the waitlist…"));
       try {
         const res = await this.api.joinWaitlist(body);
         this.renderWaitlisted(res.entry, cohort, tt);
       } catch (err) {
         this.setStatus("");
         submitButton.disabled = false;
-        errors.replaceChildren(errorBlock(err));
+        errors.replaceChildren(this.errorBlock(err));
       }
     };
 
     const form = h("form", { class: "gw-form gw-waitlist", novalidate: true, onsubmit: (e: Event) => { e.preventDefault(); void submit(); } },
-      h("div", { class: "gw-field" }, h("label", { class: "gw-label", for: emailInput.id }, "Email"), emailInput),
-      h("div", { class: "gw-field" }, h("label", { class: "gw-label", for: nameInput.id }, "Name (optional)"), nameInput),
+      h("div", { class: "gw-field" }, h("label", { class: "gw-label", for: emailInput.id }, this.t("Email")), emailInput),
+      h("div", { class: "gw-field" }, h("label", { class: "gw-label", for: nameInput.id }, this.t("Name (optional)")), nameInput),
       h("div", { class: "gw-field" },
-        h("label", { class: "gw-label", for: qtySelect.id }, "Seats"),
+        h("label", { class: "gw-label", for: qtySelect.id }, this.t("Seats")),
         qtySelect,
-        h("span", { id: uid("qty-hint"), class: "gw-muted" }, `Up to ${WAITLIST_MAX_SEATS}`)),
+        h("span", { id: uid("qty-hint"), class: "gw-muted" }, this.t("Up to {n}", { n: WAITLIST_MAX_SEATS }))),
       errors,
       h("div", { class: "gw-actions" },
         submitButton,
-        h("button", { type: "button", class: "gw-btn", onclick: () => this.renderSchedule() }, "Back")),
-      legalLine("By joining the waitlist"),
+        h("button", { type: "button", class: "gw-btn", onclick: () => this.renderSchedule() }, this.t("Back"))),
+      h("p", { class: "gw-legal" }, ...rich(this.t("By joining the waitlist you confirm you are 18 or older and agree to EnrollClass's {terms} and {privacy}."), legalLinks(this.t))),
     );
 
     this.setStatus("");
     this.body.replaceChildren(
-      h("button", { type: "button", class: "gw-link gw-back", onclick: () => this.renderSchedule() }, "← Back to schedule"),
-      h("h3", { class: "gw-subtitle" }, `Join the waitlist · ${ev.name}`),
-      h("p", { class: "gw-muted" }, `${formatDateRange(ev.startsAt, ev.endsAt, ev.timezone)} · ${tt.name} is sold out. We'll email you if a seat opens up.`),
+      h("button", { type: "button", class: "gw-link gw-back", onclick: () => this.renderSchedule() }, this.t("← Back to schedule")),
+      h("h3", { class: "gw-subtitle" }, this.t("Join the waitlist · {event}", { event: ev.name })),
+      h("p", { class: "gw-muted" }, this.t("{dates} · {ticket} is sold out. We'll email you if a seat opens up.", { dates: this.dates(ev), ticket: tt.name })),
       form,
     );
     emailInput.focus();
@@ -423,14 +446,14 @@ export class Widget {
 
   private renderWaitlisted(entry: WaitlistEntry, cohort: Cohort, tt: TicketType): void {
     const ev = cohort.event;
-    this.setStatus("You're on the waitlist");
+    this.setStatus(this.t("You're on the waitlist"));
     this.body.replaceChildren(
       h("div", { class: "gw-success" },
-        h("h3", { class: "gw-subtitle" }, "You're on the waitlist"),
-        h("p", {}, `You're #${entry.position} on the waitlist. We'll email you when a seat opens; you'll have 24 hours to claim it.`),
-        h("p", { class: "gw-muted" }, `${ev.name} · ${formatDateRange(ev.startsAt, ev.endsAt, ev.timezone)} · ${tt.name}`),
+        h("h3", { class: "gw-subtitle" }, this.t("You're on the waitlist")),
+        h("p", {}, this.t("You're #{n} on the waitlist. We'll email you when a seat opens; you'll have 24 hours to claim it.", { n: entry.position })),
+        h("p", { class: "gw-muted" }, `${ev.name} · ${this.dates(ev)} · ${tt.name}`),
         h("div", { class: "gw-actions" },
-          h("button", { type: "button", class: "gw-btn", onclick: () => this.renderSchedule() }, "Back to schedule"))),
+          h("button", { type: "button", class: "gw-btn", onclick: () => this.renderSchedule() }, this.t("Back to schedule")))),
     );
   }
 
@@ -467,7 +490,7 @@ export class Widget {
     const attendeesBox = h("div", { class: "gw-attendees" });
     const summary = h("div", { class: "gw-summary", "aria-live": "polite" });
     const errors = h("div", { class: "gw-errors" });
-    const submitButton = h("button", { type: "submit", class: "gw-btn gw-btn-primary" }, unit === 0 ? "Register" : "Continue to payment");
+    const submitButton = h("button", { type: "submit", class: "gw-btn gw-btn-primary" }, unit === 0 ? this.t("Register") : this.t("Continue to payment"));
     // Turnstile, when the host page gave a site key: one token per real order (price previews need none).
     let challengeToken = "";
     let challengeId: string | undefined;
@@ -506,7 +529,7 @@ export class Widget {
         company.addEventListener("input", () => { draft.company = company.value; });
 
         const block = h("fieldset", { class: "gw-attendee" },
-          h("legend", { class: "gw-legend" }, quantity === 1 ? "Attendee" : `Attendee ${i + 1}`));
+          h("legend", { class: "gw-legend" }, quantity === 1 ? this.t("Attendee") : this.t("Attendee {n}", { n: i + 1 })));
         if (i === 0) {
           firstEmailInput = email;
           const checkbox = h("input", { type: "checkbox", id: uid("same") });
@@ -516,13 +539,13 @@ export class Widget {
             syncFirst();
             if (!sameAsBuyer) email.focus();
           });
-          block.append(h("label", { class: "gw-check", for: checkbox.id }, checkbox, "Same as buyer"));
+          block.append(h("label", { class: "gw-check", for: checkbox.id }, checkbox, this.t("Same as buyer")));
         }
         block.append(
-          h("div", { class: "gw-field" }, h("label", { class: "gw-label", for: emailId }, "Email"), email),
+          h("div", { class: "gw-field" }, h("label", { class: "gw-label", for: emailId }, this.t("Email")), email),
           h("div", { class: "gw-grid" },
-            h("div", { class: "gw-field" }, h("label", { class: "gw-label", for: nameId }, "Name (optional)"), name),
-            h("div", { class: "gw-field" }, h("label", { class: "gw-label", for: companyId }, "Company (optional)"), company)),
+            h("div", { class: "gw-field" }, h("label", { class: "gw-label", for: nameId }, this.t("Name (optional)")), name),
+            h("div", { class: "gw-field" }, h("label", { class: "gw-label", for: companyId }, this.t("Company (optional)")), company)),
         );
         attendeesBox.append(block);
       });
@@ -536,24 +559,24 @@ export class Widget {
           const box = h("input", { type: "checkbox", id: uid("flex") });
           box.addEventListener("change", () => { flexible = box.checked; schedulePricing(); });
           return h("label", { class: "gw-check gw-flex", for: box.id }, box,
-            h("span", {}, h("strong", {}, "Flexible ticket"), " · full refund if you cancel up to 24 hours before the start. The upgrade itself isn't refunded."));
+            h("span", {}, h("strong", {}, this.t("Flexible ticket")), this.t(" · full refund if you cancel up to 24 hours before the start. The upgrade itself isn't refunded.")));
         })()
       : null;
 
     // One tick covers both: the buyer is an adult and accepts the terms.
     const agreeBox = h("input", { type: "checkbox", id: uid("agree") });
     const agreeLabel = h("label", { class: "gw-check gw-agree", for: agreeBox.id }, agreeBox,
-      h("span", {}, "I'm 18 or older and I agree to EnrollClass's ", legalLink("terms", "terms"), " and ", legalLink("privacy", "privacy policy"), "."));
+      h("span", {}, ...rich(this.t("I'm 18 or older and I agree to EnrollClass's {terms} and {privacy}."), legalLinks(this.t))));
 
     const renderSummary = (p: Pricing, cur: string): void => {
       if (p.totalMinor === 0) {
-        summary.replaceChildren(row(`Free seat × ${p.quantity}`, "No payment needed"), row("Total", "Free", true));
+        summary.replaceChildren(row(this.t("Free seat × {n}", { n: p.quantity }), this.t("No payment needed")), row(this.t("Total"), this.t("Free"), true));
         return;
       }
-      const rows = [row(`${formatMoney(p.unitPriceMinor, cur)} × ${p.quantity}`, formatMoney(p.subtotalMinor, cur))];
-      if (p.flexibleMinor) rows.push(row("Flexible ticket", formatMoney(p.flexibleMinor, cur)));
-      if (p.attendeeFeeMinor > 0) rows.push(row("Service fee", formatMoney(p.attendeeFeeMinor, cur)));
-      rows.push(row("Total", formatMoney(p.totalMinor, cur), true));
+      const rows = [row(`${this.money(p.unitPriceMinor, cur)} × ${p.quantity}`, this.money(p.subtotalMinor, cur))];
+      if (p.flexibleMinor) rows.push(row(this.t("Flexible ticket"), this.money(p.flexibleMinor, cur)));
+      if (p.attendeeFeeMinor > 0) rows.push(row(this.t("Service fee"), this.money(p.attendeeFeeMinor, cur)));
+      rows.push(row(this.t("Total"), this.money(p.totalMinor, cur), true));
       summary.replaceChildren(...rows);
     };
 
@@ -561,14 +584,14 @@ export class Widget {
     let debounceTimer: ReturnType<typeof setTimeout> | undefined;
     const refreshPricing = async (): Promise<void> => {
       const mine = ++pricingSeq;
-      summary.replaceChildren(h("p", { class: "gw-muted" }, "Calculating price…"));
+      summary.replaceChildren(h("p", { class: "gw-muted" }, this.t("Calculating price…")));
       try {
         const res = await this.api.createOrder(this.orderBody(tt, currency, quantity, buyerEmail, drafts, true, flexible), uuid());
         if (mine !== pricingSeq) return;
         renderSummary(res.order.pricing, res.order.currency);
       } catch (err) {
         if (mine !== pricingSeq) return;
-        summary.replaceChildren(errorBlock(err));
+        summary.replaceChildren(this.errorBlock(err));
       }
     };
     const schedulePricing = (): void => {
@@ -591,22 +614,22 @@ export class Widget {
       buyerEmail = buyerInput.value.trim();
       syncFirst();
       if (!EMAIL_RE.test(buyerEmail)) {
-        errors.append(h("div", { class: "gw-error", role: "alert" }, "Enter a valid email address for the buyer."));
+        errors.append(h("div", { class: "gw-error", role: "alert" }, this.t("Enter a valid email address for the buyer.")));
         buyerInput.focus();
         return;
       }
       const bad = drafts.findIndex((d) => !EMAIL_RE.test(d.email.trim()));
       if (bad >= 0) {
-        errors.append(h("div", { class: "gw-error", role: "alert" }, `Enter a valid email address for attendee ${bad + 1}.`));
+        errors.append(h("div", { class: "gw-error", role: "alert" }, this.t("Enter a valid email address for attendee {n}.", { n: bad + 1 })));
         return;
       }
       if (!agreeBox.checked) {
-        errors.append(h("div", { class: "gw-error", role: "alert" }, "Tick the box to confirm you're 18 or older and agree to the terms."));
+        errors.append(h("div", { class: "gw-error", role: "alert" }, this.t("Tick the box to confirm you're 18 or older and agree to the terms.")));
         agreeBox.focus();
         return;
       }
       submitButton.disabled = true;
-      this.setStatus("Creating your order…");
+      this.setStatus(this.t("Creating your order…"));
       try {
         const body = this.orderBody(tt, currency, quantity, buyerEmail, drafts, false, flexible);
         body.termsAccepted = true;
@@ -617,17 +640,17 @@ export class Widget {
         this.setStatus("");
         submitButton.disabled = false;
         challengeReset(); // a token works once; the retry needs a fresh one
-        errors.replaceChildren(errorBlock(err));
+        errors.replaceChildren(this.errorBlock(err));
       }
     };
 
     const form = h("form", { class: "gw-form", novalidate: true, onsubmit: (e: Event) => { e.preventDefault(); void submit(); } },
       h("div", { class: "gw-field" },
-        h("label", { class: "gw-label", for: qtySelect.id }, "Seats"),
+        h("label", { class: "gw-label", for: qtySelect.id }, this.t("Seats")),
         qtySelect,
-        h("span", { id: uid("qty-hint"), class: "gw-muted" }, `Up to ${max} per order`)),
+        h("span", { id: uid("qty-hint"), class: "gw-muted" }, this.t("Up to {n} per order", { n: max }))),
       h("div", { class: "gw-field" },
-        h("label", { class: "gw-label", for: buyerInput.id }, "Your email (receipt and confirmation)"),
+        h("label", { class: "gw-label", for: buyerInput.id }, this.t("Your email (receipt and confirmation)")),
         buyerInput),
       attendeesBox,
       ...(flexibleBox ? [flexibleBox] : []),
@@ -640,9 +663,9 @@ export class Widget {
 
     this.setStatus("");
     this.body.replaceChildren(
-      h("button", { type: "button", class: "gw-link gw-back", onclick: () => this.renderSchedule() }, "← Back to schedule"),
+      h("button", { type: "button", class: "gw-link gw-back", onclick: () => this.renderSchedule() }, this.t("← Back to schedule")),
       h("h3", { class: "gw-subtitle" }, ev.name),
-      h("p", { class: "gw-muted" }, `${formatDateRange(ev.startsAt, ev.endsAt, ev.timezone)} · ${tt.name} · ${formatMoney(unit, currency)} per seat`),
+      h("p", { class: "gw-muted" }, `${this.dates(ev)} · ${tt.name} · ${this.t("{price} per seat", { price: this.money(unit, currency) })}`),
       form,
     );
     renderAttendees();
@@ -653,14 +676,14 @@ export class Widget {
       loadTurnstile()
         .then((turnstile) => {
           challengeId = turnstile.render(challengeBox, {
-            sitekey, action: "register", theme: prefersDark() ? "dark" : "light",
+            sitekey, action: "register", theme: prefersDark() ? "dark" : "light", ...(this.lang === "en" ? {} : { language: this.lang }),
             callback: (token) => { challengeToken = token; },
             "expired-callback": () => { challengeToken = ""; },
             "error-callback": () => { challengeToken = ""; },
           });
         })
         .catch(() => {
-          challengeBox.replaceChildren(h("p", { class: "gw-muted" }, "The browser check didn't load. If your registration is refused, reload the page and try again."));
+          challengeBox.replaceChildren(h("p", { class: "gw-muted" }, this.t("The browser check didn't load. If your registration is refused, reload the page and try again.")));
         });
     }
   }
@@ -685,14 +708,14 @@ export class Widget {
     if (!pending || !cohort || !ticket) return;
     const ctx: CheckoutContext = { cohort, ticket, quantity: pending.quantity, buyerEmail: pending.buyerEmail, attendees: [] };
     if (status === "failed") {
-      this.renderOutcome("Payment not completed", "The payment wasn't authorized, so no seats were reserved. You can try again or choose another way to pay.", ctx);
+      this.renderOutcome(this.t("Payment not completed"), this.t("The payment wasn't authorized, so no seats were reserved. You can try again or choose another way to pay."), ctx);
       return;
     }
     try {
       const { order } = await this.api.getOrder(pending.orderId, pending.buyerEmail);
       await this.confirm(order, ctx);
     } catch (err) {
-      this.body.replaceChildren(errorBlock(err));
+      this.body.replaceChildren(this.errorBlock(err));
     }
   }
 
@@ -715,74 +738,74 @@ export class Widget {
   }
 
   private async renderStripePayment(res: OrderResponse, clientSecret: string, publishableKey: string, ctx: CheckoutContext): Promise<void> {
-    const total = formatMoney(res.order.pricing.totalMinor, res.order.currency);
+    const total = this.money(res.order.pricing.totalMinor, res.order.currency);
     const container = h("div", { class: "gw-payment-element" });
     const errors = h("div", { class: "gw-errors" });
-    const payButton = h("button", { type: "button", class: "gw-btn gw-btn-primary", disabled: true }, `Pay ${total}`);
+    const payButton = h("button", { type: "button", class: "gw-btn gw-btn-primary", disabled: true }, this.t("Pay {total}", { total }));
     this.body.replaceChildren(
-      h("h3", { class: "gw-subtitle" }, "Payment"),
-      h("p", { class: "gw-muted" }, `${ctx.cohort.event.name} · ${ctx.ticket.name} × ${ctx.quantity} · Total ${total}`),
+      h("h3", { class: "gw-subtitle" }, this.t("Payment")),
+      h("p", { class: "gw-muted" }, `${ctx.cohort.event.name} · ${ctx.ticket.name} × ${ctx.quantity} · ${this.t("Total")} ${total}`),
       container, errors, payButton,
     );
-    this.setStatus("Loading secure payment form…");
+    this.setStatus(this.t("Loading secure payment form…"));
     try {
       const factory = await loadStripe();
       const stripe = res.stripeAccount ? factory(publishableKey, { stripeAccount: res.stripeAccount }) : factory(publishableKey);
-      const elements = stripe.elements({ clientSecret, appearance: { theme: prefersDark() ? "night" : "stripe" } });
+      const elements = stripe.elements({ clientSecret, appearance: { theme: prefersDark() ? "night" : "stripe" }, ...(this.lang === "en" ? {} : { locale: this.lang }) });
       elements.create("payment").mount(container);
       this.setStatus("");
       payButton.disabled = false;
       payButton.addEventListener("click", async () => {
         errors.replaceChildren();
         payButton.disabled = true;
-        this.setStatus("Processing payment…");
+        this.setStatus(this.t("Processing payment…"));
         try {
           // Installment and bank methods (Klarna, Affirm…) leave the page and come back to return_url.
           savePending(this.opts.course, { orderId: res.order.id, buyerEmail: ctx.buyerEmail, eventId: ctx.cohort.event.id, ticketTypeId: ctx.ticket.id, quantity: ctx.quantity });
           const result = await stripe.confirmPayment({ elements, redirect: "if_required", confirmParams: { return_url: returnUrl() } });
           takePending(this.opts.course);
           if (result.error) {
-            errors.append(h("div", { class: "gw-error", role: "alert" }, result.error.message ?? "Payment was not completed."));
+            errors.append(h("div", { class: "gw-error", role: "alert" }, result.error.message ?? this.t("Payment was not completed.")));
             payButton.disabled = false;
             this.setStatus("");
             return;
           }
           await this.confirm(res.order, ctx);
         } catch (err) {
-          errors.replaceChildren(errorBlock(err));
+          errors.replaceChildren(this.errorBlock(err));
           payButton.disabled = false;
           this.setStatus("");
         }
       });
     } catch {
       this.setStatus("");
-      errors.append(h("div", { class: "gw-error", role: "alert" }, "Couldn't load the payment form. Please reload the page and try again."));
+      errors.append(h("div", { class: "gw-error", role: "alert" }, this.t("Couldn't load the payment form. Please reload the page and try again.")));
     }
   }
 
   private renderTestMode(order: Order, ctx: CheckoutContext): void {
-    const total = formatMoney(order.pricing.totalMinor, order.currency);
+    const total = this.money(order.pricing.totalMinor, order.currency);
     const errors = h("div", { class: "gw-errors" });
-    const button = h("button", { type: "button", class: "gw-btn gw-btn-primary" }, "Simulate payment (test mode)");
+    const button = h("button", { type: "button", class: "gw-btn gw-btn-primary" }, this.t("Simulate payment (test mode)"));
     button.addEventListener("click", async () => {
       errors.replaceChildren();
       button.disabled = true;
       try {
         if (!order.paymentRef) throw new Error("This order has no payment reference to simulate.");
-        this.setStatus("Simulating payment…");
+        this.setStatus(this.t("Simulating payment…"));
         await this.api.simulatePayment(order.paymentRef);
         await this.confirm(order, ctx);
       } catch (err) {
         this.setStatus("");
         button.disabled = false;
-        errors.replaceChildren(errorBlock(err));
+        errors.replaceChildren(this.errorBlock(err));
       }
     });
     this.setStatus("");
     this.body.replaceChildren(
-      h("h3", { class: "gw-subtitle" }, "Payment"),
-      h("p", { class: "gw-muted" }, `${ctx.cohort.event.name} · ${ctx.ticket.name} × ${ctx.quantity} · Total ${total}`),
-      h("p", { class: "gw-note" }, "Test mode: no payment key is configured, so no real card is charged."),
+      h("h3", { class: "gw-subtitle" }, this.t("Payment")),
+      h("p", { class: "gw-muted" }, `${ctx.cohort.event.name} · ${ctx.ticket.name} × ${ctx.quantity} · ${this.t("Total")} ${total}`),
+      h("p", { class: "gw-note" }, this.t("Test mode: no payment key is configured, so no real card is charged.")),
       errors,
       button,
     );
@@ -790,9 +813,9 @@ export class Widget {
 
   /* ---------- Poll until paid ---------- */
   private async confirm(order: Order, ctx: CheckoutContext): Promise<void> {
-    this.setStatus("Confirming…");
+    this.setStatus(this.t("Confirming…"));
     this.body.replaceChildren(
-      h("p", { class: "gw-confirming" }, h("span", { class: "gw-spinner", "aria-hidden": "true" }), "Confirming your payment…"),
+      h("p", { class: "gw-confirming" }, h("span", { class: "gw-spinner", "aria-hidden": "true" }), this.t("Confirming your payment…")),
     );
     const deadline = Date.now() + config.pollTimeoutMs;
     let latest = order;
@@ -807,7 +830,7 @@ export class Widget {
         return;
       }
       if (latest.status === "failed") {
-        this.renderOutcome("Payment failed", "The payment was declined or could not be completed. No seats were reserved.", ctx);
+        this.renderOutcome(this.t("Payment failed"), this.t("The payment was declined or could not be completed. No seats were reserved."), ctx);
         return;
       }
       if (Date.now() >= deadline) break;
@@ -815,11 +838,11 @@ export class Widget {
     }
     this.setStatus("");
     this.body.replaceChildren(
-      h("h3", { class: "gw-subtitle" }, "Still confirming"),
-      h("p", { class: "gw-muted" }, `We haven't received payment confirmation yet. Your order id is ${order.id}; you'll get an email as soon as it's confirmed.`),
+      h("h3", { class: "gw-subtitle" }, this.t("Still confirming")),
+      h("p", { class: "gw-muted" }, this.t("We haven't received payment confirmation yet. Your order id is {id}; you'll get an email as soon as it's confirmed.", { id: order.id })),
       h("div", { class: "gw-actions" },
-        h("button", { type: "button", class: "gw-btn gw-btn-primary", onclick: () => { void this.confirm(latest, ctx); } }, "Check again"),
-        h("button", { type: "button", class: "gw-btn", onclick: () => { void this.load(); } }, "Back to schedule")),
+        h("button", { type: "button", class: "gw-btn gw-btn-primary", onclick: () => { void this.confirm(latest, ctx); } }, this.t("Check again")),
+        h("button", { type: "button", class: "gw-btn", onclick: () => { void this.load(); } }, this.t("Back to schedule"))),
     );
   }
 
@@ -829,8 +852,8 @@ export class Widget {
       h("h3", { class: "gw-subtitle" }, title),
       h("div", { class: "gw-error", role: "alert" }, message),
       h("div", { class: "gw-actions" },
-        h("button", { type: "button", class: "gw-btn gw-btn-primary", onclick: () => this.renderCheckout(ctx.cohort, ctx.ticket) }, "Try again"),
-        h("button", { type: "button", class: "gw-btn", onclick: () => { void this.load(); } }, "Back to schedule")),
+        h("button", { type: "button", class: "gw-btn gw-btn-primary", onclick: () => this.renderCheckout(ctx.cohort, ctx.ticket) }, this.t("Try again")),
+        h("button", { type: "button", class: "gw-btn", onclick: () => { void this.load(); } }, this.t("Back to schedule"))),
     );
   }
 
@@ -840,19 +863,19 @@ export class Widget {
     const seats = h("ul", { class: "gw-seatlist" });
     ctx.attendees.forEach((a, i) => {
       const extra = [a.name, a.company].filter(Boolean).join(", ");
-      seats.append(h("li", {}, h("strong", {}, `Seat ${i + 1}: `), a.email, extra ? ` (${extra})` : ""));
+      seats.append(h("li", {}, h("strong", {}, this.t("Seat {n}: ", { n: i + 1 })), a.email, extra ? ` (${extra})` : ""));
     });
-    this.setStatus("Registration complete");
+    this.setStatus(this.t("Registration complete"));
     this.body.replaceChildren(
       h("div", { class: "gw-success" },
-        h("h3", { class: "gw-subtitle" }, "You're registered"),
-        h("p", { class: "gw-muted" }, "Order ", h("code", {}, order.id)),
+        h("h3", { class: "gw-subtitle" }, this.t("You're registered")),
+        h("p", { class: "gw-muted" }, this.t("Order "), h("code", {}, order.id)),
         h("p", {}, h("strong", {}, ev.name)),
-        h("p", { class: "gw-muted" }, `${formatDateRange(ev.startsAt, ev.endsAt, ev.timezone)} · ${ctx.ticket.name} × ${ctx.quantity}`),
+        h("p", { class: "gw-muted" }, `${this.dates(ev)} · ${ctx.ticket.name} × ${ctx.quantity}`),
         seats,
-        h("p", { class: "gw-note" }, "Confirmation emails with calendar invites are on their way to each attendee."),
+        h("p", { class: "gw-note" }, this.t("Confirmation emails with calendar invites are on their way to each attendee.")),
         h("div", { class: "gw-actions" },
-          h("button", { type: "button", class: "gw-btn", onclick: () => { void this.load(); } }, "Back to schedule"))),
+          h("button", { type: "button", class: "gw-btn", onclick: () => { void this.load(); } }, this.t("Back to schedule")))),
     );
   }
 }

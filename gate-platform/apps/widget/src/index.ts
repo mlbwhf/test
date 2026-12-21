@@ -8,7 +8,7 @@ export type { Widget, WidgetOptions } from "./widget.js";
 const SELECTOR = "[data-gate-widget]";
 
 function readOptions(el: HTMLElement): WidgetOptions | string {
-  const { gateApi, gateOrg, gateCourse, gateCurrency, gateStripePk, gateWaitlist, gateEvent, gateSource, gateTurnstile } = el.dataset;
+  const { gateApi, gateOrg, gateCourse, gateCurrency, gateStripePk, gateWaitlist, gateEvent, gateSource, gateTurnstile, gateLang } = el.dataset;
   const missing = [
     !gateApi && "data-gate-api",
     !gateOrg && "data-gate-org",
@@ -24,6 +24,7 @@ function readOptions(el: HTMLElement): WidgetOptions | string {
   if (gateWaitlist) options.waitlist = gateWaitlist.trim();
   if (gateEvent) options.event = gateEvent.trim();
   if (gateSource?.trim() === "marketplace") options.source = "marketplace";
+  if (gateLang?.trim()) options.lang = gateLang.trim();
   return options;
 }
 

@@ -273,6 +273,14 @@ describe("API", () => {
     expect(all.body).toContain("enrollclass:height");
     const one = await page.inject(`/widget/v1/embed?org=${orgId}&course=leading-safe&currency=cad`);
     expect(one.body).toContain('data-gate-course="leading-safe" data-gate-currency="CAD"');
+    expect(one.body).toContain('<html lang="en">');
+    expect(one.body).not.toContain("data-gate-lang");
+    // In French for a French website: the page says so and the widget is told.
+    const french = await page.inject(`/widget/v1/embed?org=${orgId}&lang=fr-CA`);
+    expect(french.body).toContain('<html lang="fr">');
+    expect(french.body).toContain('data-gate-lang="fr"');
+    expect(french.body).toContain("<title>Calendrier des formations</title>");
+    expect((await page.inject(`/widget/v1/embed?org=${orgId}&lang=${encodeURIComponent('fr"><script>')}`)).statusCode).toBe(400);
     // Values that could break out of the page are refused.
     expect((await page.inject(`/widget/v1/embed?org=${orgId}&accent=${encodeURIComponent('"><script>')}`)).statusCode).toBe(400);
     expect((await page.inject(`/widget/v1/embed?org=${encodeURIComponent('x" onload="y')}`)).statusCode).toBe(400);

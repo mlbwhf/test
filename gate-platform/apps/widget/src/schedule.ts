@@ -5,6 +5,8 @@
 
 import { createApi, type Cohort, type Course, type Organization, type TicketType } from "./api.js";
 import { currencyForLocale, currencyUnion, formatLabel, formatMoney, pickCurrency, rememberedCurrency } from "./format.js";
+import { STRINGS, english, localeFor, pickLang, translator, type Lang, type Tr } from "./i18n.js";
+import { SCHEDULE_STRINGS } from "./schedule-i18n.js";
 import { injectScheduleStyles } from "./schedule-styles.js";
 import { mount, type Widget } from "./widget.js";
 
@@ -26,6 +28,8 @@ export interface ScheduleOptions {
   sidebar?: boolean;
   /** Where the per-date pages live (default: the app host next to the API host). */
   pageBase?: string;
+  /** Language of the widget's own text: "en", "fr" or "es" (default: the page's <html lang>, else English). */
+  lang?: string;
 }
 
 type Quick = "all" | "this-month" | "next-month" | "weekend" | "weekday";
@@ -60,20 +64,34 @@ export function localYmd(iso: string, timeZone: string): string {
   }
 }
 
-function fmt(iso: string, timeZone: string | undefined, o: Intl.DateTimeFormatOptions): string {
+const EN = "en-US";
+
+function fmt(iso: string, timeZone: string | undefined, o: Intl.DateTimeFormatOptions, locale = EN): string {
   try {
-    return new Intl.DateTimeFormat("en-US", { ...(timeZone ? { timeZone } : {}), ...o }).format(new Date(iso));
+    return new Intl.DateTimeFormat(locale, { ...(timeZone ? { timeZone } : {}), ...o }).format(new Date(iso));
   } catch {
-    return new Intl.DateTimeFormat("en-US", o).format(new Date(iso));
+    return new Intl.DateTimeFormat(locale, o).format(new Date(iso));
   }
 }
 
-/** "Nov 20, 2026" or "Nov 20 – 21, 2026" in the class's own time zone. */
-export function dateRange(c: Cohort): string {
+/**
+ * "Nov 20, 2026" or "Nov 20 – 21, 2026" in the class's own time zone. Other languages get their
+ * own order ("20–21 nov. 2026").
+ */
+export function dateRange(c: Cohort, locale = EN): string {
   const e = c.event;
   const end = e.endsAt ?? e.startsAt;
-  const a = fmt(e.startsAt, e.timezone, { month: "short", day: "numeric", year: "numeric" });
+  const full: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", year: "numeric" };
+  const a = fmt(e.startsAt, e.timezone, full, locale);
   if (localYmd(e.startsAt, e.timezone) === localYmd(end, e.timezone)) return a;
+  if (!locale.startsWith("en")) {
+    try {
+      // Browsers put narrow spaces around the dash; plain ones wrap and copy better.
+      return new Intl.DateTimeFormat(locale, { timeZone: e.timezone, ...full }).formatRange(new Date(e.startsAt), new Date(end)).replace(/[\u2009\u202f]/g, " ");
+    } catch {
+      return `${a} – ${fmt(end, e.timezone, full, locale)}`;
+    }
+  }
   const [m1, y1] = [fmt(e.startsAt, e.timezone, { month: "short" }), fmt(e.startsAt, e.timezone, { year: "numeric" })];
   const [m2, d2, y2] = [fmt(end, e.timezone, { month: "short" }), fmt(end, e.timezone, { day: "numeric" }), fmt(end, e.timezone, { year: "numeric" })];
   const d1 = fmt(e.startsAt, e.timezone, { day: "numeric" });
@@ -82,16 +100,16 @@ export function dateRange(c: Cohort): string {
 }
 
 /** "ET 09:00 AM - 05:00 PM" for the first day, in `timeZone` (undefined = the visitor's). */
-export function timeLine(c: Cohort, timeZone?: string): string {
+export function timeLine(c: Cohort, timeZone?: string, locale = EN): string {
   const first = c.event.sessions[0] ?? { startsAt: c.event.startsAt, endsAt: c.event.endsAt ?? c.event.startsAt };
   const o: Intl.DateTimeFormatOptions = { hour: "2-digit", minute: "2-digit" };
-  const zone = fmt(first.startsAt, timeZone, { timeZoneName: "short" }).split(" ").pop() ?? "";
-  return `${zone} ${fmt(first.startsAt, timeZone, o)} - ${fmt(first.endsAt, timeZone, o)}`;
+  const zone = fmt(first.startsAt, timeZone, { timeZoneName: "short" }, locale).split(" ").pop() ?? "";
+  return `${zone} ${fmt(first.startsAt, timeZone, o, locale)} - ${fmt(first.endsAt, timeZone, o, locale)}`;
 }
 
-function partOfDay(c: Cohort): string {
+function partOfDay(c: Cohort, t: Tr = english): string {
   const hour = Number(fmt(c.event.startsAt, c.event.timezone, { hour: "numeric", hour12: false }));
-  return hour < 12 ? "☀ Morning" : hour < 17 ? "◐ Afternoon" : "☾ Evening";
+  return hour < 12 ? t("☀ Morning") : hour < 17 ? t("◐ Afternoon") : t("☾ Evening");
 }
 
 const dayCount = (c: Cohort) => Math.max(1, new Set(c.event.sessions.map((s) => localYmd(s.startsAt, c.event.timezone))).size);
@@ -135,13 +153,22 @@ export class ScheduleWidget {
   private selected: string | null = null;
   private readonly qty = new Map<string, number>();
   private checkout: Widget | null = null;
+  /** Language of the widget's own text, its lookup, and the locales for dates and for money. */
+  readonly lang: Lang;
+  private readonly t: Tr;
+  private readonly locale: string;
+  private readonly moneyLocale: string | undefined;
 
   constructor(private readonly host: HTMLElement, private readonly opts: ScheduleOptions) {
     injectScheduleStyles(host.ownerDocument);
+    this.lang = pickLang(opts.lang, host.ownerDocument);
+    this.t = translator(this.lang, SCHEDULE_STRINGS, STRINGS);
+    this.moneyLocale = localeFor(this.lang);
+    this.locale = this.moneyLocale ?? EN;
     this.root = el("div", { class: "gs-root" });
     if (opts.ink) this.root.style.setProperty("--gs-ink", opts.ink);
     if (opts.accent) this.root.style.setProperty("--gs-accent", opts.accent);
-    this.root.append(el("p", { class: "gs-muted" }, "Loading schedule…"));
+    this.root.append(el("p", { class: "gs-muted" }, this.t("Loading schedule…")));
     host.replaceChildren(this.root);
     this.ready = this.load();
   }
@@ -171,10 +198,14 @@ export class ScheduleWidget {
       if (hit) this.enroll(hit.event.id);
     } catch (err) {
       this.root.replaceChildren(
-        el("p", { class: "gs-error", role: "alert" }, err instanceof Error && err.message ? err.message : "The schedule could not be loaded."),
-        el("button", { type: "button", class: "gs-pill", onclick: () => { void this.load(); } }, "Try again"),
+        el("p", { class: "gs-error", role: "alert" }, err instanceof Error && err.message ? err.message : this.t("The schedule could not be loaded.")),
+        el("button", { type: "button", class: "gs-pill", onclick: () => { void this.load(); } }, this.t("Try again")),
       );
     }
+  }
+
+  private seatsLeftLabel(n: number): string {
+    return n === 1 ? this.t("1 seat left") : this.t("{n} seats left", { n });
   }
 
   /** Every course in one calendar (no data-gate-course). */
@@ -220,7 +251,7 @@ export class ScheduleWidget {
     // All-classes mode with more than one course: a course filter above both views.
     let courseSelect: HTMLSelectElement | null = null;
     if (this.allCourses && this.courses.length > 1) {
-      const select = el("select", { class: "gs-select gs-select-course", "aria-label": "Course" }, el("option", { value: "all" }, "All courses"));
+      const select = el("select", { class: "gs-select gs-select-course", "aria-label": this.t("Course") }, el("option", { value: "all" }, this.t("All courses")));
       for (const c of this.courses) {
         const o = el("option", { value: c.slug }, c.name);
         o.selected = c.slug === this.courseFilter;
@@ -230,36 +261,36 @@ export class ScheduleWidget {
       courseSelect = select;
     }
     const main = el("div", { class: "gs-main" });
-    const toggle = el("span", { class: "gs-toggle", role: "group", "aria-label": "View" },
-      el("button", { type: "button", "aria-pressed": this.view === "list" ? "true" : "false", onclick: () => { this.view = "list"; this.render(); } }, "▤ List"),
-      el("button", { type: "button", "aria-pressed": this.view === "cal" ? "true" : "false", onclick: () => { this.view = "cal"; this.render(); } }, "▦ Calendar"));
+    const toggle = el("span", { class: "gs-toggle", role: "group", "aria-label": this.t("View") },
+      el("button", { type: "button", "aria-pressed": this.view === "list" ? "true" : "false", onclick: () => { this.view = "list"; this.render(); } }, this.t("▤ List")),
+      el("button", { type: "button", "aria-pressed": this.view === "cal" ? "true" : "false", onclick: () => { this.view = "cal"; this.render(); } }, this.t("▦ Calendar")));
     main.append(el("div", { class: "gs-head" },
-      el("h2", {}, this.opts.title ?? "Schedules"),
-      el("span", { class: "gs-count", "aria-live": "polite" }, `${list.length} Result${list.length === 1 ? "" : "s"}`),
+      el("h2", {}, this.opts.title ?? this.t("Schedules")),
+      el("span", { class: "gs-count", "aria-live": "polite" }, list.length === 1 ? this.t("{n} Result", { n: 1 }) : this.t("{n} Results", { n: list.length })),
       toggle));
 
     if (this.view === "list") {
       const filters = el("div", { class: "gs-filters" }, courseSelect);
-      const quick: [Quick, string][] = [["this-month", "This Month"], ["next-month", "Next Month"], ["weekend", "Weekend"], ["weekday", "Weekday"]];
+      const quick: [Quick, string][] = [["this-month", this.t("This Month")], ["next-month", this.t("Next Month")], ["weekend", this.t("Weekend")], ["weekday", this.t("Weekday")]];
       for (const [k, label] of quick) {
         filters.append(el("button", { type: "button", class: "gs-pill", "aria-pressed": this.quick === k ? "true" : "false", onclick: () => { this.quick = this.quick === k ? "all" : k; this.render(); } }, label));
       }
       const formats = [...new Set(this.inCourse().map((c) => c.event.format))];
-      if (formats.length === 1 && formats[0]) filters.append(el("span", { class: "gs-pill gs-pill-static" }, `● ${formatLabel(formats[0])}`));
+      if (formats.length === 1 && formats[0]) filters.append(el("span", { class: "gs-pill gs-pill-static" }, `● ${formatLabel(formats[0], this.t)}`));
       const months = [...new Set(this.inCourse().map((c) => localYmd(c.event.startsAt, c.event.timezone).slice(0, 7)))].sort();
-      const select = el("select", { class: "gs-select", "aria-label": "Month" }, el("option", { value: "all" }, "▦ Month"));
+      const select = el("select", { class: "gs-select", "aria-label": this.t("Month") }, el("option", { value: "all" }, this.t("▦ Month")));
       for (const m of months) {
-        const o = el("option", { value: m }, new Date(`${m}-01T00:00:00Z`).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }));
+        const o = el("option", { value: m }, new Date(`${m}-01T00:00:00Z`).toLocaleString(this.locale, { month: "long", year: "numeric", timeZone: "UTC" }));
         o.selected = m === this.month;
         select.append(o);
       }
       select.addEventListener("change", () => { this.month = select.value; this.render(); });
-      const dayPill = this.day ? el("span", { class: "gs-pill gs-pill-static" }, new Date(`${this.day}T00:00:00Z`).toLocaleString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })) : null;
-      filters.append(select, ...(dayPill ? [dayPill] : []), el("button", { type: "button", class: "gs-pill gs-pill-reset", onclick: () => { this.resetFilters(); this.courseFilter = "all"; this.render(); } }, "Reset"));
+      const dayPill = this.day ? el("span", { class: "gs-pill gs-pill-static" }, new Date(`${this.day}T00:00:00Z`).toLocaleString(this.locale, { month: "short", day: "numeric", timeZone: "UTC" })) : null;
+      filters.append(select, ...(dayPill ? [dayPill] : []), el("button", { type: "button", class: "gs-pill gs-pill-reset", onclick: () => { this.resetFilters(); this.courseFilter = "all"; this.render(); } }, this.t("Reset")));
       main.append(filters);
       const cards = el("div", { class: "gs-cards" });
       if (list.length === 0) {
-        cards.append(el("p", { class: "gs-muted gs-empty" }, this.cohorts.length ? "No dates match. Try another filter." : "New dates are being scheduled. Check back soon."));
+        cards.append(el("p", { class: "gs-muted gs-empty" }, this.cohorts.length ? this.t("No dates match. Try another filter.") : this.t("New dates are being scheduled. Check back soon.")));
       }
       // A long schedule starts with the soonest dates; changing a filter starts over.
       const filter = [this.courseFilter, this.quick, this.month, this.day].join("|");
@@ -270,8 +301,8 @@ export class ScheduleWidget {
       main.append(cards);
       const more = list.length - this.shown;
       if (more > 0) {
-        main.append(el("button", { type: "button", class: "gs-pill gs-more", onclick: () => { this.shown += PAGE; this.render(); } }, `Show ${Math.min(PAGE, more)} more date${Math.min(PAGE, more) === 1 ? "" : "s"}`),
-          el("span", { class: "gs-count gs-more-count" }, `Showing ${this.shown} of ${list.length}`));
+        main.append(el("button", { type: "button", class: "gs-pill gs-more", onclick: () => { this.shown += PAGE; this.render(); } }, Math.min(PAGE, more) === 1 ? this.t("Show 1 more date") : this.t("Show {n} more dates", { n: Math.min(PAGE, more) })),
+          el("span", { class: "gs-count gs-more-count" }, this.t("Showing {shown} of {total}", { shown: this.shown, total: list.length })));
       }
     } else {
       if (courseSelect) main.append(el("div", { class: "gs-filters" }, courseSelect));
@@ -299,27 +330,27 @@ export class ScheduleWidget {
       this.qty.set(id, n);
       qtyEl.textContent = String(n);
     };
-    const enrollLabel = left === 0 ? "Join Waitlist" : "Enroll Now";
+    const enrollLabel = left === 0 ? this.t("Join Waitlist") : this.t("Enroll Now");
     const slug = this.slugOf(id);
     const info = el("div", { class: "gs-info" },
       this.allCourses ? el("div", { class: "gs-course" }, this.courseOf.get(id)?.name ?? "") : null,
-      el("span", { class: "gs-badge" }, partOfDay(c)),
-      el("div", { class: "gs-date" }, dateRange(c)),
-      el("div", { class: "gs-time" }, el("span", { class: "gs-ic", "aria-hidden": "true" }, "◷"), sameZone ? timeLine(c, c.event.timezone) : `${timeLine(c)} · your time`),
-      sameZone ? null : el("div", { class: "gs-time gs-time2" }, timeLine(c, c.event.timezone)),
-      el("div", { class: "gs-meta" }, el("span", { class: "gs-ic", "aria-hidden": "true" }, "◍"), `${formatLabel(c.event.format)} · ${isWeekend(c) ? "Weekend" : "Weekday"} Batch · ${dayCount(c)} day${dayCount(c) === 1 ? "" : "s"}`),
-      c.dateSlug ? el("a", { class: "gs-details", href: `${this.pageBase}/c/${encodeURIComponent(this.opts.org)}/${encodeURIComponent(slug)}/${c.dateSlug}`, target: "_blank", rel: "noopener", onclick: (e: Event) => e.stopPropagation() }, "Date details ↗") : null);
+      el("span", { class: "gs-badge" }, partOfDay(c, this.t)),
+      el("div", { class: "gs-date" }, dateRange(c, this.locale)),
+      el("div", { class: "gs-time" }, el("span", { class: "gs-ic", "aria-hidden": "true" }, "◷"), sameZone ? timeLine(c, c.event.timezone, this.locale) : this.t("{time} · your time", { time: timeLine(c, undefined, this.locale) })),
+      sameZone ? null : el("div", { class: "gs-time gs-time2" }, timeLine(c, c.event.timezone, this.locale)),
+      el("div", { class: "gs-meta" }, el("span", { class: "gs-ic", "aria-hidden": "true" }, "◍"), `${formatLabel(c.event.format, this.t)} · ${isWeekend(c) ? this.t("Weekend Batch") : this.t("Weekday Batch")} · ${dayCount(c) === 1 ? this.t("1 day") : this.t("{n} days", { n: dayCount(c) })}`),
+      c.dateSlug ? el("a", { class: "gs-details", href: `${this.pageBase}/c/${encodeURIComponent(this.opts.org)}/${encodeURIComponent(slug)}/${c.dateSlug}`, target: "_blank", rel: "noopener", onclick: (e: Event) => e.stopPropagation() }, this.t("Date details ↗")) : null);
     const qty = el("div", { class: "gs-qty" },
-      left === 0 ? el("span", { class: "gs-soldout" }, "Sold out") : el("div", { class: "gs-stepper" },
-        el("button", { type: "button", "aria-label": "Fewer seats", onclick: step(-1) }, "−"), qtyEl,
-        el("button", { type: "button", "aria-label": "More seats", onclick: step(1) }, "+")));
-    const earlyBird = price?.tt.earlyBirdUntil ? el("div", { class: "gs-sale" }, `Early bird until ${fmt(price.tt.earlyBirdUntil, c.event.timezone, { month: "short", day: "numeric" })}`) : null;
+      left === 0 ? el("span", { class: "gs-soldout" }, this.t("Sold out")) : el("div", { class: "gs-stepper" },
+        el("button", { type: "button", "aria-label": this.t("Fewer seats"), onclick: step(-1) }, "−"), qtyEl,
+        el("button", { type: "button", "aria-label": this.t("More seats"), onclick: step(1) }, "+")));
+    const earlyBird = price?.tt.earlyBirdUntil ? el("div", { class: "gs-sale" }, this.t("Early bird until {date}", { date: fmt(price.tt.earlyBirdUntil, c.event.timezone, { month: "short", day: "numeric" }, this.locale) })) : null;
     const buy = el("div", { class: "gs-buy" },
       earlyBird,
-      price ? el("div", { class: "gs-price" }, price.minor === 0 ? "Free" : formatMoney(price.minor, this.currency)) : null,
-      el("div", { class: "gs-price-sub" }, price && price.minor > 0 ? `per seat · ${this.currency}` : left > 0 ? `${left} seats left` : "waitlist open"),
+      price ? el("div", { class: "gs-price" }, price.minor === 0 ? this.t("Free") : formatMoney(price.minor, this.currency, this.moneyLocale)) : null,
+      el("div", { class: "gs-price-sub" }, price && price.minor > 0 ? this.t("per seat · {currency}", { currency: this.currency }) : left > 0 ? this.seatsLeftLabel(left) : this.t("waitlist open")),
       el("div", { class: "gs-buy-row" },
-        left > 0 && left <= FILLING_FAST ? el("span", { class: "gs-filling" }, "⏳ Filling Fast") : null,
+        left > 0 && left <= FILLING_FAST ? el("span", { class: "gs-filling" }, this.t("⏳ Filling Fast")) : null,
         el("button", { type: "button", class: "gs-enroll", onclick: (e: Event) => { e.stopPropagation(); this.enroll(id); } }, enrollLabel)));
     return el("div", { class: `gs-card${this.selected === id ? " is-active" : ""}`, "data-event": id, onclick: () => this.enroll(id) }, info, qty, buy);
   }
@@ -330,17 +361,17 @@ export class ScheduleWidget {
     const price = cheapest(soonest, this.currency);
     return el("aside", { class: "gs-side" },
       el("div", { class: "gs-side-card" },
-        el("div", { class: "gs-side-title" }, seatsLeft(soonest) <= FILLING_FAST ? "Fast Filling Schedule" : "Next Available Date"),
+        el("div", { class: "gs-side-title" }, seatsLeft(soonest) <= FILLING_FAST ? this.t("Fast Filling Schedule") : this.t("Next Available Date")),
         el("div", { class: "gs-side-inner" },
           this.allCourses ? el("div", { class: "gs-course" }, this.courseOf.get(soonest.event.id)?.name ?? "") : null,
-          el("span", { class: "gs-badge" }, partOfDay(soonest)),
-          el("div", { class: "gs-date" }, dateRange(soonest)),
-          el("div", { class: "gs-time" }, el("span", { class: "gs-ic", "aria-hidden": "true" }, "◷"), timeLine(soonest, soonest.event.timezone)),
-          el("div", { class: "gs-meta" }, `${formatLabel(soonest.event.format)} · ${seatsLeft(soonest)} seats left`),
+          el("span", { class: "gs-badge" }, partOfDay(soonest, this.t)),
+          el("div", { class: "gs-date" }, dateRange(soonest, this.locale)),
+          el("div", { class: "gs-time" }, el("span", { class: "gs-ic", "aria-hidden": "true" }, "◷"), timeLine(soonest, soonest.event.timezone, this.locale)),
+          el("div", { class: "gs-meta" }, `${formatLabel(soonest.event.format, this.t)} · ${this.seatsLeftLabel(seatsLeft(soonest))}`),
           el("div", { class: "gs-side-sep" }),
-          el("div", { class: "gs-price" }, price ? (price.minor === 0 ? "Free" : formatMoney(price.minor, this.currency)) : "—"),
-          el("button", { type: "button", class: "gs-enroll gs-enroll-block", onclick: () => { this.view = "list"; this.resetFilters(); this.enroll(soonest.event.id); } }, "Enroll Now"),
-          el("button", { type: "button", class: "gs-side-all", onclick: () => { this.view = "list"; this.resetFilters(); this.courseFilter = "all"; this.render(); this.root.scrollIntoView?.({ behavior: "smooth" }); } }, "View all Schedules ›"))));
+          el("div", { class: "gs-price" }, price ? (price.minor === 0 ? this.t("Free") : formatMoney(price.minor, this.currency, this.moneyLocale)) : "—"),
+          el("button", { type: "button", class: "gs-enroll gs-enroll-block", onclick: () => { this.view = "list"; this.resetFilters(); this.enroll(soonest.event.id); } }, this.t("Enroll Now")),
+          el("button", { type: "button", class: "gs-side-all", onclick: () => { this.view = "list"; this.resetFilters(); this.courseFilter = "all"; this.render(); this.root.scrollIntoView?.({ behavior: "smooth" }); } }, this.t("View all Schedules ›")))));
   }
 
   private calendar(): HTMLElement {
@@ -349,7 +380,7 @@ export class ScheduleWidget {
       const d = localYmd(c.event.startsAt, c.event.timezone);
       byDay.set(d, [...(byDay.get(d) ?? []), c]);
     }
-    const title = new Date(Date.UTC(this.calYear, this.calMonth, 1)).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+    const title = new Date(Date.UTC(this.calYear, this.calMonth, 1)).toLocaleString(this.locale, { month: "long", year: "numeric", timeZone: "UTC" });
     const move = (d: number) => () => {
       const m = this.calMonth + d;
       this.calYear += Math.floor(m / 12);
@@ -367,25 +398,25 @@ export class ScheduleWidget {
         // Several classes start this day: show them as a list to choose from.
         const full = hit.every((c) => seatsLeft(c) === 0);
         const names = [...new Set(hit.map((c) => this.courseOf.get(c.event.id)?.name ?? ""))].filter(Boolean).join(", ");
-        grid.append(el("button", { type: "button", class: `gs-cal-cell gs-has${full ? " gs-full" : ""}`, title: names, "aria-label": `${hit.length} classes on ${ymd}${names ? `: ${names}` : ""}`, onclick: () => { this.view = "list"; this.resetFilters(); this.day = ymd; this.selected = null; this.render(); } },
-          el("span", { class: "gs-cal-day" }, String(d)), el("span", { class: "gs-cal-tag" }, full ? "Full" : `${hit.length} classes`)));
+        grid.append(el("button", { type: "button", class: `gs-cal-cell gs-has${full ? " gs-full" : ""}`, title: names, "aria-label": `${this.t("{n} classes on {date}", { n: hit.length, date: ymd })}${names ? `: ${names}` : ""}`, onclick: () => { this.view = "list"; this.resetFilters(); this.day = ymd; this.selected = null; this.render(); } },
+          el("span", { class: "gs-cal-day" }, String(d)), el("span", { class: "gs-cal-tag" }, full ? this.t("Full") : this.t("{n} classes", { n: hit.length }))));
       } else if (hit) {
         const c = hit[0]!;
         const name = this.allCourses ? this.courseOf.get(c.event.id)?.name : undefined;
-        grid.append(el("button", { type: "button", class: `gs-cal-cell gs-has${seatsLeft(c) === 0 ? " gs-full" : ""}`, title: name, "aria-label": `${name ? `${name}, ` : ""}${dateRange(c)}, register`, onclick: () => { this.view = "list"; this.resetFilters(); this.enroll(c.event.id); } },
-          el("span", { class: "gs-cal-day" }, String(d)), el("span", { class: "gs-cal-tag" }, seatsLeft(c) === 0 ? "Full" : name ?? "Class")));
+        grid.append(el("button", { type: "button", class: `gs-cal-cell gs-has${seatsLeft(c) === 0 ? " gs-full" : ""}`, title: name, "aria-label": this.t("{label}, register", { label: `${name ? `${name}, ` : ""}${dateRange(c, this.locale)}` }), onclick: () => { this.view = "list"; this.resetFilters(); this.enroll(c.event.id); } },
+          el("span", { class: "gs-cal-day" }, String(d)), el("span", { class: "gs-cal-tag" }, seatsLeft(c) === 0 ? this.t("Full") : name ?? this.t("Class"))));
       } else {
         grid.append(el("div", { class: "gs-cal-cell" }, el("span", { class: "gs-cal-day" }, String(d))));
       }
     }
     return el("div", { class: "gs-cal" },
       el("div", { class: "gs-cal-head" },
-        el("button", { type: "button", "aria-label": "Previous month", onclick: move(-1) }, "‹"),
+        el("button", { type: "button", "aria-label": this.t("Previous month"), onclick: move(-1) }, "‹"),
         el("span", {}, title),
-        el("button", { type: "button", "aria-label": "Next month", onclick: move(1) }, "›")),
-      el("div", { class: "gs-cal-dow" }, ...["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => el("span", {}, d))),
+        el("button", { type: "button", "aria-label": this.t("Next month"), onclick: move(1) }, "›")),
+      el("div", { class: "gs-cal-dow" }, ...[0, 1, 2, 3, 4, 5, 6].map((d) => el("span", {}, new Date(Date.UTC(2023, 0, 1 + d)).toLocaleString(this.locale, { weekday: "short", timeZone: "UTC" })))),
       grid,
-      el("p", { class: "gs-cal-hint" }, "Highlighted days have a class. Pick one to register."));
+      el("p", { class: "gs-cal-hint" }, this.t("Highlighted days have a class. Pick one to register.")));
   }
 
   /** Opens registration for a date right under its card, with the chosen number of seats. */
@@ -410,13 +441,13 @@ export class ScheduleWidget {
     const id = this.selected;
     const card = id ? this.root.querySelector<HTMLElement>(`.gs-card[data-event="${CSS.escape(id)}"]`) : null;
     if (!id || !card) return;
-    const close = el("button", { type: "button", class: "gs-close", "aria-label": "Close registration", onclick: () => { this.selected = null; this.render(); } }, "✕");
+    const close = el("button", { type: "button", class: "gs-close", "aria-label": this.t("Close registration"), onclick: () => { this.selected = null; this.render(); } }, "✕");
     const target = el("div", { class: "gs-checkout" });
-    const holder = el("div", { class: "gs-enroll-holder", role: "region", "aria-label": "Registration" }, close, target);
+    const holder = el("div", { class: "gs-enroll-holder", role: "region", "aria-label": this.t("Registration") }, close, target);
     card.insertAdjacentElement("afterend", holder);
     this.checkout = mount(target, {
       api: this.opts.api, org: this.opts.org, course: this.slugOf(id), event: id, checkout: true, compact: true,
-      quantity: this.qty.get(id) ?? 1, currency: this.currency, ...(this.opts.stripePk ? { stripePk: this.opts.stripePk } : {}),
+      quantity: this.qty.get(id) ?? 1, currency: this.currency, lang: this.lang, ...(this.opts.stripePk ? { stripePk: this.opts.stripePk } : {}),
       ...(this.opts.turnstileSiteKey ? { turnstileSiteKey: this.opts.turnstileSiteKey } : {}),
     });
   }

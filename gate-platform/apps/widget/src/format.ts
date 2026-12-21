@@ -1,5 +1,7 @@
 // Pure helpers: money, dates, labels, currency selection. No DOM access.
 
+import { english, type Tr } from "./i18n.js";
+
 const FORMAT_LABELS: Record<string, string> = {
   live_virtual: "Live virtual",
   in_person: "In person",
@@ -8,8 +10,9 @@ const FORMAT_LABELS: Record<string, string> = {
 };
 
 /** Human label for an event format code (unknown codes get their underscores replaced). */
-export function formatLabel(format: string): string {
-  return FORMAT_LABELS[format] ?? format.replace(/_/g, " ");
+export function formatLabel(format: string, t: Tr = english): string {
+  const label = FORMAT_LABELS[format];
+  return label ? t(label) : format.replace(/_/g, " ");
 }
 
 /** Integer minor units -> localized currency string. All currencies treated as 2-decimal. */
@@ -90,15 +93,15 @@ export function pickCurrency(
 }
 
 /** "Sold out" at 0, "N left" when 5 or fewer remain, otherwise null (no badge). */
-export function remainingLabel(remaining: number): string | null {
-  if (remaining <= 0) return "Sold out";
-  if (remaining <= 5) return `${remaining} left`;
+export function remainingLabel(remaining: number, t: Tr = english): string | null {
+  if (remaining <= 0) return t("Sold out");
+  if (remaining <= 5) return remaining === 1 ? t("1 left") : t("{n} left", { n: remaining });
   return null;
 }
 
-export function sessionsLabel(count: number): string {
-  if (count <= 0) return "Schedule to be announced";
-  return count === 1 ? "1 session" : `${count} sessions`;
+export function sessionsLabel(count: number, t: Tr = english): string {
+  if (count <= 0) return t("Schedule to be announced");
+  return count === 1 ? t("1 session") : t("{n} sessions", { n: count });
 }
 
 const EURO = ["AT", "BE", "CY", "DE", "EE", "ES", "FI", "FR", "GR", "HR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK"];

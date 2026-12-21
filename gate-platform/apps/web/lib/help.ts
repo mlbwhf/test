@@ -195,7 +195,7 @@ export const HELP: HelpArticle[] = [
     slug: "share-and-embed",
     section: "classes",
     title: "Share your course page or embed registration",
-    summary: "The public page and a page for every date, plus the registration widget, the schedule and all-classes calendar, and an iframe for your own website.",
+    summary: "The public page and a page for every date, plus the registration widget, the schedule and all-classes calendar, and an iframe for your own website, in English, French or Spanish.",
     for: ["Owners & admins", "Instructors"],
     body: [
       { h: "Public course page" },
@@ -216,6 +216,9 @@ export const HELP: HelpArticle[] = [
       { p: "Some site builders block pasted scripts. For those, the same two places (**Courses**, and each course's **Website widget**) also give you an iframe and a plain link. The link works in tools that embed a web address, such as Wix's **Embed a site**, Google Sites and Notion." },
       { code: '<iframe src="https://api.enrollclass.com/widget/v1/embed?org=org_…"\n        title="Class schedule" loading="lazy"\n        style="width:100%;height:900px;border:0"></iframe>' },
       { tip: "Add `&course=leading-safe` for one course, and `&ink=%230b1320`, `&accent=%2316a34a`, `&title=Upcoming%20classes` or `&sidebar=off` to change the look. Card payments work inside the frame." },
+      { h: "French and Spanish" },
+      { p: "The registration widget and the schedule come in English, French and Spanish. They follow the language your page declares, so a French page gets French buttons, dates and prices without any setting. To choose it yourself, add `data-gate-lang=\"fr\"` or `data-gate-lang=\"es\"` to the pasted code, or `&lang=fr` to the iframe address or link (the iframe and link are English unless you add it)." },
+      { tip: "Course, date and ticket names stay as you wrote them, so name a French class in French. A few messages from the server, and the terms and privacy pages, are in English for now." },
     ],
     related: ["create-a-class", "currencies"],
   },

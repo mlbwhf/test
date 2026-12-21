@@ -41,6 +41,10 @@ export function WebsiteEmbed({ orgId, course }: { orgId: string; course?: string
           <code>data-gate-sidebar=&quot;off&quot;</code> to hide the next-date card. Link straight to a date with <code>?gate_date=2026-11-20</code> on your page&apos;s address.
         </p>
         <p className="hint">
+          The widget is in English, French or Spanish and follows the language your page declares. To set it yourself, add <code>data-gate-lang=&quot;fr&quot;</code> or{" "}
+          <code>data-gate-lang=&quot;es&quot;</code>. Course and ticket names stay as you wrote them.
+        </p>
+        <p className="hint">
           Registrations on EnrollClass&apos;s own pages pass a Cloudflare browser check against bots. To run it on your website too, ask support to list your hostname,
           then add <code>data-gate-turnstile=&quot;your site key&quot;</code> to the tag above.
         </p>
@@ -57,7 +61,7 @@ export function WebsiteEmbed({ orgId, course }: { orgId: string; course?: string
         </div>
         <p className="hint">
           Add <code>&amp;ink=%230b1320</code>, <code>&amp;accent=%2316a34a</code>, <code>&amp;title=Upcoming%20classes</code> or <code>&amp;sidebar=off</code> to the address to
-          change colours, the heading or the next-date card.
+          change colours, the heading or the next-date card, and <code>&amp;lang=fr</code> or <code>&amp;lang=es</code> for French or Spanish.
         </p>
       </div>
       <div className="subsection">

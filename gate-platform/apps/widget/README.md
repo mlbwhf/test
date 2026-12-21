@@ -4,7 +4,8 @@ Embeddable schedule-and-checkout widget. A training provider drops two lines of 
 gets the live cohort schedule, ticket prices in the visitor's chosen currency, a checkout form and
 payment (Stripe Payment Element) without any server-side integration.
 
-Vanilla TypeScript, no framework, one minified IIFE bundle (`dist/gate-widget.js`, well under 40 KB).
+Vanilla TypeScript, no framework, one minified IIFE bundle (`dist/gate-widget.js`, about 45 KB, 15 KB
+compressed, with its English, French and Spanish text).
 
 ## Embed snippet
 
@@ -93,6 +94,8 @@ at phone widths, uses real `<button>`s and `<label>`s, and announces status chan
 `aria-live` region. To match brand colours, override the custom properties on `.gw-root`
 (`--gw-accent`, `--gw-bg`, `--gw-fg`, `--gw-border`, …) from the host page's stylesheet.
 
+| `data-gate-lang`       | no       | Language of the widget's own text: `en`, `fr` or `es`. Default: the page's `<html lang>`, else English (see *Languages*). |
+
 ## Schedule widget (`gate-schedule.js`)
 
 A list and month calendar of dates with quick filters and registration that opens under the chosen date.
@@ -109,19 +112,42 @@ Leave out `data-gate-course` to show **every course the organizer runs** in one 
 `GET {api}/public/v1/organizations/{org}/schedule` (`{ organization, courses: [{ course, cohorts }] }`), names the
 course on each date, adds a **Course** filter when there is more than one, and lists the classes of a calendar day
 that has several. Other attributes: `data-gate-title`, `data-gate-ink`, `data-gate-accent`,
-`data-gate-sidebar="off"`, `data-gate-currency`, `data-gate-stripe-pk`, `data-gate-turnstile`, `data-gate-page-base`.
+`data-gate-sidebar="off"`, `data-gate-currency`, `data-gate-stripe-pk`, `data-gate-turnstile`, `data-gate-page-base`,
+`data-gate-lang`.
 
 ### Iframe and link
 
 For websites that only take an iframe or a web address, the API serves the same widget as a page:
 
 ```
-{api}/widget/v1/embed?org=org_123[&course=leading-safe][&ink=%230b1320][&accent=%2316a34a][&title=…][&sidebar=off][&currency=CAD]
+{api}/widget/v1/embed?org=org_123[&course=leading-safe][&ink=%230b1320][&accent=%2316a34a][&title=…][&sidebar=off][&currency=CAD][&lang=fr]
 ```
 
 The page posts `{ type: "enrollclass:height", height }` to its parent whenever its height changes, so a host
 page that can run a script can size the frame to fit. It uses the server's `STRIPE_PUBLISHABLE_KEY` for card
 payments.
+
+## Languages
+
+Both widgets come in English, French and Spanish. The language is the page's, not the visitor's browser's: a
+widget should read like the page around it.
+
+1. `data-gate-lang="fr"` on the tag (`lang: "fr"` in `mount` / `mountSchedule`, `&lang=fr` on the embed page), else
+2. the host page's `<html lang>` (`fr-CA` counts as French), else
+3. English. Any other language falls back to English.
+
+Dates and money follow the language (`9–10 nov. 2026`, `850,00 $US`), in the visitor's own variant of it when
+their browser has one (`fr-CA`). The embed page has no host page to follow, so it is English unless `&lang=` is set.
+The checkout inside the schedule uses the schedule's language, and Stripe's card form and the Cloudflare check
+are asked for the same one.
+
+Not translated: course, date and ticket names (the organizer's own words), messages that come back from the API
+(for example "This date is sold out"), and the terms and privacy pages the legal line links to.
+
+The text lives in `src/i18n.ts` (registration widget and shared labels) and `src/schedule-i18n.ts` (schedule
+only), as `"English sentence": [French, Spanish]`. Sentences are written in English where they are used,
+`this.t("Show {n} more dates", { n })`; one without an entry stays English. `src/i18n.test.ts` fails when a
+sentence in the sources has no translation, when an entry is no longer used, or when placeholders differ.
 
 ## WordPress
 
@@ -144,7 +170,7 @@ Page caching plugins are fine: the widget fetches live schedule data from the AP
 ```sh
 pnpm --filter @gate/widget typecheck   # tsc, strict, DOM lib only
 pnpm --filter @gate/widget test        # vitest + jsdom, mocked fetch
-pnpm --filter @gate/widget build       # esbuild -> dist/gate-widget.js (fails if > 40 KB)
+pnpm --filter @gate/widget build       # esbuild -> dist/gate-widget.js (fails if > 52 KB)
 ```
 
 Source layout: `src/index.ts` (auto-mount), `src/widget.ts` (UI flow incl. waitlist), `src/api.ts` (typed client),

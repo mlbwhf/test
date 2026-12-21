@@ -8,10 +8,12 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+// The limits leave room for the French and Spanish text both bundles carry (about 11 KB and 15 KB
+// before compression); a further language should be weighed against loading it on demand.
 const BUNDLES = [
-  { entry: "src/index.ts", out: "dist/gate-widget.js", limit: 40 * 1024 },
+  { entry: "src/index.ts", out: "dist/gate-widget.js", limit: 52 * 1024 },
   // Carries the registration widget for its inline checkout.
-  { entry: "src/schedule-entry.ts", out: "dist/gate-schedule.js", limit: 64 * 1024 },
+  { entry: "src/schedule-entry.ts", out: "dist/gate-schedule.js", limit: 84 * 1024 },
 ];
 
 let failed = false;
