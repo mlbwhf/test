@@ -238,6 +238,46 @@ describe("API", () => {
     expect(await desc()).toBe("Two days to become a Scrum Master.\n\n\u2022 Scrum theory\n\u2022 Facilitation");
   });
 
+  it("serves an organizer's whole schedule and the schedule as a page for an iframe", async () => {
+    const orgId = (await app.inject({ url: "/v1/organizations/me", headers: A() })).json().id as string;
+    const mk = async (slug: string, name: string, dates: string[], cancel = false) => {
+      const course = (await app.inject({ method: "POST", url: "/v1/courses", headers: H(), payload: { slug, name } })).json();
+      for (const startsAt of dates) {
+        const event = (await app.inject({ method: "POST", url: "/v1/events", headers: H(), payload: { name: `${name} ${startsAt.slice(0, 10)}`, startsAt, courseId: course.id } })).json();
+        await app.inject({ method: "POST", url: `/v1/events/${event.id}/ticket-types`, headers: H(), payload: { name: "Seat", priceMinor: 85_000, quantity: 10 } });
+        if (cancel) expect((await app.inject({ method: "POST", url: `/v1/events/${event.id}/cancel`, headers: H(), payload: { reason: "Not enough sign-ups" } })).statusCode).toBe(200);
+      }
+    };
+    await mk("safe-rte", "SAFe RTE", ["2099-03-02T14:00:00Z"]);
+    await mk("leading-safe", "Leading SAFe", ["2099-02-02T14:00:00Z", "2099-04-06T14:00:00Z"]);
+    await mk("called-off", "Called off", ["2099-05-04T14:00:00Z"], true);
+    await mk("past", "Already ran", ["2001-05-04T14:00:00Z"]);
+
+    const res = await app.inject(`/public/v1/organizations/${orgId}/schedule`);
+    expect(res.statusCode).toBe(200);
+    const body = res.json();
+    expect(body.organization).toMatchObject({ id: orgId, currency: "USD" });
+    // Courses by name; a course with nothing ahead (cancelled, or already run) is left out.
+    expect(body.courses.map((c: { course: { slug: string }; cohorts: unknown[] }) => [c.course.slug, c.cohorts.length])).toEqual([["leading-safe", 2], ["safe-rte", 1]]);
+    expect(body.courses[0].cohorts[0]).toMatchObject({ dateSlug: "2099-02-02", ticketTypes: [{ remaining: 10, prices: { USD: 85_000 } }] });
+    expect((await app.inject("/public/v1/organizations/org_missing/schedule")).statusCode).toBe(404);
+
+    const page = await buildApp({ core: new Core({ repos: createInMemoryRepos(), ledger: new Ledger({ store: new InMemoryLedgerStore() }), payments: new FakePaymentsAdapter() }), adminKey: "admin", env: "test", publicUrl: "https://api.test", stripePublishableKey: "pk_test_123" });
+    const all = await page.inject(`/widget/v1/embed?org=${orgId}&ink=%23123456&sidebar=off&title=${encodeURIComponent('Dates "this" <year>')}`);
+    expect(all.statusCode).toBe(200);
+    expect(all.headers["content-type"]).toContain("text/html");
+    // Nothing stops another website from framing it.
+    expect(all.headers["x-frame-options"]).toBeUndefined();
+    expect(all.body).toContain(`<div data-gate-schedule data-gate-api="https://api.test" data-gate-org="${orgId}" data-gate-title="Dates &quot;this&quot; &lt;year&gt;" data-gate-ink="#123456" data-gate-sidebar="off" data-gate-stripe-pk="pk_test_123"></div>`);
+    expect(all.body).toContain('<script src="https://api.test/widget/v1/gate-schedule.js"></script>');
+    expect(all.body).toContain("enrollclass:height");
+    const one = await page.inject(`/widget/v1/embed?org=${orgId}&course=leading-safe&currency=cad`);
+    expect(one.body).toContain('data-gate-course="leading-safe" data-gate-currency="CAD"');
+    // Values that could break out of the page are refused.
+    expect((await page.inject(`/widget/v1/embed?org=${orgId}&accent=${encodeURIComponent('"><script>')}`)).statusCode).toBe(400);
+    expect((await page.inject(`/widget/v1/embed?org=${encodeURIComponent('x" onload="y')}`)).statusCode).toBe(400);
+  });
+
   it("localizes prices: settings, converted public prices, orders in the chosen currency", async () => {
     const fx = { name: "ecb" as const, latest: async (_b: string, q: string[]) => Object.fromEntries(q.map((c) => [c, c === "CAD" ? 1.36 : 0.92])) };
     const core = new Core({ repos: createInMemoryRepos(), ledger: new Ledger({ store: new InMemoryLedgerStore() }), payments: new FakePaymentsAdapter(), fx });

@@ -7,6 +7,7 @@ import { z } from "zod";
 import { COURSE_CATEGORIES, Core, CredentialSigner, DEFAULT_INSTRUCTOR_ACCESS, DomainError, activePayments, FakePaymentsAdapter, Identities, buildIcs, can, courseJsonLd, createInMemoryIdentityRepos, createInMemoryIntegrationRepos, Integrations, homeSummary, type Certificate, eventLines, eventOverview, type Notifier, type Organization, type Role } from "@gate/core";
 import { bearer, permissionFor, randomId, registerAuth, registerTeam } from "./auth.js";
 import { CHALLENGE_MESSAGE, ownPageHosts, requestPageHost, type Turnstile } from "./turnstile.js";
+import { embedPage } from "./embed.js";
 import type { ProviderConfig } from "./oauth.js";
 import rateLimit from "@fastify/rate-limit";
 import { readFile } from "node:fs/promises";
@@ -83,6 +84,8 @@ export interface AppDeps {
   widgetBundlePath?: string;
   /** Base URL this API is reachable at, for the widget demo page. */
   publicUrl?: string;
+  /** Stripe publishable key (not a secret): lets the hosted schedule page take card payments. */
+  stripePublishableKey?: string | undefined;
   /** Outbound HTTP for importers; tests inject a fake. */
   fetchImpl?: typeof fetch;
   /** Where course images are kept; defaults to memory (tests, dev). */
@@ -225,6 +228,14 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     return reply.header("content-type", "text/html; charset=utf-8").send(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnrollClass widget demo</title></head><body style="font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px"><h1>Course page (demo)</h1><p>This is what an organizer's course page looks like with the widget embedded.</p><div data-gate-widget ${attrs}></div><script src="${base}/widget/v1/gate-widget.js" async></script></body></html>`);
   });
 
+  // The schedule as a page of its own, for an iframe or a link. Without `course`: every course.
+  const colour = z.string().regex(/^#[0-9a-fA-F]{3,8}$/).optional();
+  app.get("/widget/v1/embed", { schema: { tags: ["widget"], security: [], querystring: z.object({ org: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/), course: z.string().regex(/^[a-z0-9-]{1,120}$/).optional(), currency: z.string().regex(/^[A-Za-z]{3}$/).optional(), title: z.string().max(80).optional(), ink: colour, accent: colour, sidebar: z.enum(["on", "off"]).optional() }), response: { 200: z.string() } } }, async (req, reply) => {
+    const q = req.query;
+    const html = embedPage({ api: deps.publicUrl ?? "", org: q.org, course: q.course, currency: q.currency?.toUpperCase(), title: q.title, ink: q.ink, accent: q.accent, sidebar: q.sidebar !== "off", stripePk: deps.stripePublishableKey });
+    return reply.header("content-type", "text/html; charset=utf-8").header("cache-control", "public, max-age=300").send(html);
+  });
+
   // ---------- public catalogue + checkout (no api key; rate limited) ----------
   // Verified badges are signed with a key derived from the ticket secret (no extra configuration).
   const credentialSigner = new CredentialSigner(`credentials:${deps.ticketSecret ?? "development-ticket-secret"}`);
@@ -293,15 +304,24 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
       reply.header("cache-control", "public, max-age=300");
       return { items, categories: COURSE_CATEGORIES.map((c) => ({ id: c.id, label: c.label })) };
     });
+    type PublicCourseResult = Awaited<ReturnType<Core["publicCourse"]>>;
+    const toPublicOrganization = (o: PublicCourseResult["organization"]) => ({ ...o, ratesUpdatedAt: o.ratesUpdatedAt?.toISOString() ?? null, sale: S.toPublicSale(o.sale) });
+    const toPublicCohorts = (cohorts: PublicCourseResult["cohorts"]) =>
+      cohorts.map((c) => ({ event: S.toPublicEvent(c.event), dateSlug: c.dateSlug, instructors: c.instructors, invoiceAvailable: c.invoiceAvailable, ticketTypes: c.ticketTypes.map((t) => ({ ...t, earlyBirdUntil: t.earlyBirdUntil?.toISOString() ?? null })) }));
     pub.get("/public/v1/organizations/:orgId/courses/:slug", { schema: { tags: ["public"], security: [], params: OrgCourseParams, response: { 200: S.PublicCourseSchema, 404: S.ErrorSchema } } }, async (req) => {
       const res = await deps.core.publicCourse(req.params.orgId, req.params.slug);
       return {
-        organization: { ...res.organization, ratesUpdatedAt: res.organization.ratesUpdatedAt?.toISOString() ?? null, sale: S.toPublicSale(res.organization.sale) },
+        organization: toPublicOrganization(res.organization),
         course: S.toCourse(res.course),
         sections: res.sections,
         related: res.related.map((r) => ({ ...r, dates: r.dates.map((d) => ({ ...d, startsAt: d.startsAt.toISOString(), endsAt: d.endsAt.toISOString() })) })),
-        cohorts: res.cohorts.map((c) => ({ event: S.toPublicEvent(c.event), dateSlug: c.dateSlug, instructors: c.instructors, invoiceAvailable: c.invoiceAvailable, ticketTypes: c.ticketTypes.map((t) => ({ ...t, earlyBirdUntil: t.earlyBirdUntil?.toISOString() ?? null })) })),
+        cohorts: toPublicCohorts(res.cohorts),
       };
+    });
+    // Every upcoming date of every course: the all-classes calendar on an organizer's own website.
+    pub.get("/public/v1/organizations/:orgId/schedule", { schema: { tags: ["public"], security: [], params: z.object({ orgId: z.string() }), response: { 200: S.PublicScheduleSchema, 404: S.ErrorSchema } } }, async (req) => {
+      const res = await deps.core.publicSchedule(req.params.orgId);
+      return { organization: toPublicOrganization(res.organization), courses: res.courses.map((c) => ({ course: S.toCourse(c.course), cohorts: toPublicCohorts(c.cohorts) })) };
     });
 
     pub.get("/public/v1/organizations/:orgId/courses/:slug/jsonld", { schema: { tags: ["public"], security: [], params: OrgCourseParams, querystring: z.object({ pageUrl: z.string().url().optional() }), response: { 200: z.record(z.string(), z.unknown()), 404: S.ErrorSchema } } }, async (req, reply) => {

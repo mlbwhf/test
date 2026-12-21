@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { CoursePayload } from "./api.js";
+import type { CoursePayload, SchedulePayload } from "./api.js";
 import { dateRange, localYmd, mountSchedule, timeLine } from "./schedule.js";
 import { init } from "./schedule-entry.js";
 
@@ -24,11 +24,23 @@ const course: CoursePayload = {
   ],
 };
 
+const rte: CoursePayload = {
+  organization: course.organization,
+  course: { id: "crs_2", slug: "safe-rte", name: "SAFe Release Train Engineer", description: null, certificationBody: "Scaled Agile", durationDays: 3 },
+  cohorts: [
+    cohort("evt_rte_a", "2026-11-09", "2026-11-09T14:00:00.000Z", 3, 8, 220_000),
+    cohort("evt_rte_b", "2026-11-16", "2026-11-16T14:00:00.000Z", 3, 8, 220_000),
+  ],
+};
+const everything: SchedulePayload = { organization: course.organization, courses: [{ course: course.course, cohorts: course.cohorts }, { course: rte.course, cohorts: rte.cohorts }] };
+
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date("2026-11-02T12:00:00Z"));
   vi.stubGlobal("fetch", vi.fn(async (url: unknown) => {
     if (String(url) === `${API}/public/v1/organizations/org_1/courses/leading-safe`) return { ok: true, status: 200, json: async () => course };
+    if (String(url) === `${API}/public/v1/organizations/org_1/courses/safe-rte`) return { ok: true, status: 200, json: async () => rte };
+    if (String(url) === `${API}/public/v1/organizations/org_1/schedule`) return { ok: true, status: 200, json: async () => everything };
     throw new Error(`unexpected ${String(url)}`);
   }));
   document.head.innerHTML = "";
@@ -138,5 +150,43 @@ describe("schedule widget", () => {
     expect(txt(document.querySelector(".gs-head h2"))).toBe("Upcoming dates");
     expect(document.querySelector(".gs-side")).toBeNull();
     expect(document.querySelector(".gs-enroll-holder")!.previousElementSibling?.getAttribute("data-event")).toBe("evt_sat");
+  });
+  it("without a course it lists every course's dates, named, with a course filter", async () => {
+    const el = host();
+    const w = mountSchedule(el, { api: API, org: "org_1" });
+    await w.ready;
+    const ids = () => [...el.querySelectorAll(".gs-card")].map((c) => c.getAttribute("data-event"));
+    expect(ids()).toEqual(["evt_mon", "evt_rte_a", "evt_rte_b", "evt_sat", "evt_full"]);
+    expect(txt(el.querySelector('.gs-card[data-event="evt_rte_b"] .gs-course'))).toBe("SAFe Release Train Engineer");
+    expect(el.querySelector<HTMLAnchorElement>('.gs-card[data-event="evt_rte_b"] .gs-details')!.href).toBe("https://app.test/c/org_1/safe-rte/2026-11-16");
+    const pick = el.querySelector<HTMLSelectElement>(".gs-select-course")!;
+    expect([...pick.options].map((o) => o.textContent)).toEqual(["All courses", "Leading SAFe", "SAFe Release Train Engineer"]);
+    pick.value = "safe-rte";
+    pick.dispatchEvent(new Event("change"));
+    expect(ids()).toEqual(["evt_rte_a", "evt_rte_b"]);
+    // Registration opens for the course that date belongs to.
+    el.querySelector<HTMLButtonElement>('.gs-card[data-event="evt_rte_b"] .gs-enroll')!.click();
+    await w.openCheckout!.ready;
+    expect(vi.mocked(fetch).mock.calls.map((c) => String(c[0]))).toContain(`${API}/public/v1/organizations/org_1/courses/safe-rte`);
+    [...el.querySelectorAll<HTMLButtonElement>(".gs-pill")].find((b) => b.textContent === "Reset")!.click();
+    expect(ids()).toHaveLength(5);
+  });
+
+  it("a calendar day with several classes lists them to choose from", async () => {
+    const el = host();
+    const w = mountSchedule(el, { api: API, org: "org_1" });
+    await w.ready;
+    [...el.querySelectorAll<HTMLButtonElement>(".gs-toggle button")][1]!.click();
+    const cells = [...el.querySelectorAll<HTMLButtonElement>(".gs-has")];
+    expect(cells.map((d) => txt(d))).toEqual(["92 classes", "16SAFe Release Train Engineer", "21Leading SAFe"]);
+    expect(cells[0]!.title).toBe("Leading SAFe, SAFe Release Train Engineer");
+    cells[0]!.click();
+    expect([...el.querySelectorAll(".gs-card")].map((c) => c.getAttribute("data-event"))).toEqual(["evt_mon", "evt_rte_a"]);
+    expect(el.querySelector(".gs-enroll-holder")).toBeNull();
+    // The data attribute form: no data-gate-course means every course.
+    document.body.innerHTML = `<div data-gate-schedule data-gate-api="${API}" data-gate-org="org_1"></div>`;
+    const [all] = init();
+    await all!.ready;
+    expect(document.querySelectorAll(".gs-card")).toHaveLength(5);
   });
 });

@@ -19,6 +19,8 @@ export interface TicketType {
 }
 export interface Cohort { event: CohortEvent; ticketTypes: TicketType[]; /** The date's own page slug, e.g. "2026-11-20". */ dateSlug?: string }
 export interface CoursePayload { organization: Organization; course: Course; cohorts: Cohort[] }
+/** Every upcoming date of every course the organizer runs. */
+export interface SchedulePayload { organization: Organization; courses: { course: Course; cohorts: Cohort[] }[] }
 
 export interface Attendee { email: string; name?: string; company?: string }
 export interface OrderRequest {
@@ -97,6 +99,7 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 
 export interface Api {
   getCourse(slug: string): Promise<CoursePayload>;
+  getSchedule(): Promise<SchedulePayload>;
   createOrder(body: OrderRequest, idempotencyKey: string): Promise<OrderResponse>;
   getOrder(orderId: string, buyerEmail: string): Promise<{ order: Order }>;
   simulatePayment(paymentRef: string): Promise<{ handled: boolean }>;
@@ -108,6 +111,7 @@ export function createApi(baseUrl: string, org: string): Api {
   const orgPath = `${base}/public/v1/organizations/${encodeURIComponent(org)}`;
   return {
     getCourse: (slug) => request(`${orgPath}/courses/${encodeURIComponent(slug)}`),
+    getSchedule: () => request(`${orgPath}/schedule`),
     createOrder: (body, idempotencyKey) =>
       request(`${orgPath}/orders`, {
         method: "POST",

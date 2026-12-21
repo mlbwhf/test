@@ -1,9 +1,9 @@
-// Schedule widget for an organizer's own website: every upcoming date of a course as a list or
-// month calendar, with quick filters, times in the visitor's time zone, a seat stepper and
-// registration that opens right under the chosen date. Modelled on the schedule built for
+// Schedule widget for an organizer's own website: every upcoming date of one course, or of all
+// their courses, as a list or month calendar, with quick filters, times in the visitor's time
+// zone, a seat stepper and registration that opens right under the chosen date. Modelled on the schedule built for
 // agile-agilist.com, fed by live EnrollClass data.
 
-import { createApi, type Cohort, type CoursePayload, type TicketType } from "./api.js";
+import { createApi, type Cohort, type Course, type Organization, type TicketType } from "./api.js";
 import { currencyForLocale, currencyUnion, formatLabel, formatMoney, pickCurrency, rememberedCurrency } from "./format.js";
 import { injectScheduleStyles } from "./schedule-styles.js";
 import { mount, type Widget } from "./widget.js";
@@ -11,7 +11,8 @@ import { mount, type Widget } from "./widget.js";
 export interface ScheduleOptions {
   api: string;
   org: string;
-  course: string;
+  /** Course slug. Leave it out to show every course the organizer runs in one calendar. */
+  course?: string;
   currency?: string;
   stripePk?: string;
   /** Cloudflare Turnstile site key for the inline checkout (see WidgetOptions). */
@@ -111,8 +112,15 @@ export class ScheduleWidget {
   readonly ready: Promise<void>;
   private readonly root: HTMLElement;
   private readonly id = `gs${++seq}`;
-  private data: CoursePayload | null = null;
+  private org: Organization | null = null;
   private cohorts: Cohort[] = [];
+  /** The course each date belongs to, by event id. */
+  private readonly courseOf = new Map<string, Course>();
+  private courses: Course[] = [];
+  /** All-classes mode: one course picked in the filter, by slug. */
+  private courseFilter = "all";
+  /** A day picked in the calendar that has more than one class ("YYYY-MM-DD"). */
+  private day: string | null = null;
   private currency = "";
   private quick: Quick = "all";
   private month = "all";
@@ -139,9 +147,13 @@ export class ScheduleWidget {
 
   private async load(): Promise<void> {
     try {
-      const data = await createApi(this.opts.api, this.opts.org).getCourse(this.opts.course);
-      this.data = data;
-      this.cohorts = [...data.cohorts].sort((a, b) => a.event.startsAt.localeCompare(b.event.startsAt));
+      const client = createApi(this.opts.api, this.opts.org);
+      const data = this.opts.course ? await client.getCourse(this.opts.course).then((d) => ({ organization: d.organization, courses: [{ course: d.course, cohorts: d.cohorts }] })) : await client.getSchedule();
+      this.org = data.organization;
+      this.courses = data.courses.map((c) => c.course);
+      this.courseOf.clear();
+      for (const c of data.courses) for (const k of c.cohorts) this.courseOf.set(k.event.id, c.course);
+      this.cohorts = data.courses.flatMap((c) => c.cohorts).sort((a, b) => a.event.startsAt.localeCompare(b.event.startsAt));
       const locale = typeof navigator === "undefined" ? undefined : navigator.language;
       this.currency = pickCurrency(currencyUnion(this.cohorts), this.opts.currency, rememberedCurrency(), currencyForLocale(locale), data.organization.currency) ?? data.organization.currency;
       const first = this.cohorts[0];
@@ -160,13 +172,35 @@ export class ScheduleWidget {
     }
   }
 
+  /** Every course in one calendar (no data-gate-course). */
+  private get allCourses(): boolean {
+    return !this.opts.course;
+  }
+
+  private slugOf(eventId: string): string {
+    return this.courseOf.get(eventId)?.slug ?? this.opts.course ?? "";
+  }
+
+  /** The dates of the course picked in the filter (all of them when none is). */
+  private inCourse(): Cohort[] {
+    return this.courseFilter === "all" ? this.cohorts : this.cohorts.filter((c) => this.slugOf(c.event.id) === this.courseFilter);
+  }
+
+  private resetFilters(): void {
+    this.quick = "all";
+    this.month = "all";
+    this.day = null;
+  }
+
   private visible(): Cohort[] {
     const now = new Date();
     const ym = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     const thisM = ym(now);
     const nextM = ym(new Date(now.getFullYear(), now.getMonth() + 1, 1));
-    return this.cohorts.filter((c) => {
-      const m = localYmd(c.event.startsAt, c.event.timezone).slice(0, 7);
+    return this.inCourse().filter((c) => {
+      const ymd = localYmd(c.event.startsAt, c.event.timezone);
+      const m = ymd.slice(0, 7);
+      if (this.day && ymd !== this.day) return false;
       if (this.quick === "this-month" && m !== thisM) return false;
       if (this.quick === "next-month" && m !== nextM) return false;
       if (this.quick === "weekend" && !isWeekend(c)) return false;
@@ -176,9 +210,20 @@ export class ScheduleWidget {
   }
 
   private render(): void {
-    const data = this.data;
-    if (!data) return;
+    if (!this.org) return;
     const list = this.visible();
+    // All-classes mode with more than one course: a course filter above both views.
+    let courseSelect: HTMLSelectElement | null = null;
+    if (this.allCourses && this.courses.length > 1) {
+      const select = el("select", { class: "gs-select gs-select-course", "aria-label": "Course" }, el("option", { value: "all" }, "All courses"));
+      for (const c of this.courses) {
+        const o = el("option", { value: c.slug }, c.name);
+        o.selected = c.slug === this.courseFilter;
+        select.append(o);
+      }
+      select.addEventListener("change", () => { this.courseFilter = select.value; this.day = null; this.selected = null; this.render(); });
+      courseSelect = select;
+    }
     const main = el("div", { class: "gs-main" });
     const toggle = el("span", { class: "gs-toggle", role: "group", "aria-label": "View" },
       el("button", { type: "button", "aria-pressed": this.view === "list" ? "true" : "false", onclick: () => { this.view = "list"; this.render(); } }, "▤ List"),
@@ -189,14 +234,14 @@ export class ScheduleWidget {
       toggle));
 
     if (this.view === "list") {
-      const filters = el("div", { class: "gs-filters" });
+      const filters = el("div", { class: "gs-filters" }, courseSelect);
       const quick: [Quick, string][] = [["this-month", "This Month"], ["next-month", "Next Month"], ["weekend", "Weekend"], ["weekday", "Weekday"]];
       for (const [k, label] of quick) {
         filters.append(el("button", { type: "button", class: "gs-pill", "aria-pressed": this.quick === k ? "true" : "false", onclick: () => { this.quick = this.quick === k ? "all" : k; this.render(); } }, label));
       }
-      const formats = [...new Set(this.cohorts.map((c) => c.event.format))];
+      const formats = [...new Set(this.inCourse().map((c) => c.event.format))];
       if (formats.length === 1 && formats[0]) filters.append(el("span", { class: "gs-pill gs-pill-static" }, `● ${formatLabel(formats[0])}`));
-      const months = [...new Set(this.cohorts.map((c) => localYmd(c.event.startsAt, c.event.timezone).slice(0, 7)))].sort();
+      const months = [...new Set(this.inCourse().map((c) => localYmd(c.event.startsAt, c.event.timezone).slice(0, 7)))].sort();
       const select = el("select", { class: "gs-select", "aria-label": "Month" }, el("option", { value: "all" }, "▦ Month"));
       for (const m of months) {
         const o = el("option", { value: m }, new Date(`${m}-01T00:00:00Z`).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }));
@@ -204,7 +249,8 @@ export class ScheduleWidget {
         select.append(o);
       }
       select.addEventListener("change", () => { this.month = select.value; this.render(); });
-      filters.append(select, el("button", { type: "button", class: "gs-pill gs-pill-reset", onclick: () => { this.quick = "all"; this.month = "all"; this.render(); } }, "Reset"));
+      const dayPill = this.day ? el("span", { class: "gs-pill gs-pill-static" }, new Date(`${this.day}T00:00:00Z`).toLocaleString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })) : null;
+      filters.append(select, ...(dayPill ? [dayPill] : []), el("button", { type: "button", class: "gs-pill gs-pill-reset", onclick: () => { this.resetFilters(); this.courseFilter = "all"; this.render(); } }, "Reset"));
       main.append(filters);
       const cards = el("div", { class: "gs-cards" });
       if (list.length === 0) {
@@ -213,6 +259,7 @@ export class ScheduleWidget {
       for (const c of list) cards.append(this.card(c));
       main.append(cards);
     } else {
+      if (courseSelect) main.append(el("div", { class: "gs-filters" }, courseSelect));
       main.append(this.calendar());
     }
 
@@ -238,13 +285,15 @@ export class ScheduleWidget {
       qtyEl.textContent = String(n);
     };
     const enrollLabel = left === 0 ? "Join Waitlist" : "Enroll Now";
+    const slug = this.slugOf(id);
     const info = el("div", { class: "gs-info" },
+      this.allCourses ? el("div", { class: "gs-course" }, this.courseOf.get(id)?.name ?? "") : null,
       el("span", { class: "gs-badge" }, partOfDay(c)),
       el("div", { class: "gs-date" }, dateRange(c)),
       el("div", { class: "gs-time" }, el("span", { class: "gs-ic", "aria-hidden": "true" }, "◷"), sameZone ? timeLine(c, c.event.timezone) : `${timeLine(c)} · your time`),
       sameZone ? null : el("div", { class: "gs-time gs-time2" }, timeLine(c, c.event.timezone)),
       el("div", { class: "gs-meta" }, el("span", { class: "gs-ic", "aria-hidden": "true" }, "◍"), `${formatLabel(c.event.format)} · ${isWeekend(c) ? "Weekend" : "Weekday"} Batch · ${dayCount(c)} day${dayCount(c) === 1 ? "" : "s"}`),
-      c.dateSlug ? el("a", { class: "gs-details", href: `${this.pageBase}/c/${encodeURIComponent(this.opts.org)}/${encodeURIComponent(this.opts.course)}/${c.dateSlug}`, target: "_blank", rel: "noopener", onclick: (e: Event) => e.stopPropagation() }, "Date details ↗") : null);
+      c.dateSlug ? el("a", { class: "gs-details", href: `${this.pageBase}/c/${encodeURIComponent(this.opts.org)}/${encodeURIComponent(slug)}/${c.dateSlug}`, target: "_blank", rel: "noopener", onclick: (e: Event) => e.stopPropagation() }, "Date details ↗") : null);
     const qty = el("div", { class: "gs-qty" },
       left === 0 ? el("span", { class: "gs-soldout" }, "Sold out") : el("div", { class: "gs-stepper" },
         el("button", { type: "button", "aria-label": "Fewer seats", onclick: step(-1) }, "−"), qtyEl,
@@ -268,19 +317,20 @@ export class ScheduleWidget {
       el("div", { class: "gs-side-card" },
         el("div", { class: "gs-side-title" }, seatsLeft(soonest) <= FILLING_FAST ? "Fast Filling Schedule" : "Next Available Date"),
         el("div", { class: "gs-side-inner" },
+          this.allCourses ? el("div", { class: "gs-course" }, this.courseOf.get(soonest.event.id)?.name ?? "") : null,
           el("span", { class: "gs-badge" }, partOfDay(soonest)),
           el("div", { class: "gs-date" }, dateRange(soonest)),
           el("div", { class: "gs-time" }, el("span", { class: "gs-ic", "aria-hidden": "true" }, "◷"), timeLine(soonest, soonest.event.timezone)),
           el("div", { class: "gs-meta" }, `${formatLabel(soonest.event.format)} · ${seatsLeft(soonest)} seats left`),
           el("div", { class: "gs-side-sep" }),
           el("div", { class: "gs-price" }, price ? (price.minor === 0 ? "Free" : formatMoney(price.minor, this.currency)) : "—"),
-          el("button", { type: "button", class: "gs-enroll gs-enroll-block", onclick: () => { this.view = "list"; this.quick = "all"; this.month = "all"; this.enroll(soonest.event.id); } }, "Enroll Now"),
-          el("button", { type: "button", class: "gs-side-all", onclick: () => { this.view = "list"; this.quick = "all"; this.month = "all"; this.render(); this.root.scrollIntoView?.({ behavior: "smooth" }); } }, "View all Schedules ›"))));
+          el("button", { type: "button", class: "gs-enroll gs-enroll-block", onclick: () => { this.view = "list"; this.resetFilters(); this.enroll(soonest.event.id); } }, "Enroll Now"),
+          el("button", { type: "button", class: "gs-side-all", onclick: () => { this.view = "list"; this.resetFilters(); this.courseFilter = "all"; this.render(); this.root.scrollIntoView?.({ behavior: "smooth" }); } }, "View all Schedules ›"))));
   }
 
   private calendar(): HTMLElement {
     const byDay = new Map<string, Cohort[]>();
-    for (const c of this.cohorts) {
+    for (const c of this.inCourse()) {
       const d = localYmd(c.event.startsAt, c.event.timezone);
       byDay.set(d, [...(byDay.get(d) ?? []), c]);
     }
@@ -298,10 +348,17 @@ export class ScheduleWidget {
     for (let d = 1; d <= days; d++) {
       const ymd = `${this.calYear}-${String(this.calMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const hit = byDay.get(ymd);
-      if (hit) {
+      if (hit && hit.length > 1) {
+        // Several classes start this day: show them as a list to choose from.
+        const full = hit.every((c) => seatsLeft(c) === 0);
+        const names = [...new Set(hit.map((c) => this.courseOf.get(c.event.id)?.name ?? ""))].filter(Boolean).join(", ");
+        grid.append(el("button", { type: "button", class: `gs-cal-cell gs-has${full ? " gs-full" : ""}`, title: names, "aria-label": `${hit.length} classes on ${ymd}${names ? `: ${names}` : ""}`, onclick: () => { this.view = "list"; this.resetFilters(); this.day = ymd; this.selected = null; this.render(); } },
+          el("span", { class: "gs-cal-day" }, String(d)), el("span", { class: "gs-cal-tag" }, full ? "Full" : `${hit.length} classes`)));
+      } else if (hit) {
         const c = hit[0]!;
-        grid.append(el("button", { type: "button", class: `gs-cal-cell gs-has${seatsLeft(c) === 0 ? " gs-full" : ""}`, "aria-label": `${dateRange(c)}, register`, onclick: () => { this.view = "list"; this.quick = "all"; this.month = "all"; this.enroll(c.event.id); } },
-          el("span", { class: "gs-cal-day" }, String(d)), el("span", { class: "gs-cal-tag" }, seatsLeft(c) === 0 ? "Full" : "Class")));
+        const name = this.allCourses ? this.courseOf.get(c.event.id)?.name : undefined;
+        grid.append(el("button", { type: "button", class: `gs-cal-cell gs-has${seatsLeft(c) === 0 ? " gs-full" : ""}`, title: name, "aria-label": `${name ? `${name}, ` : ""}${dateRange(c)}, register`, onclick: () => { this.view = "list"; this.resetFilters(); this.enroll(c.event.id); } },
+          el("span", { class: "gs-cal-day" }, String(d)), el("span", { class: "gs-cal-tag" }, seatsLeft(c) === 0 ? "Full" : name ?? "Class")));
       } else {
         grid.append(el("div", { class: "gs-cal-cell" }, el("span", { class: "gs-cal-day" }, String(d))));
       }
@@ -326,8 +383,8 @@ export class ScheduleWidget {
     this.selected = eventId;
     if (this.view !== "list" || !this.visible().some((c) => c.event.id === eventId)) {
       this.view = "list";
-      this.quick = "all";
-      this.month = "all";
+      this.resetFilters();
+      this.courseFilter = "all";
     }
     this.render();
     const holder = this.root.querySelector<HTMLElement>(".gs-enroll-holder");
@@ -343,7 +400,7 @@ export class ScheduleWidget {
     const holder = el("div", { class: "gs-enroll-holder", role: "region", "aria-label": "Registration" }, close, target);
     card.insertAdjacentElement("afterend", holder);
     this.checkout = mount(target, {
-      api: this.opts.api, org: this.opts.org, course: this.opts.course, event: id, checkout: true, compact: true,
+      api: this.opts.api, org: this.opts.org, course: this.slugOf(id), event: id, checkout: true, compact: true,
       quantity: this.qty.get(id) ?? 1, currency: this.currency, ...(this.opts.stripePk ? { stripePk: this.opts.stripePk } : {}),
       ...(this.opts.turnstileSiteKey ? { turnstileSiteKey: this.opts.turnstileSiteKey } : {}),
     });

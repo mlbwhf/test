@@ -1003,12 +1003,10 @@ export class Core {
     await this.repos.promotions.update(active);
   }
 
-  /** Public catalogue view of a course: cohorts with resolved prices per currency. */
-  async publicCourse(organizationId: string, slug: string) {
-    const org = await this.getOrganization(organizationId);
+  /** The upcoming live dates of a course with prices resolved per currency, as the public pages and widgets show them. */
+  private async publicCohorts(org: Organization, course: Course, now: Date) {
+    const organizationId = org.id;
     const pricing = this.pricedWith(org);
-    const course = await this.getCourseBySlug(organizationId, slug);
-    const now = this.clock.now();
     const cohorts = (await this.repos.events.listByCourse(course.id)).filter((e) => e.status === "live" && (e.endsAt ?? e.startsAt) >= now);
     const slugs = dateSlugs(cohorts, localDate);
     const partyCache = new Map<string, Party | undefined>();
@@ -1053,6 +1051,37 @@ export class Core {
         }),
       });
     }
+    return out;
+  }
+
+  /** The organization as public pages and widgets see it. */
+  private publicOrganization(org: Organization, now: Date) {
+    const pricing = this.pricedWith(org);
+    return { id: org.id, name: org.name, country: org.country, currency: org.currency, currencies: [org.currency, ...pricing.currencies], ratesUpdatedAt: pricing.ratesUpdatedAt ?? null, paymentMode: org.paymentMode ?? "protected", flexibleTickets: org.flexibleTickets === true, logoUrl: org.logoUrl ?? null, accentColor: org.accentColor ?? null, profileHandle: org.slug ?? org.id, sale: saleAt(org.sale, now), stripeAccount: org.paymentMode === "direct" ? org.directAccountRef ?? null : null };
+  }
+
+  /**
+   * Every upcoming date of every course an organizer runs, for the all-classes calendar on their
+   * own website. Courses with nothing scheduled are left out.
+   */
+  async publicSchedule(organizationId: string) {
+    const org = await this.getOrganization(organizationId);
+    const now = this.clock.now();
+    const courses = [];
+    for (const course of await this.repos.courses.listByOrganization(organizationId)) {
+      const cohorts = await this.publicCohorts(org, course, now);
+      if (cohorts.length) courses.push({ course, cohorts });
+    }
+    courses.sort((a, b) => a.course.name.localeCompare(b.course.name));
+    return { organization: this.publicOrganization(org, now), courses };
+  }
+
+  /** Public catalogue view of a course: cohorts with resolved prices per currency. */
+  async publicCourse(organizationId: string, slug: string) {
+    const org = await this.getOrganization(organizationId);
+    const course = await this.getCourseBySlug(organizationId, slug);
+    const now = this.clock.now();
+    const out = await this.publicCohorts(org, course, now);
     // The same certification from this organizer in other versions (another language, say), with their upcoming dates.
     const related = [];
     for (const other of await this.repos.courses.listByOrganization(organizationId)) {
@@ -1070,7 +1099,7 @@ export class Core {
       related.push({ slug: other.slug, name: other.name, language: other.language ?? null, dates });
     }
     return {
-      organization: { id: org.id, name: org.name, country: org.country, currency: org.currency, currencies: [org.currency, ...pricing.currencies], ratesUpdatedAt: pricing.ratesUpdatedAt ?? null, paymentMode: org.paymentMode ?? "protected", flexibleTickets: org.flexibleTickets === true, logoUrl: org.logoUrl ?? null, accentColor: org.accentColor ?? null, profileHandle: org.slug ?? org.id, sale: saleAt(org.sale, now), stripeAccount: org.paymentMode === "direct" ? org.directAccountRef ?? null : null },
+      organization: this.publicOrganization(org, now),
       course, cohorts: out, related,
       sections: coursePageSections(course, { logo: Boolean(org.logoUrl), instructors: out.some((c) => c.instructors.length > 0) }),
     };

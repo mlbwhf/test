@@ -93,6 +93,36 @@ at phone widths, uses real `<button>`s and `<label>`s, and announces status chan
 `aria-live` region. To match brand colours, override the custom properties on `.gw-root`
 (`--gw-accent`, `--gw-bg`, `--gw-fg`, `--gw-border`, …) from the host page's stylesheet.
 
+## Schedule widget (`gate-schedule.js`)
+
+A list and month calendar of dates with quick filters and registration that opens under the chosen date.
+
+```html
+<div data-gate-schedule
+     data-gate-api="https://api.gate.example"
+     data-gate-org="org_123"
+     data-gate-course="leading-safe"></div>
+<script src="https://api.gate.example/widget/v1/gate-schedule.js" async></script>
+```
+
+Leave out `data-gate-course` to show **every course the organizer runs** in one calendar. That mode reads
+`GET {api}/public/v1/organizations/{org}/schedule` (`{ organization, courses: [{ course, cohorts }] }`), names the
+course on each date, adds a **Course** filter when there is more than one, and lists the classes of a calendar day
+that has several. Other attributes: `data-gate-title`, `data-gate-ink`, `data-gate-accent`,
+`data-gate-sidebar="off"`, `data-gate-currency`, `data-gate-stripe-pk`, `data-gate-turnstile`, `data-gate-page-base`.
+
+### Iframe and link
+
+For websites that only take an iframe or a web address, the API serves the same widget as a page:
+
+```
+{api}/widget/v1/embed?org=org_123[&course=leading-safe][&ink=%230b1320][&accent=%2316a34a][&title=…][&sidebar=off][&currency=CAD]
+```
+
+The page posts `{ type: "enrollclass:height", height }` to its parent whenever its height changes, so a host
+page that can run a script can size the frame to fit. It uses the server's `STRIPE_PUBLISHABLE_KEY` for card
+payments.
+
 ## WordPress
 
 Add a **Custom HTML** block (block editor: `/html`) to the course page and paste the embed snippet into it.

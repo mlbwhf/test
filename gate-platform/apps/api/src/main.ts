@@ -234,6 +234,7 @@ async function main() {
     ...(turnstile ? { turnstile } : {}),
     ...(process.env.RESEND_API_KEY || env !== "production" ? { mailer: notifier } : {}),
     publicPageUrl: coursePageUrl,
+    stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY || undefined,
   });
   await app.listen({ port, host: "0.0.0.0" });
   console.log(`[api] listening on ${publicUrl}  docs: ${publicUrl}/docs`);

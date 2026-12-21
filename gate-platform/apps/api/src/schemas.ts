@@ -156,6 +156,12 @@ export const PublicCourseSchema = z.object({
   })),
 });
 
+/** Every upcoming date of every course an organizer runs (the all-classes calendar on their website). */
+export const PublicScheduleSchema = z.object({
+  organization: PublicCourseSchema.shape.organization,
+  courses: z.array(z.object({ course: CourseSchema, cohorts: PublicCourseSchema.shape.cohorts })),
+});
+
 export const PricingSchema = z.object({
   currency: Currency, quantity: z.number().int(), unitPriceMinor: Minor, subtotalMinor: Minor, platformFeeMinor: Minor,
   attendeeFeeMinor: Minor, taxMinor: Minor, totalMinor: Minor, organizerNetMinor: Minor, perTicketFeeMinor: Minor,

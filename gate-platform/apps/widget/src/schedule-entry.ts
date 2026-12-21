@@ -10,8 +10,10 @@ const SELECTOR = "[data-gate-schedule]";
 
 function readOptions(el: HTMLElement): ScheduleOptions | string {
   const d = el.dataset;
-  if (!d.gateApi || !d.gateOrg || !d.gateCourse) return "EnrollClass schedule: data-gate-api, data-gate-org and data-gate-course are required.";
-  const o: ScheduleOptions = { api: d.gateApi, org: d.gateOrg, course: d.gateCourse };
+  if (!d.gateApi || !d.gateOrg) return "EnrollClass schedule: data-gate-api and data-gate-org are required.";
+  // No data-gate-course: every course the organizer runs, in one calendar.
+  const o: ScheduleOptions = { api: d.gateApi, org: d.gateOrg };
+  if (d.gateCourse?.trim()) o.course = d.gateCourse.trim();
   if (d.gateCurrency) o.currency = d.gateCurrency.trim().toUpperCase();
   if (d.gateStripePk) o.stripePk = d.gateStripePk.trim();
   if (d.gateTurnstile) o.turnstileSiteKey = d.gateTurnstile.trim();
