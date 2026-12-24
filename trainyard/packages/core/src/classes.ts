@@ -21,6 +21,7 @@ import { SPC_COURSE } from "./courses/spc.js";
 import { POPM_COURSE } from "./courses/popm.js";
 import { SSM_COURSE } from "./courses/ssm.js";
 import { SASM_COURSE } from "./courses/sasm.js";
+import { APM_COURSE } from "./courses/apm.js";
 import { ASPC_COURSE } from "./courses/aspc.js";
 import { AI_NATIVE_ARTS_COURSE } from "./courses/ai-native-arts.js";
 import { companionCourse } from "./courses/companion.js";
@@ -695,6 +696,17 @@ const RAW_CLASSES: ClassSpec[] = [
     course: SASM_COURSE,
     // The course's exercises, listed (the board itself is built from `course`).
     lessons: SASM_COURSE.slice(1).map((l) => ({ title: l.title, exercises: l.activities.map((x): Exercise => ({ kind: "slide", title: `${x.kind}: ${x.title}`, body: "", minutes: (x.prepare ?? 0) + (x.share ?? 0) })) })),
+  },
+  {
+    id: "apm",
+    name: "Agile Product Management",
+    short: "APM",
+    blurb: "Three days for Product Managers on TTC’s Autonomous Delivery Vehicle: exploring markets and users, market segmentation, empathy and personas, product strategy and vision, roadmaps, and value stream economics. Every activity on a board of its own, laid out as in the course template: the Persona Canvas, the Value Proposition and Business Model Canvases, the whole product model, market rhythms, Prune the Product Tree and the Lean business case.",
+    days: 3,
+    welcome: ["Quick agenda"],
+    course: APM_COURSE,
+    // The course's exercises, listed (the board itself is built from `course`).
+    lessons: APM_COURSE.slice(1).map((l) => ({ title: l.title, exercises: l.activities.map((x): Exercise => ({ kind: "slide", title: `${x.kind}: ${x.title}`, body: "", minutes: (x.prepare ?? 0) + (x.share ?? 0) })) })),
   },
   {
     id: "aart",

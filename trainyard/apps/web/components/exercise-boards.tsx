@@ -11,6 +11,7 @@ import { RTE_KINDS } from "@/components/studio-model-rte";
 import { POPM_KINDS, PopmBoard } from "@/components/popm-boards";
 import { SSM_KINDS, SsmBoard } from "@/components/ssm-boards";
 import { SASM_KINDS, SasmBoard } from "@/components/sasm-boards";
+import { APM_KINDS, ApmBoard } from "@/components/apm-boards";
 import type React from "react";
 import { applyStateOp, type Board, type Frame, type StateOp } from "@trainyard/core";
 import { api, type ApiFailure } from "@/lib/api";
@@ -414,6 +415,7 @@ export function ExerciseBoard(props: BoardProps & { kind: string }) {
   if (POPM_KINDS.has(props.kind)) return <PopmBoard {...props} />;
   if (SSM_KINDS.has(props.kind)) return <SsmBoard {...props} />;
   if (SASM_KINDS.has(props.kind)) return <SasmBoard {...props} />;
+  if (APM_KINDS.has(props.kind)) return <ApmBoard {...props} />;
   return STUDIO_KINDS.has(props.kind) || LSA_KINDS.has(props.kind) || RTE_KINDS.has(props.kind) || props.kind === "aart" || props.kind === "lab" || props.kind === "agenda" || props.kind === "lpm" ? <StudioBoard {...props} /> : <LanesBoard {...props} />;
 }
 

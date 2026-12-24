@@ -34,6 +34,7 @@ export { TRANSFORMATION_CANVAS_QUESTIONS, TRANSFORMATION_CANVAS_EXAMPLE, ASPC_CO
 export { POPM_COURSE } from "./courses/popm.js";
 export { SSM_COURSE } from "./courses/ssm.js";
 export { SASM_COURSE } from "./courses/sasm.js";
+export { APM_COURSE } from "./courses/apm.js";
 export { VALUE_MAX_EXAMPLE } from "./courses/value-maximization.js";
 export { KPI_GROUPS, KPI_REFS } from "./courses/kpis.js";
 export { HARBOR_PEOPLE, HARBOR_ORIENTATION, HARBOR_PLAYS, type HarborSpeaker, type HarborPlay } from "./courses/harbor-mobile.js";
