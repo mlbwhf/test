@@ -20,6 +20,7 @@ import { LEADING_SAFE_COURSE } from "./courses/leading-safe.js";
 import { SPC_COURSE } from "./courses/spc.js";
 import { POPM_COURSE } from "./courses/popm.js";
 import { SSM_COURSE } from "./courses/ssm.js";
+import { SASM_COURSE } from "./courses/sasm.js";
 import { ASPC_COURSE } from "./courses/aspc.js";
 import { AI_NATIVE_ARTS_COURSE } from "./courses/ai-native-arts.js";
 import { companionCourse } from "./courses/companion.js";
@@ -683,6 +684,17 @@ const RAW_CLASSES: ClassSpec[] = [
     course: SSM_COURSE,
     // The course's exercises, listed (the board itself is built from `course`).
     lessons: SSM_COURSE.slice(1).map((l) => ({ title: l.title, exercises: l.activities.map((x): Exercise => ({ kind: "slide", title: `${x.kind}: ${x.title}`, body: "", minutes: (x.prepare ?? 0) + (x.share ?? 0) })) })),
+  },
+  {
+    id: "sasm",
+    name: "AI-Empowered SAFe® Advanced Scrum Master",
+    short: "SASM",
+    blurb: "Two days for experienced Scrum Masters and Team Coaches: improving flow, building high-performing teams, addressing conflict and improving ART performance, with an AI teammate along the way. Every exercise on a board of its own: the course's AI prompts ready to copy and review, Kanban design, the flow accelerators, the high-performing team check, a five-minute question overhaul, reframing and a conflict role-play.",
+    days: 2,
+    welcome: ["Quick agenda"],
+    course: SASM_COURSE,
+    // The course's exercises, listed (the board itself is built from `course`).
+    lessons: SASM_COURSE.slice(1).map((l) => ({ title: l.title, exercises: l.activities.map((x): Exercise => ({ kind: "slide", title: `${x.kind}: ${x.title}`, body: "", minutes: (x.prepare ?? 0) + (x.share ?? 0) })) })),
   },
   {
     id: "aart",
