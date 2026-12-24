@@ -12200,6 +12200,10 @@ endif;
 if ( ! function_exists( 'aa_outbox_send' ) ) :
 function aa_outbox_send( $value ) {
 	if ( is_string( $value ) ) { $value = json_decode( $value, true ); }
+	/* A batch, a manual tick or a stop: see aa_outbox_queue_add() below. */
+	if ( is_array( $value ) && ! empty( $value['batch'] ) ) { aa_outbox_queue_add( $value ); return; }
+	if ( is_array( $value ) && ! empty( $value['tick'] ) ) { aa_outbox_tick(); return; }
+	if ( is_array( $value ) && ! empty( $value['stop'] ) ) { update_option( 'aa_outbox_queue', array(), false ); return; }
 	if ( ! is_array( $value ) || empty( $value['id'] ) || empty( $value['to'] ) || empty( $value['subject'] ) || empty( $value['html'] ) ) { return; }
 	$to = sanitize_email( (string) $value['to'] );
 	if ( ! is_email( $to ) ) { return; }
@@ -12218,6 +12222,45 @@ function aa_outbox_send( $value ) {
 	array_unshift( $log, array( 't' => current_time( 'mysql' ), 'id' => (string) $value['id'], 'to' => $to, 'subject' => (string) $value['subject'], 'ok' => (bool) $ok ) );
 	update_option( 'aa_outbox_log', array_slice( $log, 0, 50 ), false );
 }
+/* BATCHES (owner, 24 Dec 2026: holiday email to recent HubSpot contacts).
+   {"id","subject","html","batch":[{"to","name"}...]} queues one email per
+   address; "{{greeting}}" in the html becomes "Hi Name" or "Hello". The queue
+   goes out 10 at a time, every two minutes, so a few hundred emails stay far
+   under Gmail's daily sending limit and never crowd out class confirmations.
+   {"tick":1} sends the next 10 now; {"stop":1} empties the queue. */
+function aa_outbox_queue_add( $value ) {
+	$b    = substr( preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) $value['id'] ) ), 0, 60 );
+	if ( $b === '' || empty( $value['subject'] ) || empty( $value['html'] ) ) { return; }
+	$tpl  = get_option( 'aa_outbox_tpl', array() ); if ( ! is_array( $tpl ) ) { $tpl = array(); }
+	$tpl[ $b ] = array( 'subject' => (string) $value['subject'], 'html' => (string) $value['html'] );
+	update_option( 'aa_outbox_tpl', $tpl, false );
+	$q    = get_option( 'aa_outbox_queue', array() ); if ( ! is_array( $q ) ) { $q = array(); }
+	$seen = array();
+	foreach ( $q as $r ) { $seen[ $r['b'] . '|' . $r['to'] ] = true; }
+	foreach ( (array) $value['batch'] as $r ) {
+		$to = is_array( $r ) && isset( $r['to'] ) ? sanitize_email( (string) $r['to'] ) : '';
+		if ( ! is_email( $to ) || isset( $seen[ $b . '|' . strtolower( $to ) ] ) ) { continue; }
+		$name = is_array( $r ) && isset( $r['name'] ) ? trim( wp_strip_all_tags( (string) $r['name'] ) ) : '';
+		$q[]  = array( 'b' => $b, 'to' => $to, 'g' => $name !== '' ? 'Hi ' . esc_html( $name ) : 'Hello' );
+		$seen[ $b . '|' . strtolower( $to ) ] = true;
+	}
+	update_option( 'aa_outbox_queue', $q, false );
+	if ( ! wp_next_scheduled( 'aa_outbox_tick' ) ) { wp_schedule_single_event( time() + 60, 'aa_outbox_tick' ); }
+}
+function aa_outbox_tick() {
+	$q = get_option( 'aa_outbox_queue', array() );
+	if ( ! is_array( $q ) || ! $q ) { return; }
+	$now = array_splice( $q, 0, 10 );
+	update_option( 'aa_outbox_queue', $q, false );   /* saved before sending: a timeout never sends twice */
+	$tpl = get_option( 'aa_outbox_tpl', array() );
+	foreach ( $now as $r ) {
+		if ( empty( $tpl[ $r['b'] ] ) ) { continue; }
+		$t = $tpl[ $r['b'] ];
+		aa_outbox_send( array( 'id' => $r['b'] . ':' . $r['to'], 'to' => $r['to'], 'subject' => $t['subject'], 'html' => str_replace( '{{greeting}}', $r['g'], $t['html'] ) ) );
+	}
+	if ( $q && ! wp_next_scheduled( 'aa_outbox_tick' ) ) { wp_schedule_single_event( time() + 120, 'aa_outbox_tick' ); }
+}
+add_action( 'aa_outbox_tick', 'aa_outbox_tick' );
 add_action( 'update_option_aa_outbox', function ( $old, $value ) { aa_outbox_send( $value ); }, 10, 2 );
 add_action( 'add_option_aa_outbox', function ( $name, $value ) { aa_outbox_send( $value ); }, 10, 2 );
 endif;
