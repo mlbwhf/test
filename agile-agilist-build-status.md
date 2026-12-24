@@ -264,3 +264,8 @@ Owner: "this dashboard change and result from assessment should be applied to al
 - Karen Morales is the LPM Dec 29 attendee (Clark McInnis = cardholder): record 38979 renamed "Karen Morales — lpm-2026-12-29".
 - Unpaid checkouts since 15 Nov (owner tests excluded): kerynbausch@amewas.com SA Jan 4 ($870, Bing ad, Dec 8), never followed up; quentin.jones77 AI-Native Foundations, followed up Dec 3 and Dec 14; i.x.ip.a.t.a.fi.w.ir6.2@gmail.com ASPC Dec 21, looks fake, class started; samyuktha and Szilvia followed up today.
 - Newsletter (Tools → Newsletter): monthly, first Tuesday 10:00; next issue Tue Jan 5 2027 (preview to info@ Jan 3). Dec issue went to 1 address. The list has 2 addresses, both junk or vendor (trypushbuild test, vettedvas VA). HubSpot sync returns 401 (token missing or expired), so no HubSpot subscribers are pulled. Fix: owner puts a valid HubSpot private-app token in site settings. Holiday + Jan AI-Native SAFe email drafted for approval; launch details still to be confirmed by owner.
+
+## 24 Dec 2026 — HubSpot check
+- Laura Davis (rubin.laura@mayo.edu, Mayo Clinic) PAID USD 999 for Launching AI-Native SAFe ARTs Jan 4–5 (09:51 ET), registration 42457; $999 is the owner's 11 Dec price. She then signed in to My classes (sign-in link sent).
+- husseinahmed00@hotmail.com: AI-Native Value Architect Dec 26, USD 2,450, checkout opened Dec 23 17:15 ET, unpaid, session open until Dec 24 17:15 ET. Not contacted yet.
+- Dejan Milosevic (ces@sty.st) contact form on the Mark Saymen page looks like spam. Jessica Jones (Switchfly) created Dec 23 with no form or conversion.
