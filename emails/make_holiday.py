@@ -77,7 +77,7 @@ def email(greeting, footer):
 
 <tr><td class="pad" style="padding:26px 40px 34px 40px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:25px;color:{INK}">
  <p style="margin:0">Warm wishes,</p>
- <p style="margin:4px 0 0 0"><b style="color:{NAVY}">John Scott</b><br><span style="color:{MUTED};font-size:14px">Agile Agilist &middot; <a href="mailto:info@agile-agilist.com" style="color:{TEAL};text-decoration:none">info@agile-agilist.com</a></span></p>
+ <p style="margin:4px 0 0 0"><b style="color:{NAVY}">The Agile Agilist family</b><br><span style="color:{MUTED};font-size:14px"><a href="mailto:info@agile-agilist.com" style="color:{TEAL};text-decoration:none">info@agile-agilist.com</a></span></p>
 </td></tr>
 
 <tr><td bgcolor="{NAVY}" style="background:{NAVY};height:6px;line-height:6px;font-size:0">&nbsp;</td></tr>

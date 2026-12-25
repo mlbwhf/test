@@ -275,3 +275,8 @@ Owner: "this dashboard change and result from assessment should be applied to al
 - Holiday email, options 1 and 2 (owner: "do both"):
   1. Outbox BATCH queue added to Register PHP (aa_outbox_queue_add / aa_outbox_tick: 10 every 2 min, dedupe, {{greeting}}, {"tick":1}, {"stop":1}). Tested locally; live == repo, php -l clean. Needs WPCode Update. Queue holds 191 recent HubSpot contacts (created ≥ 24 Jun 2026; opted-out, bounced, staff @agileagilist.com, ASCO, test, do-not-contact, spam/vendor and already-emailed removed).
   2. emails/holiday-2026-hubspot.html: ready to paste into a HubSpot marketing email for the full list (HubSpot handles unsubscribe and bounces); exclude contacts created ≥ 24 Jun 2026.
+
+## 2026-12-25 — Holiday send done, replies
+- Holiday email: 191 HubSpot contacts sent via outbox batch queue (queue empty). First 10 went with the old "John Scott" sign-off; the other 181 are signed "The Agile Agilist family". Hard bounces: cpalid322@hotmail.com, khushipandey7141@gmail.com, hishm_2996@hotmail.com, christian.matuschka@capgemini.com, pankaj.sharma@techlensglobal.com, roshansinghmalli@yahoo.com (mailbox full), merlijn.sluis@valid.nl (blocked).
+- Hussein (AI-Native Value Architect): apologised that the NZD pricing offer was a mistake; offered USD 2,200 (down from 2,450), times given in EST only (Sat–Sun Jan 2–3, 9 AM–5 PM EST), course page link. Stripe coupon Ui6DbEPn (USD 250 off, used once) + promo code HUSSEIN2200 (promo_1UqalJGdQx9wDCeGJoXRkFLm, used once). Sent threaded via outbox.
+- Gmail label "Follow up" (red) created; applied to Hussein, Saeed Naraghi (Saturday session request, unanswered since Dec 20) and Terry (RTE, back Jan 4).
