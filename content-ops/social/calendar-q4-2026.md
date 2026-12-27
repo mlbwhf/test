@@ -36,7 +36,9 @@ reconnects Buffer, upload each card from its raw GitHub URL (commit 843c04f) and
 
 Superseded draft, do not schedule: X `6afde205ba7cb28cce13968a` (AI use by country, no figure). Replaced by 6b19558440f0388af8414854.
 
-## Wave 2: scheduled 19 Dec 2026 (holiday-light, text-only; Buffer queue now 10/10)
+## Wave 2: scheduled 19 Dec 2026, completed 27 Dec (holiday-light, text-only)
+The 22 and 23 Dec posts sent with no errors. The last two X drafts were scheduled on 27 Dec, after the 23 Dec reminder ran late. The queue now holds 7 of 10: wave 2 to 31 Dec plus the 5 Jan Nvidia pair.
+
 The Mon 21 Dec slots were already taken by the annual-launch job-cuts pair, so wave 2 moved one day later.
 
 | Due (ET) | Channel | Buffer ID | Post | Status |
@@ -47,8 +49,8 @@ The Mon 21 Dec slots were already taken by the annual-launch job-cuts pair, so w
 | Mon 28 Dec 08:47 | LinkedIn | 6afde21804a6b901dd5e49bc | State of AI series, reworded to lead with the annual | scheduled |
 | Mon 28 Dec 12:13 | X | 6afde1e833817c1785c16d29 | soa-yoy (text unchanged) | scheduled |
 | Tue 29 Dec 12:13 | X | 6afde1fe04a6b901dd5e4199 | LLM taxonomy (text unchanged) | scheduled |
-| Wed 30 Dec 12:13 | X | draft 6afde20a6cf2b648384a8b59 | How AI developed, 1950–2026 | waiting for a free slot (reminder set for 23 Dec) |
-| Thu 31 Dec 12:13 | X | draft 6afde1ec910cf3fb0d4d6ca0 | ML benchmark headline | waiting for a free slot (reminder set for 23 Dec) |
+| Wed 30 Dec 12:13 | X | 6afde20a6cf2b648384a8b59 | How AI developed, 1950–2026 (text unchanged; checked against live page 27 Dec) | scheduled |
+| Thu 31 Dec 12:13 | X | 6afde1ec910cf3fb0d4d6ca0 | ML benchmark headline (76.7%, 17 of 19, CatBoost 75.7%: match live page 27 Dec) | scheduled |
 
 **Why the rewrites.** The 9 Dec drafts said Anthropic's S-1 "sets no price range, so any IPO valuation quoted today is talk". That has been out of date since Anthropic priced its IPO on 18 Nov 2026 at $83 a share, raising about $81.3 billion (MEDIUM; AP citing PitchBook puts it at about $1.5T fully diluted), which the live annual page 3847 already reports. The valuation posts now carry the IPO figures and link the annual page. The IDC post now says "2026" instead of "this year". It drops the 63% and servers-98% clauses, which were not re-checked on 19 Dec, and adds the Q2 spend of $121.4B, which is on the Spending page. Note: the State of AI Finance theme page still shows only the S-1 filing. Update it at its next refresh.
 
