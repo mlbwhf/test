@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Case study: SpaceX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* 1080x1920 vertical. Abstract motion graphics only: no logos, photos or likenesses. Driven by window.seek(t). */
+:root{--ink:#101418;--amber:#F0A93C;--cloud:#9AA6B2;--mute:#6B7885;--line:#2A323B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:Archivo,system-ui,sans-serif;color:#fff}
+.cap{position:absolute;left:90px;top:150px;width:900px;opacity:0}
+.cap.mid{top:560px}
+.k{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:28px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.h{font-weight:900;font-size:110px;line-height:.96;letter-spacing:-.035em;margin-top:30px}
+.h em{font-style:normal;color:var(--amber)}
+.b{font-size:42px;line-height:1.35;color:var(--cloud);margin-top:36px;max-width:22ch}
+.big{font-weight:900;font-size:220px;line-height:.9;letter-spacing:-.05em;color:var(--amber);margin-top:40px}
+.src{font-family:"IBM Plex Mono",monospace;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:30px}
+.stat{display:flex;align-items:baseline;gap:30px;border-top:2px solid var(--line);padding:26px 0;opacity:0}
+.stat b{font-weight:900;font-size:110px;letter-spacing:-.04em;color:var(--amber);min-width:330px}
+.stat span{font-size:40px;line-height:1.2}
+.quote{font-weight:700;font-size:84px;line-height:1.05;letter-spacing:-.02em;margin-top:40px}
+svg#sky{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.lbl{font-family:"IBM Plex Mono",monospace;font-size:26px;letter-spacing:.08em;fill:var(--cloud)}
+#brand{position:absolute;left:90px;bottom:70px;font-family:"IBM Plex Mono",monospace;font-size:24px;letter-spacing:.16em;color:var(--mute)}
+#disc{position:absolute;right:90px;bottom:70px;font-family:"IBM Plex Mono",monospace;font-size:18px;letter-spacing:.08em;color:#4A5561}
+</style></head><body>
+<svg id="sky" viewBox="0 0 1080 1920"></svg>
+
+<div class="cap mid" id="c0"><div class="k">Case study · SpaceX</div><div class="h">Proof isn’t one experiment. <em>It’s a series.</em></div><div class="b">How a rocket company earned its contracts: by failing in the field, on purpose, and learning fast.</div></div>
+<div class="cap" id="c1"><div class="k">Falcon 1 · 2006–2008</div><div class="h">Three failures. <em>Then orbit.</em></div></div>
+<div class="cap mid" id="c2"><div class="k">28 Sep → 23 Dec 2008</div><div class="big">86 days</div><div class="b" style="color:#fff">after its first orbit, NASA awarded SpaceX a $1.6 billion cargo contract.</div><div class="src">NASA Commercial Resupply Services award, 23 Dec 2008</div></div>
+<div class="cap" id="c3"><div class="k">Landing the booster · 2015</div><div class="h">Crash. Tip over. <em>Land.</em></div><div class="b">Two failed attempts in 2015, then the first upright landing of an orbital booster on 21 December.</div></div>
+<div class="cap mid" id="c4"><div class="k">What the series built · 2025</div>
+  <div style="margin-top:46px">
+  <div class="stat" id="s0"><b>165</b><span>orbital launches in one year</span></div>
+  <div class="stat" id="s1"><b>500+</b><span>booster landings</span></div>
+  <div class="stat" id="s2"><b>32</b><span>flights by a single booster</span></div>
+  </div><div class="src">Space.com, Jan 2026</div></div>
+<div class="cap" id="c5"><div class="k">Starship · 2023–2026</div><div class="h">16 test flights. <em>5 failures.</em></div><div class="b">Each flight was designed to teach the next one, including the ones that ended early.</div><div class="src">As of Dec 2026</div></div>
+<div class="cap mid" id="c6"><div class="k">The lesson for leaders</div><div class="quote">“Experience, then evidence, then build.”</div><div class="src">The Innovation Playground</div><div class="b" style="margin-top:60px">Your AI pilots aren’t too risky. <span style="color:#fff">They’re too few, and too afraid to fail.</span></div></div>
+<div class="cap mid" id="c7"><div class="k">The question</div><div class="h">One pilot, one verdict? <em>Or a series?</em></div><div class="b">How many experiments did your last AI idea get before someone decided?</div><div class="src" style="color:var(--amber);font-size:34px;margin-top:80px">TWOCHASMS.COM</div></div>
+
+<div id="brand">TWOCHASMS.COM</div>
+<div id="disc">NOT AFFILIATED WITH SPACEX</div>
+<script>
+const NS = "http://www.w3.org/2000/svg", sky = document.getElementById("sky");
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const ramp = (t, a, b) => ease(clamp((t - a) / (b - a)));
+const win = (t, a, b, f = .6) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));
+const el = (n, at, p = sky) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); p.appendChild(e); return e; };
+
+// ground + orbit line for the Falcon 1 scene
+const G = el("g", {id: "f1", opacity: 0});
+el("line", {x1: 90, x2: 990, y1: 1640, y2: 1640, stroke: "#fff", "stroke-width": 6}, G);
+el("line", {x1: 90, x2: 990, y1: 860, y2: 860, stroke: "#F0A93C", "stroke-width": 3, "stroke-dasharray": "10 14"}, G);
+el("text", {x: 990, y: 840, "text-anchor": "end", class: "lbl", fill: "#F0A93C"}, G).textContent = "ORBIT";
+// four attempts: x, fail height (0..1 of the way to orbit), label
+const A = [[200, .18, "MAR 2006", "FIRE AFTER LIFTOFF"], [420, .62, "MAR 2007", "LOST BEFORE ORBIT"], [640, .45, "AUG 2008", "STAGES COLLIDED"], [860, 1, "SEP 2008", "ORBIT"]];
+const T0 = 6.2, DT = 2.2;   // launch times
+const rockets = A.map(([x, h, d, why], i) => {
+  const g = el("g", {}, G);
+  const trail = el("line", {x1: x, x2: x, y1: 1640, y2: 1640, stroke: i === 3 ? "#F0A93C" : "#9AA6B2", "stroke-width": 5}, g);
+  const head = el("circle", {cx: x, cy: 1640, r: 14, fill: "#fff"}, g);
+  const boom = el("circle", {cx: x, cy: 0, r: 0, fill: "none", stroke: "#F0A93C", "stroke-width": 6, opacity: 0}, g);
+  const lab = el("text", {x, y: 1700, "text-anchor": "middle", class: "lbl"}, g); lab.textContent = d;
+  const why2 = el("text", {x, y: 0, "text-anchor": "middle", class: "lbl", fill: i === 3 ? "#F0A93C" : "#6B7885", "font-size": 22, opacity: 0}, g); why2.textContent = why;
+  const mark = el("text", {x, y: 0, "text-anchor": "middle", "font-family": "Archivo", "font-weight": 900, "font-size": 64, fill: i === 3 ? "#F0A93C" : "#fff", opacity: 0}, g); mark.textContent = i === 3 ? "✓" : "✕";
+  return {x, h, trail, head, boom, why2, mark, t: T0 + i * DT};
+});
+
+// landing scene: three boosters dropping onto pads
+const L = el("g", {id: "land", opacity: 0});
+const LD = [[230, "JAN 2015", 0], [540, "APR 2015", 1], [850, "DEC 2015", 2]];
+const landers = LD.map(([x, d, i]) => {
+  el("rect", {x: x - 80, y: 1630, width: 160, height: 12, fill: "#fff"}, L);
+  const b = el("rect", {x: x - 14, y: 1000, width: 28, height: 140, fill: i === 2 ? "#F0A93C" : "#fff"}, L);
+  const lab = el("text", {x, y: 1700, "text-anchor": "middle", class: "lbl"}, L); lab.textContent = d;
+  const m = el("text", {x, y: 1560, "text-anchor": "middle", "font-family": "Archivo", "font-weight": 900, "font-size": 64, fill: i === 2 ? "#F0A93C" : "#fff", opacity: 0}, L); m.textContent = i === 2 ? "✓" : "✕";
+  return {x, b, m, i};
+});
+
+// Starship: 16 dots, 5 bursts (order illustrative of a mixed record: failures cluster early)
+const S = el("g", {id: "star", opacity: 0});
+const FAIL = new Set([0, 1, 6, 7, 8]);
+const dots = Array.from({length: 16}, (_, i) => {
+  const cx = 150 + (i % 8) * 111, cy = 1260 + Math.floor(i / 8) * 170;
+  const c = el("circle", {cx, cy, r: 0, fill: FAIL.has(i) ? "none" : "#F0A93C", stroke: FAIL.has(i) ? "#9AA6B2" : "none", "stroke-width": 5}, S);
+  const n = el("text", {x: cx, y: cy + 80, "text-anchor": "middle", class: "lbl", "font-size": 20, opacity: 0}, S); n.textContent = i + 1;
+  return {c, n, f: FAIL.has(i)};
+});
+el("text", {x: 90, y: 1620, class: "lbl", "font-size": 20, fill: "#6B7885"}, S).textContent = "● SUCCESS   ○ FAILURE   (ORDER ILLUSTRATIVE)";
+
+const SC = [[0, 6], [5.6, 15.6], [15.2, 21.6], [21.2, 28.8], [28.4, 34.8], [34.4, 41], [40.6, 47.4], [47, 53]];
+const DURATION = 53;
+
+window.seek = function (t) {
+  SC.forEach(([a, b], i) => { const o = win(t, a, b); $("c" + i).style.opacity = o; $("c" + i).style.transform = `translateY(${(1 - o) * 24}px)`; });
+  // Falcon 1
+  $("f1").setAttribute("opacity", win(t, 5.6, 15.6));
+  rockets.forEach(r => {
+    const top = 1640 - r.h * (1640 - 860);
+    const u = ramp(t, r.t, r.t + 1.4), y = 1640 - u * (1640 - top);
+    r.trail.setAttribute("y2", y); r.head.setAttribute("cy", y);
+    const done = t > r.t + 1.4;
+    r.head.setAttribute("opacity", done && r.h < 1 ? 0 : (t > r.t - .2 ? 1 : .35));
+    if (r.h < 1) {
+      const bu = clamp((t - r.t - 1.4) / .7);
+      r.boom.setAttribute("cy", top); r.boom.setAttribute("r", 10 + 70 * bu); r.boom.setAttribute("opacity", done ? 1 - bu * .7 : 0);
+    }
+    r.mark.setAttribute("y", top - 50); r.mark.setAttribute("opacity", ramp(t, r.t + 1.5, r.t + 1.9));
+    r.why2.setAttribute("y", top - 120); r.why2.setAttribute("opacity", r.h < 1 ? ramp(t, r.t + 1.5, r.t + 1.9) : 0);
+  });
+  // landing
+  $("land").setAttribute("opacity", win(t, 21.2, 28.8));
+  landers.forEach(l => {
+    const t0 = 22.6 + l.i * 1.6, u = ramp(t, t0, t0 + 1.1);
+    const y = 1000 + u * (1630 - 140 - 1000);
+    let rot = 0, dy = 0;
+    if (l.i === 0 && t > t0 + 1.1) { rot = 70 * ramp(t, t0 + 1.1, t0 + 1.5); dy = 40 * ramp(t, t0 + 1.1, t0 + 1.5); }
+    if (l.i === 1 && t > t0 + 1.1) { rot = 90 * ramp(t, t0 + 1.3, t0 + 2); dy = 60 * ramp(t, t0 + 1.3, t0 + 2); }
+    l.b.setAttribute("y", y + dy); l.b.setAttribute("transform", `rotate(${rot} ${l.x} ${1630})`);
+    l.m.setAttribute("opacity", ramp(t, t0 + 1.6, t0 + 2));
+  });
+  // stats
+  ["s0", "s1", "s2"].forEach((s, i) => { const o = ramp(t, 29.2 + i * 1.2, 29.9 + i * 1.2); $(s).style.opacity = o; $(s).style.transform = `translateX(${(1 - o) * 30}px)`; });
+  // starship
+  $("star").setAttribute("opacity", win(t, 34.4, 41));
+  dots.forEach((d, i) => { const o = ramp(t, 35.2 + i * .25, 35.5 + i * .25); d.c.setAttribute("r", 34 * o); d.n.setAttribute("opacity", o); });
+};
+window.DURATION = DURATION;
+seek(0);
+</script>
+</body></html>

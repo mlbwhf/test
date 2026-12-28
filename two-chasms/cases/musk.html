@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Case study: Elon Musk's innovation pattern</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* 1080x1920 vertical. Typography and abstract graphics only: no photos or likeness. Driven by window.seek(t). */
+:root{--ink:#101418;--amber:#F0A93C;--cloud:#9AA6B2;--mute:#6B7885;--line:#2A323B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:Archivo,system-ui,sans-serif;color:#fff}
+.cap{position:absolute;left:90px;top:150px;width:900px;opacity:0}
+.cap.mid{top:560px}
+.k{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:28px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.h{font-weight:900;font-size:110px;line-height:.96;letter-spacing:-.035em;margin-top:30px}
+.h em{font-style:normal;color:var(--amber)}
+.b{font-size:42px;line-height:1.35;color:var(--cloud);margin-top:36px;max-width:22ch}
+.src{font-family:"IBM Plex Mono",monospace;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:30px}
+/* timeline */
+#tl{position:absolute;left:90px;top:520px;width:900px;opacity:0}
+#rail{position:absolute;left:24px;top:10px;width:4px;height:0;background:var(--line)}
+.node{position:relative;padding-left:90px;margin-bottom:46px;opacity:0}
+.node:before{content:"";position:absolute;left:10px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--ink);border:4px solid var(--cloud)}
+.node.hot:before{background:var(--amber);border-color:var(--amber)}
+.node .y{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:30px;letter-spacing:.1em;color:var(--amber)}
+.node .t{font-weight:700;font-size:44px;line-height:1.1;margin-top:6px}
+.node .d{font-size:30px;line-height:1.3;color:var(--cloud);margin-top:6px}
+.rule{display:flex;gap:30px;border-top:2px solid var(--line);padding:30px 0;opacity:0}
+.rule b{font-weight:900;font-size:90px;line-height:.9;color:var(--amber);min-width:90px}
+.rule span{font-size:46px;line-height:1.15;font-weight:600}
+#brand{position:absolute;left:90px;bottom:70px;font-family:"IBM Plex Mono",monospace;font-size:24px;letter-spacing:.16em;color:var(--mute)}
+#disc{position:absolute;right:90px;bottom:70px;font-family:"IBM Plex Mono",monospace;font-size:18px;letter-spacing:.08em;color:#4A5561}
+</style></head><body>
+
+<div class="cap mid" id="c0"><div class="k">Case study · Elon Musk</div><div class="h">Bet. Fail. Iterate. <em>In public.</em></div><div class="b">Not a hero story. A pattern of innovation worth studying, whatever you think of the man.</div></div>
+<div class="cap" id="c1"><div class="k">The journey</div></div>
+<div id="tl"><div id="rail"></div>
+  <div class="node" id="n0"><div class="y">1995</div><div class="t">Zip2</div><div class="d">Online city guides. Sold to Compaq in 1999 for $307M.</div></div>
+  <div class="node" id="n1"><div class="y">1999</div><div class="t">X.com → PayPal</div><div class="d">Merged with Confinity. eBay bought PayPal in 2002 for $1.5B.</div></div>
+  <div class="node" id="n2"><div class="y">2002–2004</div><div class="t">SpaceX, then Tesla</div><div class="d">Two bets most investors called impossible.</div></div>
+  <div class="node hot" id="n3"><div class="y">2008</div><div class="t">The year it nearly ended</div><div class="d">Three failed launches. Tesla funded on 24 December, hours from the deadline.</div></div>
+  <div class="node" id="n4"><div class="y">2015 · 2020</div><div class="t">Land it. Fly people.</div><div class="d">First upright orbital-booster landing. First crewed Dragon flight.</div></div>
+  <div class="node hot" id="n5"><div class="y">2025</div><div class="t">165 launches in a year</div><div class="d">Reuse turned from experiment into routine.</div></div>
+</div>
+<div class="cap mid" id="c2"><div class="k">The pattern</div>
+  <div style="margin-top:50px">
+  <div class="rule" id="r0"><b>1</b><span>Pick a problem bigger than the company.</span></div>
+  <div class="rule" id="r1"><b>2</b><span>Own the parts you need to learn fastest.</span></div>
+  <div class="rule" id="r2"><b>3</b><span>Test where it can fail. In the field, not in a deck.</span></div>
+  <div class="rule" id="r3"><b>4</b><span>Treat each failure as a signal, not a verdict.</span></div>
+  </div></div>
+<div class="cap mid" id="c3"><div class="k">The Two Chasms reading</div><div class="h">Failure as data. <em>Not as a verdict.</em></div><div class="b">Most organizations punish the failed experiment, then wonder why nobody runs a second one.</div></div>
+<div class="cap mid" id="c4"><div class="k">The question</div><div class="h">What did your last failure <em>teach you?</em></div><div class="b">If the answer is “don’t try that again”, you learned the wrong lesson.</div><div class="src" style="color:var(--amber);font-size:34px;margin-top:80px">TWOCHASMS.COM</div></div>
+
+<div id="brand">TWOCHASMS.COM</div>
+<div id="disc">INDEPENDENT ANALYSIS · NOT AFFILIATED</div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const ramp = (t, a, b) => ease(clamp((t - a) / (b - a)));
+const win = (t, a, b, f = .6) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));
+const SC = [[0, 6], [5.6, 21], [20.6, 30.6], [30.2, 36.6], [36.2, 43]];
+const DURATION = 43;
+window.seek = function (t) {
+  SC.forEach(([a, b], i) => { const o = win(t, a, b); $("c" + i).style.opacity = o; $("c" + i).style.transform = `translateY(${(1 - o) * 24}px)`; });
+  $("tl").style.opacity = win(t, 5.6, 21);
+  $("rail").style.height = (1150 * ramp(t, 6, 18)) + "px";
+  for (let i = 0; i < 6; i++) { const o = ramp(t, 6.4 + i * 2.1, 7.1 + i * 2.1); $("n" + i).style.opacity = o; $("n" + i).style.transform = `translateX(${(1 - o) * 30}px)`; }
+  for (let i = 0; i < 4; i++) { const o = ramp(t, 21.6 + i * 1.8, 22.3 + i * 1.8); $("r" + i).style.opacity = o; $("r" + i).style.transform = `translateX(${(1 - o) * 30}px)`; }
+};
+window.DURATION = DURATION;
+seek(0);
+</script>
+</body></html>
