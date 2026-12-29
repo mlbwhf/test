@@ -5605,7 +5605,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:767"
+  "where": "packages/core/src/courses/sasm.ts:812"
  },
  "{0} needs something by {1} · pick the team next": {
   "fr": "",
@@ -8658,7 +8658,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:762"
+  "where": "packages/core/src/courses/sasm.ts:807"
  },
  "1 · Explore possibilities": {
   "fr": "",
@@ -9225,7 +9225,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:762"
+  "where": "packages/core/src/courses/sasm.ts:807"
  },
  "2 · Ask the LLM": {
   "fr": "",
@@ -9538,7 +9538,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:762"
+  "where": "packages/core/src/courses/sasm.ts:807"
  },
  "3 · Compare": {
   "fr": "",
@@ -13316,7 +13316,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:796"
+  "where": "packages/core/src/courses/sasm.ts:841"
  },
  "Addressing issues during management review and problem-solving": {
   "fr": "Régler les problèmes durant la revue de la direction et la résolution de problèmes",
@@ -18189,13 +18189,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:781"
+  "where": "packages/core/src/courses/sasm.ts:826"
  },
  "As a class, share your best brainstorming life hacks.": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:779"
+  "where": "packages/core/src/courses/sasm.ts:824"
  },
  "As a class, think about serving as a Scrum Master on teams exhibiting different behaviors on the previous slide.": {
   "fr": "",
@@ -18347,7 +18347,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:742"
+  "where": "packages/core/src/courses/sasm.ts:787"
  },
  "As a group, fill in the business objective and key business results sections in the blank transformation canvas in your workbook. As you do so:": {
   "fr": "En groupe, remplissez les sections « objectif d’affaires » et « résultats d’affaires clés » du canevas de transformation vierge de votre cahier du participant. Ce faisant :",
@@ -20122,7 +20122,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:739"
+  "where": "packages/core/src/courses/sasm.ts:784"
  },
  "Award loan": {
   "fr": "",
@@ -22373,7 +22373,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:795"
+  "where": "packages/core/src/courses/sasm.ts:840"
  },
  "Building solutions with Agile product delivery": {
   "fr": "Créer des solutions avec la livraison de produits Agile",
@@ -44350,7 +44350,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:783"
+  "where": "packages/core/src/courses/sasm.ts:828"
  },
  "How do you hold timeboxes today?": {
   "fr": "",
@@ -46124,7 +46124,7 @@
   "fr": "Impact :",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:286 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
+  "where": "apps/web/components/studio-views.tsx:286 packages/core/src/courses/rte.ts:389 packages/core/src/courses/sasm.ts:767"
  },
  "Impacts": {
   "fr": "Impacts",
@@ -46650,7 +46650,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:797"
+  "where": "packages/core/src/courses/sasm.ts:842"
  },
  "Improving employee retention": {
   "fr": "",
@@ -46668,7 +46668,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:794"
+  "where": "packages/core/src/courses/sasm.ts:839"
  },
  "Improving Relentlessly": {
   "fr": "S’améliorer sans relâche",
@@ -47337,7 +47337,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:755"
+  "where": "packages/core/src/courses/sasm.ts:800"
  },
  "In your groups, prepare answers to the following questions based on the information on the previous slide.": {
   "fr": "",
@@ -48790,7 +48790,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:793"
+  "where": "packages/core/src/courses/sasm.ts:838"
  },
  "Introduction to AI-Native": {
   "fr": "",
@@ -49442,7 +49442,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:757"
+  "where": "packages/core/src/courses/sasm.ts:802"
  },
  "Iteration": {
   "fr": "Itération",
@@ -60321,7 +60321,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:785"
+  "where": "packages/core/src/courses/sasm.ts:830"
  },
  "One": {
   "fr": "",
@@ -61399,7 +61399,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:756"
+  "where": "packages/core/src/courses/sasm.ts:801"
  },
  "Open-source (Apache-2.0) planning rooms for scaled agile and the classroom for anyone who trains it. This file carries the content of every public page so an assistant can answer from it. Canonical pages are linked.": {
   "fr": "",
@@ -62283,7 +62283,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:771"
+  "where": "packages/core/src/courses/sasm.ts:816"
  },
  "Our challenge": {
   "fr": "Notre défi",
@@ -67027,7 +67027,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:747"
+  "where": "packages/core/src/courses/sasm.ts:792"
  },
  "Post job": {
   "fr": "",
@@ -67093,7 +67093,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:746"
+  "where": "packages/core/src/courses/sasm.ts:791"
  },
  "Powerful questions help build the psychological safety needed for honest responses, and they are specific enough to provoke deep thought. In your groups, discuss these prompts:": {
   "fr": "",
@@ -68100,6 +68100,18 @@
   "phase": "course",
   "where": "packages/core/src/courses/events.ts:64 packages/core/src/courses/rte.ts:407"
  },
+ "Problem-solving workshop: agree on the problem": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/sasm.ts:740"
+ },
+ "Problem-solving workshop: brainstorm solutions": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/sasm.ts:773"
+ },
  "Problem-solving workshop: fishbone": {
   "fr": "Atelier de résolution de problèmes : arête de poisson",
   "status": "draft",
@@ -68111,6 +68123,18 @@
   "status": "draft",
   "phase": "course",
   "where": "packages/core/src/courses/events.ts:64 packages/core/src/courses/rte.ts:349"
+ },
+ "Problem-solving workshop: restate the new problem": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/sasm.ts:762"
+ },
+ "Problem-solving workshop: root cause analysis": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/sasm.ts:751"
  },
  "Problem: \"": {
   "fr": "Problème : « ",
@@ -70101,7 +70125,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:784"
+  "where": "packages/core/src/courses/sasm.ts:829"
  },
  "Rare": {
   "fr": "",
@@ -76441,13 +76465,13 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:764"
+  "where": "packages/core/src/courses/sasm.ts:809"
  },
  "Sentence 2: The impact": {
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:765"
+  "where": "packages/core/src/courses/sasm.ts:810"
  },
  "Sentence: \"On a rainy evening, the cat curled up next to the warm fireplace. The cat sat on the ___\"": {
   "fr": "",
@@ -77046,7 +77070,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:776"
+  "where": "packages/core/src/courses/sasm.ts:821"
  },
  "Share your facilitation techniques": {
   "fr": "Partagez vos techniques de facilitation",
@@ -77880,7 +77904,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:783"
+  "where": "packages/core/src/courses/sasm.ts:828"
  },
  "Silent writing first": {
   "fr": "Écriture en silence d’abord",
@@ -80397,7 +80421,7 @@
   "fr": "Étape 1 : Faites un remue-méninges sur les causes possibles du problème et inscrivez l’« analyse des causes fondamentales » sur le modèle de tableau de résolution de problèmes",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/rte.ts:374 packages/core/src/courses/spc.ts:242"
+  "where": "packages/core/src/courses/rte.ts:374 packages/core/src/courses/sasm.ts:755 packages/core/src/courses/spc.ts:242"
  },
  "Step 1: Brainstorm potential causes of the problem and write down the ‘root-cause analysis’ on the template problem-solving board Step 2: For each cause identified, use the ‘Five Whys’ technique to get to a potential root cause": {
   "fr": "",
@@ -80517,7 +80541,7 @@
   "fr": "Étape 1 : Votez par points pour déterminer la principale cause fondamentale sur votre diagramme.",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/rte.ts:385 packages/core/src/courses/spc.ts:254"
+  "where": "packages/core/src/courses/rte.ts:385 packages/core/src/courses/sasm.ts:766 packages/core/src/courses/spc.ts:254"
  },
  "Step 1: Dot vote to identify the biggest root cause on your chart. Step 2: Use Pareto analysis to identify the biggest root cause. Write down the ‘biggest root cause’ on the problem-solving board. Step 3: Restate the problem to address the identified root cause and the economic impact of the problem under the 'restate problem' heading on the problem-solving board.": {
   "fr": "",
@@ -80776,7 +80800,7 @@
   "fr": "Étape 1 : Individuellement, faites un remue-méninges, écrivez vos idées sur des post-it et placez-les sur le tableau",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/rte.ts:401 packages/core/src/courses/spc.ts:270"
+  "where": "packages/core/src/courses/rte.ts:401 packages/core/src/courses/sasm.ts:777 packages/core/src/courses/spc.ts:270"
  },
  "Step 1: Individually brainstorm and write ideas on sticky notes and put them up on the board Step 2: After all ideas are captured, discuss them as a team Step 3: Organize ideas into affinity groups Step 4: Dot vote to reveal the top contenders to add to ‘identify improvement backlog items’ on the problem-solving board": {
   "fr": "",
@@ -81270,7 +81294,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/spc.ts:230"
+  "where": "packages/core/src/courses/sasm.ts:744 packages/core/src/courses/spc.ts:230"
  },
  "Step 1: Working in your groups, map a current development process from one person’s real context": {
   "fr": "Étape 1 : En groupe, cartographiez un processus de développement actuel tiré du contexte réel d’une personne",
@@ -81463,7 +81487,7 @@
   "fr": "Étape 2 : Une fois toutes les idées recueillies, discutez-en en équipe",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/rte.ts:401 packages/core/src/courses/spc.ts:270"
+  "where": "packages/core/src/courses/rte.ts:401 packages/core/src/courses/sasm.ts:777 packages/core/src/courses/spc.ts:270"
  },
  "Step 2: Apply Success Factors": {
   "fr": "",
@@ -81598,7 +81622,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/spc.ts:230"
+  "where": "packages/core/src/courses/sasm.ts:744 packages/core/src/courses/spc.ts:230"
  },
  "Step 2: Click the Discuss tab and go to the AI in Practice forum. Explore some posts or create your own.": {
   "fr": "Étape 2 : Cliquez sur l’onglet Discuss et allez au forum AI in Practice. Explorez quelques publications ou créez la vôtre.",
@@ -81760,7 +81784,7 @@
   "fr": "Étape 2 : Pour chaque cause relevée, utilisez la technique des « cinq pourquoi » pour remonter à une cause fondamentale possible",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/rte.ts:374 packages/core/src/courses/spc.ts:242"
+  "where": "packages/core/src/courses/rte.ts:374 packages/core/src/courses/sasm.ts:755 packages/core/src/courses/spc.ts:242"
  },
  "Step 2: For each gap, add an action to the plan: ahead of the first PI Outcome Planning, ahead of the first Sense and Respond, or after.": {
   "fr": "Étape 2 : Pour chaque écart, ajoutez une action au plan : avant la première planification des résultats du PI, avant le premier Sense and Respond, ou après.",
@@ -82074,7 +82098,7 @@
   "fr": "Étape 2 : Utilisez l’analyse de Pareto pour déterminer la principale cause fondamentale. Inscrivez la « principale cause fondamentale » sur le tableau de résolution de problèmes.",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/rte.ts:385 packages/core/src/courses/spc.ts:254"
+  "where": "packages/core/src/courses/rte.ts:385 packages/core/src/courses/sasm.ts:766 packages/core/src/courses/spc.ts:254"
  },
  "Step 2: Using a GenAI tool, write a prompt to help clarify the feature intent, strengthen the benefit hypothesis, and improve the acceptance criteria": {
   "fr": "Étape 2 : À l’aide d’un outil de GenAI, rédigez une requête pour clarifier l’intention de la fonctionnalité, renforcer l’hypothèse de bénéfice et améliorer les critères d’acceptation",
@@ -82290,7 +82314,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/spc.ts:230"
+  "where": "packages/core/src/courses/sasm.ts:744 packages/core/src/courses/spc.ts:230"
  },
  "Step 3: Capture their pains and gains.": {
   "fr": "Étape 3 : Notez ses irritants et ses gains.",
@@ -82410,7 +82434,7 @@
   "fr": "Étape 3 : Regroupez les idées par affinités",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/rte.ts:401 packages/core/src/courses/spc.ts:270"
+  "where": "packages/core/src/courses/rte.ts:401 packages/core/src/courses/sasm.ts:777 packages/core/src/courses/spc.ts:270"
  },
  "Step 3: Place the ART milestones, then each outcome’s fixed-date milestones, learning milestones, synchronization milestones and releases in the iteration where they land.": {
   "fr": "",
@@ -82440,7 +82464,7 @@
   "fr": "Étape 3 : Reformulez le problème de façon à traiter la cause fondamentale retenue et l’incidence économique du problème, sous la rubrique « reformuler le problème » du tableau de résolution de problèmes.",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/rte.ts:385 packages/core/src/courses/spc.ts:254"
+  "where": "packages/core/src/courses/rte.ts:385 packages/core/src/courses/sasm.ts:766 packages/core/src/courses/spc.ts:254"
  },
  "Step 3: Review the AI-generated output and decide:": {
   "fr": "Étape 3 : Examinez le résultat généré par l’IA et décidez :",
@@ -82580,7 +82604,7 @@
   "fr": "Étape 4 : Votez par points pour faire ressortir les meilleures idées à ajouter sous « déterminer les éléments du carnet d’amélioration » sur le tableau de résolution de problèmes",
   "status": "draft",
   "phase": "course",
-  "where": "packages/core/src/courses/rte.ts:401 packages/core/src/courses/spc.ts:270",
+  "where": "packages/core/src/courses/rte.ts:401 packages/core/src/courses/sasm.ts:777 packages/core/src/courses/spc.ts:270",
   "note": "Quoted board headings (root-cause analysis, biggest root cause, restate problem, identify improvement backlog items) are translated; they must match the labels of the problem-solving board in the app."
  },
  "Step 4: Each role responds from their perspective": {
@@ -82707,7 +82731,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/spc.ts:270"
+  "where": "packages/core/src/courses/sasm.ts:777 packages/core/src/courses/spc.ts:270"
  },
  "Step 5: Brainstorm solutions and identify the improvement backlog items.": {
   "fr": "",
@@ -86708,6 +86732,12 @@
   "phase": "course",
   "where": "packages/core/src/courses/sasm.ts:339"
  },
+ "The board's six boxes: 1. Original problem statement, 2. Root cause analysis, 3. Biggest root cause, 4. Restate problem, 5. Brainstorm solutions, 6. Identify improvement backlog items. The fishbone bones are People, Process, Tools, Work and Environment.": {
+  "fr": "",
+  "status": "course",
+  "phase": "course",
+  "where": "packages/core/src/courses/sasm.ts:745"
+ },
  "The boards an event needs, created together: on one board side by side, or a board each.": {
   "fr": "",
   "status": "stale",
@@ -86820,7 +86850,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:742 packages/core/src/courses/sasm.ts:744"
+  "where": "packages/core/src/courses/sasm.ts:787 packages/core/src/courses/sasm.ts:789"
  },
  "The CARS executive team has asked you to organize portfolios that ensure value flows. Connect each scenario to the portfolio type that fits best, and say why.": {
   "fr": "L’équipe de direction de CARS vous a demandé d’organiser des portefeuilles qui assurent la circulation de la valeur. Reliez chaque scénario au type de portefeuille qui convient le mieux, et dites pourquoi.",
@@ -86971,7 +87001,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:770"
+  "where": "packages/core/src/courses/sasm.ts:815"
  },
  "The columns, alternating workflow steps and buffer states": {
   "fr": "",
@@ -87403,7 +87433,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:771"
+  "where": "packages/core/src/courses/sasm.ts:816"
  },
  "The Final Trigger: After Step 5, say: \"I have everything I need to build your board. Are you ready to see the draft? (Reply 'Yes' or 'No')\"": {
   "fr": "",
@@ -87632,7 +87662,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:765"
+  "where": "packages/core/src/courses/sasm.ts:810"
  },
  "The implementation roadmap ·": {
   "fr": "La feuille de route de mise en œuvre ·",
@@ -88999,7 +89029,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:785"
+  "where": "packages/core/src/courses/sasm.ts:830"
  },
  "The Senior Developer on your new Agile Team is skeptical about SAFe. They have sent you a message asking how having a Product Owner will make their jobs easier. They are worried it’s going to be more meetings and processes, and nothing will get better.": {
   "fr": "Le développeur principal de votre nouvelle équipe Agile est sceptique à l’égard de SAFe. Il vous a envoyé un message pour demander en quoi la présence d’un Product Owner facilitera le travail de l’équipe. Il craint que cela se traduise par plus de réunions et de processus, sans que rien ne s’améliore.",
@@ -94222,7 +94252,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:751"
+  "where": "packages/core/src/courses/sasm.ts:796"
  },
  "Using AI to interpret flow data": {
   "fr": "",
@@ -95736,7 +95766,7 @@
   "fr": "Nous n’avions pas la capacité de mesurer ou de tester la charge électrique complète des véhicules en conditions réelles d’exploitation.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:286 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
+  "where": "apps/web/components/studio-views.tsx:286 packages/core/src/courses/rte.ts:389 packages/core/src/courses/sasm.ts:767"
  },
  "We did not have the ability to measure or test the full electrical load on vehicles in real operating conditions. Impact: We had to upgrade the deployed power distribution system beyond what was specified. Major cost and schedule overrun.": {
   "fr": "",
@@ -95814,7 +95844,7 @@
   "fr": "Nous avons dû renforcer le système de distribution électrique déployé au-delà de ce qui était spécifié. Fort dépassement des coûts et des délais.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/studio-views.tsx:286 packages/core/src/courses/rte.ts:389 packages/core/src/courses/spc.ts:257"
+  "where": "apps/web/components/studio-views.tsx:286 packages/core/src/courses/rte.ts:389 packages/core/src/courses/sasm.ts:767"
  },
  "We have approved AI access and Insight Hub, our current feedback tool. We also have licenses and built-in analysis features that we are not using.": {
   "fr": "",
@@ -96735,7 +96765,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:784"
+  "where": "packages/core/src/courses/sasm.ts:829"
  },
  "What are your personal tips to get more out of prompting LLMs?": {
   "fr": "",
@@ -97389,7 +97419,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:764"
+  "where": "packages/core/src/courses/sasm.ts:809"
  },
  "What have we heard them say? What can we imagine them saying?": {
   "fr": "Que l’avons-nous entendue dire? Que pouvons-nous l’imaginer dire?",
@@ -98079,7 +98109,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:747"
+  "where": "packages/core/src/courses/sasm.ts:792"
  },
  "What might you add to the backlog at this time, and why?": {
   "fr": "Que pourriez-vous ajouter au carnet pour le moment, et pourquoi?",
@@ -98277,7 +98307,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:746"
+  "where": "packages/core/src/courses/sasm.ts:791"
  },
  "What preparations does the RTE need to do before the I&A for the PI System Demo?": {
   "fr": "Quels préparatifs le RTE doit-il faire avant l’I&A pour la démonstration du système du PI?",
@@ -98619,7 +98649,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:770"
+  "where": "packages/core/src/courses/sasm.ts:815"
  },
  "what the customer receives": {
   "fr": "",
@@ -102373,7 +102403,7 @@
   "fr": "",
   "status": "course",
   "phase": "course",
-  "where": "packages/core/src/courses/sasm.ts:761"
+  "where": "packages/core/src/courses/sasm.ts:806"
  },
  "Write a PI objective, press Enter": {
   "fr": "Rédigez un objectif de PI, appuyez sur Entrée",
