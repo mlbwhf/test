@@ -448,7 +448,10 @@ export function lpmModel(c: StudioCtx): Record<string, any> {
     T.wsjf = { rows: R.map((r, i) => ({ name: r.n, d: r.d, cost: money(+r.c || 0), setCost: val((s) => setR(i, { c: +String(s).replace(/[^0-9]/g, "") || 0 })), costRaw: String(r.c || ""), u: col(r, i, "u"), t: col(r, i, "t"), rr: col(r, i, "rr"),
       cod: calc[i]!.cod != null ? String(calc[i]!.cod) : "—", nc: calc[i]!.nc != null ? calc[i]!.nc!.toFixed(1) : "—", wsjf: calc[i]!.w != null ? calc[i]!.w!.toFixed(1) : "—", rank: calc[i]!.w != null ? "#" + (sorted.indexOf(calc[i]!.w!) + 1) : "", bg: calc[i]!.w != null && sorted.indexOf(calc[i]!.w!) === 0 ? "#cfe8d4" : "#f2f2f2" })),
       tips: ([["u", "User-business value"], ["t", "Time criticality"], ["rr", "RR | OE value"]] as [string, string][]).map(([k, l]) => ({ l, ok: colOk(k), mark: colOk(k) ? "✓" : "!", bg: colOk(k) ? "#cfe8d4" : "#fff4c2" })), order: sorted.length === R.length ? "Sequence: " + R.map((r, i) => ({ n: r.n.split(":")[0], w: calc[i]!.w! })).sort((a, b) => b.w - a.w).map((x) => x.n).join(" → ") : "Score every column to see the sequence.",
-      reset: () => setD("wsjf", { rows: null }) };
+      reset: () => setD("wsjf", { rows: null }),
+      // Step 1: the normalizing table. Each Epic's cost ÷ the lowest Epic cost; the result is the WSJF denominator.
+      norm: R.map((r, i) => ({ name: r.n.split(":")[0], full: r.n, costRaw: String(r.c || ""), cost: money(+r.c || 0), setCost: val((s) => setR(i, { c: +String(s).replace(/[^0-9]/g, "") || 0 })), low: isFinite(minC) ? money(minC) : "—", nc: calc[i]!.nc != null ? calc[i]!.nc!.toFixed(1) : "—", isLow: isFinite(minC) && +r.c === minC, bg: isFinite(minC) && +r.c === minC ? "#cfe8d4" : "#fff" })),
+      lowest: isFinite(minC) ? money(minC) : "—" };
   }
 
   /* L7 measuring LPM performance */
