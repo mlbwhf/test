@@ -649,6 +649,8 @@ export function registerBoardRoutes(app: App, store: Store, secrets: SecretBox, 
       const key = req.body.key;
       const prefix = key.includes("|") ? key.slice(0, key.indexOf("|")) : "";
       const table = /^pb(?:bids|table):(.+)$/.exec(key)?.[1];
+      // A student marks an exercise complete for themselves only (doneBy:<their id>).
+      if (key.startsWith("doneBy:") && (key !== `doneBy:${sid}` || req.body.op !== "set")) throw new ApiError(403, "FORBIDDEN", "Students mark an exercise complete for themselves only.");
       if ((all.has(prefix) && !mine.has(prefix)) || key === "pbcfg" || key === "pbtables" || (table && all.has(table) && !mine.has(table))) throw new ApiError(403, "FORBIDDEN", "This part of the exercise belongs to another team or to the trainer.");
     }
     // A linked Kanban or team board writes the change to Azure DevOps first; a refusal there keeps nothing here.

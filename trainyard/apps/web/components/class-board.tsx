@@ -39,6 +39,9 @@ const viewFromHash = (): View => {
   return m ? { at: m[1] === "ex" ? "exercise" : "lesson", id: decodeURIComponent(m[2]!) } : { at: "overview" };
 };
 
+/** The trainer's pick of the work of students who are on no team (the exercise's class copy). */
+const NO_TEAM = "__none";
+
 export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onError, trainer = true }: { board: Board; refs: Record<string, RefSummary | null>; cardTypes: CardType[]; readOnly: boolean; onChanged: () => void; onError: (m: string) => void; /** Runs the timer, marks exercises complete and sets them up; false for a learner on a join link. */ trainer?: boolean }) {
   // Teams' copies of canvas exercises (teams.ts) sit beside the class, not among its lessons.
   const lessons = useMemo(() => board.frames.filter((f) => !f.parentId && !f.copyOf).sort((a, b) => a.y - b.y || a.x - b.x), [board.frames]);
@@ -72,7 +75,14 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
   const teamsNow = (lessonId: string | undefined) => (teams.length ? teamsAt(board, lessonIdxOf(lessonId)) : []);
   const teamFor = (lessonId: string | undefined) => {
     const now = teamsNow(lessonId);
+    if (trainer && teamPick === NO_TEAM) return null;
     return trainer ? (now.find((t) => t.id === teamPick) ?? now[0] ?? null) : studentId ? (teamOf(now, studentId) ?? null) : null;
+  };
+  // Whether a team (null: students on no team) has work on an exercise: keys in the shared state of its workshop.
+  const worked = (f: Frame, teamId: string | null) => {
+    const shared = f.activity?.config?.shared;
+    const home = (shared ? board.frames.find((x) => x.activity?.config?.shared === shared) : undefined) ?? f;
+    return Object.entries(home.state ?? {}).some(([k, v]) => v != null && !k.startsWith("doneBy:") && (teamId ? k.startsWith(`${teamId}|`) : !k.includes("|") && !k.startsWith("pb")));
   };
   const roundLabel = (lessonId: string | undefined) => (teamPolicy(board) === "never" ? "" : `${teamPolicy(board) === "day" ? "Day" : "Chapter"} ${roundOf(board, lessonIdxOf(lessonId)) + 1} teams`);
   // The Welcome area is a single exercise; a lesson's exercises are the frames directly in it.
@@ -81,8 +91,10 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
     // A numbered lesson lists its frames; the Welcome strip is itself the first exercise (the start-here
     // canvas), followed by any course activities placed inside it (a course's own Welcome chapter).
     for (const l of lessons) m.set(l.id, isLesson(l) ? board.frames.filter((f) => f.parentId === l.id).sort((a, b) => a.y - b.y || a.x - b.x) : [...board.frames.filter((f) => f.parentId === l.id && f.activity).sort((a, b) => a.y - b.y || a.x - b.x), ...(board.fields?.event ? [] : [l])]);
+    // A student's ticks are their own: an exercise is done for them once they or the trainer marked it.
+    if (!trainer && studentId) for (const [k, xs] of m) m.set(k, xs.map((f) => (!f.done && f.state?.[`doneBy:${studentId}`] ? { ...f, done: true } : f)));
     return m;
-  }, [board.frames, lessons]);
+  }, [board.frames, lessons, trainer, studentId]);
   const flat = useMemo(() => lessons.flatMap((l) => (exercisesOf.get(l.id) ?? []).map((e) => ({ lesson: l, ex: e }))), [lessons, exercisesOf]);
   const done = flat.filter((x) => x.ex.done).length;
   const kindOf = (f: Frame) => {
@@ -105,6 +117,18 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
   const lessonHere = view.at === "lesson" ? lessons.find((l) => l.id === view.id) : here?.lesson;
   const next = flat.find((x) => !x.ex.done) ?? flat[0];
 
+  // A student marks an exercise complete for themselves (the frame's doneBy:<id>); the trainer sees who finished.
+  const markMine = async (f: Frame, value: boolean) => {
+    if (!studentId) return;
+    try {
+      await api("PUT", `/v1/boards/${encodeURIComponent(board.id)}/frames/${encodeURIComponent(f.id)}/state`, { key: `doneBy:${studentId}`, op: "set", value: value || null });
+      onChanged();
+    } catch (e) {
+      onError((e as ApiFailure).message);
+    }
+  };
+  const finishedBy = (f: Frame) => Object.keys(f.state ?? {}).filter((k) => k.startsWith("doneBy:") && f.state![k]).map((k) => k.slice(7));
+  const roster = useMemo(() => new Map(teams.flatMap((t) => t.members.map((m) => [m, t.name] as const))), [teams]);
   const markDone = async (f: Frame, value = !f.done) => {
     try {
       await api("PATCH", `/v1/boards/${encodeURIComponent(board.id)}/frames/${encodeURIComponent(f.id)}`, { done: value });
@@ -616,11 +640,20 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
                 <div className="studio-band-teams" role={trainer ? "tablist" : undefined} aria-label="Team">
                   {roundLabel(here.lesson.id) ? <span className="ex-mono" style={{ color: "#4d5a52", width: "100%" }}>{roundLabel(here.lesson.id).toUpperCase()}</span> : null}
                   {trainer ? (
-                    teamsNow(here.lesson.id).map((t) => (
-                      <button key={t.id} role="tab" aria-selected={teamFor(here.lesson.id)?.id === t.id} className={`studio-team${teamFor(here.lesson.id)?.id === t.id ? " on" : ""}`} onClick={() => pickTeam(t.id)} title={t.members.length ? `${t.members.length} student${t.members.length === 1 ? "" : "s"}` : "Nobody yet"}>
-                        {t.name}
-                      </button>
-                    ))
+                    <>
+                      {teamsNow(here.lesson.id).map((t) => (
+                        <button key={t.id} role="tab" aria-selected={teamFor(here.lesson.id)?.id === t.id} className={`studio-team${teamFor(here.lesson.id)?.id === t.id ? " on" : ""}`} onClick={() => pickTeam(t.id)} title={`${t.members.length ? `${t.members.length} student${t.members.length === 1 ? "" : "s"}` : "Nobody yet"}${worked(here.ex, t.id) ? " · has work on this exercise" : ""}`}>
+                          {t.name}
+                          {worked(here.ex, t.id) ? <i className="studio-team-dot" aria-label="has work" /> : null}
+                        </button>
+                      ))}
+                      {worked(here.ex, null) ? (
+                        <button role="tab" aria-selected={teamPick === NO_TEAM} className={`studio-team${teamPick === NO_TEAM ? " on" : ""}`} onClick={() => pickTeam(NO_TEAM)} title="Work by students who are not on a team">
+                          No team
+                          <i className="studio-team-dot" aria-label="has work" />
+                        </button>
+                      ) : null}
+                    </>
                   ) : (
                     <span className="studio-team on">{teamFor(here.lesson.id)?.name ?? "No team yet"}</span>
                   )}
@@ -668,11 +701,23 @@ export function ClassBoard({ board, refs, cardTypes, readOnly, onChanged, onErro
             </button>
             {here ? (
               trainer ? (
-                <button className={`studio-btn${here.ex.done ? " done" : ""}`} onClick={() => void markDone(here.ex)} aria-pressed={!!here.ex.done}>
-                  {here.ex.done ? "✓ Completed" : "Mark complete"}
-                </button>
-              ) : here.ex.done ? (
+                <>
+                  {finishedBy(here.ex).length ? (
+                    <span className="studio-btn" style={{ cursor: "default" }} title={`Students who marked it complete${roster.size ? `: ${finishedBy(here.ex).length} of ${roster.size}` : ""}`}>
+                      ✓ {finishedBy(here.ex).length}
+                      {roster.size ? `/${roster.size}` : ""} students done
+                    </span>
+                  ) : null}
+                  <button className={`studio-btn${here.ex.done ? " done" : ""}`} onClick={() => void markDone(here.ex)} aria-pressed={!!here.ex.done}>
+                    {here.ex.done ? "✓ Completed" : "Mark complete"}
+                  </button>
+                </>
+              ) : board.frames.find((f) => f.id === here.ex.id)?.done ? (
                 <span className="studio-btn done">✓ Completed</span>
+              ) : studentId ? (
+                <button className={`studio-btn${here.ex.done ? " done" : ""}`} onClick={() => void markMine(here.ex, !here.ex.done)} aria-pressed={!!here.ex.done}>
+                  {here.ex.done ? "✓ I'm done" : "Mark complete"}
+                </button>
               ) : null
             ) : null}
           </div>

@@ -2716,6 +2716,10 @@ describe("what a student's link may write", () => {
     expect((await put("pbcfg", ana!.token)).status).toBe(403);
     expect((await put("pbbids:t1", ana!.token)).status).toBe(200);
     expect((await put("pbbids:t2", ana!.token)).status).toBe(403);
+    // A student marks an exercise complete for themselves, never for a classmate.
+    const mark = (sid: string, token: string) => call("PUT", `/v1/boards/${id}/frames/${encodeURIComponent(f)}/state`, { key: `doneBy:${sid}`, op: "set", value: true }, token);
+    expect((await mark(ana!.id, ana!.token)).status).toBe(200);
+    expect((await mark(ben!.id, ana!.token)).status).toBe(403);
     // The trainer writes anywhere.
     expect((await put("t2|org", root)).status).toBe(200);
     expect((await put("pbcfg", root)).status).toBe(200);

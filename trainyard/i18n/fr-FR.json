@@ -4052,6 +4052,12 @@
   "phase": "1",
   "where": "apps/web/app/(app)/boards/[id]/page.tsx:104"
  },
+ "· has work on this exercise": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/class-board.tsx:645"
+ },
  "· hear the {0} with 1–2 fingers": {
   "fr": "",
   "status": "new",
@@ -4098,7 +4104,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:365"
+  "where": "apps/web/components/class-board.tsx:389"
  },
  "· live": {
   "fr": "· en direct",
@@ -4213,7 +4219,7 @@
   "fr": "· formateur uniquement",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:990"
+  "where": "apps/web/components/class-board.tsx:1035"
  },
  "· uncommitted": {
   "fr": "",
@@ -7996,7 +8002,7 @@
   "fr": "⌕ Aller à",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:661"
+  "where": "apps/web/components/class-board.tsx:694"
  },
  "⏱ weeks": {
   "fr": "",
@@ -8260,7 +8266,7 @@
   "fr": "✓ Terminé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:672 apps/web/components/class-board.tsx:675"
+  "where": "apps/web/components/class-board.tsx:712 apps/web/components/class-board.tsx:716"
  },
  "✓ Every architect answered the others": {
   "fr": "",
@@ -8273,6 +8279,12 @@
   "status": "new",
   "phase": "2",
   "where": "apps/web/components/arch-roles.tsx:232"
+ },
+ "✓ I'm done": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/class-board.tsx:719"
  },
  "✓ In place. Nothing to add here.": {
   "fr": "",
@@ -15208,13 +15220,13 @@
   "fr": "Toutes les diapositives",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:529"
+  "where": "apps/web/components/class-board.tsx:553"
  },
  "ALL SLIDES": {
   "fr": "TOUTES LES DIAPOSITIVES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:531"
+  "where": "apps/web/components/class-board.tsx:555"
  },
  "ALL TEAM RISKS ·": {
   "fr": "TOUS LES RISQUES DES ÉQUIPES ·",
@@ -16044,7 +16056,7 @@
   "fr": "Réponse pour {0}",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:904"
+  "where": "apps/web/components/class-board.tsx:949"
  },
  "Answer from the perspective of your assigned role, and tag each note with it.": {
   "fr": "Répondez du point de vue du rôle qui vous a été attribué et étiquetez chaque note en conséquence.",
@@ -21307,7 +21319,7 @@
   "fr": "Vide ? Certains sites ne peuvent pas s’afficher dans une autre page.",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:997"
+  "where": "apps/web/components/class-board.tsx:1042"
  },
  "Blind spot": {
   "fr": "Angle mort",
@@ -21374,7 +21386,7 @@
   "fr": "TABLEAU",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:94",
+  "where": "apps/web/components/class-board.tsx:106",
   "note": "check: may be a value"
  },
  "Board ›": {
@@ -21454,7 +21466,7 @@
   "fr": "TABLEAUX",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:336"
+  "where": "apps/web/components/class-board.tsx:360"
  },
  "boards ·": {
   "fr": "",
@@ -21706,7 +21718,7 @@
   "fr": "Fil d’Ariane",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:255 apps/web/components/public-page.tsx:20"
+  "where": "apps/web/components/class-board.tsx:279 apps/web/components/public-page.tsx:20"
  },
  "Break": {
   "fr": "Pause",
@@ -24506,7 +24518,7 @@
   "fr": "Chapitre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:77"
+  "where": "apps/web/components/class-board.tsx:87"
  },
  "Chapter Lead": {
   "fr": "",
@@ -24609,7 +24621,7 @@
   "fr": "VÉRIFICATION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:92 apps/web/components/class-board.tsx:495",
+  "where": "apps/web/components/class-board.tsx:104 apps/web/components/class-board.tsx:519",
   "note": "check: may be a value"
  },
  "Check (result vs expectation)": {
@@ -25212,13 +25224,13 @@
   "fr": "Formation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/classroom/company/page.tsx:108 apps/web/components/class-board.tsx:513 apps/web/components/classroom.tsx:36"
+  "where": "apps/web/app/(app)/classroom/company/page.tsx:108 apps/web/components/class-board.tsx:537 apps/web/components/classroom.tsx:36"
  },
  "CLASS": {
   "fr": "FORMATION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:336 apps/web/components/class-board.tsx:518"
+  "where": "apps/web/components/class-board.tsx:360 apps/web/components/class-board.tsx:542"
  },
  "CLASS ·": {
   "fr": "FORMATION ·",
@@ -26295,7 +26307,7 @@
   "fr": "Replier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:815"
+  "where": "apps/web/components/class-board.tsx:860"
  },
  "Collapse all": {
   "fr": "Tout replier",
@@ -26307,7 +26319,7 @@
   "fr": "Replier le menu des diapositives",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:532"
+  "where": "apps/web/components/class-board.tsx:556"
  },
  "Colleague's name": {
   "fr": "Nom du collègue",
@@ -26884,7 +26896,7 @@
   "fr": "Terminé ·",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:728",
+  "where": "apps/web/components/class-board.tsx:773",
   "note": "fragment"
  },
  "Complete loan application": {
@@ -27921,7 +27933,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:456"
+  "where": "apps/web/components/class-board.tsx:480"
  },
  "Continue with the next team until all have shared.": {
   "fr": "Poursuivez avec l’équipe suivante jusqu’à ce que toutes aient partagé.",
@@ -30355,7 +30367,7 @@
   "fr": "Jour",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/board/coach-sync/page.tsx:96 apps/web/components/class-board.tsx:77"
+  "where": "apps/web/app/(app)/board/coach-sync/page.tsx:96 apps/web/components/class-board.tsx:87"
  },
  "Day 1": {
   "fr": "",
@@ -31619,7 +31631,7 @@
   "fr": "Dépend du contexte",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:842 apps/web/components/studio-model.ts:112 apps/web/components/studio-model.ts:112"
+  "where": "apps/web/components/class-board.tsx:887 apps/web/components/studio-model.ts:112 apps/web/components/studio-model.ts:112"
  },
  "Depends on…": {
   "fr": "",
@@ -32305,7 +32317,7 @@
   "fr": "SCHÉMA",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:90",
+  "where": "apps/web/components/class-board.tsx:102",
   "note": "check: may be a value"
  },
  "Dial 1 · Efficiency levers": {
@@ -32703,7 +32715,7 @@
   "fr": "DISCUSSION",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:94",
+  "where": "apps/web/components/class-board.tsx:106",
   "note": "check: may be a value"
  },
  "Discuss an upcoming PI event and how the RTE could sustain the victory.": {
@@ -32926,7 +32938,7 @@
   "fr": "Discussion",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/activity-editor.tsx:11 apps/web/components/board-components.tsx:24 apps/web/components/class-board.tsx:94",
+  "where": "apps/web/components/activity-editor.tsx:11 apps/web/components/board-components.tsx:24 apps/web/components/class-board.tsx:106",
   "note": "activity kind; check: may be a value"
  },
  "Discussion board": {
@@ -34252,7 +34264,7 @@
   "fr": "Durée",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:631 packages/core/src/classes.ts:526 packages/core/src/courses/ai-native-arts.ts:479"
+  "where": "apps/web/components/class-board.tsx:664 packages/core/src/classes.ts:526 packages/core/src/courses/ai-native-arts.ts:479"
  },
  "Duration 10 min. Last working activity: immediate next steps before the kickoff (two to four weeks after the workshop).": {
   "fr": "Durée 10 min. Dernière activité de travail : prochaines étapes immédiates avant le lancement (de deux à quatre semaines après l’atelier).",
@@ -36840,7 +36852,7 @@
   "fr": "ÉVÉNEMENT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:336 apps/web/components/class-board.tsx:518"
+  "where": "apps/web/components/class-board.tsx:360 apps/web/components/class-board.tsx:542"
  },
  "Event Bus": {
   "fr": "",
@@ -37799,7 +37811,7 @@
   "fr": "Exercice",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/activity-editor.tsx:11 apps/web/components/class-board.tsx:611 apps/web/components/class-board.tsx:645",
+  "where": "apps/web/components/activity-editor.tsx:11 apps/web/components/class-board.tsx:635 apps/web/components/class-board.tsx:678",
   "note": "activity kind; check: may be a value"
  },
  "Exercise tools": {
@@ -37812,7 +37824,7 @@
   "fr": "EXERCICES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:336 apps/web/components/class-board.tsx:435"
+  "where": "apps/web/components/class-board.tsx:360 apps/web/components/class-board.tsx:459"
  },
  "Exercises done (running classes)": {
   "fr": "Exercices terminés (formations en cours)",
@@ -37854,13 +37866,13 @@
   "fr": "Quitter la concentration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:667"
+  "where": "apps/web/components/class-board.tsx:700"
  },
  "Exit full screen": {
   "fr": "Quitter le plein écran",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:288 apps/web/components/class-board.tsx:523"
+  "where": "apps/web/components/class-board.tsx:312 apps/web/components/class-board.tsx:547"
  },
  "Exit interview when someone leaves": {
   "fr": "",
@@ -37872,7 +37884,7 @@
   "fr": "Déplier",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:815"
+  "where": "apps/web/components/class-board.tsx:860"
  },
  "Expand all": {
   "fr": "Tout déplier",
@@ -39573,13 +39585,13 @@
   "fr": "Terminer ▸",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:728"
+  "where": "apps/web/components/class-board.tsx:773"
  },
  "Finish class ▸": {
   "fr": "Terminer la formation ▸",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:728"
+  "where": "apps/web/components/class-board.tsx:773"
  },
  "Finished 18 months sooner than predicted (Northwestern Mutual)": {
   "fr": "Terminé 18 mois plus tôt que prévu (Northwestern Mutual)",
@@ -40267,7 +40279,7 @@
   "fr": "Concentration",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:667"
+  "where": "apps/web/components/class-board.tsx:700"
  },
  "FOCUS": {
   "fr": "FOCUS",
@@ -40310,7 +40322,7 @@
   "fr": "Concentration : masquer le menu (F)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:666",
+  "where": "apps/web/components/class-board.tsx:699",
   "note": "shortcut letter F kept"
  },
  "Fold the adjustments in; deepen the cross-team conversations.": {
@@ -41453,7 +41465,7 @@
   "fr": "Plein écran",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:288 apps/web/components/class-board.tsx:523"
+  "where": "apps/web/components/class-board.tsx:312 apps/web/components/class-board.tsx:547"
  },
  "Full specialized-diet experience": {
   "fr": "",
@@ -43102,6 +43114,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/studio-model.ts:38 packages/core/src/canvases.ts:536"
+ },
+ "has work": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/class-board.tsx:647 apps/web/components/class-board.tsx:653"
  },
  "have a look around": {
   "fr": "",
@@ -49938,19 +49956,19 @@
   "fr": "Aller à un exercice",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:756"
+  "where": "apps/web/components/class-board.tsx:801"
  },
  "Jump to an exercise (/ or Ctrl+K)": {
   "fr": "Aller à un exercice (/ ou Ctrl+K)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:660"
+  "where": "apps/web/components/class-board.tsx:693"
  },
  "Jump to an exercise, lesson or type…": {
   "fr": "Aller à un exercice, une leçon ou un type…",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:757"
+  "where": "apps/web/components/class-board.tsx:802"
  },
  "Jun": {
   "fr": "juin",
@@ -52107,7 +52125,7 @@
   "fr": "Leçon",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:202 packages/core/src/readiness.ts:171"
+  "where": "apps/web/components/class-board.tsx:226 packages/core/src/readiness.ts:171"
  },
  "LESSON": {
   "fr": "LEÇON",
@@ -52234,13 +52252,13 @@
   "fr": "Leçons",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:380"
+  "where": "apps/web/components/class-board.tsx:404"
  },
  "LESSONS": {
   "fr": "LEÇONS",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:336 apps/web/components/class-board.tsx:434"
+  "where": "apps/web/components/class-board.tsx:360 apps/web/components/class-board.tsx:458"
  },
  "LESSONS ·": {
   "fr": "LEÇONS ·",
@@ -53463,14 +53481,14 @@
   "fr": "M8 10h22a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H20l-7 6v-6H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3zM37 20h3a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-2v6l-7-6h-9",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:501",
+  "where": "apps/web/components/class-board.tsx:525",
   "note": "not UI text (SVG path)"
  },
  "M8 8h14v14H8zM26 8h14v14H26zM8 26h14v14H8zM26 26h14v14H26z": {
   "fr": "M8 8h14v14H8zM26 8h14v14H26zM8 26h14v14H8zM26 26h14v14H26z",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:503",
+  "where": "apps/web/components/class-board.tsx:527",
   "note": "not UI text (SVG path)"
  },
  "Machine": {
@@ -53995,7 +54013,7 @@
   "fr": "Marquer comme terminé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:672"
+  "where": "apps/web/components/class-board.tsx:712 apps/web/components/class-board.tsx:719"
  },
  "Mark exactly one work level as planned on the board, found {0}.": {
   "fr": "",
@@ -55984,7 +56002,7 @@
   "fr": "Doit être en place",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:840 apps/web/components/studio-model.ts:10 apps/web/components/studio-model.ts:112"
+  "where": "apps/web/components/class-board.tsx:885 apps/web/components/studio-model.ts:10 apps/web/components/studio-model.ts:112"
  },
  "Must be in place · Desirable · Maybe, depends on context · Not required": {
   "fr": "",
@@ -56008,7 +56026,7 @@
   "fr": "Doit être en place ?",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:889"
+  "where": "apps/web/components/class-board.tsx:934"
  },
  "MUST BE IN PLACE?": {
   "fr": "DOIT ÊTRE EN PLACE ?",
@@ -57264,7 +57282,7 @@
   "fr": "Étape suivante",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:691"
+  "where": "apps/web/components/class-board.tsx:736"
  },
  "Next steps": {
   "fr": "",
@@ -58048,7 +58066,7 @@
   "fr": "Aucune équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcome-planning/page.tsx:1155 apps/web/components/class-students.tsx:373 packages/core/src/metrics.ts:110"
+  "where": "apps/web/app/(app)/outcome-planning/page.tsx:1155 apps/web/components/class-board.tsx:652 apps/web/components/class-students.tsx:373"
  },
  "No team objective feeds this yet. Link one on a team sheet ↓": {
   "fr": "Aucun objectif d’équipe n’alimente encore celui-ci. Liez-en un sur une fiche d’équipe ↓",
@@ -58066,7 +58084,7 @@
   "fr": "Pas encore d’équipe",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:625"
+  "where": "apps/web/components/class-board.tsx:658"
  },
  "no teams · one shared board": {
   "fr": "aucune équipe · un tableau partagé",
@@ -58216,7 +58234,7 @@
   "fr": "Personne pour l’instant",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:620 apps/web/components/class-students.tsx:246"
+  "where": "apps/web/components/class-board.tsx:645 apps/web/components/class-students.tsx:246"
  },
  "Nobody yet. Shape your experience and fly your kite.": {
   "fr": "Personne pour l’instant. Façonnez votre expérience et faites voler votre cerf-volant.",
@@ -58421,7 +58439,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:442"
+  "where": "apps/web/components/class-board.tsx:466"
  },
  "Not covered yet:": {
   "fr": "",
@@ -58541,7 +58559,7 @@
   "fr": "Pas nécessaire",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:841 apps/web/components/studio-model.ts:112 apps/web/components/studio-model.ts:112"
+  "where": "apps/web/components/class-board.tsx:886 apps/web/components/studio-model.ts:112 apps/web/components/studio-model.ts:112"
  },
  "NOT ON IT · FEATURES": {
   "fr": "ABSENT · FONCTIONNALITÉS",
@@ -60518,7 +60536,7 @@
   "fr": "Une minute de plus",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:243"
+  "where": "apps/web/components/class-board.tsx:267"
  },
  "One operating-model change": {
   "fr": "",
@@ -61090,7 +61108,7 @@
   "fr": "Ouvrir dans un nouvel onglet ↗",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:999"
+  "where": "apps/web/components/class-board.tsx:1044"
  },
  "Open it, choose": {
   "fr": "",
@@ -61168,7 +61186,7 @@
   "fr": "Ouvrir le menu des diapositives",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:532"
+  "where": "apps/web/components/class-board.tsx:556"
  },
  "open source": {
   "fr": "",
@@ -63573,13 +63591,13 @@
   "fr": "Partie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:202 packages/core/src/courses/two-chasms.ts:94 packages/core/src/courses/two-chasms.ts:104"
+  "where": "apps/web/components/class-board.tsx:226 packages/core/src/courses/two-chasms.ts:94 packages/core/src/courses/two-chasms.ts:104"
  },
  "PART": {
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:365 apps/web/components/class-board.tsx:392 apps/web/components/class-board.tsx:429"
+  "where": "apps/web/components/class-board.tsx:389 apps/web/components/class-board.tsx:416 apps/web/components/class-board.tsx:453"
  },
  "Part 1: Individually (3 min)": {
   "fr": "",
@@ -63825,7 +63843,7 @@
   "fr": "PARTIES",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:336"
+  "where": "apps/web/components/class-board.tsx:360"
  },
  "parts ·": {
   "fr": "",
@@ -64083,7 +64101,7 @@
   "fr": "Pause",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/bright.tsx:126 apps/web/components/class-board.tsx:239 apps/web/components/harbor-story.tsx:179"
+  "where": "apps/web/components/bright.tsx:126 apps/web/components/class-board.tsx:263 apps/web/components/harbor-story.tsx:179"
  },
  "Pause the tour": {
   "fr": "",
@@ -65702,7 +65720,7 @@
   "fr": "Image",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/activity-editor.tsx:162 apps/web/components/activity-editor.tsx:173 apps/web/components/class-board.tsx:1011"
+  "where": "apps/web/components/activity-editor.tsx:162 apps/web/components/activity-editor.tsx:173 apps/web/components/class-board.tsx:1056"
  },
  "Pictures up to 4 MB, please.": {
   "fr": "Images de 4 Mo maximum, s’il vous plaît.",
@@ -67343,7 +67361,7 @@
   "fr": "Préparation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:631 apps/web/components/class-board.tsx:651 apps/web/components/class-board.tsx:652"
+  "where": "apps/web/components/class-board.tsx:664 apps/web/components/class-board.tsx:684 apps/web/components/class-board.tsx:685"
  },
  "Prepare (min)": {
   "fr": "Préparation (min)",
@@ -67778,7 +67796,7 @@
   "fr": "Étape précédente",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:682"
+  "where": "apps/web/components/class-board.tsx:727"
  },
  "Price": {
   "fr": "",
@@ -69570,7 +69588,7 @@
   "fr": "QUADRANT",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:93",
+  "where": "apps/web/components/class-board.tsx:105",
   "note": "QUAD -> QUADRANT; check: may be a value"
  },
  "Qualifying demo": {
@@ -69733,7 +69751,7 @@
   "fr": "Questions",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:696 packages/core/src/classes.ts:317 packages/core/src/classes.ts:344"
+  "where": "apps/web/components/class-board.tsx:741 packages/core/src/classes.ts:317 packages/core/src/classes.ts:344"
  },
  "Questions · one per line, up to six": {
   "fr": "",
@@ -69793,7 +69811,7 @@
   "fr": "Questions de cette leçon",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:734"
+  "where": "apps/web/components/class-board.tsx:779"
  },
  "Questions people ask": {
   "fr": "",
@@ -72748,7 +72766,7 @@
   "fr": "Reprendre",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:239 apps/web/components/studio-views-lpm-story.tsx:109"
+  "where": "apps/web/components/class-board.tsx:263 apps/web/components/studio-views-lpm-story.tsx:109"
  },
  "Resume the route after drop-off": {
   "fr": "Reprendre l’itinéraire après la remise",
@@ -76918,7 +76936,7 @@
   "fr": "Partage",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:634 apps/web/components/class-board.tsx:656 apps/web/components/class-board.tsx:657"
+  "where": "apps/web/components/class-board.tsx:667 apps/web/components/class-board.tsx:689 apps/web/components/class-board.tsx:690"
  },
  "Share (min)": {
   "fr": "Partage (min)",
@@ -77526,13 +77544,13 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:391"
+  "where": "apps/web/components/class-board.tsx:415"
  },
  "Show part": {
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:353"
+  "where": "apps/web/components/class-board.tsx:377"
  },
  "Show placed, packed, shipped and delivered states.": {
   "fr": "Afficher les états passée, préparée, expédiée et livrée.",
@@ -79455,7 +79473,7 @@
   "fr": "Début",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/outcomes/page.tsx:453 apps/web/components/board-tour.tsx:91 apps/web/components/class-board.tsx:348",
+  "where": "apps/web/app/(app)/outcomes/page.tsx:453 apps/web/components/board-tour.tsx:91 apps/web/components/class-board.tsx:372",
   "note": "Start: noun assumed (date/column); could be verb « Démarrer »"
  },
  "START": {
@@ -79740,7 +79758,7 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:456"
+  "where": "apps/web/components/class-board.tsx:480"
  },
  "Start planning": {
   "fr": "Commencer la planification",
@@ -79764,13 +79782,13 @@
   "fr": "Démarrer la formation",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:348"
+  "where": "apps/web/components/class-board.tsx:372"
  },
  "Start the first exercise ›": {
   "fr": "Commencer le premier exercice ›",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:728"
+  "where": "apps/web/components/class-board.tsx:773"
  },
  "Start the template with our own context ▸": {
   "fr": "",
@@ -80154,7 +80172,7 @@
   "fr": "ÉTAPE",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:686"
+  "where": "apps/web/components/class-board.tsx:731"
  },
  "Step 1": {
   "fr": "",
@@ -82777,25 +82795,25 @@
   "fr": "Étapes",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/portfolio/vision/page.tsx:75 apps/web/components/class-board.tsx:664 apps/web/components/class-board.tsx:734"
+  "where": "apps/web/app/(app)/portfolio/vision/page.tsx:75 apps/web/components/class-board.tsx:697 apps/web/components/class-board.tsx:779"
  },
  "Steps and reference": {
   "fr": "Étapes et référence",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:954"
+  "where": "apps/web/components/class-board.tsx:999"
  },
  "Steps and references": {
   "fr": "Étapes et références",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:732"
+  "where": "apps/web/components/class-board.tsx:777"
  },
  "Steps and references (S)": {
   "fr": "Étapes et références (S)",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:663",
+  "where": "apps/web/components/class-board.tsx:696",
   "note": "shortcut letter S kept"
  },
  "Steps by train": {
@@ -82923,7 +82941,7 @@
   "fr": "Arrêter le minuteur",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:246"
+  "where": "apps/web/components/class-board.tsx:270"
  },
  "Stop the vehicle": {
   "fr": "Arrêter le véhicule",
@@ -83516,6 +83534,12 @@
   "phase": "1",
   "where": "apps/web/app/(app)/boards/[id]/page.tsx:121 apps/web/app/(app)/classroom/company/page.tsx:82 apps/web/app/(app)/classroom/company/page.tsx:108"
  },
+ "students done": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/class-board.tsx:708"
+ },
  "Students in a class": {
   "fr": "",
   "status": "new",
@@ -83527,6 +83551,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/app/(app)/classroom/company/page.tsx:83"
+ },
+ "Students who marked it complete{0}": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/class-board.tsx:706"
  },
  "Students, by class": {
   "fr": "Participants, par formation",
@@ -89672,7 +89702,7 @@
   "fr": "Tout le tableau d’accueil",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:826"
+  "where": "apps/web/components/class-board.tsx:871"
  },
  "The why, not the what": {
   "fr": "",
@@ -90991,7 +91021,7 @@
   "fr": "Temps écoulé",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:233 apps/web/components/lane-board.tsx:164"
+  "where": "apps/web/components/class-board.tsx:257 apps/web/components/lane-board.tsx:164"
  },
  "Timebox": {
   "fr": "Timebox",
@@ -96358,7 +96388,7 @@
   "fr": "ACCUEIL",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:89",
+  "where": "apps/web/components/class-board.tsx:101",
   "note": "check: may be a value"
  },
  "Welcome aboard, {0}.": {
@@ -100897,19 +100927,19 @@
   "fr": "",
   "status": "new",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:355"
+  "where": "apps/web/components/class-board.tsx:379"
  },
  "Whole lesson": {
   "fr": "Toute la leçon",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:589 apps/web/components/class-board.tsx:645"
+  "where": "apps/web/components/class-board.tsx:613 apps/web/components/class-board.tsx:678"
  },
  "Whole part": {
   "fr": "Toute la partie",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/components/class-board.tsx:589 apps/web/components/class-board.tsx:589 apps/web/components/class-board.tsx:645"
+  "where": "apps/web/components/class-board.tsx:613 apps/web/components/class-board.tsx:613 apps/web/components/class-board.tsx:678"
  },
  "Whole product model": {
   "fr": "",
@@ -101789,6 +101819,12 @@
   "status": "draft",
   "phase": "1",
   "where": "apps/web/components/planning-views.tsx:380"
+ },
+ "Work by students who are not on a team": {
+  "fr": "",
+  "status": "new",
+  "phase": "1",
+  "where": "apps/web/components/class-board.tsx:651"
  },
  "Work email": {
   "fr": "",
@@ -103451,7 +103487,7 @@
   "fr": "Vos tableaux",
   "status": "draft",
   "phase": "1",
-  "where": "apps/web/app/(app)/boards/page.tsx:48 apps/web/components/class-board.tsx:256 apps/web/components/class-board.tsx:514"
+  "where": "apps/web/app/(app)/boards/page.tsx:48 apps/web/components/class-board.tsx:280 apps/web/components/class-board.tsx:538"
  },
  "Your brief, drawn from your map. Copy it into your Business Brief.": {
   "fr": "",
