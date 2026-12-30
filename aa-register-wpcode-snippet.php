@@ -1804,6 +1804,11 @@ function aa_reg_extra_dates() {
 		   this entry the site offers no RTE starting the 27th at all, so her
 		   confirmation names a cohort the schedule does not show. */
 		'rte'                    => array( '2026-10-27' ),
+
+		/* APM ON WEDNESDAY 6 JANUARY 2027, asked for by the owner on 30 Dec.
+		   APM runs Mon/Tue/Thu, so a Wednesday start is unreachable from the
+		   cadence. Three days from the 6th gives 6-8 January. */
+		'apm'                    => array( '2027-01-06' ),
 	);
 }
 
