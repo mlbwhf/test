@@ -298,3 +298,5 @@ Owner: "this dashboard change and result from assessment should be applied to al
 - Jessica Jones (jejones@switchfly.com, Scrum Master, Switchfly; AI-Native Value Architect Jan 4–5, booked on Eventbrite): offered a move to Jan 2–3 (Sat–Sun, 9–5 EST) for a fuller class, no extra cost, otherwise her Jan 4 seat stays. Sent through the outbox (ok). Waiting for her reply.
 - Open: Shrikant Poola (Jan 2–3 AIVA, moved from Dec 23–24) asks for the USD 50 back (paid 2,500, price now 2,450). Emailed learn@/info@ on Dec 28 with Mark copied, unanswered. Owner's decision.
 - Lead: Joseph Dibaya (joseph.dibaya@pyxweb.com) abandoned an AIVA checkout on Dec 29 from the French page (USD 2,800).
+- Lauren LPM joining link: the owner sent it.
+- Shrikant Poola: replied in his thread (outbox, ok) that a USD 50 refund will be issued to his original payment method within 5–10 business days, and confirmed Jan 2–3, 9–5 EST. The REFUND ITSELF IS NOT DONE: there is no Stripe checkout for shrikant.poola@gmail.com (he probably paid on Eventbrite). The owner must refund USD 50 in Eventbrite (or wherever he paid).
